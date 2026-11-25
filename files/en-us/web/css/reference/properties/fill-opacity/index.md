@@ -7,10 +7,21 @@ browser-compat: css.properties.fill-opacity
 sidebar: cssref
 ---
 
-The **`fill-opacity`** [CSS](/en-US/docs/Web/CSS) property defines the opacity of the painting operation (color, gradient, pattern, etc.) applied to SVG shapes or text content elements to fill the element. The property defines the opacity of the element's `fill` only; it does not affect the stroke. If present, it overrides the element's {{SVGAttr("fill-opacity")}} attribute.
+The **`fill-opacity`** [CSS](/en-US/docs/Web/CSS) property defines the opacity of the painting operation (color, gradient, pattern, etc.) applied to SVG shapes or text content elements to fill the element.
 
-> [!NOTE]
-> The `fill-opacity` property only applies to {{SVGElement("circle")}}, {{SVGElement("ellipse")}}, {{SVGElement("path")}}, {{SVGElement("polygon")}}, {{SVGElement("polyline")}}, {{SVGElement("rect")}}, {{SVGElement("text")}}, {{SVGElement("textPath")}}, and {{SVGElement("tspan")}} elements nested in an {{SVGElement("svg")}}. It doesn't apply to other SVG, HTML, or pseudo-elements.
+## Associated elements
+
+This property applies to the following elements nested in an {{SVGElement("svg")}}:
+
+- {{SVGElement("circle")}}
+- {{SVGElement("ellipse")}}
+- {{SVGElement("path")}}
+- {{SVGElement("polygon")}}
+- {{SVGElement("polyline")}}
+- {{SVGElement("rect")}}
+- {{SVGElement("text")}}
+- {{SVGElement("textPath")}}
+- {{SVGElement("tspan")}}
 
 ## Syntax
 
@@ -29,15 +40,16 @@ fill-opacity: unset;
 
 ### Values
 
-The {{cssxref("number")}} and {{cssxref("percentage")}} values denote the opacity of the `fill` of the element.
+This property is specified as one value:
 
-- {{cssxref("number")}}
-  - : A numeric value between `0` and `1`, inclusive.
+- {{cssxref("opacity-value)}}
+  - : A {{cssxref("number")}} between `0` and `1`, inclusive or a {{cssxref("percentage")}} between `0%` and `100%`, inclusive. Values outside these ranges are clamped to the nearest limit in the range. The default is `1`.
 
-- {{cssxref("percentage")}}
-  - : A percentage value between `0%` and `100%`, inclusive.
+## Description
 
-With `0` or `0%`, the element is fully transparent. With `1` or `100%`, the element is fully opaque. With values in between, the element is semi-transparent, with content behind the element being visible.
+The `fill-opacity` property defines the opacity of the painting operation (color, gradient, pattern, etc.) applied to SVG shapes or text content elements to fill the element. The property defines the opacity of the element's `fill` only; it does not affect the stroke. If present, it overrides the element's {{SVGAttr("fill-opacity")}} attribute.
+
+The value is a {{cssxref("number")}} and {{cssxref("percentage")}} denoting the opacity of the `fill` of the element. With `0` or `0%`, the element is fully transparent. With `1` or `100%`, the element is fully opaque. With values in between, the element is semi-transparent, with content behind the element being visible.
 
 ## Formal definition
 

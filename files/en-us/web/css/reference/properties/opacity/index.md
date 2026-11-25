@@ -59,30 +59,37 @@ opacity: unset;
 
 ### Values
 
-- `<alpha-value>`
-  - : A {{cssxref("number")}} in the range `0.0` to `1.0`, inclusive, or a {{cssxref("percentage")}} in the range `0%` to `100%`, inclusive, representing the opacity of the channel (that is, the value of its alpha channel). Any value outside the interval, though valid, is clamped to the nearest limit in the range.
+This property is specified as one value:
 
-    | Value                                                  | Meaning                                                                       |
-    | ------------------------------------------------------ | ----------------------------------------------------------------------------- |
-    | `0`                                                    | The element is fully transparent (that is, invisible).                        |
-    | Any {{cssxref("number")}} strictly between `0` and `1` | The element is translucent (that is, content behind the element can be seen). |
-    | `1` (default value)                                    | The element is fully opaque (visually solid).                                 |
+- {{cssxref("opacity-value)}}
+  - : A {{cssxref("number")}} between `0` and `1` or a {{cssxref("percentage")}} between `0%` and `100%`, inclusive. Values outside these ranges are clamped to the nearest limit in the range. The default is `1`.
 
 ## Description
 
-`opacity` applies to the element as a whole, including its contents, even though the value is not inherited by child elements. Thus, the element and its children all have the same opacity relative to the element's background, even if they have different opacities relative to one another.
+The `opacity` property specifies the transparency of an element and the degree to which content behind an element is hidden. It applies to the element as a whole, including its contents, even though the value is not inherited by child elements. Thus, the element and its children all have the same opacity relative to the element's background, even if they have different opacities relative to one another.
 
-To change the opacity of a background only, use the {{cssxref("background")}} property with a [color value](/en-US/docs/Web/CSS/Reference/Values/color_value) that allows for an alpha channel. For example:
+The `<opacity-value>` is a {{cssxref("number")}} in the range `0.0` to `1.0`, inclusive, or a {{cssxref("percentage")}} in the range `0%` to `100%`, inclusive, representing the opacity of the channel (that is, the value of its alpha channel). Any value outside the interval, though valid, is clamped to the nearest limit in the range.
 
-```css
-background: rgb(0 0 0 / 40%);
-```
+| Value                                                  | Meaning                                                                       |
+| ------------------------------------------------------ | ----------------------------------------------------------------------------- |
+| `0`                                                    | The element is fully transparent (that is, invisible).                        |
+| Any {{cssxref("number")}} strictly between `0` and `1` | The element is translucent (that is, content behind the element can be seen). |
+| `1` (default value)                                    | The element is fully opaque (visually solid).                                 |
 
-When `opacity` value is set to `0`, the element and all of its children appear invisible, but they are still part of the DOM. That means they still register [pointer events](/en-US/docs/Web/API/Pointer_events) and, if the elements are in a tabbing order, they do get focus. For good usability, make sure to make such elements visible when they receive user interactions or use the CSS {{cssxref("pointer-events")}} property to disable pointer events and take the element out of the tab order by disabling with the `disabled` attribute or setting [`tab-index="-1"`](/en-US/docs/Web/HTML/Reference/Global_attributes/tabindex) for non-form-related interactive elements.
+When `opacity` value is set to `0`, the element and all of its children appear invisible, but they are still part of the DOM. That means they still register [pointer events](/en-US/docs/Web/API/Pointer_events) and, if the elements are in a tabbing order, they do get focus. For good usability, make sure to make elements visible when they receive user interactions or use the CSS {{cssxref("pointer-events")}} property to disable pointer events and take the element out of the tab order by disabling with the `disabled` attribute or setting [`tab-index="-1"`](/en-US/docs/Web/HTML/Reference/Global_attributes/tabindex) for non-form-related interactive elements.
 
 Using `opacity` with a value other than `1` places the element in a new [stacking context](/en-US/docs/Web/CSS/Guides/Positioned_layout/Stacking_context).
 
 Opacity alone should not be used to provide information to screen readers. Use the HTML [`hidden`](/en-US/docs/Web/HTML/Reference/Global_attributes/hidden) attribute, CSS {{cssxref("visibility")}}, or CSS {{cssxref("display")}} style properties. It's best to avoid using [`aria-hidden`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-hidden) attribute, but if the element is hidden with opacity, then hide it from screen readers as well.
+
+### Making part of an element less opaque
+
+To change the opacity of a color or background only, use the {{cssxref("color")}} or {{cssxref("background-color")}} properties with a [color value](/en-US/docs/Web/CSS/Reference/Values/color_value) that allows for an alpha channel. For example:
+
+```css
+color: hsl(360 50% 100% / 0.9);
+background: rgb(0 0 0 / 40%);
+```
 
 ### Transitioning opacity
 
@@ -111,6 +118,22 @@ To enable first-style transitions, `@starting-style` rules are needed. In the ab
 
 Setting `transition-behavior: allow-discrete` is required to transition to `display: none`. See the {{cssxref("transition-behavior")}} property for more details.
 
+### Styling based on user preferences
+
+To style elements based on user's operating systems transparency preferences, use the [`prefers-reduced-transparency`](/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-transparency) media query. For example, we can use the `prefers-color-scheme` media query to specify the desired `opacity` based on the user's preferences.
+
+```css
+.element {
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-transparency) {
+  .element {
+    opacity: 1;
+  }
+}
+```
+
 ## Accessibility
 
 If text opacity is adjusted, it is important to ensure that the contrast ratio between the color of the text and the background the text is placed over is high enough that people experiencing low vision conditions will be able to read the content of the page.
@@ -135,32 +158,37 @@ Various operating systems provide a preference for reducing transparency. To set
 
 ### Setting opacity
 
-The following example demonstrates how the `opacity` property changes the opacity of the entire element and content, thus making the text very hard to read.
+This example demonstrates how the `opacity` property changes the opacity of the entire element and content, making the content hard to read.
 
 #### HTML
 
+We include three paragraphs of text.
+
 ```html
-<div class="light">You can barely see this.</div>
-<div class="medium">This is easier to see.</div>
-<div class="heavy">This is very easy to see.</div>
+<p class="light">You can barely see this.</p>
+<p class="medium">This is easier to see.</p>
+<p class="heavy">This is very easy to see.</p>
 ```
 
 #### CSS
 
+The paragraphs are all defined to have black text on a yellow background. We then set three different levels of opacity. The `light` paragraph, with `opacity: 0.2` set will be barely legible. The `medium` paragraph, with `opacity: 0.5` set will be more clear. The `heavy` paragraph, with `opacity: 0.9` set is almost fully opaque, and should be legible.
+
 ```css
-div {
+p {
   background-color: yellow;
+  color: black;
   font-weight: bold;
   font-size: 130%;
 }
 .light {
-  opacity: 0.2; /* Barely see the text over the background */
+  opacity: 0.2;
 }
 .medium {
-  opacity: 0.5; /* See the text more clearly over the background */
+  opacity: 0.5;
 }
 .heavy {
-  opacity: 0.9; /* See the text very clearly over the background */
+  opacity: 0.9;
 }
 ```
 
@@ -170,9 +198,11 @@ div {
 
 ### Setting opacity on hover
 
-In the following example opacity is changed on hover, so the striped background image on the parent element shows through the image.
+This example demonstrates the difference between opacity values on a single element.
 
 #### HTML
+
+We include an image within a container.
 
 ```html
 <div class="wrapper">
@@ -180,22 +210,15 @@ In the following example opacity is changed on hover, so the striped background 
     src="/shared-assets/images/examples/dino.svg"
     alt="MDN Dino"
     width="128"
-    height="146"
-    class="opacity" />
+    height="146" />
 </div>
 ```
 
 #### CSS
 
+We add a striped {{cssxref("background-image")}} to our container using a {{cssxref("linear-gradient()")}} function. We then set our image to be opaque,changing the `opacity` on {{cssxref("hover")}}, so the striped background image on the parent element shows through the image.
+
 ```css
-img.opacity {
-  opacity: 1;
-}
-
-img.opacity:hover {
-  opacity: 0.5;
-}
-
 .wrapper {
   width: 200px;
   height: 160px;
@@ -207,27 +230,19 @@ img.opacity:hover {
   );
   background-size: 20px 20px;
 }
+
+img {
+  opacity: 1;
+}
+
+img:hover {
+  opacity: 0.5;
+}
 ```
 
 #### Result
 
 {{EmbedLiveSample('Setting_opacity_on_hover', '150', '200')}}
-
-### Styling based on user preferences
-
-To style elements based on user's operating systems transparency preferences, use the [`prefers-reduced-transparency`](/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-transparency) media query. The following example demonstrates how to use the `prefers-color-scheme` media query to specify the desired `opacity` based on the user's preferences.
-
-```css
-.element {
-  opacity: 0.5;
-}
-
-@media (prefers-reduced-transparency) {
-  .element {
-    opacity: 1;
-  }
-}
-```
 
 ## Specifications
 
@@ -242,3 +257,4 @@ To style elements based on user's operating systems transparency preferences, us
 - [`prefers-reduced-transparency`](/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-transparency) media query
 - [CSS color](/en-US/docs/Web/CSS/Guides/Colors) module
 - SVG {{SVGAttr("opacity")}} attribute
+- {{cssxref("alpha-value)}} data type
