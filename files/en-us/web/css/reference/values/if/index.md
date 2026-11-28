@@ -14,13 +14,13 @@ The **`if()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Referen
 ```css-nolint
 /* Single <if-test> */
 if(style(--scheme: dark): #eeeeee;)
-if(media(print): black;)
+if(media(prefers-color-scheme: dark): black;)
 if(media(width > 700px): 0 auto;)
 if(supports(color: lch(7.1% 60.23 300.16)): lch(7.1% 60.23 300.16);)
 
 /* <if-test> with else */
 if(style(--size: "2xl"): 1em; else: 0.25em;)
-if(media(print): white; else: black;)
+if(media(hover: hover): white; else: black;)
 if(media(width < 700px): 0 auto; else: 20px auto)
 if(
   supports(color: lch(7.1% 60.23 300.16)): lch(7.1% 60.23 300.16);
@@ -190,16 +190,9 @@ if(
 
 A [media query](/en-US/docs/Web/CSS/Guides/Media_queries/Using) `<if-test>` can be used to set a value for a property depending on whether a media query test returns true.
 
-You can use media types. For example, the following `<if-test> : <value>` pair returns a value of `white` on print media, while the `else` clause causes `#eeeeee` to be returned on non-print media.
+Only media features and media conditions can be tested inside `if()`; media types such as `print` can't be used, unlike in a full media query. Use an {{cssxref("@media")}} rule if you need to branch on the media type.
 
-```css-nolint
-background-color: if(
-  media(print): white;
-  else: #eeeeee;
-)
-```
-
-You can also use media features — the following returns a value of `0 auto` if the current viewport width is less than `700px`, or `20px auto` if this is not the case:
+The following returns a value of `0 auto` if the current viewport width is less than `700px`, or `20px auto` if this is not the case:
 
 ```css-nolint
 margin: if(
