@@ -33,9 +33,10 @@ It applies restrictions to a page's actions including preventing popups, prevent
 ```http
 Content-Security-Policy: sandbox;
 Content-Security-Policy: sandbox <value>;
+Content-Security-Policy: sandbox <value> <value>;
 ```
 
-where `<value>` can optionally be one of the following values:
+where `<value>` can be one or more of the following values, separated by spaces:
 
 - `allow-downloads`
   - : Allows downloading files through an {{HTMLElement("a")}} or {{HTMLElement("area")}} element with the [download](/en-US/docs/Web/HTML/Reference/Elements/a#download) attribute, as well as through the navigation that leads to a download of a file.
@@ -77,6 +78,7 @@ where `<value>` can optionally be one of the following values:
 
 ```http
 Content-Security-Policy: sandbox allow-scripts;
+Content-Security-Policy: sandbox allow-scripts allow-same-origin;
 ```
 
 ## Specifications
