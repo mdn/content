@@ -31,6 +31,8 @@ The keys and the values stored with `localStorage` are in the {{glossary("UTF-16
 
 `localStorage` data **is specific to the protocol of the document**. In particular, for a site loaded over HTTP (e.g., `http://example.com`), `localStorage` returns a different object than `localStorage` for the corresponding site loaded over HTTPS (e.g., `https://example.com`).
 
+When [state partitioning](/en-US/docs/Web/Privacy/Guides/State_Partitioning) is enabled, the storage area is also partitioned by the top-level site. A document that is embedded in an iframe has a separate `localStorage` area for each site that embeds it, so data written while it is embedded in one site is not available when the same document is embedded in another. A document loaded as a top-level page is not affected, because the top-level site is then its own site.
+
 For documents loaded from `file:` URLs (that is, files opened in the browser directly from the user's local filesystem, rather than being served from a web server) the requirements for `localStorage` behavior are undefined and may vary among different browsers.
 
 In all current browsers, `localStorage` seems to return a different object for each `file:` URL. In other words, each `file:` URL seems to have its own unique local-storage area. But there are no guarantees about that behavior, so you shouldn't rely on it because, as mentioned above, the requirements for `file:` URLs remain undefined. So it's possible that browsers may change their `file:` URL handling for `localStorage` at any time. In fact some browsers _have_ changed their handling for it over time.
