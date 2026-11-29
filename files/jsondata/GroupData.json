@@ -2333,6 +2333,19 @@
       "properties": ["Navigator.locks", "WorkerNavigator.locks"],
       "events": []
     },
+    "WebMCP API": {
+      "overview": ["WebMCP API"],
+      "guides": ["/docs/Web/API/WebMCP_API/Using"],
+      "interfaces": [
+        "ModelContext",
+        "Tool",
+        "ToolActivatedEvent",
+        "ToolCancelEvent"
+      ],
+      "methods": ["SubmitEvent.respondWith()"],
+      "properties": ["Document.modelContext", "SubmitEvent.agentInvoked"],
+      "events": []
+    },
     "Web MIDI API": {
       "overview": ["Web MIDI API"],
       "interfaces": [
