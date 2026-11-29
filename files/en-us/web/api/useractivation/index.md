@@ -25,6 +25,8 @@ An object of this type is accessed via the {{domxref("navigator.userActivation")
 A user activation either implies that the user is currently interacting with the page, or has completed an interaction since page load.
 User activation can be triggered by a button click, pointer touch, or some other user interaction with the page.
 
+Sticky activation is carried over to a new document when the user navigates to a page on the same origin, so {{domxref("UserActivation.hasBeenActive")}} can report sticky activation for a document the user has not interacted with directly.
+
 There are two kinds of window user activation states:
 
 - {{Glossary("Transient activation")}} (user is currently interacting with the page) and

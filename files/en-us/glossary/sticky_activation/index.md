@@ -17,6 +17,8 @@ The state is enabled following any user interaction, when the window has focus, 
 
 The window is not user-activated by events that aren't necessarily caused by intentional interaction with the window, such as mouse move events or `wheel` events.
 
+Sticky activation is carried over to a new document when the user navigates to a page on the same origin, or moves back or forward through the session history to one. This means a document can have sticky activation even though the user never interacted with that document directly. A document on a different origin starts without sticky activation.
+
 Sticky activation is used to control access to certain features, blocking them if the user hasn't interacted with the page.
 For example, it can be used to ensure that controlled features in cross-origin frames don't run code on page load.
 See [Features gated by user activation](/en-US/docs/Web/Security/Defenses/User_activation) for more information.

@@ -81,6 +81,8 @@ APIs that require transient activation (list is not exhaustive):
 {{Glossary("Sticky activation")}} is a window state that indicates a user has at some time in the session pressed a button, used a menu, or performed some other user interaction.
 It is not reset after it has been set initially (unlike transient activation).
 
+The state is carried over to a new document when the user navigates to a page on the same origin, or traverses the session history to one. A document on a different origin starts without sticky activation.
+
 APIs that require sticky activation (not exhaustive):
 
 - {{domxref("Window/beforeunload_event", "beforeunload")}} event
