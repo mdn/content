@@ -72,8 +72,7 @@ The _scheme_ component may take one of two forms:
     <tr>
       <td>
         One of <code>http</code>, <code>https</code>, <code>ws</code>,
-   <code>wss</code>, <code>ftp</code>, <code>data</code>, or
-   <code>file</code>.
+   <code>wss</code>, <code>ftp</code>, or <code>file</code>.
       </td>
       <td>Only the given scheme, where:
         <ul>
@@ -95,7 +94,7 @@ Some APIs accept match patterns with any validly formatted scheme, not only the 
 
 - `url` in {{WebExtAPIRef("tabs.query()")}}.
 - `targetUrlPatterns` in {{WebExtAPIRef("menus.create()")}} and {{WebExtAPIRef("menus.update()")}}.
-- `documentUrlPatterns` in {{WebExtAPIRef("menus.create()")}} and {{WebExtAPIRef("menus.update()")}} (Chrome only).
+- `documentUrlPatterns` in {{WebExtAPIRef("menus.create()")}} and {{WebExtAPIRef("menus.update()")}} (Chrome only. For the Firefox implementation, see [Firefox bug 2092258](https://bugzil.la/2092258).)
 - The `urls` filter in {{WebExtAPIRef("tabs.onUpdated")}} (Firefox desktop only).
 - `matches` in the [`externally_connectable`](/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/externally_connectable) and [`web_accessible_resources`](/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/web_accessible_resources) manifest keys (Chrome only).
 
