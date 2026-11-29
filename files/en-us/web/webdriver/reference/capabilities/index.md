@@ -12,7 +12,7 @@ When a WebDriver session is created it returns a set of capabilities describing 
 
 ## Capabilities negotiation
 
-Capabilities can be used to require a driver that supports a certain subset of features. This can be used to require certain browser features, such as the [ability to resize the window dimensions](/en-US/docs/Web/WebDriver/Reference/Classic/Capabilities/setWindowRect), but is also used in distributed environments to select a particular browser configuration from a matrix of choices.
+Capabilities can be used to require a driver that supports a certain subset of features. This can be used to require certain browser features, such as the [ability to resize the window dimensions](/en-US/docs/Web/WebDriver/Reference/Classic/Commands/SetWindowRect), but is also used in distributed environments to select a particular browser configuration from a matrix of choices.
 
 Selecting a particular web browser or platform only makes sense when you use a remote WebDriver. In this case the client makes contact with WebDriver through one or more intermediary nodes which negotiates which driver to return to you based on the capabilities it receives.
 
