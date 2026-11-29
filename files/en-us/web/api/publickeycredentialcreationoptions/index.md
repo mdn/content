@@ -121,10 +121,15 @@ The **`PublicKeyCredentialCreationOptions`** dictionary represents the object pa
 - `pubKeyCredParams`
   - : An {{jsxref("Array")}} of objects which specify the key types and signature algorithms the Relying Party supports, ordered from most preferred to least preferred. The client and authenticator will make a best-effort to create a credential of the most preferred type possible. These objects will contain the following properties:
     - `alg`
-      - : A number that is equal to a [COSE Algorithm Identifier](https://www.iana.org/assignments/cose#algorithms), representing the cryptographic algorithm to use for this credential type. It is recommended that relying parties that wish to support a wide range of authenticators should include at least the following values in the provided choices:
+      - : A number that is equal to a [COSE Algorithm Identifier](https://www.iana.org/assignments/cose#algorithms), representing the cryptographic algorithm to use for this credential type. Relying parties that wish to support a wide range of authenticators should include at least the following values in the provided choices:
         - `-8`: EdDSA
         - `-7`: ES256
         - `-257`: RS256
+
+        > [!NOTE]
+        > Although ES256 (-7) and EdDSA (-8) are deprecated by the COSE specification, [the specific requirements for their use in the Web Authentication API](https://w3c.github.io/webauthn/#sctn-alg-identifier) ensure that they are equivalent to the non-deprecated algorithms ESP256 (-9) and Ed25519 (-19) respectively.
+        >
+        > Since some authenticators and platforms only support the older `-7` and `-8` values, RPs should use these values instead of `-9` and `-19`.
 
     - `type`
       - : A string defining the type of public key credential to create. This can currently take a single value, `"public-key"`, but more values may be added in the future.
