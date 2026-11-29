@@ -67,7 +67,7 @@ cite {
 ## Syntax
 
 ```css
-/* Keywords */
+/* Keyword values */
 rule-visibility-items: all;
 rule-visibility-items: around;
 rule-visibility-items: between;
@@ -175,7 +175,7 @@ li {
 
 #### Result
 
-{{EmbedLiveSample("Basic", "", "230")}}
+{{EmbedLiveSample("basic_example", "", "380")}}
 
 ## Specifications
 
@@ -190,4 +190,5 @@ li {
 - {{cssxref("column-rule-visibility-items")}} shorthand
 - {{cssxref("row-rule-visibility-items")}}
 - {{cssxref("rule")}} shorthand
+- [Defining rule insets](/en-US/docs/Web/CSS/Guides/Gaps/Rule_insets) guide
 - [CSS gaps](/en-US/docs/Web/CSS/Guides/Gaps) module
