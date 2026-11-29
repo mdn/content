@@ -10,6 +10,10 @@ spec-urls: https://webmachinelearning.github.io/webmcp/
 
 {{SeeCompatTable}}{{DefaultAPISidebar("WebMCP API")}}
 
+> [!WARNING]
+> This feature is currently opposed by one browser vendor.
+> See the [Standards positions](#standards_positions) section below for details.
+
 The **WebMCP API** allows web developers to expose their web application functionality as "tools" - distinct blocks of functionality with natural language descriptions and structured schemas that can be invoked by AI agents to complete specific tasks. Web pages that use WebMCP are akin to [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) servers that implement tools in client-side script instead of on the backend. WebMCP enables users and agents to work together within the same web interface, using existing application logic and maintaining shared context and user control.
 
 ## Concepts and usage
@@ -82,6 +86,14 @@ For a full example, see the following demos:
 ## Specifications
 
 {{Specifications}}
+
+### Standards positions
+
+One browser vendor [opposes](/en-US/docs/Glossary/Web_standards#opposing_standards) this specification.
+Known standards positions are as follows:
+
+- Mozilla (Firefox): [Neutral](https://mozilla.github.io/standards-positions/#1412)
+- Apple (Safari): [Negative](https://webkit.org/standards-positions/#position-670)
 
 ## Browser compatibility
 
