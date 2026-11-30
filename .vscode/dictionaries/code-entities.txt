@@ -722,7 +722,9 @@ sdch
 sdrag
 searchjl
 searchplugins
+sectionfooter
 sectionhead
+sectionheader
 security.insecure_connection_text.pbmode
 seekbackward
 seekforward

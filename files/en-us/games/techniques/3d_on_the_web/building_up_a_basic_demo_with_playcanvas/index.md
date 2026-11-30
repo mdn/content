@@ -20,7 +20,7 @@ PlayCanvas has a few well-known demos published that showcase its possibilities.
 ![A list of PlayCanvas demos: Tanx, Swooop, Star Lord, BMW i8.](playcanvas-demos.png)
 
 > [!NOTE]
-> Check out the list of [featured projects](https://playcanvas.com/explore) to find more examples, or browse the [engine examples](https://playcanvas.com/examples) to see individual features in action.
+> Check out the list of [featured projects](https://playcanvas.com/explore) to find more examples, or browse the [engine examples](https://playcanvas.com/examples/) to see individual features in action.
 
 ## PlayCanvas engine
 
