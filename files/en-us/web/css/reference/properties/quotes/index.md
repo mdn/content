@@ -314,9 +314,11 @@ li {
 
 ### Nested quotes in a different language
 
-This example compares `auto` and `match-parent` for quotations nested inside other quotations that are in a different language. Each list item contains an English paragraph that quotes Japanese text, which quotes German text, which quotes French text. The text of each quotation names its language, so you can see which quotation marks it gets.
+This example compares `auto` and `match-parent` for quotations nested inside other quotations that are in a different language.
 
 #### HTML
+
+Each list item below contains an English paragraph that quotes Japanese text, which quotes German text, which quotes French text. The text of each quotation names its language, so you can see which quotation marks it gets.
 
 The first two list items use the default quotation marks for the outer quotation. The last two have a `custom` class, which sets custom quotation marks.
 
@@ -363,7 +365,7 @@ The first two list items use the default quotation marks for the outer quotation
 
 #### CSS
 
-The `custom` class sets two levels of quotation marks, which the outer quotation inherits. The `auto` rule uses the `q q` selector, which matches only `<q>` elements that are inside another `<q>` (so the outer quotation keeps the quotation marks it inherits). The `match-parent` rule applies to all quotations, so the outer quotation gets its set of quotation marks from the paragraph, and the quotations inside it inherit that set.
+The `custom` class sets two levels of quotation marks, which the outer quotation inherits. The `auto` rule, in the first custom example, uses the `q q` selector, which only matches `<q>` elements nested inside other `<q>` elements and the outer quotation keeps the quotation marks it inherits. The second `custom` example uses the `match-parent` rule, which applies to all quotations, so the outer quotation gets its quotation marks from the paragraph, and nested quotations inherit that set.
 
 ```css
 .custom {
