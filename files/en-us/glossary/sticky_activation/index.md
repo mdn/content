@@ -8,6 +8,10 @@ sidebar: glossarysidebar
 **Sticky activation** (or "sticky user activation") is a window state that indicates a user has meaningfully and directly interacted with the window since page load.
 Once active, the state lasts for the duration of the session.
 
+The activation can also be carried over from the previous page in the same tab or frame, if that page was on the same {{Glossary("Origin", "origin")}} and had sticky activation.
+That page may also have received it this way, so activation can pass along a chain of same-origin pages.
+This means a page can have sticky activation even if the user hasn't interacted with that page itself.
+
 The state is enabled following any user interaction, when the window has focus, that results in the browser generating one or more of the following:
 
 - A `mousedown` or `pointerdown` event for a mouse.
@@ -28,5 +32,6 @@ The {{domxref("UserActivation.hasBeenActive")}} property can be used to programm
 - [Comparison between transient and sticky activation](/en-US/docs/Web/Security/Defenses/User_activation#comparison_between_transient_and_sticky_activation) in _Features gated by user activation_
 - Related glossary terms:
   - {{Glossary("Transient activation")}}
+- {{domxref("UserActivation")}}
 - {{domxref("UserActivation.hasBeenActive")}}
 - [HTML Living Standard > Sticky activation](https://html.spec.whatwg.org/multipage/interaction.html#sticky-activation)

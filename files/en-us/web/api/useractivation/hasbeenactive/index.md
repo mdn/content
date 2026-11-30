@@ -14,11 +14,17 @@ The read-only **`hasBeenActive`** property of the {{domxref("UserActivation")}} 
 
 A boolean.
 
+## Description
+
+The value is `true` if the user has interacted with the page since it loaded, or if sticky activation was carried over from the previous page in the same tab or frame.
+This means it can be `true` even if the user hasn't interacted with the current page.
+For more information, see [Sticky activation](/en-US/docs/Web/API/UserActivation#sticky_activation) in {{domxref("UserActivation")}}.
+
 ## Examples
 
 ### Checking if a user gesture was ever performed
 
-Use the `hasBeenActive` property to check whether the user has interacted with the page since it was loaded.
+Use the `hasBeenActive` property to check whether the page has sticky activation.
 
 ```js
 if (navigator.userActivation.hasBeenActive) {

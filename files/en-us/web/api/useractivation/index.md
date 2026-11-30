@@ -7,7 +7,7 @@ browser-compat: api.UserActivation
 
 {{APIRef("HTML DOM")}}
 
-The **`UserActivation`** interface provides information about whether a user is currently interacting with the page, or has completed an interaction since page load.
+The **`UserActivation`** interface provides information about whether a user is currently interacting with the page or has interacted with it (or with a previous page on the same origin) at some point.
 
 This API is only available in the window context and not exposed to workers.
 
@@ -22,15 +22,33 @@ This API is only available in the window context and not exposed to workers.
 
 An object of this type is accessed via the {{domxref("navigator.userActivation")}} property, and can be used to query information about a window's user activation state.
 
-A user activation either implies that the user is currently interacting with the page, or has completed an interaction since page load.
+A user activation implies either that the user is currently interacting with the page or that they have interacted with it at some point (or, in the case of sticky activation, with a previous page on the same origin).
 User activation can be triggered by a button click, pointer touch, or some other user interaction with the page.
+See [Features gated by user activation](/en-US/docs/Web/Security/Defenses/User_activation) for more information and a list of APIs that require user activation.
 
-There are two kinds of window user activation states:
+A window has two kinds of user activation state: transient activation and sticky activation.
 
-- {{Glossary("Transient activation")}} (user is currently interacting with the page) and
-- {{Glossary("Sticky activation")}} (user has interacted at least once since page load).
+### Transient activation
 
-See [Features gated by user activation](/en-US/docs/Web/Security/Defenses/User_activation) for more information and a list of APIs that require either sticky or transient user activation.
+{{Glossary("Transient activation")}} indicates that the user is _currently_ interacting with the page.
+It's reported by {{domxref("UserActivation.isActive")}}.
+
+### Sticky activation
+
+{{Glossary("Sticky activation")}} indicates that the user has interacted with the page at least once since it loaded, or that the activation was carried over from the previous page in the same tab or frame.
+It's reported by {{domxref("UserActivation.hasBeenActive")}}, which can therefore be `true` even if the user hasn't interacted with the current page.
+
+Sticky activation is carried over to a page when:
+
+- a page navigates to another page on the same {{Glossary("Origin", "origin")}}, for example when the user follows a link
+- the page is reloaded
+- the user goes back or forward in the session history to a page on the same origin
+
+It isn't carried over when:
+
+- the page is on a different origin
+- the page was first opened from the browser's own controls (such as the address bar or a bookmark), or by a page on a different origin (unless it's being reloaded)
+- the navigation was redirected through a different origin
 
 ## Examples
 
