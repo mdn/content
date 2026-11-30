@@ -106,6 +106,9 @@ text-transform: unset;
 
 - `uppercase`
   - : Is a keyword that converts all characters to uppercase.
+
+    > [!WARNING]
+    > Not all writing systems distinguish between uppercase and lowercase. When text includes a script without case, `uppercase` may still transform embedded Latin or other cased characters. Consider the conventions of the text's language before applying this value to localized content.
 - `lowercase`
   - : Is a keyword that converts all characters to lowercase.
 - `none`
