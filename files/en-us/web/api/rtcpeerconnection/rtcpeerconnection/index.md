@@ -53,7 +53,6 @@ new RTCPeerConnection(configuration)
         The default value is `0`, which means no candidates are gathered in advance.
 
         Normally, the ICE agent starts gathering candidates when the local description is set, because that's when it first knows how many sets it needs.
-        It needs one set for each ICE component, which is a separate network flow that the connection uses.
         Gathering candidates in advance means that at least some of them are ready as soon as `setLocalDescription()` is called, so the connection can be set up faster.
         For example, an app that expects an incoming call can gather candidates while it waits, and then respond as soon as the call arrives.
         Candidates gathered in advance are used only for the first offer/answer exchange, and any left over are then discarded.
