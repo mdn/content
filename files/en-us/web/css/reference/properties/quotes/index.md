@@ -83,7 +83,15 @@ quotes: unset;
 
 ## Description
 
-The quotation marks typically used for quotations depend on the language. Each language has a set of pairs of quotation marks: the first pair is used around a quotation, the next pair around a quotation nested inside it, and so on. Quotations nested more deeply than the number of pairs use the last pair.
+This `quotes` property specifies the quotation marks (values) used by the {{cssxref("content")}} property’s `open-quote` and `close-quote` keywords.
+
+This property is mostly relevant to the {{htmlelement("q")}} element, as user agents add `content: open-quote` and `content: close-quote` as [generated content](/en-US/docs/Web/CSS/Reference/Properties/content) before and after the element's contents, respectively, but is relevant any time the {{cssxref("content")}} property value is set to a [`<quote>`](/en-US/docs/Web/CSS/Reference/Properties/content#quote) value.
+
+The characters typically used as quotation marks depend on the language. Each language generally has a list of one or more pairs of quotation marks used to enclose quotes and quotes nested within other quotes. The first pair of quotes encloses a quotation. The next pair encloses the quotation nested inside it, and so on. 
+
+Which pair of quotes is used depends on the depth, or nesting level, of quotes: the number of occurrences of `open-quote` (or `no-open-quote`) in all generated text before the current occurrence, minus the number of occurrences of closing quotes, either as `close-quote` or `no-close-quote`. If the depth is `0`, the first pair is used; if the depth is `1`, the second pair is used, and so on.
+
+Quotations nested more deeply than the number of pairs use the last pair of quotes in the series.
 
 Most languages have only two pairs. For example, English uses `“` and `”` around a quotation, and `‘` and `’` around all more deeply nested quotations. German uses `„` and `“`, then `‚` and `‘`, and Japanese uses `「` and `」`, then `『` and `』`.
 
