@@ -83,7 +83,7 @@ quotes: unset;
 
 ## Description
 
-This `quotes` property specifies the quotation marks (values) used by the {{cssxref("content")}} property’s `open-quote` and `close-quote` keywords.
+This `quotes` property specifies the quotation marks (values) used by the {{cssxref("content")}} property's `open-quote` and `close-quote` keywords.
 
 This property is mostly relevant to the {{htmlelement("q")}} element, as user agents add `content: open-quote` and `content: close-quote` as [generated content](/en-US/docs/Web/CSS/Reference/Properties/content) before and after the element's contents, respectively, but is relevant any time the {{cssxref("content")}} property value is set to a [`<quote>`](/en-US/docs/Web/CSS/Reference/Properties/content#quote) value.
 
