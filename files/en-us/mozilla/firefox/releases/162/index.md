@@ -75,7 +75,7 @@ Firefox 162 is the current [Beta version of Firefox](https://www.firefox.com/en-
 
 #### Removals
 
-- Some non-standard {{domxref("Gamepad")}} interface attributes that were only available in Firefox are now deprecated and will log a console warning. ([Firefox bug 2089662](https://bugzil.la/2089662))
+- The non-standard {{domxref("Gamepad.hand", "hand")}}, {{domxref("Gamepad.hapticActuators", "hapticActuators")}}, and {{domxref("Gamepad.pose", "pose")}} properties of the {{domxref("Gamepad")}} interface are now deprecated, and using them logs a warning in the console. These properties are only supported in Firefox, and are expected to be removed in a future release. ([Firefox bug 2089662](https://bugzil.la/2089662))
 
 <!-- ### WebAssembly -->
 
