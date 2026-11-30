@@ -26,6 +26,7 @@ This is typically used for requests initiated via the address bar of a browser, 
 | Safari 13.1 to 18.1+ [4]   | `text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8`                                                                                   |
 | Chrome 155 and later       | `text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7` |
 | Chrome 131 to 154 [4]      | `text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7`           |
+| Edge 121 and later         | `text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7`           |
 | Safari, Chrome [4]         | `text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8`                                                             |
 | Safari 5 [3]               | `text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8`                                                                                   |
 | Edge                       | `text/html, application/xhtml+xml, image/jxr, */*`                                                                                                  |
@@ -58,17 +59,21 @@ When requesting an image, like through an HTML {{HTMLElement("img")}} element, u
 | Chrome 155 and later      | `image/jxl,image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8`                                                   |
 | Chrome 88 to 154 [3]      | `image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8`                                                             |
 | Chrome 85 to 87 [3]       | `image/avif,image/webp,image/apng,image/*,*/*;q=0.8`                                                                           |
-| Chrome 84 and earlier     | `image/webp,image/apng,image/*,*/*;q=0.8`                                                                                      |
+| Chrome 59 to 84           | `image/webp,image/apng,image/*,*/*;q=0.8`                                                                                      |
+| Edge 121 and later        | `image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8`                                                             |
+| Edge 88 to 120            | `image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8`                                                                        |
 
 \[1] The value can be set to an arbitrary string using the `image.http.accept` parameter (_[source](https://searchfox.org/firefox-main/search?q=image.http.accept)_).
 
-\[2] Some tokens depend on the operating system:
+\[2] Safari includes some image types only when the operating system supports them:
 
-- `image/webp` needs macOS 11 or iOS 14.
-- `image/avif` needs macOS 13 or iOS 16, or Safari 16.4 on macOS 11 and 12.
-- `image/jxl` needs macOS 14 or iOS 17.
+- `image/webp` on macOS 11 and later, and iOS 14 and later.
+- `image/avif` on macOS 13 and later, and iOS 16 and later. Safari 16.4 and later also include it on macOS 11 and 12.
+- `image/jxl` on macOS 14 and later, and iOS 17 and later.
 
-Without them, Safari sends the same string with those tokens left out. In Lockdown Mode, Safari 26 and later send only `image/webp,video/*;q=0.8,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5` to HTTPS sites. Chrome on iOS uses WebKit, so it sends the Safari values.
+On older systems, Safari sends the same value without those types.
+In Lockdown Mode, an optional high-security setting on Apple devices, Safari 26 and later send `image/webp,video/*;q=0.8,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5` for images requested over HTTPS.
+Other browsers on iOS, such as Chrome and Firefox, use WebKit, so they send the same values as Safari.
 
 \[3] Chrome on Android has sent `image/avif` since Chrome 89. Chrome 85 to 88 on Android sends the string without `image/avif`.
 
