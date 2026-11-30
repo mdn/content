@@ -623,6 +623,8 @@ scrollers
 scrollport
 SECAM
 secp256r1
+sectionfooter
+sectionheader
 seizureless
 selectables
 selectedness
