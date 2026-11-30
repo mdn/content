@@ -69,13 +69,13 @@ quotes: unset;
 ### Values
 
 - `none`
-  - : The `open-quote` and `close-quote` values of the {{cssxref("content")}} property produce no quotation marks, as if `no-open-quote` and `no-close-quote` were set, respectively.
+  - : Specifies that the `open-quote` and `close-quote` values of the {{cssxref("content")}} property produce no quotation marks, as if `no-open-quote` and `no-close-quote` were set, respectively.
 - `auto`
-  - : Quotation marks that are typographically appropriate for the inherited language (i.e., via the [`lang`](/en-US/docs/Web/HTML/Reference/Global_attributes/lang) attribute set on the parent or other ancestor).
+  - : Specifies that quotation marks that are typographically appropriate for the inherited language (i.e., via the [`lang`](/en-US/docs/Web/HTML/Reference/Global_attributes/lang) attribute set on the parent or other ancestor) should be used. This is the default value.
 - `match-parent`
   - : A matched element uses quotation marks from the same set of quotation-mark pairs as its parent element. If the parent's `quotes` value is `auto`, the set is the one for the parent element's language (set by its `lang` attribute or inherited from an ancestor). Quotations nested inside the matched element inherit the same set, even if they are written in a different language. The specific pair of opening and closing quotation marks used depends on the nesting level of the quote.
 - {{cssxref("&lt;string&gt;")}}
-  - : Defines one or more pairs of quotation marks, as a space-separated list of strings, such as `"«" "»" "‹" "›"`. Each quotation mark is a string wrapped in double (`"`) or single (`'`) quotes, and can be empty (`""`). In each pair, the first string is used as the `open-quote` value and the second as the `close-quote` value. The list must contain an even number of strings and can't include keywords; otherwise, the declaration is invalid.
+  - : Specifies one or more pairs of quotation marks, as a space-separated list of string pairs, such as `"«" "»" "‹" "›"`. Each quotation mark is a string wrapped in double (`"`) or single (`'`) quotes, and can be empty (`""`). In each pair, the first string is used as the `open-quote` value and the second as the `close-quote` value. The list must contain an even number of strings and can't include keywords; otherwise, the declaration is invalid.
 
     The first pair represents the quotation's outer level. The second pair, if present, represents the first nested level. The next pair is used for doubly nested levels, and so on. If the depth of quote nesting is greater than the number of pairs, the last pair in the `quotes` value is repeated.
 
@@ -97,9 +97,9 @@ Most languages have only two pairs. For example, English uses `“` and `”` ar
 
 ### Language-based quotation marks
 
-When `quotes` is `auto` (the initial value), a quotation gets quotation marks for the language of its parent element. This language is set by the parent's [`lang`](/en-US/docs/Web/HTML/Reference/Global_attributes/lang) attribute or inherited from an ancestor. The quotation's own `lang` attribute isn't used, because it is customary to quote text with the quotation marks of the surrounding text, not those of the language being quoted. This is why, for example, French text quoted in an English paragraph usually has English quotation marks.
+When `quotes` is set or defaults to `auto` (the initial value), any generated content set to `open-quote` or `close-quote`, such as that set on the  `<q>` element, gets quotation marks for the language of its parent element. This language is set by the [`lang`](/en-US/docs/Web/HTML/Reference/Global_attributes/lang) attribute of its parent, if present. Otherwise, it is inherited from the nearest ancestor with the `lang` attribute set. The quotation's own `lang` attribute isn't used, because it is customary to quote text with the quotation marks of the surrounding text, not those of the language being quoted. This is why, for example, French text quoted in an English paragraph usually has English quotation marks.
 
-Each nested quotation also gets quotation marks for its parent's language, using the pair for its nesting level. So if a German quotation is nested inside a Japanese quotation (with `lang="ja"`), it gets the Japanese second-level quotation marks (`『` and `』`).
+Each nested quotation also gets quotation marks for its parent's language, using the pair for its nesting level. So if a German quotation (`<q lang="de">`) is nested inside a Japanese quotation (`<q lang="ja">`), in a document of any language (`<html lang="en">` as an example, the German quote gets the Japanese second-level quotation marks (`『` and `』`), while the Japanese quote gets the first-level quotation marks of its ancestor.
 
 ### Using one set of quotation marks for nested quotations
 
