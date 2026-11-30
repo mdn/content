@@ -109,9 +109,9 @@ Each element has its own `quotes` value, so you can set a different value on a m
 
 ### Custom quotation marks
 
-The `<string>` value defines your own set of quotation marks, with as many pairs as you like. You might do this to use one style of quotation marks across a site in several languages, to define different marks for more levels of nesting, or to insert text that isn't a quotation mark (see [Text as quotes and empty quotes](#text_as_quotes_and_empty_quotes)).
+The `<string>` value defines a custom set of quotation marks, with as many pairs as you like. You can define one style of quotation marks across all languages in a document, define different marks for deeper nesting, or even insert content other than quotation marks (see [Text as quotes and empty quotes](#text_as_quotes_and_empty_quotes)).
 
-If you want a quotation to use the quotation marks of its own language, set them as custom quotation marks, using the {{cssxref(":lang()")}} pseudo-class to select quotations in that language:
+If you want to use quotation marks based on the language of the quote, apply the `quotes` with custom quotation marks, using the {{cssxref(":lang()")}} pseudo-class to select quotations in that language:
 
 ```css
 q:lang(fr) {
@@ -121,7 +121,7 @@ q:lang(fr) {
 
 ### Removing quotation marks
 
-The `none` value stops the browser from inserting quotation marks, which is useful if the quotation marks are already in the text, or if quotations are shown in another way, such as in italics. It makes `open-quote` and `close-quote` behave like `no-open-quote` and `no-close-quote`, which don't insert quotation marks but still change the nesting level. So a quotation with `quotes: none` still counts as a nesting level, and a quotation inside it that has quotation marks gets the second-level pair.
+The `none` value prevents the browser from inserting quotation marks, which is useful if quotation marks are already in the text or if quotations are shown differently. It makes `open-quote` and `close-quote` behave like `no-open-quote` and `no-close-quote` keywords. These values change the nesting level without inserting quotation marks. A quotation with `quotes: none` won't have quotes added via generated content, but it still counts as a nesting level, so any quotation nested inside it with generated quotation marks will get the second-level pair.
 
 ## Formal definition
 
@@ -188,7 +188,7 @@ Note that each open-quote and close-quote is replaced by one of the strings from
 
 ### Auto quotes
 
-The initial value of `quotes` is `auto`. This example works without it being explicitly set.
+This example demonstrates how quoting works natively with `auto`, the initial value of `quotes`. 
 
 #### HTML
 
@@ -268,7 +268,9 @@ In this example, instead of using the `<q>` element, we are adding quotation mar
 
 ### Text as quotes and empty quotes
 
-This example demonstrates using something other than quotation marks as the `<string>` values. The open-quote indicates the speaker and, as there is no opening quotation mark, the close-quote is empty. We set `auto` for the nested quotes. These nested quotes will be book-ended by whatever the language dictates is normal for nested quotes.
+This example demonstrates using `<string>` values that aren't quotation marks.
+
+The open quote indicates the speaker. As there is no opening quotation mark, the closing quote is set to be empty. We set `auto` for the nested quotes. These nested quotes will be bookended by whatever the language dictates is normal for nested quotes.
 
 #### HTML
 
@@ -286,6 +288,8 @@ This example demonstrates using something other than quotation marks as the `<st
 ```
 
 #### CSS
+
+The opening "quote" indicates the speaker, and the closing quote is an empty string (because nothing needs closing visually). Because `quotes` are inherited, we reset the `<q>` elements to auto so they use the language's own quotation marks instead of the speaker text. Because the speaker text has already opened one level of quotation, the `<q>` elements are rendered as nested quotes, using the language's second-level quotation marks.
 
 ```css
 [data-speaker="karen" i] {
