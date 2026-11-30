@@ -119,7 +119,7 @@ p {
 }
 ```
 
-The SVG is the markup`<svg xmlns="http://www.w3.org/2000/svg"><path d="M5,100L100,100 L100,5L5,5z" fill="pink"/></svg>` escaped. Note the `xmlns` attribute is necessary when including SVGs as background and border images.
+The SVG is the markup `<svg xmlns="http://www.w3.org/2000/svg"><path d="M5,100L100,100 L100,5L5,5z" fill="pink"/></svg>` escaped. Note the `xmlns` attribute is necessary when including SVGs as background and border images.
 
 #### Result
 
