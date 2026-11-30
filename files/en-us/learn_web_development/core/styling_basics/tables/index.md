@@ -305,7 +305,7 @@ tfoot tr :nth-child(2) {
 }
 ```
 
-We use the {{cssxref(":nth-child")}} pseudo-class to match elements by their position among their siblings. For example, `tr :nth-child(2)` is equivalent to `tr *:nth-child(2)`. The space is a [descendant combinator](/en-US/docs/Web/CSS/Reference/Selectors/Descendant_combinator), so the selector matches any descendant of a `<tr>` that is the second child of its parent. In this table, it matches the second cell in each row.
+We use the {{cssxref(":nth-child")}} pseudo-class to match elements by their position among their siblings. For example, `tr :nth-child(2)` is equivalent to `tr *:nth-child(2)`. The space is a [descendant combinator](/en-US/docs/Web/CSS/Reference/Selectors/Descendant_combinator), so the selector matches any descendant of a `<tr>` that is the second child of its parent. In the first declaration of the previous snippet, it matches the second cell in each row.
 
 Note how we've also set specific widths on the table rows, with the rows containing text being set much wider than the rows containing numbers. This is a good idea — the rows containing more content need more space to give them as much chance as possible to have their content on one line. The rows containing less content don't need as much space to display their data, and in fact if you give them lots of space, the data gets a bit lost in the space and is therefore harder to read.
 
