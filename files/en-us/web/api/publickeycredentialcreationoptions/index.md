@@ -129,7 +129,7 @@ The **`PublicKeyCredentialCreationOptions`** dictionary represents the object pa
         > [!NOTE]
         > Although ES256 (-7) and EdDSA (-8) are deprecated by the COSE specification, [the specific requirements for their use in the Web Authentication API](https://w3c.github.io/webauthn/#sctn-alg-identifier) ensure that they are equivalent to the non-deprecated algorithms ESP256 (-9) and Ed25519 (-19) respectively.
         >
-        > Since some authenticators and platforms only support the older `-7` and `-8` values, RPs should use these values instead of `-9` and `-19`.
+        > Since some authenticators and platforms only support the older `-7` and `-8` values, RPs should use these values instead of, or in addition to, `-9` and `-19`.
 
     - `type`
       - : A string defining the type of public key credential to create. This can currently take a single value, `"public-key"`, but more values may be added in the future.
