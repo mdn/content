@@ -746,20 +746,20 @@ To do this, you need to:
 3. Create a new instance of SauceLabs, by adding the following just below that:
 
    ```js
+   const username = "YOUR-USER-NAME";
+   const accessKey = "YOUR-ACCESS-KEY";
    const saucelabs = new SauceLabs({
-     username: "YOUR-USER-NAME",
-     password: "YOUR-ACCESS-KEY",
+     username,
+     password: accessKey,
    });
    ```
 
-   Again, replace the `YOUR-USER-NAME` and `YOUR-ACCESS-KEY` placeholders in the code with your actual user name and access key values (note that the saucelabs npm package rather confusingly uses `password`, not `accessKey`). Since you are using these twice now, you may want to create a couple of helper variables to store them in.
+   Replace the `YOUR-USER-NAME` and `YOUR-ACCESS-KEY` placeholders with your actual user name and access key values, and keep them secure. The `saucelabs` npm package uses the option name `password` for the access key.
 
-4. Below the block where you define the `driver` variable (just below the `build()` line), add the following block — this gets the correct driver `sessionID` that we need to write data to the job (you can see it action in the next code block):
+4. Below the block where you define the `driver` variable (just below the `build()` line), add the following block to get the session ID. The session ID is also the Sauce Labs job ID, and `getId()` is the public method for retrieving it from the Selenium session:
 
    ```js
-   driver.getSession().then((sessionid) => {
-     driver.sessionID = sessionid.id_;
-   });
+   const sessionIdPromise = driver.getSession().then((session) => session.getId());
    ```
 
 5. Finally, replace the `driver.sleep(2000)` block near the bottom of the code with the following:
@@ -775,9 +775,11 @@ To do this, you need to:
          console.error("Test failed");
        }
 
-       saucelabs.updateJob(driver.sessionID, {
-         name: "Google search results page title test",
-         passed: testPassed,
+       sessionIdPromise.then((sessionId) => {
+         return saucelabs.updateJob(username, sessionId, {
+           name: "Google search results page title test",
+           passed: testPassed,
+         });
        });
      });
    });
