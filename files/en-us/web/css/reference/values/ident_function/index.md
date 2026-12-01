@@ -7,7 +7,7 @@ browser-compat: css.types.ident
 sidebar: cssref
 ---
 
-The **`ident()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) builds an {{cssxref("ident", "identifier")}} by joining together strings, integers, and other identifiers. It is most useful for generating names, such as a unique {{cssxref("view-transition-name")}} or {{cssxref("anchor-name")}} for each element.
+The **`ident()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) builds an {{cssxref("ident")}} by joining together strings, integers, and other identifiers. It is most useful for generating names, such as a unique {{cssxref("view-transition-name")}} or {{cssxref("anchor-name")}} for each element.
 
 ## Syntax
 
@@ -222,7 +222,7 @@ We define a color for each status as a custom property on the {{cssxref(":root")
   padding: 0.25rem 0.75rem;
   border-radius: 1rem;
   color: white;
-  font: bold 1.25rem sans-serif;
+  font-family: monospace;
 }
 
 @layer no-support {
