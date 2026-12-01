@@ -38,9 +38,9 @@ It's reported by {{domxref("UserActivation.isActive")}}.
 {{Glossary("Sticky activation")}} indicates that the user has interacted with the page at least once since it loaded, or that the activation was carried over from the previous page in the same tab or frame.
 It's reported by {{domxref("UserActivation.hasBeenActive")}}, which can therefore be `true` even if the user hasn't interacted with the current page.
 
-Sticky activation is carried over to a page when:
+Sticky activation is carried over to a page when it:
 
-- a page navigates to another page on the same {{Glossary("Origin", "origin")}}, for example when the user follows a link
+- is navigated to from another page on the same {{Glossary("Origin", "origin")}}, for example when the user follows a link.
 - the page is reloaded
 - the user goes back or forward in the session history to a page on the same origin
 
