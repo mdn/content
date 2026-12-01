@@ -7,7 +7,7 @@ browser-compat: css.properties.quotes
 sidebar: cssref
 ---
 
-The [CSS](/en-US/docs/Web/CSS) **`quotes`** property sets how the browser should render quotation marks that are automatically added to the HTML {{HTMLElement("q")}} element or added using the `open-quote` or `close-quote` (or omitted using the `no-open-quote` and `no-close-quote`) values of the CSS {{cssxref("content")}} property.
+The [CSS](/en-US/docs/Web/CSS) **`quotes`** property sets the quotation marks that the browser uses for the `open-quote` or `close-quote` keyword values of the CSS {{cssxref("content")}} property.
 
 {{InteractiveExample("CSS Demo: quotes")}}
 
@@ -68,6 +68,8 @@ quotes: unset;
 
 ### Values
 
+This property is specified as one of the following keywords or a space-separated list of `<string>` values:
+
 - `none`
   - : Specifies that the `open-quote` and `close-quote` values of the {{cssxref("content")}} property produce no quotation marks, as if `no-open-quote` and `no-close-quote` were set, respectively.
 - `auto`
@@ -95,6 +97,8 @@ Quotations nested more deeply than the number of pairs use the last pair of quot
 
 Most languages have only two pairs. For example, English uses `“` and `”` around a quotation, and `‘` and `’` around all more deeply nested quotations. German uses `„` and `“`, then `‚` and `‘`, and Japanese uses `「` and `」`, then `『` and `』`.
 
+The `quotes` property is inherited, so a nested quotation uses the same quotation marks as its parent unless you set a different value on it, using a selector such as `q q`. Setting a new value doesn't reset the nesting depth: the pair that is used still depends on how deeply the quotation is nested in the whole document, not on where the new value was set.
+
 ### Language-based quotation marks
 
 When `quotes` is set or defaults to `auto` (the initial value), any generated content set to `open-quote` or `close-quote`, such as that set on the `<q>` element, gets quotation marks for the language of its parent element. This language is set by the [`lang`](/en-US/docs/Web/HTML/Reference/Global_attributes/lang) attribute of its parent, if present. Otherwise, it is inherited from the nearest ancestor with the `lang` attribute set. The quotation's own `lang` attribute isn't used, because it is customary to quote text with the quotation marks of the surrounding text, not those of the language being quoted. This is why, for example, French text quoted in an English paragraph usually has English quotation marks.
@@ -103,9 +107,7 @@ Each nested quotation also gets quotation marks for its parent's language, using
 
 ### Using one set of quotation marks for nested quotations
 
-The `match-parent` value makes a quotation and every quotation nested inside it use the same set of quotation marks, whatever their languages. If the parent's `quotes` value is `auto`, the quotation gets the set for the parent's language, and the quotations nested inside it inherit that set. For example, if a Japanese quotation in an English paragraph is set to `match-parent`, a German quotation inside it gets the English second-level quotation marks (`‘` and `’`). If the parent has custom quotation marks, the quotation uses the same set.
-
-Each element has its own `quotes` value, so you can set a different value on a more deeply nested quotation to change the quotation marks from that level down. For example, `q q q { quotes: auto; }` switches the third and deeper levels back to language-based quotation marks.
+The `match-parent` value makes an element's `open-quote` and `close-quote` values use the same set of quotation marks as its parent element, whatever the element's language. This includes the quotation marks of {{htmlelement("q")}} elements, which browsers add using `open-quote` and `close-quote`. Nested elements inherit the same set, even if they are in a different language. If the parent's `quotes` value is `auto`, the set is the one for the parent's language. For example, if a Japanese quotation in an English paragraph is set to `match-parent`, a German quotation inside it gets the English second-level quotation marks (`‘` and `’`). If the parent has custom quotation marks, the element uses the same set.
 
 ### Custom quotation marks
 
@@ -188,7 +190,7 @@ Note that each open-quote and close-quote is replaced by one of the strings from
 
 ### Auto quotes
 
-This example demonstrates how quoting works natively with `auto`, the initial value of `quotes`. 
+This example demonstrates how quoting works natively with `auto`, the initial value of `quotes`.
 
 #### HTML
 
