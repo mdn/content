@@ -7,7 +7,7 @@ browser-compat: api.UserActivation
 
 {{APIRef("HTML DOM")}}
 
-The **`UserActivation`** interface provides information about whether a user is currently interacting with the page or has interacted with it (or with a previous page on the same origin) at some point.
+The **`UserActivation`** interface indicates whether a user is currently interacting with the page or has interacted with it (or a previous page on the same origin) at some point.
 
 This API is only available in the window context and not exposed to workers.
 
