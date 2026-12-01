@@ -10,10 +10,6 @@ browser-compat: api.Element.mouseup_event
 
 The **`mouseup`** event is fired at an {{domxref("Element")}} when a button on a pointing device (such as a mouse or trackpad) is released while the pointer is located inside it.
 
-`mouseup` events are the counterpoint to {{domxref("Element.mousedown_event", "mousedown")}} events.
-
-This behavior is different from {{domxref("Element/pointerup_event", "pointerup")}} events. When using a physical mouse, `mouseup` events fire whenever any button on a mouse is released. `pointerup` events fire only upon the last button release; previous button releases, while other buttons are held down, don't fire `pointerup` events.
-
 ## Syntax
 
 Use the event name in {{domxref("EventTarget/addEventListener", "addEventListener()")}}:
@@ -33,6 +29,18 @@ onmouseup = (event) => { }
 A {{domxref("MouseEvent")}}. Inherits from {{domxref("UIEvent")}} and {{domxref("Event")}}.
 
 {{InheritanceDiagram("MouseEvent")}}
+
+## Description
+
+`mouseup` events are the counterpoint to {{domxref("Element.mousedown_event", "mousedown")}} events.
+
+This behavior is different from {{domxref("Element/pointerup_event", "pointerup")}} events.
+When using a physical mouse, `mouseup` events fire whenever any button on a mouse is released.
+`pointerup` events fire only upon the last button release; previous button releases, while other buttons are held down, don't fire `pointerup` events.
+
+Many mice have back and forward buttons (with {{domxref("MouseEvent.button", "button")}} values `3` and `4`).
+When one of these buttons is released, browsers usually go back to the previous page or forward to the next page, in the same way as the browser's own Back and Forward buttons.
+You can call {{domxref("Event.preventDefault()", "preventDefault()")}} in a `mouseup` event handler to stop this navigation.
 
 ## Examples
 
