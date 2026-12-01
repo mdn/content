@@ -353,6 +353,7 @@ We create an animation that sets an element's `background-color` and `outline-wi
   30%, 40% {
     background-color: black;
     outline-width: 15px;
+  }
 }
 ```
 
