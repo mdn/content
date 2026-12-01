@@ -91,57 +91,81 @@ If any of the values doesn't produce a string, an integer, or an identifier at t
 
 ## Examples
 
-### Placing grid items by name
+### Pairing elements with anchor positioning
 
-This example demonstrates how to use `ident()` to place each item in a grid by matching it to a named grid area.
+This example demonstrates how to use `ident()` with {{cssxref("sibling-index()")}} to connect elements in one list to the elements at the same position in another list, using [anchor positioning](/en-US/docs/Web/CSS/Guides/Anchor_positioning).
 
 #### HTML
 
-We include a grid container with four numbered items.
+We include two lists: a list of pins, and a list of labels for those pins.
 
 ```html
-<div class="grid">
-  <div class="item">1</div>
-  <div class="item">2</div>
-  <div class="item">3</div>
-  <div class="item">4</div>
-</div>
+<ul class="pins">
+  <li></li>
+  <li></li>
+  <li></li>
+</ul>
+
+<ul class="labels">
+  <li>Start</li>
+  <li>Checkpoint</li>
+  <li>Finish</li>
+</ul>
 ```
 
 #### CSS
 
-The grid defines four areas named `item-1` to `item-4`, arranged in reverse order. Each item's {{cssxref("grid-area")}} is built from the string `"item-"` and the item's position among its siblings, returned by {{cssxref("sibling-index()")}}. The other styles are hidden for brevity.
+Each pin's {{cssxref("anchor-name")}} is built from the string `"--pin-"` and the pin's position among its siblings, returned by `sibling-index()`. Because the string starts with `--`, the result is a {{cssxref("dashed-ident")}}, such as `--pin-1`. Each label's {{cssxref("position-anchor")}} is built in the same way, so the label is positioned above the pin at the same position in the other list. The other styles are hidden for brevity.
 
 ```css
-.grid {
-  display: grid;
-  grid-template-areas:
-    "item-4 item-3"
-    "item-2 item-1";
+.pins li {
+  anchor-name: ident("--pin-" sibling-index());
 }
 
-.item {
-  grid-area: ident("item-" sibling-index());
-}
-```
-
-```css hidden
-.grid {
-  gap: 0.5rem;
-  width: 200px;
-}
-
-.item {
-  padding: 1rem;
-  background-color: lightblue;
-  font-size: 1.5rem;
-  text-align: center;
+.labels li {
+  position: absolute;
+  position-anchor: ident("--pin-" sibling-index());
+  position-area: top;
 }
 ```
 
 ```css hidden
+body {
+  padding-top: 3rem;
+  font-family: sans-serif;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pins {
+  display: flex;
+  justify-content: space-between;
+  max-width: 30rem;
+  padding: 0.5rem 0;
+  border-top: 4px dotted gray;
+}
+
+.pins li {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background-color: royalblue;
+}
+
+.labels li {
+  margin-bottom: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  background-color: wheat;
+  white-space: nowrap;
+}
+
 @layer no-support {
-  @supports not (grid-area: ident("item-" 1)) {
+  @supports not (anchor-name: ident("--pin-" 1)) {
     body::before {
       content: "Your browser doesn't support the ident() function";
       background-color: wheat;
@@ -156,9 +180,9 @@ The grid defines four areas named `item-1` to `item-4`, arranged in reverse orde
 
 #### Result
 
-{{EmbedLiveSample("Placing grid items by name", "", 200)}}
+{{EmbedLiveSample("Pairing elements with anchor positioning", "", 150)}}
 
-The first item is placed in the `item-1` area, which is in the bottom-right corner of the grid, so the items appear in reverse order.
+Each label is positioned above its pin. Without `ident()`, you would need to write a separate `anchor-name` and `position-anchor` rule for each pin and label, or set the names with inline styles.
 
 ### Choosing a custom property based on an attribute
 
