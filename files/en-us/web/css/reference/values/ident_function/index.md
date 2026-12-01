@@ -160,6 +160,69 @@ The grid defines four areas named `item-1` to `item-4`, arranged in reverse orde
 
 The first item is placed in the `item-1` area, which is in the bottom-right corner of the grid, so the items appear in reverse order.
 
+### Choosing a custom property based on an attribute
+
+This example demonstrates how to use `ident()` to choose which custom property to use, based on the value of an HTML attribute.
+
+#### HTML
+
+We include four badges. Each badge has a `data-status` attribute describing its status. The last badge has a status that doesn't have a matching color.
+
+```html
+<span class="badge" data-status="success">Passed</span>
+<span class="badge" data-status="warning">Flaky</span>
+<span class="badge" data-status="error">Failed</span>
+<span class="badge" data-status="pending">Pending</span>
+```
+
+#### CSS
+
+We define a color for each status as a custom property on the {{cssxref(":root")}} element. Each badge's {{cssxref("background-color")}} uses {{cssxref("var()")}} to look up the custom property whose name is built by `ident()` from the string `"--status-"` and the badge's `data-status` attribute, returned by {{cssxref("attr()")}}. If there is no matching custom property, the `gray` fallback value is used. The other styles are hidden for brevity.
+
+```css
+:root {
+  --status-success: forestgreen;
+  --status-warning: darkgoldenrod;
+  --status-error: firebrick;
+}
+
+.badge {
+  background-color: var(ident("--status-" attr(data-status)), gray);
+}
+```
+
+```css hidden
+.badge {
+  display: inline-block;
+  margin: 0.25rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 1rem;
+  color: white;
+  font: bold 1.25rem sans-serif;
+}
+
+@layer no-support {
+  @supports not (grid-area: ident("item-" 1)) {
+    body::before {
+      content: "Your browser doesn't support the ident() function";
+      background-color: wheat;
+      display: block;
+      text-align: center;
+      padding: 1rem 0;
+      margin-bottom: 1rem;
+    }
+  }
+}
+```
+
+#### Result
+
+{{EmbedLiveSample("Choosing a custom property based on an attribute", "", 100)}}
+
+The first three badges use the color of their matching custom property. The `pending` status doesn't have a matching custom property, so the last badge uses the `gray` fallback.
+
+Without `ident()`, you would need to write a separate `[data-status="…"]` selector for each status. With `ident()`, a single rule covers every status, and adding a status only requires adding a new custom property.
+
 ## Specifications
 
 {{Specifications}}
