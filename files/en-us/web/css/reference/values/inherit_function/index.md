@@ -12,26 +12,28 @@ The **`inherit()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Re
 ## Syntax
 
 ```css
-/* The parent's value of --depth */
+/* Basic usage */
 inherit(--depth)
 
-/* The parent's value of --depth, or 0 if it has none */
+/* With a fallback */
 inherit(--depth, 0)
 
-/* The parent's value of --depth, or nothing if it has none */
+/* With an empty fallback */
 inherit(--depth,)
 ```
 
 ### Parameters
 
+The `inherit()` function accepts the following parameters:
+
 - {{cssxref("dashed-ident", "&lt;custom-property-name&gt;")}}
   - : The name of the custom property whose value you want to get from the parent element, such as `--depth`.
-- Fallback {{optional_inline}}
-  - : The value to use if the parent element doesn't have a value for the custom property. It can be any sequence of CSS values, and is separated from the first parameter by a comma. A comma with nothing after it, such as `inherit(--depth,)`, provides an empty fallback value.
+- `<fallback>` {{optional_inline}}
+  - : The value to use if the parent element doesn't have a value for the custom property. It can be any sequence of CSS values.
 
 ### Return value
 
-The parent element's [computed value](/en-US/docs/Web/CSS/Guides/Cascade/Property_value_processing#computed_value) of the custom property. If the parent element doesn't have a value for it, the fallback value is returned instead. If there is no fallback value either, the declaration is [invalid at computed-value time](/en-US/docs/Web/CSS/Guides/Syntax/Error_handling#invalid_custom_properties).
+The parent element's [computed value](/en-US/docs/Web/CSS/Guides/Cascade/Property_value_processing#computed_value) of the custom property, or the fallback value.
 
 ## Description
 
@@ -42,6 +44,8 @@ The `inherit()` function is similar to the {{cssxref("inherit")}} keyword, which
 - It accepts a fallback value.
 
 Currently, `inherit()` only accepts custom properties. Standard properties, such as `width` or `color`, aren't supported.
+
+The fallback value is separated from the custom property name by a comma. If the parent element doesn't have a value for the custom property, the fallback value is used instead. A comma with nothing after it, such as `inherit(--depth,)`, provides an empty fallback value. If the parent element doesn't have a value for the custom property and there is no fallback value, the declaration is [invalid at computed-value time](/en-US/docs/Web/CSS/Guides/Syntax/Error_handling#invalid_custom_properties).
 
 ### Building on the parent's value
 
@@ -69,9 +73,11 @@ The `inherit()` function works like `var()`: it is replaced with the parent's va
 
 ### Styling elements by nesting depth
 
-In this example, we use `inherit()` to work out how deeply each box is nested, and make the background of each box darker the deeper it is.
+This example demonstrates how to use `inherit()` to style elements based on how deeply they're nested.
 
 #### HTML
+
+We include four boxes, each nested inside the previous one.
 
 ```html
 <div class="box">
@@ -88,15 +94,20 @@ In this example, we use `inherit()` to work out how deeply each box is nested, a
 
 #### CSS
 
-Each `.box` element sets its `--depth` custom property to its parent's `--depth` value plus `1`, using `0` if the parent doesn't have a value. The lightness of each box's {{cssxref("background-color")}} is then reduced by `10%` for each level.
+Each `.box` element sets its `--depth` custom property to its parent's `--depth` value plus `1`, using `0` if the parent doesn't have a value. The lightness of each box's {{cssxref("background-color")}} is then reduced by `10%` for each level. The other styles are hidden for brevity.
 
 ```css
 .box {
   --depth: calc(inherit(--depth, 0) + 1);
+  background-color: hsl(210 70% calc(95% - var(--depth) * 10%));
+}
+```
+
+```css hidden
+.box {
   margin-top: 0.5rem;
   padding: 0.5rem 1rem;
   border: 2px solid steelblue;
-  background-color: hsl(210 70% calc(95% - var(--depth) * 10%));
 }
 ```
 
