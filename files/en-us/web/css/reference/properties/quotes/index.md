@@ -83,7 +83,7 @@ This property is specified as one of the following keywords or a space-separated
 
 ## Description
 
-This `quotes` property specifies the quotation marks (values) used by the {{cssxref("content")}} property's `open-quote` and `close-quote` keywords.
+The `quotes` property specifies the quotation marks (values) used by the {{cssxref("content")}} property's `open-quote` and `close-quote` keywords.
 
 This property is mostly relevant to the {{htmlelement("q")}} element, as user agents add `content: open-quote` and `content: close-quote` as [generated content](/en-US/docs/Web/CSS/Reference/Properties/content) before and after the element's contents, respectively, but is relevant any time the {{cssxref("content")}} property value is set to a [`<quote>`](/en-US/docs/Web/CSS/Reference/Properties/content#quote) value.
 
@@ -101,7 +101,7 @@ The `quotes` property is inherited, so a nested quotation uses the same quotatio
 
 When `quotes` is set or defaults to `auto` (the initial value), any generated content set to `open-quote` or `close-quote`, such as that set on the `<q>` element, gets quotation marks for the language of its parent element. This language is set by the [`lang`](/en-US/docs/Web/HTML/Reference/Global_attributes/lang) attribute of its parent, if present. Otherwise, it is inherited from the nearest ancestor with the `lang` attribute set. The quotation's own `lang` attribute isn't used, because it is customary to quote text with the quotation marks of the surrounding text, not those of the language being quoted. This is why, for example, French text quoted in an English paragraph usually has English quotation marks.
 
-Each nested quotation also gets quotation marks for its parent's language, using the pair for its nesting level. So if a German quotation (`<q lang="de">`) is nested inside a Japanese quotation (`<q lang="ja">`), in a document of any language (`<html lang="en">` as an example, the German quote gets the Japanese second-level quotation marks (`『` and `』`), while the Japanese quote gets the first-level quotation marks of its ancestor.
+Each nested quotation also gets quotation marks for its parent's language, using the pair for its nesting level. So if a German quotation (`<q lang="de">`) is nested inside a Japanese quotation (`<q lang="ja">`), in a document of any language (`<html lang="en">` as an example), the German quote gets the Japanese second-level quotation marks (`『` and `』`), while the Japanese quote gets the first-level quotation marks of its ancestor.
 
 ### Using one set of quotation marks for nested quotations
 
@@ -137,8 +137,6 @@ The `none` value prevents the browser from inserting quotation marks, which is u
 
 This example compares the default quotes provided by the semantic HTML `<q>` element to those we define using the CSS `quotes` property.
 
-The initial value of `quotes` is [`auto`](#auto). In this example, the first list item has `quotes: auto` set, so it gets the default quotes for the language specified; the same as if no `quotes` property was set. The second list item defines which quotation marks to use for quotes and nested quotes; these quotation marks will be used for descendants of an element with `specialQuotes` class regardless of the language (like any [`lang`](/en-US/docs/Web/HTML/Reference/Global_attributes/lang) attribute values set).
-
 #### HTML
 
 ```html
@@ -167,6 +165,8 @@ The initial value of `quotes` is [`auto`](#auto). In this example, the first lis
 ```
 
 #### CSS
+
+The initial value of `quotes` is [`auto`](#auto). In this example, the first list item has `quotes: auto` set, so it gets the default quotes for the language specified; the same as if no `quotes` property was set. The second list item defines which quotation marks to use for quotes and nested quotes; these quotation marks will be used for descendants of an element with `specialQuotes` class regardless of the language (like any [`lang`](/en-US/docs/Web/HTML/Reference/Global_attributes/lang) attribute values set).
 
 ```css
 li {
@@ -289,7 +289,7 @@ The open quote indicates the speaker. As there is no opening quotation mark, the
 
 #### CSS
 
-The opening "quote" indicates the speaker, and the closing quote is an empty string (because nothing needs closing visually). Because `quotes` are inherited, we reset the `<q>` elements to auto so they use the language's own quotation marks instead of the speaker text. Because the speaker text has already opened one level of quotation, the `<q>` elements are rendered as nested quotes, using the language's second-level quotation marks.
+The opening "quote" indicates the speaker, and the closing quote is an empty string (because nothing needs closing visually). Because `quotes` is inherited, we reset the `<q>` elements to auto so they use the language's own quotation marks instead of the speaker text. Because the speaker text has already opened one level of quotation, the `<q>` elements are rendered as nested quotes, using the language's second-level quotation marks.
 
 ```css
 [data-speaker="karen" i] {
