@@ -297,7 +297,7 @@ Below is a list of all of the attributes available in SVG, along with links to r
 
 ### Core attributes
 
-Core attributes are global attributes, meaning they can be used on any SVG element:
+The core attributes are global attributes, and can be used on any SVG element:
 
 - {{SVGAttr("autofocus")}}
 - {{SVGAttr("class")}}
