@@ -52264,10 +52264,6 @@
       "jpmedley"
     ]
   },
-  "Web/API/PushSubscription/subscriptionId": {
-    "modified": "2020-10-15T21:34:32.460Z",
-    "contributors": ["fscholz", "chrisdavidmills", "Sebastianz", "jpmedley"]
-  },
   "Web/API/PushSubscription/toJSON": {
     "modified": "2020-10-15T21:39:54.251Z",
     "contributors": [
@@ -57760,7 +57756,7 @@
     "modified": "2020-10-15T21:40:28.946Z",
     "contributors": ["sideshowbarker", "ExE-Boss", "chrisdavidmills"]
   },
-  "Web/API/SpeechGrammarList/addFromURI": {
+  "Web/API/SpeechGrammarList/addFromUri": {
     "modified": "2020-10-15T21:40:29.759Z",
     "contributors": ["sideshowbarker", "ExE-Boss", "chrisdavidmills"]
   },

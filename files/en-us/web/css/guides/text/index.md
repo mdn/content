@@ -19,6 +19,7 @@ The **CSS text** module defines how to perform text manipulation, like line brea
 - {{cssxref("hanging-punctuation")}}
 - {{cssxref("hyphenate-character")}}
 - {{cssxref("hyphenate-limit-chars")}}
+- {{cssxref("hyphenate-limit-lines")}}
 - {{cssxref("hyphens")}}
 - {{cssxref("letter-spacing")}}
 - {{cssxref("line-break")}}
@@ -30,6 +31,7 @@ The **CSS text** module defines how to perform text manipulation, like line brea
 - {{cssxref("text-indent")}}
 - {{cssxref("text-justify")}}
 - {{cssxref("text-autospace")}}
+- {{cssxref("text-autospace-size")}}
 - {{cssxref("text-spacing-trim")}} {{Experimental_Inline}}
 - {{cssxref("text-transform")}}
 - {{cssxref("text-wrap")}}
@@ -39,8 +41,9 @@ The **CSS text** module defines how to perform text manipulation, like line brea
 - {{cssxref("white-space-collapse")}}
 - {{cssxref("word-break")}}
 - {{cssxref("word-spacing")}}
+- {{cssxref("wrap-inside")}}
 
-The specification also defines the `hyphenate-limit-last`, `hyphenate-limit-lines`, `hyphenate-limit-zone`, `line-padding`, `text-align-all`, `text-group-align`, `text-spacing`, `white-space-trim`, `word-space-transform`, `wrap-after`, `wrap-before`, and `wrap-inside` properties, which are not yet supported by any browser.
+The specification also defines the `hyphenate-limit-last`, `hyphenate-limit-zone`, `line-padding`, `text-align-all`, `text-group-align`, `text-spacing`, `word-space-transform`, `wrap-after` and `wrap-before` properties, which are not yet supported by any browser.
 
 ## Guides
 
