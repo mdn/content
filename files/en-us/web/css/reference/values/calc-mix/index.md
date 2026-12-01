@@ -45,19 +45,17 @@ width: calc-mix(100px 25%, 300px 25%);
 ## Syntax
 
 ```css
-/* An even mix of two lengths: 150px */
+/* Basic usage */
 calc-mix(100px, 200px)
-
-/* 75% of the first length and 25% of the second: 125px */
 calc-mix(100px 75%, 200px 25%)
 
-/* Values with different units, as long as they're the same type */
+/* With different units */
 calc-mix(10rem 30%, 50vw 70%)
 
-/* More than two values */
+/* With more than two values */
 calc-mix(0deg 50%, 90deg 25%, 180deg 25%)
 
-/* Calculations */
+/* With calculations */
 calc-mix(100% - 2rem 60%, 20rem 40%)
 ```
 
@@ -66,7 +64,7 @@ calc-mix(100% - 2rem 60%, 20rem 40%)
 The `calc-mix()` function accepts one or more comma-separated items. Each item consists of the following:
 
 - {{cssxref("calc-sum", "&lt;calc-sum&gt;")}}
-  - : A value or calculation that resolves to a {{cssxref("number")}}, a {{cssxref("dimension")}} (such as a {{cssxref("length")}} or an {{cssxref("angle")}}), or a {{cssxref("percentage")}}. All of the values must resolve to the same [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types), but they don't need to use the same units. For example, you can mix `px` and `rem` lengths, but you can't mix a length with an angle.
+  - : A value or calculation that resolves to a {{cssxref("number")}}, a {{cssxref("dimension")}} (such as a {{cssxref("length")}} or an {{cssxref("angle")}}), or a {{cssxref("percentage")}}. All of the values must resolve to the same [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types).
 - {{cssxref("percentage")}} {{optional_inline}}
   - : A percentage between `0%` and `100%`, which sets how much the value contributes to the result. This is called the _mix percentage_.
 
@@ -80,6 +78,8 @@ The `calc-mix()` function is a [math function](/en-US/docs/Web/CSS/Guides/Values
 
 This is useful for finding a value at a point between other values. For example, `calc-mix(10rem calc(100% - var(--progress)), 30rem var(--progress))` returns `10rem` when `--progress` is `0%`, `30rem` when it's `100%`, and the corresponding value in between for other percentages.
 
+The values don't need to use the same units, as long as they're the same data type. For example, you can mix `px` and `rem` lengths, but you can't mix a length with an angle.
+
 The `calc-mix()` function is similar to {{cssxref("color_value/color-mix", "color-mix()")}}, which mixes colors in the same way.
 
 ### Mix percentages
@@ -90,10 +90,6 @@ The mix percentages are adjusted so that they add up to at most `100%`, as follo
 - If the mix percentages add up to more than `100%`, they are scaled down proportionally so that they add up to `100%`. For example, `calc-mix(100px 60%, 200px 60%)` is equivalent to `calc-mix(100px 50%, 200px 50%)`, and returns `150px`.
 - If the mix percentages add up to less than `100%`, they aren't scaled up. The remaining percentage is mixed with a value of zero, so it doesn't contribute to the result. For example, `calc-mix(100px 25%, 200px 25%)` returns `75px`: `25%` of `100px` plus `25%` of `200px`.
 
-### Computed value
-
-If all of the values and mix percentages can be resolved when the [computed value](/en-US/docs/Web/CSS/Guides/Cascade/Property_value_processing#computed_value) is determined, `calc-mix()` computes to the result. Otherwise, for example when the values contain percentages of a size that isn't known yet, it computes to a `calc-mix()` function with each value and mix percentage computed separately, and the result is determined later.
-
 ## Formal syntax
 
 {{csssyntax}}
@@ -102,9 +98,11 @@ If all of the values and mix percentages can be resolved when the [computed valu
 
 ### Mixing two widths
 
-In this example, we use `calc-mix()` to set the width of each bar to a point between a minimum width of `8rem` and a maximum width of `20rem`. Each bar sets a `--progress` custom property, which determines how far between the two widths the bar is.
+This example demonstrates how to use `calc-mix()` to set a value at a point between two other values.
 
 #### HTML
+
+We include four bars. Each bar sets a different `--progress` custom property value, which determines how far between the two widths the bar is.
 
 ```html
 <div class="bar" style="--progress: 0%">0%</div>
@@ -115,11 +113,16 @@ In this example, we use `calc-mix()` to set the width of each bar to a point bet
 
 #### CSS
 
-The mix percentage of the minimum width is `100%` minus `--progress`, and the mix percentage of the maximum width is `--progress`.
+We use `calc-mix()` to set the width of each bar to a point between a minimum width of `8rem` and a maximum width of `20rem`. The mix percentage of the minimum width is `100%` minus `--progress`, and the mix percentage of the maximum width is `--progress`. The other styles are hidden for brevity.
 
 ```css
 .bar {
   width: calc-mix(8rem calc(100% - var(--progress)), 20rem var(--progress));
+}
+```
+
+```css hidden
+.bar {
   margin-bottom: 0.5rem;
   padding: 0.5rem;
   background-color: lightblue;
