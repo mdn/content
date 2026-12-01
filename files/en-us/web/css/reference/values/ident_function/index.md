@@ -226,7 +226,7 @@ We define a color for each status as a custom property on the {{cssxref(":root")
 }
 
 @layer no-support {
-  @supports not (grid-area: ident("item-" 1)) {
+  @supports not (anchor-name: ident("--pin-" 1)) {
     body::before {
       content: "Your browser doesn't support the ident() function";
       background-color: wheat;
