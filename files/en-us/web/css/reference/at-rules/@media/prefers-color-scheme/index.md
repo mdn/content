@@ -157,11 +157,17 @@ for (const img of document.querySelectorAll("img")) {
 
 ### Theme switcher with images
 
-The following example lets the user pick a light or dark theme for the page, or follow their system setting. The page's `<meta name="color-scheme">` starts with `light dark`, so `prefers-color-scheme` follows the user's preference. A {{htmlelement("picture")}} element uses `prefers-color-scheme` in the `media` attribute of its {{htmlelement("source")}} element to choose a logo for the current scheme.
+The following example lets the user pick a light or dark theme for the page, or follow their system setting.
+
+The page's {{htmlelement("head")}} contains a `<meta name="color-scheme">` element that starts with `light dark`, so `prefers-color-scheme` follows the user's preference.
 
 ```html
 <meta name="color-scheme" content="light dark" />
+```
 
+The page's {{htmlelement("body")}} contains the theme picker. A {{htmlelement("picture")}} element uses `prefers-color-scheme` in the `media` attribute of its {{htmlelement("source")}} element to choose a logo for the current scheme.
+
+```html
 <label>
   Theme
   <select id="theme">
