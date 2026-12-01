@@ -226,7 +226,7 @@ We define a color for each status as a custom property on the {{cssxref(":root")
 }
 
 @layer no-support {
-  @supports not (background-color: var(ident("--status-" attr(data-status)), gray)) {
+  @supports not (color: var(ident("--x" attr(y)))) {
     body::before {
       content: "Your browser doesn't support the ident() function";
       background-color: wheat;
