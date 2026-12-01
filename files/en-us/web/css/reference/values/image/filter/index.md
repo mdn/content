@@ -60,16 +60,16 @@ background-image: filter(
 ## Syntax
 
 ```css
-/* A single filter function */
+/* Basic usage */
 filter(url("photo.jpg"), blur(5px))
 
-/* Several filter functions, applied in order */
+/* With multiple filter functions */
 filter(url("photo.jpg"), grayscale(100%) brightness(120%))
 
-/* Filtering a gradient */
+/* With a gradient */
 filter(linear-gradient(to right, red, blue), hue-rotate(90deg))
 
-/* Referencing an SVG filter */
+/* With an SVG filter */
 filter(url("photo.jpg"), url("filters.svg#noise"))
 ```
 
@@ -79,8 +79,8 @@ The `filter()` function accepts two comma-separated parameters:
 
 - {{cssxref("image")}}
   - : The image to filter. This can be any `<image>` value, such as a {{cssxref("url_function", "url()")}} or a [gradient](/en-US/docs/Web/CSS/Reference/Values/gradient).
-- Filter list
-  - : One or more filter effects, separated by spaces, to apply to the image. This accepts the same values as the {{cssxref("filter")}} property: {{cssxref("filter-function")}} values, such as {{cssxref("filter-function/blur", "blur()")}} or {{cssxref("filter-function/sepia", "sepia()")}}, and `url()` references to SVG {{SVGElement("filter")}} elements. The filters are applied in the order they're listed.
+- `<filter-value-list>`
+  - : One or more filter effects, separated by spaces, to apply to the image. This accepts the same values as the {{cssxref("filter")}} property: {{cssxref("filter-function")}} values, such as {{cssxref("filter-function/blur", "blur()")}} or {{cssxref("filter-function/sepia", "sepia()")}}, and `url()` references to SVG {{SVGElement("filter")}} elements.
 
 ### Return value
 
@@ -91,6 +91,8 @@ An {{cssxref("image")}}: the original image with the filters applied.
 The `filter()` function lets you apply filter effects to a single image, wherever an `<image>` value is accepted, such as in the {{cssxref("background-image")}}, {{cssxref("border-image-source")}}, or {{cssxref("list-style-image")}} properties.
 
 This is different from the {{cssxref("filter")}} property, which applies filter effects to the whole element, including its text, borders, and children. With `filter()`, you can, for example, blur or darken a background image to make the text on top of it easier to read, without affecting the text.
+
+When you list more than one filter effect, they're applied in the order they're listed, each one to the result of the previous one.
 
 ### Size of the filtered image
 
@@ -110,9 +112,11 @@ When a transition or animation goes between two `filter()` images that use the s
 
 ### Filtering a background image without affecting text
 
-In this example, we compare the `filter` property and the `filter()` function. Both boxes blur and darken the same background image.
+This example demonstrates the difference between the `filter` property and the `filter()` function when filtering a background image.
 
 #### HTML
+
+We include two boxes containing text. Each box has a different class, which we use to apply the filter in different ways.
 
 ```html
 <div class="container">
@@ -123,9 +127,9 @@ In this example, we compare the `filter` property and the `filter()` function. B
 
 #### CSS
 
-The first box uses the `filter` property, which also blurs the box's text. The second box uses the `filter()` function in its `background-image`, so only the background image is blurred and darkened.
+The first box uses the `filter` property, which also blurs the box's text. The second box uses the `filter()` function in its `background-image`, so only the background image is blurred and darkened. Both boxes use the same background image and the same filter effects. The other styles are hidden for brevity.
 
-```css
+```css hidden
 .container {
   display: flex;
   flex-wrap: wrap;
@@ -145,7 +149,9 @@ The first box uses the `filter` property, which also blurs the box's text. The s
   font-weight: bold;
   text-align: center;
 }
+```
 
+```css
 .filter-property {
   background-image: url("/shared-assets/images/examples/leopard.jpg");
   filter: blur(4px) brightness(60%);
