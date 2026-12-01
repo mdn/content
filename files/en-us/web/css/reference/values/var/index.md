@@ -59,9 +59,12 @@ var(--custom-prop, initial); /* initial value of the property as fallback */
 var(--custom-prop, red);
 var(--custom-prop, var(--default-value));
 var(--custom-prop, var(--default-value, red));
+
+/* Nested function in the first argument */
+var(var(--custom-prop-name));
 ```
 
-The first argument to the function is the name of the custom property to be substituted. An optional second argument to the function serves as a fallback value. The fallback is used when the referenced custom property doesn't have a usable value — what the specification calls the {{Glossary("guaranteed_invalid_value", "guaranteed-invalid value")}}. In practice, this means the fallback is used when:
+The first argument to the function is the name of the custom property to be substituted. The name can also come from a nested substitution function, such as another `var()`. The nested function is substituted first, and its result is used as the name. For example, if `--prop-name` is set to `--color`, `var(var(--prop-name))` is the same as `var(--color)`. An optional second argument to the function serves as a fallback value. The fallback is used when the referenced custom property doesn't have a usable value — what the specification calls the {{Glossary("guaranteed_invalid_value", "guaranteed-invalid value")}}. In practice, this means the fallback is used when:
 
 - The custom property hasn't been declared on a rule that applies to the element, and it isn't registered (with {{cssxref("@property")}}) with an `initial-value` descriptor.
 - The custom property is set to the [`initial`](/en-US/docs/Web/CSS/Reference/Values/initial) keyword and isn't a registered custom property with an `initial-value`. Setting a non-registered custom property to `initial` resets it to the {{Glossary("guaranteed_invalid_value", "guaranteed-invalid value")}}.
@@ -76,7 +79,7 @@ The syntax of the fallback, like that of custom properties, allows commas. For e
 ### Values
 
 - `<custom-property-name>`
-  - : A custom property's name represented by an identifier that starts with two dashes. Custom properties are solely for use by authors and users; CSS will never give them a meaning beyond what is presented here.
+  - : A custom property's name represented by an identifier that starts with two dashes. Custom properties are solely for use by authors and users; CSS will never give them a meaning beyond what is presented here. A nested substitution function, such as `var()`, can stand in for the name if it resolves to one.
 
 - `<declaration-value>`
   - : A fallback value for the custom property, used when the referenced custom property has the {{Glossary("guaranteed_invalid_value", "guaranteed-invalid value")}} (see the [Syntax](#syntax) section above for the conditions under which this happens). This value may contain any character except some characters with special meaning like newlines, unmatched closing brackets, i.e., `)`, `]`, or `}`, top-level semicolons, or exclamation marks. The fallback value can itself be a custom property using the `var()` syntax. If the fallback value is omitted, and the custom property has the {{Glossary("guaranteed_invalid_value", "guaranteed-invalid value")}}, the `var()` function resolves to an [invalid value](#invalid_values).
@@ -223,6 +226,28 @@ body {
 {{EmbedLiveSample("Using a custom property as a fallback")}}
 
 Since `--main-bg-color` isn't set, the body's `background-color` will fall back to `--backup-bg-color`, which is teal.
+
+### Using a custom property to choose the custom property name
+
+#### CSS
+
+```css
+:root {
+  --dark-bg-color: black;
+  --light-bg-color: white;
+  --bg-color-name: --dark-bg-color;
+}
+
+body {
+  background-color: var(var(--bg-color-name));
+}
+```
+
+#### Result
+
+{{EmbedLiveSample("Using a custom property to choose the custom property name")}}
+
+The nested `var(--bg-color-name)` is substituted first and produces `--dark-bg-color`. The outer `var()` then substitutes that custom property, so the body's `background-color` is black. Changing `--bg-color-name` to `--light-bg-color` makes the background white.
 
 ### Invalid values
 
