@@ -170,6 +170,8 @@ When you make text transparent so that the background shows through it, only set
 
 ### CSS
 
+The `.border-area-text` paragraph only sets its semi-transparent text color inside an {{cssxref("@supports")}} feature query, so its text stays readable in browsers that don't support `border-area`.
+
 ```css
 p {
   border: 0.8em darkviolet;
