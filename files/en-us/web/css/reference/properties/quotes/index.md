@@ -407,20 +407,19 @@ p {
 
 #### Result
 
-With `auto`, each quotation gets quotation marks for its parent's language. With `match-parent`, the nested quotations use the same set as the outer quotation:
+With `auto`, each quotation gets quotation marks for its parent's language:
 
-- **`auto`**:
   - The Japanese quotation is inside a paragraph with `lang="en"` (English), so it gets English quotation marks (`“` and `”`): `“日本語 …”`.
   - The German quotation is inside the Japanese quotation (`lang="ja"`), so it gets Japanese second-level quotation marks (`『` and `』`): `『Deutsch …』`.
   - The French quotation is inside the German quotation (`lang="de"`), so it gets German second-level quotation marks (`‚` and `‘`): `‚français‘`.
-- **`match-parent`**:
+  - The Japanese quotation with custom quotes uses the first pair of custom quotation marks (`$` and `&`), which it inherits from the list item: `$日本語 …&`.
+  - The `auto` value with custom quotes on the German and French quotations replaces the custom quotation marks with language-based ones, so they get the same quotation marks as in the first list item: `『Deutsch …』` and `‚français‘`.
+
+With `match-parent`, the nested quotations use the same set as the outer quotation:
+
   - The Japanese quotation is inside a paragraph with `lang="en"` (English), so it uses the English set. It's the outer quotation, so it gets the first pair (`“` and `”`): `“日本語 …”`.
   - The German and French quotations inherit the English set, even though their `lang` attributes are different, so they get English second-level quotation marks (`‘` and `’`): `‘Deutsch …’` and `‘français’`.
-- **Custom quotes, `auto`**:
-  - The Japanese quotation uses the first pair of custom quotation marks (`$` and `&`), which it inherits from the list item: `$日本語 …&`.
-  - The `auto` value on the German and French quotations replaces the custom quotation marks with language-based ones, so they get the same quotation marks as in the first list item: `『Deutsch …』` and `‚français‘`.
-- **Custom quotes, `match-parent`**:
-  - The Japanese quotation's parent paragraph has the custom quotation marks (inherited from the list item), so it uses that set, and gets the first pair (`$` and `&`): `$日本語 …&`.
+  - The Japanese quotation's parent paragraph with custom quotes has the custom quotation marks (inherited from the list item), so it uses that set, and gets the first pair (`$` and `&`): `$日本語 …&`.
   - The German quotation inherits the custom set and uses its second pair (`#` and `@`): `#Deutsch …@`.
   - The French quotation is nested more deeply than the number of pairs, so it reuses the last pair (`#` and `@`): `#français@`.
 
