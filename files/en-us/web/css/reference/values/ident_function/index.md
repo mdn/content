@@ -12,16 +12,15 @@ The **`ident()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Refe
 ## Syntax
 
 ```css
-/* Joining a string and an integer: "item-1" */
+/* Basic usage */
 ident("item-" 1)
+ident(card "-" 2)
 
-/* Joining a string and the result of a function: "item-1", "item-2", … */
+/* With functions */
 ident("item-" sibling-index())
-
-/* Joining a custom property and a string */
 ident(var(--id) "-title")
 
-/* Creating a <dashed-ident>, such as "--card1" */
+/* With a <dashed-ident> */
 ident(-- attr(id))
 ```
 
@@ -30,23 +29,23 @@ ident(-- attr(id))
 The `ident()` function accepts one or more values, separated by spaces. Each value can be one of the following:
 
 - {{cssxref("string")}}
-  - : A quoted string, such as `"item-"`. Its characters are added to the identifier without the quotes.
+  - : A quoted string, such as `"item-"`.
 - {{cssxref("integer")}}
   - : An integer, such as `1`.
 - {{cssxref("ident")}}
   - : An identifier, such as `card`.
 
-Each value can also be written as a function that produces a string, an integer, or an identifier, such as {{cssxref("var()")}}, {{cssxref("attr()")}}, or {{cssxref("sibling-index()")}}.
-
 ### Return value
 
-An identifier made of all of the values joined together, in order. If the result isn't a valid identifier, for example because it's empty, the declaration is [invalid at computed-value time](/en-US/docs/Web/CSS/Guides/Syntax/Error_handling#invalid_custom_properties).
+An identifier made of all of the values joined together, in order.
 
 ## Description
 
 Many CSS properties take a name, given as a {{cssxref("custom-ident")}} or a {{cssxref("dashed-ident")}}, to connect related styles together. For example, {{cssxref("view-transition-name")}} identifies an element in a [view transition](/en-US/docs/Web/API/View_Transition_API), and {{cssxref("anchor-name")}} identifies an element used in [anchor positioning](/en-US/docs/Web/CSS/Guides/Anchor_positioning). Some of these names need to be unique for each element, which usually means writing a separate rule for each element, or setting the names with inline styles.
 
-The `ident()` function lets you build these names in CSS from other values. For example, you can combine a shared prefix with {{cssxref("sibling-index()")}} to give every element in a list its own `view-transition-name`:
+The `ident()` function lets you build these names in CSS from other values. It joins its values together, in order, to make an identifier. Strings are added without their quotes, so `ident("item-" 1)` returns the identifier `item-1`. Each value can also be written as a function that produces a string, an integer, or an identifier, such as {{cssxref("var()")}}, {{cssxref("attr()")}}, or {{cssxref("sibling-index()")}}.
+
+For example, you can combine a shared prefix with {{cssxref("sibling-index()")}} to give every element in a list its own `view-transition-name`:
 
 ```css
 .item {
@@ -84,7 +83,7 @@ To create a `<dashed-ident>`, such as the name of an anchor, use `--` as the fir
 
 The `ident()` function works like {{cssxref("var()")}}: it is replaced with the identifier it builds before the property value is checked. A declaration that uses `ident()` is valid as long as the `ident()` function itself is written correctly. The identifier is built when the element's [computed value](/en-US/docs/Web/CSS/Guides/Cascade/Property_value_processing#computed_value) is determined, after functions like `var()` and `attr()` have been replaced.
 
-If any of the values doesn't produce a string, an integer, or an identifier at that point, or if the result isn't a valid identifier, the declaration is invalid at computed-value time.
+If any of the values doesn't produce a string, an integer, or an identifier at that point, or if the result isn't a valid identifier, for example because it's empty, the declaration is [invalid at computed-value time](/en-US/docs/Web/CSS/Guides/Syntax/Error_handling#invalid_custom_properties).
 
 ## Formal syntax
 
@@ -94,9 +93,11 @@ If any of the values doesn't produce a string, an integer, or an identifier at t
 
 ### Placing grid items by name
 
-In this example, we use `ident()` to place each item in a grid by matching it to a named grid area.
+This example demonstrates how to use `ident()` to place each item in a grid by matching it to a named grid area.
 
 #### HTML
+
+We include a grid container with four numbered items.
 
 ```html
 <div class="grid">
@@ -109,7 +110,7 @@ In this example, we use `ident()` to place each item in a grid by matching it to
 
 #### CSS
 
-The grid defines four areas named `item-1` to `item-4`, arranged in reverse order. Each item's {{cssxref("grid-area")}} is built from the string `"item-"` and the item's position among its siblings, returned by {{cssxref("sibling-index()")}}.
+The grid defines four areas named `item-1` to `item-4`, arranged in reverse order. Each item's {{cssxref("grid-area")}} is built from the string `"item-"` and the item's position among its siblings, returned by {{cssxref("sibling-index()")}}. The other styles are hidden for brevity.
 
 ```css
 .grid {
@@ -117,12 +118,20 @@ The grid defines four areas named `item-1` to `item-4`, arranged in reverse orde
   grid-template-areas:
     "item-4 item-3"
     "item-2 item-1";
+}
+
+.item {
+  grid-area: ident("item-" sibling-index());
+}
+```
+
+```css hidden
+.grid {
   gap: 0.5rem;
   width: 200px;
 }
 
 .item {
-  grid-area: ident("item-" sibling-index());
   padding: 1rem;
   background-color: lightblue;
   font-size: 1.5rem;
