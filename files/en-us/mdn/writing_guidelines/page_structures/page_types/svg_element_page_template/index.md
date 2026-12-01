@@ -82,6 +82,9 @@ _To use this macro, remove the backticks and backslash in the markdown file._
 
 ## Attributes
 
+If the element has no attributes of its own, such as `<desc>`, omit the H3 headings in this section.
+Instead, write "This element only includes the following global attributes:" followed by the Core attributes and Event attributes links.
+
 ### Global attributes
 
 - [Core attributes](/en-US/docs/Web/SVG/Reference/Attribute#core_attributes)
@@ -89,14 +92,18 @@ _To use this macro, remove the backticks and backslash in the markdown file._
 
 ### ARIA attributes
 
-- Add a link to [ARIA attributes](/en-US/docs/Web/SVG/Reference/Attribute#aria_attributes) only for the following elements: `a`, `circle`, `ellipse`, `foreignObject`, `g`, `image`, `line`, `path`, `polygon`, `polyline`, `rect`, `svg`, `switch`, `symbol`, `text`, `textPath`, `tspan`, `use`, and `view`.
+Include this section only if the element's definition in the specification lists "ARIA attributes" among its attributes.
+Omit it for all other elements.
+
+- [ARIA attributes](/en-US/docs/Web/SVG/Reference/Attribute#aria_attributes)
+
+If the specification's [implicit and allowed ARIA semantics](https://svgwg.org/svg2-draft/struct.html#implicit-aria-semantics) table says "no role may be applied" to the element, add "The `role` attribute can't be used on this element." after the link.
 
 ### Specific attributes
 
 - Include a bulleted list of the element's own SVG attributes.
 - Where applicable, link to [Presentation attributes](/en-US/docs/Web/SVG/Reference/Attribute#presentation_attributes).
 - Where applicable, link to [Conditional processing attributes](/en-US/docs/Web/SVG/Reference/Attribute#conditional_processing_attributes).
-- If the element has no attributes of its own, write: "This element only includes the following global attributes:" before listing the global attributes.
 
 ## DOM Interface
 
