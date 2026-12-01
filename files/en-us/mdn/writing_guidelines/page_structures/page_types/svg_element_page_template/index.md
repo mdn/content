@@ -82,28 +82,20 @@ _To use this macro, remove the backticks and backslash in the markdown file._
 
 ## Attributes
 
-If the element has no attributes of its own, such as `<desc>`, omit the H3 headings in this section.
-Instead, write "This element only includes the following global attributes:" followed by the Core attributes and Event attributes links.
-
 ### Global attributes
 
 - [Core attributes](/en-US/docs/Web/SVG/Reference/Attribute#core_attributes)
 - [Event attributes](/en-US/docs/Web/SVG/Reference/Attribute#event_attributes)
-
-### ARIA attributes
-
-Include this section only if the element's definition in the specification lists "ARIA attributes" among its attributes.
-Omit it for all other elements.
-
-- [ARIA attributes](/en-US/docs/Web/SVG/Reference/Attribute#aria_attributes)
-
-If the specification's [implicit and allowed ARIA semantics](https://svgwg.org/svg2-draft/struct.html#implicit-aria-semantics) table says "no role may be applied" to the element, add "The `role` attribute can't be used on this element." after the link.
+- [Presentation attributes](/en-US/docs/Web/SVG/Reference/Attribute#presentation_attributes)
+- {{SVGAttr("class")}}
+- {{SVGAttr("style")}}
+- {{SVGAttr("transform")}}
 
 ### Specific attributes
 
-- Include a bulleted list of the element's own SVG attributes.
-- Where applicable, link to [Presentation attributes](/en-US/docs/Web/SVG/Reference/Attribute#presentation_attributes).
-- Where applicable, link to [Conditional processing attributes](/en-US/docs/Web/SVG/Reference/Attribute#conditional_processing_attributes).
+- Include bulleted
+- list of all the
+- SVG attributes it can take
 
 ## DOM Interface
 
