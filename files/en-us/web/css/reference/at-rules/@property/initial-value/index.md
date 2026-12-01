@@ -26,7 +26,7 @@ initial-value: 16px;
 A value that matches the type specified in the {{cssxref("@property/syntax", "syntax")}} descriptor.
 For example, if `syntax` is `<color>`, then the `initial-value` must be a valid {{cssxref("color")}} value.
 
-If the value of the `syntax` descriptor is not the universal syntax definition, the `initial-value` descriptor has to be a [computationally independent](https://drafts.css-houdini.org/css-properties-values-api-1/#computationally-independent) value. This means the value can be converted into a computed value without depending on other values, except for "global" definitions independent of CSS. For example, `10px` is computationally independent—it doesn't change when converted to a computed value. `2in` is also valid, because `1in` is always equivalent to `96px`. However, `3em` is not valid, because the value of an `em` is dependent on the parent's {{cssxref("font-size")}}.
+If the value of the `syntax` descriptor is not the universal syntax definition, the `initial-value` descriptor has to be a {{Glossary("computationally independent")}} value. This means the value can be converted into a computed value without depending on other values, except for "global" definitions independent of CSS. For example, `10px` is computationally independent—it doesn't change when converted to a computed value. `2in` is also valid, because `1in` is always equivalent to `96px`. However, `3em` is not valid, because the value of an `em` is dependent on the parent's {{cssxref("font-size")}}.
 
 ## Formal definition
 
@@ -60,6 +60,36 @@ window.CSS.registerProperty({
   initialValue: "#c0ffee",
 });
 ```
+
+### Setting an initial value using `random()`
+
+In this example the {{cssxref("random")}} CSS function is set to choose a random degree between `-12deg` and `12deg`. Without a [`fixed <number>`](/en-US/docs/Web/CSS/Reference/Values/random-key#fixed_number) or [<dashed-ident>](/en-US/docs/Web/CSS/Reference/Values/dashed-ident) the `random()` CSS function defaults to [`auto`](/en-US/docs/Web/CSS/Reference/Values/random-key#the_auto_keyword) which is equivalent to specifying `element-scoped property-index-scoped` which means the `random()` would not behave as computationally independent.
+
+```html hidden
+<div></div>
+```
+
+```css hidden
+div {
+  width: 100px;
+  aspect-ratio: 1/1;
+  margin: 10px;
+  background-color: tomato;
+}
+```
+
+```css
+@property --my-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: random(fixed 0.2, -12deg, 12deg);
+}
+div {
+  rotate: var(--my-angle);
+}
+```
+
+{{EmbedLiveSample('setting_an_initial_value_using_random', '100%', '120px')}}
 
 ## Specifications
 
