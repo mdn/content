@@ -69,7 +69,7 @@ outline-offset: unset;
 - {{cssxref("&lt;length&gt;")}}
   - : The width of the space between the element and its outline. A negative value places the outline inside the element. A value of `0` places the outline so that there is no space between it and the element.
 - `inset`
-  - : Places the outline inside the element's border edge, inset by the outline's own thickness. If {{cssxref("outline-style")}} is `auto`, the browser's default focus outline is drawn inside the element instead of outside it. Otherwise, `inset` is equivalent to setting `outline-offset` to the negative of the {{cssxref("outline-width")}} value.
+  - : Places the outline inside the element's border edge, inset by the outline's own thickness.
 
 ## Description
 
@@ -79,7 +79,7 @@ Negative values and the `inset` keyword shrink the outline into the element's bo
 
 The `inset` keyword is useful when you want an outline to be drawn inside an element. Without it, you need to repeat the outline's thickness as a negative `<length>`, for example `outline-offset: -4px` for a `4px` outline, and update both values whenever the thickness changes.
 
-The `inset` keyword also works when you don't know how thick the outline is. This is the case for `outline-style: auto`, where the browser chooses the thickness of its default focus outline, so you can't get the same result with a negative `<length>`. To prevent websites from using the thickness of the default outline to help identify users (a technique known as {{glossary("fingerprinting")}}), `inset` always computes to the keyword itself rather than to a length.
+The `inset` keyword also works when you don't know how thick the outline is. This is the case for {{cssxref("outline-style", "outline-style: auto")}}, where the browser chooses the thickness of its default focus outline, so you can't get the same result with a negative `<length>`. To prevent websites from using the thickness of the default outline to help identify users (a technique known as {{glossary("fingerprinting")}}), `inset` always computes to the keyword itself rather than to a length.
 
 ## Accessibility
 
@@ -123,9 +123,11 @@ p {
 
 ### Drawing the outline inside the element
 
-In this example, we have two buttons with the same outline. The first button uses the default `outline-offset` of `0`, so the outline is drawn outside its border. The second button uses `outline-offset: inset`, so the outline is drawn inside its border edge, inset by the outline's thickness.
+This example demonstrates how to use `inset` to draw an outline inside an element.
 
 #### HTML
+
+We include two buttons. The second button has a class, which we use to apply `outline-offset: inset`.
 
 ```html
 <button>Default offset</button> <button class="inset">Inset offset</button>
@@ -133,13 +135,11 @@ In this example, we have two buttons with the same outline. The first button use
 
 #### CSS
 
+We give both buttons the same `8px` red border and `4px` blue outline. The first button uses the default `outline-offset` of `0`, so the outline is drawn outside its border. The second button uses `outline-offset: inset`, so the outline is drawn inside its border edge, inset by the outline's thickness. The other styles are hidden for brevity.
+
 ```css
 button {
-  margin: 1rem;
-  padding: 1rem 1.5rem;
   border: 8px solid crimson;
-  background-color: wheat;
-  font-size: 1.25rem;
   outline: 4px solid royalblue;
 }
 
@@ -149,6 +149,13 @@ button {
 ```
 
 ```css hidden
+button {
+  margin: 1rem;
+  padding: 1rem 1.5rem;
+  background-color: wheat;
+  font-size: 1.25rem;
+}
+
 @layer no-support {
   @supports not (outline-offset: inset) {
     body::before {
