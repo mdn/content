@@ -5,12 +5,11 @@ page-type: glossary-definition
 sidebar: glossarysidebar
 ---
 
-**Sticky activation** (or "sticky user activation") is a window state that indicates a user has meaningfully and directly interacted with the window since page load.
+**Sticky activation** (or "sticky user activation") is a window state that indicates a user has meaningfully and directly interacted with the window since page load, or that activation was carried over from the previous page in the same tab or frame (if that page was on the same {{Glossary("Origin", "origin")}} and had sticky activation).
 Once active, the state lasts for the duration of the session.
 
-The activation can also be carried over from the previous page in the same tab or frame, if that page was on the same {{Glossary("Origin", "origin")}} and had sticky activation.
-That page may also have received it this way, so activation can pass along a chain of same-origin pages.
-This means a page can have sticky activation even if the user hasn't interacted with that page itself.
+An activation carried over from the previous page may also have been carried over from its previous page, and so on, along a chain of same-origin pages.
+This means a page can have sticky activation even if the user hasn't interacted with it.
 
 The state is enabled following any user interaction, when the window has focus, that results in the browser generating one or more of the following:
 
