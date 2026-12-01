@@ -41,8 +41,8 @@ It's reported by {{domxref("UserActivation.hasBeenActive")}}, which can therefor
 Sticky activation is carried over to a page when it:
 
 - is navigated to from another page on the same {{Glossary("Origin", "origin")}}, for example when the user follows a link.
-- the page is reloaded
-- the user goes back or forward in the session history to a page on the same origin
+- is reloaded.
+- is navigated to by moving back or forward in the session history from a page on the same origin.
 
 It isn't carried over when:
 
