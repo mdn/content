@@ -13,4 +13,4 @@ On the other hand, [relative length units](/en-US/docs/Web/CSS/Reference/Values/
 
 ## See also
 
-- [Computationally independent](https://www.w3.org/TR/css-properties-values-api-1/#computationally-independent) on CSS Properties and Values API Level 1
+- [Computationally independent](https://drafts.css-houdini.org/css-properties-values-api-1/#computationally-independent) on CSS Properties and Values API Level 1
