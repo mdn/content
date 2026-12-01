@@ -155,6 +155,7 @@ css.selectors.headingfunction
 CSS_RGBCOLOR
 csslint
 cssref
+CSSRGB
 cssruleview
 cssxref
 ctron
@@ -168,6 +169,7 @@ daala
 dangi
 dataidx
 deviceproximity
+DEVICETYPE
 devtools.aboutdebugging
 devtools.errorconsole
 DfltDwnld
@@ -627,6 +629,7 @@ PINGOTHER
 pjpeg
 PlatformNaclArch
 platformversion
+playcanvas
 pmatrix
 pmax
 pmin
@@ -719,7 +722,9 @@ sdch
 sdrag
 searchjl
 searchplugins
+sectionfooter
 sectionhead
+sectionheader
 security.insecure_connection_text.pbmode
 seekbackward
 seekforward

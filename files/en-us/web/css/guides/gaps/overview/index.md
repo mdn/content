@@ -3,7 +3,6 @@ title: CSS gaps and gap decoration property overview
 short-title: Gaps and gap decorations
 slug: Web/CSS/Guides/Gaps/Overview
 page-type: guide
-spec-urls: https://drafts.csswg.org/css-gaps/
 sidebar: cssref
 ---
 
