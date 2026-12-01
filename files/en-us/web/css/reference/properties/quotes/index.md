@@ -407,21 +407,16 @@ p {
 
 #### Result
 
-With `auto`, each quotation gets quotation marks for its parent's language:
+With `auto`, each nested quotation gets quotation marks for its parent's language:
 
-  - The Japanese quotation is inside a paragraph with `lang="en"` (English), so it gets English quotation marks (`“` and `”`): `“日本語 …”`.
-  - The German quotation is inside the Japanese quotation (`lang="ja"`), so it gets Japanese second-level quotation marks (`『` and `』`): `『Deutsch …』`.
-  - The French quotation is inside the German quotation (`lang="de"`), so it gets German second-level quotation marks (`‚` and `‘`): `‚français‘`.
-  - The Japanese quotation with custom quotes uses the first pair of custom quotation marks (`$` and `&`), which it inherits from the list item: `$日本語 …&`.
-  - The `auto` value with custom quotes on the German and French quotations replaces the custom quotation marks with language-based ones, so they get the same quotation marks as in the first list item: `『Deutsch …』` and `‚français‘`.
+- The Japanese quotation is inside a paragraph with `lang="en"` (English), so it gets English quotation marks (`“` and `”`): `“日本語 …”`. With custom quotes, it instead uses the first pair of custom quotation marks (`$` and `&`), which it inherits from the list item: `$日本語 …&`.
+- The German quotation is inside the Japanese quotation (`lang="ja"`), so it gets Japanese second-level quotation marks (`『` and `』`): `『Deutsch …』`. This is the same with custom quotes, because `auto` replaces the custom quotation marks.
+- The French quotation is inside the German quotation (`lang="de"`), so it gets German second-level quotation marks (`‚` and `‘`): `‚français‘`. This is also the same with custom quotes.
 
 With `match-parent`, the nested quotations use the same set as the outer quotation:
 
-  - The Japanese quotation is inside a paragraph with `lang="en"` (English), so it uses the English set. It's the outer quotation, so it gets the first pair (`“` and `”`): `“日本語 …”`.
-  - The German and French quotations inherit the English set, even though their `lang` attributes are different, so they get English second-level quotation marks (`‘` and `’`): `‘Deutsch …’` and `‘français’`.
-  - The Japanese quotation's parent paragraph with custom quotes has the custom quotation marks (inherited from the list item), so it uses that set, and gets the first pair (`$` and `&`): `$日本語 …&`.
-  - The German quotation inherits the custom set and uses its second pair (`#` and `@`): `#Deutsch …@`.
-  - The French quotation is nested more deeply than the number of pairs, so it reuses the last pair (`#` and `@`): `#français@`.
+- The Japanese quotation is inside a paragraph with `lang="en"` (English), so it uses the English set. It's the outer quotation, so it gets the first pair (`“` and `”`): `“日本語 …”`. With custom quotes, the paragraph has the custom quotation marks (inherited from the list item), so the Japanese quotation uses that set and gets its first pair (`$` and `&`): `$日本語 …&`.
+- The German and French quotations inherit the English set, even though their `lang` attributes are different, so they get English second-level quotation marks (`‘` and `’`): `‘Deutsch …’` and `‘français’`. With custom quotes, they inherit the custom set: the German quotation gets the second pair (`#` and `@`): `#Deutsch …@`, and the French quotation, which is nested more deeply than the number of pairs, reuses the last pair: `#français@`.
 
 {{EmbedLiveSample("Nested quotes in a different language", "100%", 380)}}
 
