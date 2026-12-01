@@ -17,8 +17,11 @@ The **`<rect>`** [SVG](/en-US/docs/Web/SVG) element is a [basic SVG shape](/en-U
 ### Global attributes
 
 - [Core attributes](/en-US/docs/Web/SVG/Reference/Attribute#core_attributes)
-- [ARIA attributes](/en-US/docs/Web/SVG/Reference/Attribute#aria_attributes)
 - [Event attributes](/en-US/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### ARIA attributes
+
+- [ARIA attributes](/en-US/docs/Web/SVG/Reference/Attribute#aria_attributes)
 
 ### Specific attributes
 

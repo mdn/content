@@ -20,8 +20,11 @@ The **`<ellipse>`** [SVG](/en-US/docs/Web/SVG) element is an SVG basic shape, us
 ### Global attributes
 
 - [Core attributes](/en-US/docs/Web/SVG/Reference/Attribute#core_attributes)
-- [ARIA attributes](/en-US/docs/Web/SVG/Reference/Attribute#aria_attributes)
 - [Event attributes](/en-US/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### ARIA attributes
+
+- [ARIA attributes](/en-US/docs/Web/SVG/Reference/Attribute#aria_attributes)
 
 ### Specific attributes
 
