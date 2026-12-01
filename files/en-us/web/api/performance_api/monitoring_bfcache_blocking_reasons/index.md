@@ -255,6 +255,7 @@ Additional blocking reasons that may be used by some browsers are also specified
 
 ## See also
 
+- [Back/forward cache (bfcache)](/en-US/docs/Web/Performance/Guides/bfcache)
 - [`notRestoredReasons` API Explainer](https://github.com/WICG/bfcache-not-restored-reason/blob/main/NotRestoredReason.md)
 - {{domxref("PerformanceNavigationTiming.notRestoredReasons")}}
 - {{domxref("NotRestoredReasons")}}
