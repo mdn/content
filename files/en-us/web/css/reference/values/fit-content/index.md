@@ -1,5 +1,6 @@
 ---
-title: fit-content
+title: "`fit-content` CSS keyword"
+short-title: fit-content
 slug: Web/CSS/Reference/Values/fit-content
 page-type: css-keyword
 browser-compat: css.properties.width.fit-content
@@ -74,7 +75,7 @@ You can enable animations to and from `fit-content` using the {{cssxref("interpo
 
 #### Result
 
-{{EmbedLiveSample("Using_fit-content_for_box_sizing", "100%", 200)}}
+{{EmbedLiveSample("sizing_boxes_with_fit-content", "100%", 200)}}
 
 ## Specifications
 

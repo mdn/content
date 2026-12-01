@@ -1,5 +1,6 @@
 ---
-title: :lang()
+title: "`:lang()` CSS pseudo-class"
+short-title: :lang()
 slug: Web/CSS/Reference/Selectors/:lang
 page-type: css-pseudo-class
 browser-compat: css.selectors.lang
@@ -99,6 +100,17 @@ p {
 }
 ```
 
+#### HTML
+
+```html
+<p lang="nl">Dit is een Nederlandse paragraaf.</p>
+<p lang="de">Dies ist ein deutscher Satz.</p>
+<p lang="en">This is an English sentence.</p>
+<p lang="en-GB">Matching the language range of English.</p>
+<p lang="fr">Ceci est un paragraphe français.</p>
+<p lang="fr-Latn-FR">Ceci est un paragraphe français en latin.</p>
+```
+
 #### CSS
 
 ```css
@@ -116,17 +128,6 @@ p {
 :lang("*-Latn") {
   color: red;
 }
-```
-
-#### HTML
-
-```html
-<p lang="nl">Dit is een Nederlandse paragraaf.</p>
-<p lang="de">Dies ist ein deutscher Satz.</p>
-<p lang="en">This is an English sentence.</p>
-<p lang="en-GB">Matching the language range of English.</p>
-<p lang="fr">Ceci est un paragraphe français.</p>
-<p lang="fr-Latn-FR">Ceci est un paragraphe français en latin.</p>
 ```
 
 #### Result

@@ -1,5 +1,6 @@
 ---
-title: word-break
+title: "`word-break` CSS property"
+short-title: word-break
 slug: Web/CSS/Reference/Properties/word-break
 page-type: css-property
 browser-compat: css.properties.word-break
@@ -194,3 +195,4 @@ The specification also lists an additional value, `manual`, which is not current
 - {{cssxref("hyphens")}}
 - {{cssxref("line-break")}}
 - [Guide to wrapping and breaking text](/en-US/docs/Web/CSS/Guides/Text/Wrapping_breaking_text)
+- [Approaches to line breaking](https://www.w3.org/International/articles/typography/linebreak) via w3.org (2018)

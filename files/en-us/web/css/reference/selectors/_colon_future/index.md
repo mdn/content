@@ -1,5 +1,6 @@
 ---
-title: :future
+title: "`:future` CSS pseudo-class"
+short-title: :future
 slug: Web/CSS/Reference/Selectors/:future
 page-type: css-pseudo-class
 browser-compat: css.selectors.future
@@ -24,14 +25,6 @@ The **`:future`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/
 
 ## Examples
 
-### CSS
-
-```css
-:future(p, span) {
-  display: none;
-}
-```
-
 ### HTML
 
 ```html
@@ -45,6 +38,14 @@ The **`:future`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/
     src="subtitles.vtt"
     default />
 </video>
+```
+
+### CSS
+
+```css
+:future(p, span) {
+  display: none;
+}
 ```
 
 ### WebVTT

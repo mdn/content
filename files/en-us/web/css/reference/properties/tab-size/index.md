@@ -1,5 +1,6 @@
 ---
-title: tab-size
+title: "`tab-size` CSS property"
+short-title: tab-size
 slug: Web/CSS/Reference/Properties/tab-size
 page-type: css-property
 browser-compat: css.properties.tab-size
@@ -129,7 +130,7 @@ p {
 
 #### Result
 
-{{EmbedLiveSample("Comparing_to_the_default_size", "100%", "250")}}
+{{EmbedLiveSample("default_tab_size_vs_custom_sizes", "100%", "250")}}
 
 ## Specifications
 

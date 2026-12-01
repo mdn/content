@@ -1,5 +1,6 @@
 ---
-title: unicode-bidi
+title: "`unicode-bidi` CSS property"
+short-title: unicode-bidi
 slug: Web/CSS/Reference/Properties/unicode-bidi
 page-type: css-property
 browser-compat: css.properties.unicode-bidi
@@ -84,6 +85,13 @@ unicode-bidi: unset;
 
 ## Examples
 
+### HTML
+
+```html
+<div class="bible-quote">A line of text</div>
+<div>Another line of text</div>
+```
+
 ### CSS
 
 ```css
@@ -91,13 +99,6 @@ unicode-bidi: unset;
   direction: rtl;
   unicode-bidi: embed;
 }
-```
-
-### HTML
-
-```html
-<div class="bible-quote">A line of text</div>
-<div>Another line of text</div>
 ```
 
 ### Result

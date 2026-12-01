@@ -1,5 +1,6 @@
 ---
-title: clip-path
+title: "`clip-path` CSS property"
+short-title: clip-path
 slug: Web/CSS/Reference/Properties/clip-path
 page-type: css-property
 browser-compat: css.properties.clip-path
@@ -74,7 +75,7 @@ section {
 ## Syntax
 
 ```css
-/* Keyword values */
+/* Keyword value */
 clip-path: none;
 
 /* <clip-source> values */
@@ -395,7 +396,7 @@ function log(text) {
 
 #### Result
 
-{{EmbedLiveSample("Complete_example", 230, 300)}}
+{{EmbedLiveSample("the_various_value_types", 230, 300)}}
 
 Select different options to change the `clip-path` value.
 

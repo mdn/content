@@ -1,5 +1,6 @@
 ---
-title: justify-content
+title: "`justify-content` CSS property"
+short-title: justify-content
 slug: Web/CSS/Reference/Properties/justify-content
 page-type: css-property
 browser-compat: css.properties.justify-content
@@ -94,6 +95,8 @@ justify-content: unset;
 ```
 
 ### Values
+
+This property is specified as one of the following keyword values:
 
 - `start`
   - : The items are packed flush to each other toward the start edge of the alignment container in the main axis.
@@ -313,7 +316,7 @@ div {
 
 #### Result
 
-{{EmbedLiveSample("the safe keyword", "100%", 260)}}
+{{EmbedLiveSample("the_safe_keyterm", "100%", 260)}}
 
 As an item overflows the alignment container, with `safe` included the alignment mode behaves as `start` and the `center` alignment is not implemented. The `safe` keyterm has no effect if the items do not overflow the container.
 

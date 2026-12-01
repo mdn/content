@@ -1,18 +1,20 @@
 ---
-title: rect()
+title: "`rect()` CSS function"
+short-title: rect()
 slug: Web/CSS/Reference/Values/basic-shape/rect
 page-type: css-function
 browser-compat: css.types.basic-shape.rect
 sidebar: cssref
 ---
 
-The **`rect()`** [CSS](/en-US/docs/Web/CSS) function creates a rectangle at the specified distance from the top and left edges of the containing block. It is a basic shape function of the {{cssxref("basic-shape")}} [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types). You can use the `rect()` function in CSS properties such as {{cssxref("offset-path")}} to create the rectangular path along which an element moves and in {{cssxref("clip-path")}} to define the shape of the clipping region.
+The **`rect()`** [CSS](/en-US/docs/Web/CSS) function creates a rectangle at the specified distance from the top and left edges of the containing block. It is a basic shape function of the {{cssxref("basic-shape")}} [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types). You can use the `rect()` function in CSS properties such as {{cssxref("offset-path")}} to create the rectangular path along which an element moves, in {{cssxref("clip-path")}} to define the shape of the clipping region, and in {{cssxref("border-shape")}} to define the shape of an element's border.
 
 ## Syntax
 
 ```css
 offset-path: rect(0 1% auto 3% round 0 1px);
 clip-path: rect(50px 70px 80% 20%);
+border-shape: rect(10px 500px 130px 20px round 20px);
 ```
 
 ### Values
@@ -96,7 +98,7 @@ In this example, the {{cssxref("offset-path")}} property uses the `rect()` funct
 
 #### Result
 
-{{EmbedLiveSample("Creating an offset-path using rect", "100%", 400)}}
+{{EmbedLiveSample("creating_offset-path_using_rect", "100%", 400)}}
 
 - The path 1 rectangle specifies the distances of the four edges (top, right, bottom, and left) from the containing block. The top and bottom values are distances from the top edge of the containing block. The right and left values are distances from the left edge of the containing block. In addition, the corner of the rectangle is rounded at `20%`, making the red box element follow the rounded corners as it moves along this path. Notice how the arrow inside the box follows curve at the rectangular path corners.
 - The path 2 rectangle is similar to the path 1 rectangle, except that the right value is `auto`, which is equal to the value `100%`. This causes the right edge of the rectangle to match the right edge of the containing block, creating a wider rectangle than path 1.
@@ -114,6 +116,7 @@ In this example, the {{cssxref("offset-path")}} property uses the `rect()` funct
 
 - {{cssxref("basic-shape/inset","inset()")}} function
 - {{cssxref("basic-shape/xywh","xywh()")}} function
+- {{cssxref("border-shape")}} property
 - {{cssxref("clip-path")}} property
 - {{cssxref("offset-path")}} property
 - {{cssxref("basic-shape")}} data type

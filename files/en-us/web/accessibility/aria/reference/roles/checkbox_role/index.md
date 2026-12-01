@@ -35,7 +35,7 @@ The developer is required to change the value of the `aria-checked` attribute dy
 
 ### All descendants are presentational
 
-There are some types of user interface components that, when represented in a platform accessibility API, can only contain text. Accessibility APIs do not have a way of representing semantic elements contained in a `checkbox`. To deal with this limitation, browsers, automatically apply role [`presentation`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/presentation_role) to all descendant elements of any `checkbox` element as it is a role that does not support semantic children.
+There are some types of user interface components that, when represented in a platform accessibility API, can only contain text. Accessibility APIs do not have a way of representing semantic elements contained in a `checkbox`. To deal with this limitation, browsers automatically apply role [`presentation`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/presentation_role) to all descendant elements of any `checkbox` element as it is a role that does not support semantic children.
 
 For example, consider the following `checkbox` element, which contains a heading.
 
@@ -83,6 +83,30 @@ From the assistive technology user's perspective, the heading does not exist sin
   - : Handle mouse clicks on both the checkbox and the associated label that will change the state of the checkbox by changing the value of the `aria-checked` attribute and the appearance of the checkbox so it appears checked or unchecked to the sighted user
 - `onKeyDown`
   - : Handle the case where the user presses the <kbd>Space</kbd> key to change the state of the checkbox by changing the value of the `aria-checked` attribute and the appearance of the checkbox so it appears checked or unchecked to the sighted user
+
+## Accessibility concerns
+
+When the `checkbox` role is added to an element, the user agent should do the following:
+
+- Expose the element as having a `checkbox` role in the operating system's accessibility API.
+- When the `aria-checked` value changes, send an accessible state changed event.
+
+Assistive technology products should do the following:
+
+- Screen readers should announce the element as a checkbox, and optionally provide instructions on how to activate it.
+
+People implementing checkboxes should do the following:
+
+- Ensure that the checkbox can be reached and interacted with by both keyboard controls and clicks
+- Keep the `aria-checked` attribute up to date following user interactions
+- Provide styles that indicate when the checkbox has focus
+
+> [!NOTE]
+> Opinions may differ on how assistive technology should handle this technique. The information provided above is one of those opinions and may change.
+
+## Best practices
+
+The first rule of ARIA is: if a native HTML element or attribute has the semantics and behavior you require, use it instead of re-purposing an element and adding an ARIA role, state or property to make it accessible. As such, it is recommended to use the native [HTML checkbox](/en-US/docs/Web/HTML/Reference/Elements/input/checkbox) using form control instead of recreating a checkbox's functionality with JavaScript and ARIA.
 
 ## Examples
 
@@ -152,30 +176,6 @@ label.addEventListener("click", changeCheckbox);
 ```
 
 {{EmbedLiveSample("Examples", 230, 250)}}
-
-## Accessibility concerns
-
-When the `checkbox` role is added to an element, the user agent should do the following:
-
-- Expose the element as having a `checkbox` role in the operating system's accessibility API.
-- When the `aria-checked` value changes, send an accessible state changed event.
-
-Assistive technology products should do the following:
-
-- Screen readers should announce the element as a checkbox, and optionally provide instructions on how to activate it.
-
-People implementing checkboxes should do the following:
-
-- Ensure that the checkbox can be reached and interacted with by both keyboard controls and clicks
-- Keep the `aria-checked` attribute up to date following user interactions
-- Provide styles that indicate when the checkbox has focus
-
-> [!NOTE]
-> Opinions may differ on how assistive technology should handle this technique. The information provided above is one of those opinions and may change.
-
-## Best practices
-
-The first rule of ARIA is: if a native HTML element or attribute has the semantics and behavior you require, use it instead of re-purposing an element and adding an ARIA role, state or property to make it accessible. As such, it is recommended to use the native [HTML checkbox](/en-US/docs/Web/HTML/Reference/Elements/input/checkbox) using form control instead of recreating a checkbox's functionality with JavaScript and ARIA.
 
 ## See also
 

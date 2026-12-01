@@ -1,5 +1,6 @@
 ---
-title: cross-fade()
+title: "`cross-fade()` CSS function"
+short-title: cross-fade()
 slug: Web/CSS/Reference/Values/cross-fade
 page-type: css-function
 browser-compat: css.types.image.cross-fade
@@ -89,6 +90,10 @@ The percent is the opacity of the first declared image. The included percentage 
 
 The green/red example (with the percentages totaling 150%) and the yellow/red/blue example (with three images) from the specification syntax section, are not possible in this implementation.
 
+## Formal syntax
+
+{{csssyntax}}
+
 ## Accessibility
 
 Browsers do not provide any special information on background images to assistive technology. This is important primarily for screen readers, as a screen reader will not announce its presence and therefore convey nothing to its users.
@@ -97,10 +102,6 @@ When using background images, make sure the contrast in color is great enough th
 
 - [MDN Understanding WCAG, Guideline 1.1 explanations](/en-US/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable#guideline_1.1_—_providing_text_alternatives_for_non-text_content)
 - [Understanding Success Criterion 1.1.1 | W3C Understanding WCAG 2.0](https://www.w3.org/TR/UNDERSTANDING-WCAG20/text-equiv-all.html)
-
-## Formal syntax
-
-{{csssyntax}}
 
 ## Examples
 

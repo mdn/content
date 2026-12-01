@@ -1,5 +1,6 @@
 ---
-title: "<ruby>: The Ruby Annotation element"
+title: "`<ruby>` HTML ruby annotation element"
+short-title: <ruby>
 slug: Web/HTML/Reference/Elements/ruby
 page-type: html-element
 browser-compat: html.elements.ruby
@@ -48,7 +49,7 @@ This element only includes the [global attributes](/en-US/docs/Web/HTML/Referenc
 
 #### Result
 
-{{EmbedLiveSample('Example 1: Word')}}
+{{EmbedLiveSample('example_2_word')}}
 
 ## Technical summary
 

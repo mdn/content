@@ -1,5 +1,6 @@
 ---
-title: -webkit-text-fill-color
+title: "`-webkit-text-fill-color` CSS property"
+short-title: -webkit-text-fill-color
 slug: Web/CSS/Reference/Properties/-webkit-text-fill-color
 page-type: css-property
 browser-compat: css.properties.-webkit-text-fill-color
@@ -26,6 +27,8 @@ The **`-webkit-text-fill-color`** [CSS](/en-US/docs/Web/CSS) property specifies 
 
 ### Values
 
+This property is specified as one `<color>` value:
+
 - `<color>`
   - : The foreground fill color of the element's text content.
 
@@ -41,6 +44,12 @@ The **`-webkit-text-fill-color`** [CSS](/en-US/docs/Web/CSS) property specifies 
 
 ### Changing the fill color
 
+#### HTML
+
+```html
+<p>This text is green.</p>
+```
+
 #### CSS
 
 ```css
@@ -49,12 +58,6 @@ p {
   font-size: 3em;
   -webkit-text-fill-color: green;
 }
-```
-
-#### HTML
-
-```html
-<p>This text is green.</p>
 ```
 
 #### Results

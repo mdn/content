@@ -1,5 +1,6 @@
 ---
-title: rel="prefetch"
+title: '`rel="prefetch"` HTML attribute value'
+short-title: prefetch
 slug: Web/HTML/Reference/Attributes/rel/prefetch
 page-type: html-attribute-value
 browser-compat: html.elements.link.rel.prefetch
@@ -24,7 +25,7 @@ The {{HTTPHeader("Accept")}} header in the request will match the value used for
 
 ### Basic prefetch
 
-```js
+```html
 <link rel="prefetch" href="main.js" />
 ```
 

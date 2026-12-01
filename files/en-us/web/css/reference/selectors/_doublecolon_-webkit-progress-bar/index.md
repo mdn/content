@@ -1,5 +1,6 @@
 ---
-title: ::-webkit-progress-bar
+title: "`::-webkit-progress-bar` CSS pseudo-element"
+short-title: ::-webkit-progress-bar
 slug: Web/CSS/Reference/Selectors/::-webkit-progress-bar
 page-type: css-pseudo-element
 status:
@@ -25,6 +26,12 @@ The **`::-webkit-progress-bar`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en
 
 ## Examples
 
+### HTML
+
+```html
+<progress value="10" max="50"></progress>
+```
+
 ### CSS
 
 ```css
@@ -37,17 +44,9 @@ progress {
 }
 ```
 
-### HTML
-
-```html
-<progress value="10" max="50"></progress>
-```
-
 ### Result
 
 {{EmbedLiveSample("Examples", 200, 50)}}
-
-### Result screenshot
 
 The code above results in a progress bar that looks like this when using a WebKit or Blink browser:
 

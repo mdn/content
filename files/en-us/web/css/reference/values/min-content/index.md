@@ -1,5 +1,6 @@
 ---
-title: min-content
+title: "`min-content` CSS keyword"
+short-title: min-content
 slug: Web/CSS/Reference/Values/min-content
 page-type: css-keyword
 browser-compat: css.properties.width.min-content
@@ -49,7 +50,7 @@ grid-template-columns: 200px 1fr min-content;
 
 #### Result
 
-{{EmbedLiveSample("Using_min-content_for_box_sizing", "100%", 200)}}
+{{EmbedLiveSample("sizing_boxes_with_min-content", "100%", 200)}}
 
 ### Sizing grid columns with min-content
 

@@ -20,6 +20,10 @@
       "inh": "Sensor",
       "impl": []
     },
+    "Alarms": {
+      "inh": "",
+      "impl": []
+    },
     "AmbientLightSensor": {
       "inh": "Sensor",
       "impl": []
@@ -320,6 +324,10 @@
       "inh": "EventTarget",
       "impl": []
     },
+    "Browser": {
+      "inh": "",
+      "impl": []
+    },
     "BrowserCaptureMediaStreamTrack": {
       "inh": "MediaStreamTrack",
       "impl": []
@@ -464,6 +472,10 @@
       "inh": "",
       "impl": []
     },
+    "ContainerQueryList": {
+      "inh": "",
+      "impl": []
+    },
     "ContentIndex": {
       "inh": "",
       "impl": []
@@ -513,6 +525,10 @@
       "impl": []
     },
     "CropTarget": {
+      "inh": "",
+      "impl": []
+    },
+    "CrossOriginStorageManager": {
       "inh": "",
       "impl": []
     },
@@ -1096,11 +1112,23 @@
       "inh": "",
       "impl": []
     },
+    "EXT_clip_control": {
+      "inh": "",
+      "impl": []
+    },
     "EXT_color_buffer_float": {
       "inh": "",
       "impl": []
     },
     "EXT_color_buffer_half_float": {
+      "inh": "",
+      "impl": []
+    },
+    "EXT_conservative_depth": {
+      "inh": "",
+      "impl": []
+    },
+    "EXT_depth_clamp": {
       "inh": "",
       "impl": []
     },
@@ -1117,6 +1145,14 @@
       "impl": []
     },
     "EXT_frag_depth": {
+      "inh": "",
+      "impl": []
+    },
+    "EXT_polygon_offset_clamp": {
+      "inh": "",
+      "impl": []
+    },
+    "EXT_render_snorm": {
       "inh": "",
       "impl": []
     },
@@ -1137,6 +1173,10 @@
       "impl": []
     },
     "EXT_texture_filter_anisotropic": {
+      "inh": "",
+      "impl": []
+    },
+    "EXT_texture_mirror_clamp_to_edge": {
       "inh": "",
       "impl": []
     },
@@ -1292,10 +1332,6 @@
       "inh": "",
       "impl": []
     },
-    "ForDebuggingOnly": {
-      "inh": "",
-      "impl": []
-    },
     "FormData": {
       "inh": "",
       "impl": []
@@ -1329,10 +1365,6 @@
       "impl": []
     },
     "GamepadHapticActuator": {
-      "inh": "",
-      "impl": []
-    },
-    "GamepadPose": {
       "inh": "",
       "impl": []
     },
@@ -1588,6 +1620,10 @@
       "inh": "HTMLElement",
       "impl": []
     },
+    "HTMLCameraElement": {
+      "inh": "HTMLElement",
+      "impl": []
+    },
     "HTMLCanvasElement": {
       "inh": "HTMLElement",
       "impl": []
@@ -1692,6 +1728,10 @@
       "inh": "HTMLElement",
       "impl": []
     },
+    "HTMLInstallElement": {
+      "inh": "HTMLElement",
+      "impl": []
+    },
     "HTMLLabelElement": {
       "inh": "HTMLElement",
       "impl": []
@@ -1732,6 +1772,10 @@
       "inh": "HTMLElement",
       "impl": []
     },
+    "HTMLMicrophoneElement": {
+      "inh": "HTMLElement",
+      "impl": []
+    },
     "HTMLModelElement": {
       "inh": "HTMLElement",
       "impl": []
@@ -1769,10 +1813,6 @@
       "impl": []
     },
     "HTMLParamElement": {
-      "inh": "HTMLElement",
-      "impl": []
-    },
-    "HTMLPermissionElement": {
       "inh": "HTMLElement",
       "impl": []
     },
@@ -1873,6 +1913,10 @@
       "impl": []
     },
     "HTMLUnknownElement": {
+      "inh": "HTMLElement",
+      "impl": []
+    },
+    "HTMLUserMediaElement": {
       "inh": "HTMLElement",
       "impl": []
     },
@@ -2000,28 +2044,16 @@
       "inh": "ExtendableEvent",
       "impl": []
     },
+    "InstallResultEvent": {
+      "inh": "Event",
+      "impl": []
+    },
     "Instance": {
       "inh": "",
       "impl": []
     },
-    "InterestGroupBiddingAndScoringScriptRunnerGlobalScope": {
-      "inh": "InterestGroupScriptRunnerGlobalScope",
-      "impl": []
-    },
-    "InterestGroupBiddingScriptRunnerGlobalScope": {
-      "inh": "InterestGroupBiddingAndScoringScriptRunnerGlobalScope",
-      "impl": []
-    },
-    "InterestGroupReportingScriptRunnerGlobalScope": {
-      "inh": "InterestGroupScriptRunnerGlobalScope",
-      "impl": []
-    },
-    "InterestGroupScoringScriptRunnerGlobalScope": {
-      "inh": "InterestGroupBiddingAndScoringScriptRunnerGlobalScope",
-      "impl": []
-    },
-    "InterestGroupScriptRunnerGlobalScope": {
-      "inh": "",
+    "InteractionContentfulPaint": {
+      "inh": "PerformanceEntry",
       "impl": []
     },
     "IntersectionObserver": {
@@ -2069,6 +2101,26 @@
       "impl": []
     },
     "LanguageDetector": {
+      "inh": "",
+      "impl": []
+    },
+    "LanguageModel": {
+      "inh": "EventTarget",
+      "impl": []
+    },
+    "LanguageModelParams": {
+      "inh": "",
+      "impl": []
+    },
+    "LanguageModelToolCall": {
+      "inh": "",
+      "impl": []
+    },
+    "LanguageModelToolError": {
+      "inh": "",
+      "impl": []
+    },
+    "LanguageModelToolSuccess": {
       "inh": "",
       "impl": []
     },
@@ -2138,6 +2190,10 @@
     },
     "ManagedSourceBuffer": {
       "inh": "SourceBuffer",
+      "impl": []
+    },
+    "MathMLAnchorElement": {
+      "inh": "MathMLElement",
       "impl": []
     },
     "MathMLElement": {
@@ -2240,6 +2296,10 @@
       "inh": "AudioNode",
       "impl": []
     },
+    "MediaStreamTrackAudioStats": {
+      "inh": "",
+      "impl": []
+    },
     "MediaStreamTrackEvent": {
       "inh": "Event",
       "impl": []
@@ -2249,6 +2309,10 @@
       "impl": []
     },
     "MediaStreamTrackProcessor": {
+      "inh": "",
+      "impl": []
+    },
+    "MediaStreamTrackVideoStats": {
       "inh": "",
       "impl": []
     },
@@ -2333,11 +2397,7 @@
       "impl": []
     },
     "ModelContext": {
-      "inh": "",
-      "impl": []
-    },
-    "ModelContextClient": {
-      "inh": "",
+      "inh": "EventTarget",
       "impl": []
     },
     "Module": {
@@ -2456,6 +2516,10 @@
       "inh": "",
       "impl": []
     },
+    "NodeRange": {
+      "inh": "AbstractRange",
+      "impl": []
+    },
     "Notification": {
       "inh": "EventTarget",
       "impl": []
@@ -2472,6 +2536,10 @@
       "inh": "",
       "impl": []
     },
+    "NV_shader_noperspective_interpolation": {
+      "inh": "",
+      "impl": []
+    },
     "Observable": {
       "inh": "",
       "impl": []
@@ -2485,6 +2553,14 @@
       "impl": []
     },
     "OES_fbo_render_mipmap": {
+      "inh": "",
+      "impl": []
+    },
+    "OES_sample_variables": {
+      "inh": "",
+      "impl": []
+    },
+    "OES_shader_multisample_interpolation": {
       "inh": "",
       "impl": []
     },
@@ -2528,6 +2604,10 @@
       "inh": "",
       "impl": []
     },
+    "OnAlarmEvent": {
+      "inh": "",
+      "impl": []
+    },
     "OrientationSensor": {
       "inh": "Sensor",
       "impl": []
@@ -2546,6 +2626,10 @@
     },
     "OverconstrainedError": {
       "inh": "DOMException",
+      "impl": []
+    },
+    "OverscrollEvent": {
+      "inh": "Event",
       "impl": []
     },
     "OVR_multiview2": {
@@ -2616,6 +2700,10 @@
       "inh": "EventTarget",
       "impl": []
     },
+    "PerformanceContainerTiming": {
+      "inh": "PerformanceEntry",
+      "impl": []
+    },
     "PerformanceElementTiming": {
       "inh": "PerformanceEntry",
       "impl": []
@@ -2674,6 +2762,10 @@
     },
     "PerformanceServerTiming": {
       "inh": "",
+      "impl": []
+    },
+    "PerformanceSoftNavigation": {
+      "inh": "PerformanceEntry",
       "impl": []
     },
     "PerformanceTiming": {
@@ -2792,10 +2884,6 @@
       "inh": "",
       "impl": []
     },
-    "PrivateAggregation": {
-      "inh": "",
-      "impl": []
-    },
     "ProcessingInstruction": {
       "inh": "CharacterData",
       "impl": []
@@ -2812,11 +2900,7 @@
       "inh": "Event",
       "impl": []
     },
-    "ProtectedAudience": {
-      "inh": "",
-      "impl": []
-    },
-    "ProtectedAudienceUtilities": {
+    "Proofreader": {
       "inh": "",
       "impl": []
     },
@@ -2861,7 +2945,7 @@
       "impl": []
     },
     "Range": {
-      "inh": "AbstractRange",
+      "inh": "NodeRange",
       "impl": []
     },
     "RdfDataset": {
@@ -2901,10 +2985,6 @@
       "impl": []
     },
     "ReadableStreamDefaultReader": {
-      "inh": "",
-      "impl": []
-    },
-    "RealTimeReporting": {
       "inh": "",
       "impl": []
     },
@@ -3000,6 +3080,10 @@
       "inh": "",
       "impl": []
     },
+    "RTCIceCandidatePairEvent": {
+      "inh": "Event",
+      "impl": []
+    },
     "RTCIceTransport": {
       "inh": "EventTarget",
       "impl": []
@@ -3041,6 +3125,14 @@
       "impl": []
     },
     "RTCRtpSender": {
+      "inh": "",
+      "impl": []
+    },
+    "RTCRtpSFrameDecryptor": {
+      "inh": "EventTarget",
+      "impl": []
+    },
+    "RTCRtpSFrameEncryptor": {
       "inh": "",
       "impl": []
     },
@@ -3148,19 +3240,11 @@
       "inh": "EventTarget",
       "impl": []
     },
-    "SFrameDecrypterStream": {
+    "SFrameDecryptorStream": {
       "inh": "EventTarget",
       "impl": []
     },
-    "SFrameEncrypterStream": {
-      "inh": "EventTarget",
-      "impl": []
-    },
-    "SFrameReceiverTransform": {
-      "inh": "EventTarget",
-      "impl": []
-    },
-    "SFrameSenderTransform": {
+    "SFrameEncryptorStream": {
       "inh": "",
       "impl": []
     },
@@ -3174,42 +3258,6 @@
     },
     "ShadowRoot": {
       "inh": "DocumentFragment",
-      "impl": []
-    },
-    "SharedStorage": {
-      "inh": "",
-      "impl": []
-    },
-    "SharedStorageAppendMethod": {
-      "inh": "SharedStorageModifierMethod",
-      "impl": []
-    },
-    "SharedStorageClearMethod": {
-      "inh": "SharedStorageModifierMethod",
-      "impl": []
-    },
-    "SharedStorageDeleteMethod": {
-      "inh": "SharedStorageModifierMethod",
-      "impl": []
-    },
-    "SharedStorageModifierMethod": {
-      "inh": "",
-      "impl": []
-    },
-    "SharedStorageSetMethod": {
-      "inh": "SharedStorageModifierMethod",
-      "impl": []
-    },
-    "SharedStorageWorklet": {
-      "inh": "Worklet",
-      "impl": []
-    },
-    "SharedStorageWorkletGlobalScope": {
-      "inh": "WorkletGlobalScope",
-      "impl": []
-    },
-    "SharedStorageWorkletNavigator": {
-      "inh": "",
       "impl": []
     },
     "SharedWorker": {
@@ -3289,7 +3337,7 @@
       "impl": []
     },
     "StaticRange": {
-      "inh": "AbstractRange",
+      "inh": "NodeRange",
       "impl": []
     },
     "StereoPannerNode": {
@@ -3728,10 +3776,6 @@
       "inh": "SVGGraphicsElement",
       "impl": []
     },
-    "SVGUseElementShadowRoot": {
-      "inh": "ShadowRoot",
-      "impl": []
-    },
     "SVGViewElement": {
       "inh": "SVGElement",
       "impl": []
@@ -3840,6 +3884,18 @@
       "inh": "Event",
       "impl": []
     },
+    "Tool": {
+      "inh": "",
+      "impl": []
+    },
+    "ToolActivatedEvent": {
+      "inh": "Event",
+      "impl": []
+    },
+    "ToolCancelEvent": {
+      "inh": "Event",
+      "impl": []
+    },
     "Touch": {
       "inh": "",
       "impl": []
@@ -3877,6 +3933,10 @@
       "impl": []
     },
     "TrustedHTML": {
+      "inh": "",
+      "impl": []
+    },
+    "TrustedHTMLParserOptions": {
       "inh": "",
       "impl": []
     },
@@ -4068,6 +4128,10 @@
       "inh": "",
       "impl": []
     },
+    "WEBGL_blend_func_extended": {
+      "inh": "",
+      "impl": []
+    },
     "WEBGL_clip_cull_distance": {
       "inh": "",
       "impl": []
@@ -4132,7 +4196,23 @@
       "inh": "",
       "impl": []
     },
+    "WEBGL_polygon_mode": {
+      "inh": "",
+      "impl": []
+    },
     "WEBGL_provoking_vertex": {
+      "inh": "",
+      "impl": []
+    },
+    "WEBGL_render_shared_exponent": {
+      "inh": "",
+      "impl": []
+    },
+    "WEBGL_shader_pixel_local_storage": {
+      "inh": "",
+      "impl": []
+    },
+    "WEBGL_stencil_texturing": {
       "inh": "",
       "impl": []
     },
@@ -4316,6 +4396,10 @@
       "inh": "",
       "impl": []
     },
+    "WorkletPerformance": {
+      "inh": "",
+      "impl": []
+    },
     "WritableStream": {
       "inh": "",
       "impl": []
@@ -4414,6 +4498,18 @@
     },
     "XRFrame": {
       "inh": "",
+      "impl": []
+    },
+    "XRGPUBinding": {
+      "inh": "",
+      "impl": []
+    },
+    "XRGPUDepthInformation": {
+      "inh": "XRDepthInformation",
+      "impl": []
+    },
+    "XRGPUSubImage": {
+      "inh": "XRSubImage",
       "impl": []
     },
     "XRHand": {

@@ -1,5 +1,6 @@
 ---
-title: stroke-width
+title: "`stroke-width` CSS property"
+short-title: stroke-width
 slug: Web/CSS/Reference/Properties/stroke-width
 page-type: css-property
 browser-compat: css.properties.stroke-width
@@ -28,7 +29,7 @@ stroke-width: unset;
 ### Values
 
 - {{cssxref("&lt;length&gt;")}}
-  - : Pixel units are handled the same as SVG units (see `<number>`, above) and font-based lengths such as `em` are calculated with respect to the element's SVG value for the text size; the effects of other length units may depend on the browser.
+  - : Pixel units are handled the same as SVG units (see [`<number>`](#number)) and font-based lengths such as `em` are calculated with respect to the element's SVG value for the text size; the effects of other length units may depend on the browser.
 
 - {{cssxref("&lt;percentage&gt;")}}
   - : Percentages refer to the normalized diagonal of the current SVG viewport, which is calculated as <math><mfrac><msqrt><mrow><msup><mi>&lt;width&gt;</mi><mn>2</mn></msup><mo>+</mo><msup><mi>&lt;height&gt;</mi><mn>2</mn></msup></mrow></msqrt><msqrt><mn>2</mn></msqrt></mfrac></math>.

@@ -5,7 +5,7 @@ page-type: guide
 sidebar: jssidebar
 ---
 
-This page provides an overall cheat sheet of all the capabilities of `RegExp` syntax by aggregating the content of the articles in the `RegExp` guide. If you need more information on a specific topic, please follow the link on the corresponding heading to access the full article or head to [the guide](/en-US/docs/Web/JavaScript/Guide/Regular_expressions).
+This cheat sheet summarizes the syntax covered in the `RegExp` guide. For more information on a specific topic, follow the link below the corresponding heading or head to [the guide](/en-US/docs/Web/JavaScript/Guide/Regular_expressions).
 
 ## Character classes
 
@@ -95,7 +95,7 @@ This page provides an overall cheat sheet of all the capabilities of `RegExp` sy
       <td>
         <p>
           <a href="/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape"><strong>Digit character class escape:</strong></a>
-          Matches any digit (Arabic numeral). Equivalent to <code>[0-9]</code>.
+          Matches any ASCII digit. Equivalent to <code>[0-9]</code>.
           For example, <code>/\d/</code> or <code>/[0-9]/</code> matches "2" in
           "B2 is the suite number".
         </p>
@@ -106,7 +106,7 @@ This page provides an overall cheat sheet of all the capabilities of `RegExp` sy
       <td>
         <p>
           <a href="/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape"><strong>Non-digit character class escape:</strong></a>
-          Matches any character that is not a digit (Arabic numeral). Equivalent
+          Matches any character that is not an ASCII digit. Equivalent
           to <code>[^0-9]</code>. For example, <code>/\D/</code> or
           <code>/[^0-9]/</code> matches "B" in "B2 is the suite number".
         </p>
@@ -117,8 +117,9 @@ This page provides an overall cheat sheet of all the capabilities of `RegExp` sy
       <td>
         <p>
           <a href="/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape"><strong>Word character class escape:</strong></a>
-          Matches any alphanumeric character from the basic Latin alphabet,
-          including the underscore. Equivalent to <code>[A-Za-z0-9_]</code>. For
+          Matches any ASCII letter, digit, or underscore. With case-insensitive
+          matching in Unicode-aware mode, this also includes characters that
+          case-fold to one of those letters. Equivalent to <code>[A-Za-z0-9_]</code>. For
           example, <code>/\w/</code> matches "a" in "apple", "5" in "$5.28", "3"
           in "3D" and "m" in "Émanuel".
         </p>
@@ -129,8 +130,8 @@ This page provides an overall cheat sheet of all the capabilities of `RegExp` sy
       <td>
         <p>
           <a href="/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape"><strong>Non-word character class escape:</strong></a>
-          Matches any character that is not a word character from the basic
-          Latin alphabet. Equivalent to <code>[^A-Za-z0-9_]</code>. For example,
+          Matches any character that <code>\w</code> does not match.
+          Equivalent to <code>[^A-Za-z0-9_]</code>. For example,
           <code>/\W/</code> or <code>/[^A-Za-z0-9_]/</code> matches "%" in "50%"
           and "É" in "Émanuel".
         </p>
@@ -212,29 +213,28 @@ This page provides an overall cheat sheet of all the capabilities of `RegExp` sy
         <code>\x<em>hh</em></code>
       </td>
       <td>
+        <a href="/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape"><strong>Hex escape:</strong></a>
         Matches the character with the code <code><em>hh</em></code> (two
         hexadecimal digits).
       </td>
     </tr>
     <tr>
       <td>
-        <code>\u<em>hhhh</em></code>
+        <code>\u<em>HHHH</em></code>
       </td>
       <td>
-        Matches a UTF-16 code-unit with the value
-        <code><em>hhhh</em></code> (four hexadecimal digits).
+        <a href="/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape"><strong>Unicode escape:</strong></a>
+        Matches a UTF-16 code-unit with the value <code><em>HHHH</em></code> (four hexadecimal digits).
       </td>
     </tr>
     <tr>
       <td>
-        <code>\u<em>{hhhh}</em> or <em>\u{hhhhh}</em></code>
+        <code>\u{<em>H…H</em>}</code>
       </td>
       <td>
-        (Only when the <code>u</code> flag is set.) Matches the character with
-        the Unicode value <code>U+<em>hhhh</em></code> or <code
-          >U+<em>hhhhh</em></code
-        >
-        (hexadecimal digits).
+        <a href="/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape"><strong>Unicode code point escape:</strong></a>
+        Matches the character with the Unicode value <code>U+<em>H…H</em></code> (one or more hexadecimal digits with a value no greater than <code>0x10FFFF</code>).
+        Only valid in <a href="/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#unicode-aware_mode">Unicode-aware mode</a>.
       </td>
     </tr>
     <tr>
@@ -245,9 +245,9 @@ This page provides an overall cheat sheet of all the capabilities of `RegExp` sy
       <td>
         <p>
           <a href="/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Unicode_character_class_escape"><strong>Unicode character class escape:</strong></a>
-          Matches a character based on its Unicode character properties: for example, emoji characters, or Japanese
-          <em>katakana</em> characters, or Chinese/Japanese Han/Kanji characters,
-          etc.).
+          Matches a character based on its Unicode character properties, such as whether it is an emoji or belongs to the Katakana script.
+          With the <code>v</code> flag, <code>\p</code> can also match a finite sequence of characters using a Unicode property of strings.
+          Only valid in <a href="/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#unicode-aware_mode">Unicode-aware mode</a>.
         </p>
       </td>
     </tr>
@@ -308,7 +308,7 @@ This page provides an overall cheat sheet of all the capabilities of `RegExp` sy
 
 ## Assertions
 
-[Assertions](/en-US/docs/Web/JavaScript/Guide/Regular_expressions/Assertions) include boundaries, which indicate the beginnings and endings of lines and words, and other patterns indicating in some way that a match is possible (including look-ahead, look-behind, and conditional expressions).
+[Assertions](/en-US/docs/Web/JavaScript/Guide/Regular_expressions/Assertions) include boundaries, which indicate the beginnings and endings of input, lines, and words, and lookahead and lookbehind assertions, which check the surrounding text.
 
 ### Boundary-type assertions
 
@@ -355,15 +355,40 @@ This page provides an overall cheat sheet of all the capabilities of `RegExp` sy
       </td>
     </tr>
     <tr>
+      <td><code>\A</code></td>
+      <td>
+        <p>
+          <a href="/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Buffer_boundary_assertion"><strong>Buffer boundary start assertion:</strong></a> Matches the start of the entire string regardless of the presence of the <code>m</code> flag.
+          Only valid in <a href="/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#unicode-aware_mode">Unicode-aware mode</a>.
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td><code>\z</code></td>
+      <td>
+        <p>
+          <a href="/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Buffer_boundary_assertion"><strong>Buffer boundary end assertion:</strong></a> Matches the end of the entire string regardless of the presence of the <code>m</code> flag.
+          Only valid in <a href="/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#unicode-aware_mode">Unicode-aware mode</a>.
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td><code>\Z</code></td>
+      <td>
+        <p>
+          <a href="/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Buffer_boundary_assertion"><strong>Buffer boundary end assertion with optional newline:</strong></a> Matches the end of the entire string, but allows an optional trailing newline character sequence (either a <a href="/en-US/docs/Web/JavaScript/Reference/Lexical_grammar#line_terminators">line terminator</a> or a <code>\r\n</code> sequence).
+          Only valid in <a href="/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#unicode-aware_mode">Unicode-aware mode</a>.
+        </p>
+      </td>
+    </tr>
+    <tr>
       <td><code>\b</code></td>
       <td>
         <p>
           <a href="/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Word_boundary_assertion"><strong>Word boundary assertion:</strong></a>
           Matches a word boundary. This is the position where a word character
-          is not followed or preceded by another word-character, such as between
-          a letter and a space. Note that a matched word boundary is not
-          included in the match. In other words, the length of a matched word
-          boundary is zero.
+          is not followed or preceded by another word character, such as between
+          a letter and a space, or the first letter of the input.
         </p>
         <p>Examples:</p>
         <ul>
@@ -445,8 +470,8 @@ This page provides an overall cheat sheet of all the capabilities of `RegExp` sy
           <a href="/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Lookahead_assertion"><strong>Negative lookahead assertion:</strong></a>
           Matches "x" only if "x"
           is not followed by "y". For example, <code>/\d+(?!\.)/</code> matches
-          a number only if it is not followed by a decimal point. <code
-            >/\d+(?!\.)/.exec('3.141')</code
+          a sequence of digits not followed by a decimal point. <code
+            >/\d+(?!\.)/.exec("3.141")</code
           >
           matches "141" but not "3".
         </p>
@@ -473,10 +498,10 @@ This page provides an overall cheat sheet of all the capabilities of `RegExp` sy
           <a href="/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Lookbehind_assertion"><strong>Negative lookbehind assertion:</strong></a>
           Matches "x" only if
           "x" is not preceded by "y". For example,
-          <code>/(?&#x3C;!-)\d+/</code> matches a number only if it is not
-          preceded by a minus sign. <code>/(?&#x3C;!-)\d+/.exec('3')</code>
-          matches "3". <code>/(?&#x3C;!-)\d+/.exec('-3')</code>  match is not
-          found because the number is preceded by the minus sign.
+          <code>/(?&#x3C;!-)\d+/</code> matches a sequence of digits not
+          preceded by a minus sign. <code>/(?&#x3C;!-)\d+/.exec("3")</code>
+          matches "3". <code>/(?&#x3C;!-)\d+/.exec("-3")</code>  match is not
+          found because the only digit is preceded by the minus sign.
         </p>
       </td>
     </tr>
@@ -506,10 +531,9 @@ This page provides an overall cheat sheet of all the capabilities of `RegExp` sy
         </p>
         <p>
           A regular expression may have multiple capturing groups. In results,
-          matches to capturing groups typically in an array whose members are in
-          the same order as the left parentheses in the capturing group. This is
-          usually just the order of the capturing groups themselves. This
-          becomes important when capturing groups are nested. Matches are
+          matches to capturing groups are typically returned in an array whose members are in
+          the same order as the left parentheses in the capturing group.
+          This becomes important when capturing groups are nested. Matches are
           accessed using the index of the result's elements (<code
             >[1], …, [n]</code
           >) or from the predefined <code>RegExp</code> object's properties
@@ -545,7 +569,7 @@ This page provides an overall cheat sheet of all the capabilities of `RegExp` sy
         <p>
           <a href="/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Named_capturing_group"><strong>Named capturing group:</strong></a>
           Matches "x" and stores it on
-          the groups property of the returned matches under the name specified
+          the <code>groups</code> property of the returned matches under the name specified
           by <code>&#x3C;Name></code>. The angle brackets (<code>&#x3C;</code>
           and <code>></code>) are required for group name.
         </p>
@@ -573,7 +597,7 @@ This page provides an overall cheat sheet of all the capabilities of `RegExp` sy
       <td>
         <p>
           <a href="/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Modifier"><strong>Modifier:</strong></a>
-          Enables or disables the specified flags only to the enclosed pattern. Only the <code>i</code>, <code>m</code>, and <code>s</code> flags can be used in a modifier.
+          Enables or disables the specified flags only for the enclosed pattern. Only the <code>i</code>, <code>m</code>, and <code>s</code> flags can be used in a modifier.
         </p>
       </td>
     </tr>

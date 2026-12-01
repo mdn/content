@@ -8,7 +8,10 @@ sidebar: addonsidebar
 
 Returns `true` if the extension can access the "file://" scheme, `false` otherwise.
 
-This is an asynchronous function that returns a [`Promise`](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise).
+Access is determined by a user-controlled option in the extension's permissions: '_Allow access to File URLs_' on Chrome and '_Access local files on your computer_' on Firefox.
+
+> [!NOTE]
+> In Firefox 152 and earlier, access to local files is covered by the "Access your data for all websites" host permission and this method always returns `false`.
 
 ## Syntax
 
@@ -22,9 +25,7 @@ None.
 
 ### Return value
 
-A [`Promise`](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) that will be fulfilled with a boolean: `true` if the extension is allowed access to "file://" URLs, `false` otherwise.
-
-Firefox will always return `false`.
+A [`Promise`](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) fulfilled with a boolean: `true` if the extension is allowed access to "file://" URLs, `false` otherwise.
 
 ## Examples
 

@@ -1,5 +1,6 @@
 ---
-title: math-style
+title: "`math-style` CSS property"
+short-title: math-style
 slug: Web/CSS/Reference/Properties/math-style
 page-type: css-property
 browser-compat: css.properties.math-style
@@ -25,6 +26,8 @@ math-style: unset;
 
 ### Values
 
+This property is specified as one of the following keyword values:
+
 - `normal`
   - : The initial value, indicates normal rendering.
 - `compact`
@@ -41,17 +44,6 @@ math-style: unset;
 ## Examples
 
 ### Changing the style of a formula to compact
-
-#### CSS
-
-```css
-math {
-  math-style: normal;
-}
-.compact {
-  math-style: compact;
-}
-```
 
 #### HTML
 
@@ -93,6 +85,17 @@ math {
   </math>
   equations.
 </p>
+```
+
+#### CSS
+
+```css
+math {
+  math-style: normal;
+}
+.compact {
+  math-style: compact;
+}
 ```
 
 #### Result

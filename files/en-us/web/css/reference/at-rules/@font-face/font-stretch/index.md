@@ -1,5 +1,6 @@
 ---
-title: font-stretch
+title: "`font-stretch` CSS at-rule descriptor"
+short-title: font-stretch
 slug: Web/CSS/Reference/At-rules/@font-face/font-stretch
 page-type: css-at-rule-descriptor
 browser-compat: css.at-rules.font-face.font-stretch
@@ -168,7 +169,7 @@ p:nth-child(3) {
 }
 ```
 
-{{EmbedLiveSample("Setting font stretch percentages", "100%", 200)}}
+{{EmbedLiveSample("setting_a_percentage_range_for_font-stretch", "100%", 200)}}
 
 ## Specifications
 

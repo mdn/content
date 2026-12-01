@@ -14,11 +14,15 @@ This event is cancelable and may bubble up to the {{domxref("Document")}} and {{
 
 ## Syntax
 
-Use the event name in methods like {{domxref("EventTarget.addEventListener", "addEventListener()")}}, or set an event handler property.
+Use the event name in {{domxref("EventTarget/addEventListener", "addEventListener()")}}:
 
 ```js-nolint
 addEventListener("drop", (event) => { })
+```
 
+Alternatively, assign to the [event handler property](/en-US/docs/Web/API/Document_Object_Model/Events#using_onevent_properties) of the interface:
+
+```js-nolint
 ondrop = (event) => { }
 ```
 
@@ -27,13 +31,6 @@ ondrop = (event) => { }
 A {{domxref("DragEvent")}}. Inherits from {{domxref("Event")}}.
 
 {{InheritanceDiagram("DragEvent")}}
-
-## Event properties
-
-_In addition to the properties listed below, properties from the parent interface, {{domxref("Event")}}, are available._
-
-- {{domxref('DragEvent.dataTransfer')}} {{ReadOnlyInline}}
-  - : The data that is transferred during a drag-and-drop interaction.
 
 ## Examples
 
@@ -110,7 +107,7 @@ target.addEventListener("drop", (event) => {
 
 #### Result
 
-{{EmbedLiveSample('A minimal drag and drop example')}}
+{{EmbedLiveSample('a_minimal_drag-and-drop_example')}}
 
 ## Specifications
 

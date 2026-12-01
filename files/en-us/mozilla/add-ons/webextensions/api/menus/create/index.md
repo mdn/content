@@ -10,7 +10,7 @@ Creates a menu item using an options object defining properties for the item.
 
 Unlike other asynchronous functions, this one does not return a promise, but uses an optional callback to communicate success or failure. This is because its return value is the ID of the new item.
 
-For compatibility with other browsers, Firefox makes this method available in the `contextMenus` namespace and `menus` namespace. However, it's not possible to create tools menu items (`contexts: ["tools_menu"]`) using the `contextMenus` namespace.
+For compatibility with other browsers, Firefox makes this method available in the `contextMenus` namespace and `menus` namespace.
 
 > **Creating menus in persistent and non-persistent extensions**
 >
@@ -51,8 +51,8 @@ browser.menus.create(
 
     - `contexts` {{optional_inline}}
       - : `array` of {{WebExtAPIRef('menus.ContextType')}}. Array of contexts in which this menu item will appear. If this option is omitted:
-        - if the item's parent has contexts set, then this item will inherit its parent's contexts
-        - otherwise, the item is given a context array of \["page"].
+        - in Chrome, this menu will get context array of \["page"].
+        - in Firefox, if the item has parent specified by `parentId` which has contexts set, then this item will inherit its parent's contexts. Otherwise, the item is given a context array of \["page"].
 
     - `documentUrlPatterns` {{optional_inline}}
       - : `array` of `string`. Lets you restrict the item to apply only to documents whose URL matches one of the given [match patterns](/en-US/docs/Mozilla/Add-ons/WebExtensions/Match_patterns). This applies to frames as well.
@@ -137,7 +137,7 @@ browser.menus.onClicked.addListener((info, tab) => {
 });
 ```
 
-This example adds two radio items, which you can use to choose whether to apply a green or a blue border to the page. Note that this example will need the [activeTab permission](/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/permissions#activetab_permission).
+This example adds two radio items you can use to apply a green or blue border to the page. This example needs the [`activeTab` permission](/en-US/docs/Mozilla/Add-ons/WebExtensions/activeTab_permission).
 
 ```js
 function onCreated() {

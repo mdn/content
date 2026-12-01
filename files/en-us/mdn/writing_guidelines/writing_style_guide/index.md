@@ -26,7 +26,9 @@ The following subsections provide the recommendations to achieve this:
 - [Include relevant examples](#include_relevant_examples)
 - [Provide a descriptive introduction](#provide_a_descriptive_introduction)
 - [Use inclusive language](#use_inclusive_language)
+- [Use accessible language](#use_accessible_language)
 - [Write with SEO in mind](#write_with_seo_in_mind)
+- [Own your writing](#own_your_writing)
 
 ### Consider your target audience
 
@@ -89,13 +91,19 @@ In a guide or tutorial, the introductory paragraph(s) should inform the reader a
 
 MDN has a wide and diverse audience.
 We strongly encourage keeping text as inclusive as possible.
-Here are some alternatives to common terms used in documentation:
+Some terms, while not intending to be offensive, may alienate readers of certain backgrounds, such as:
 
 - Avoid using the terms **master** and **slave** and instead use **main** and **replica**.
 - Replace **whitelist** and **blacklist** with **allowlist** and **denylist**.
 - **Sanity** should be replaced with **coherence**.
 - Instead of **dummy**, use **placeholder**.
 - You should not need to use the terms **crazy** and **insane** in documentation; however, if the case arises, consider using **fantastic** instead.
+
+Avoid figurative idioms with depictions of violence or cruelty, which trigger certain audiences and set the wrong tone for documentation. For example:
+
+- Instead of "kill two birds with one stone," use "solve two problems at once."
+- Instead of "beating a dead horse," use "belaboring the point" or "going round in circles."
+- Instead of "more than one way to skin a cat," use "more than one way to do this."
 
 It is best to use gender-neutral language in any writing where gender is irrelevant to the subject matter.
 For example, if you are talking about the actions of a specific man, using "he"/"his" is fine; but if the subject is a person of either gender, "he"/"his" isn't appropriate.
@@ -168,7 +176,7 @@ The following checklist is good to keep in mind while writing and reviewing cont
   It's important, then, to ensure that every page has its own content. The following suggestions can help you accomplish that:
   - **Explain more unique concepts**: Consider use cases where there might be more differences than one would think. For instance, in the case of documenting `width` and `height` properties, perhaps write about the ways horizontal space and vertical space are used differently, and provide a discussion about the appropriate concepts. Perhaps you can mention the use of `width` in terms of making room for a sidebar, while using `height` to handle vertical scrolling or footers. Including information about accessibility issues is a useful and important idea as well.
   - **Use different examples**: Examples in these situations are often even more similar than the body text because the examples may use both (or all) of the similar methods or properties to begin with, thereby requiring no real changes when reused. So throw out the example and write a new one, or at least provide multiple examples, with at least some of them different.
-  - **Add descriptions for examples**: Both an overview of what the example does as well as coverage of how it works, in an appropriate level of detail given the complexity of the topic and the target audience, should be included.
+  - **Add descriptions for examples**: Both an overview of what the example does and coverage of how it works, in an appropriate level of detail given the complexity of the topic and the target audience, should be included.
 
   The easiest way to avoid being overly similar is of course to write each article from scratch if time allows.
 
@@ -187,6 +195,12 @@ The following checklist is good to keep in mind while writing and reviewing cont
     > Likewise, **do not** add repetitive, unhelpful material or blobs of keywords within the actual page, in an attempt to improve the page's size and search ranking. This does more harm than good, both to content readability and to our search results.
 
 - **Focus on topic content**: It is far better to write content around the topic of the page than a specific keyword. It is highly likely that there will be many keywords you could include for a given topic; in fact, many SEOs compile a list of 5-100 different keywords (varying between short, medium, and long-tail keywords) to include within their article, depending on the length. Doing so will diversify your wording, leading to less repetition.
+
+### Own your writing
+
+Whatever tools you use to help you write, you are responsible for the result.
+A human must review all prose before it is submitted.
+Edit the text to follow the [three Cs of writing](#consider_the_three_cs_of_writing) and check that it is technically accurate.
 
 ## Writing style
 
@@ -542,7 +556,7 @@ Keep the following dos and don'ts in mind while creating headings for subsection
 
 If you include images or other media on a page, follow these guidelines:
 
-- Make sure the media license allows you to use them. Try to use media that has a very permissive license such as [CC0](https://creativecommons.org/public-domain/cc0/) or at least one that is compatible with our general content license — [Creative Commons Attribution-ShareAlike license](https://creativecommons.org/licenses/by-sa/2.5/) (CC-BY-SA).
+- Make sure the media license allows you to use them. Try to use media that has a very permissive license such as [CC0](https://wiki.creativecommons.org/CC0) or at least one that is compatible with our general content license — [Creative Commons Attribution-ShareAlike license](https://creativecommons.org/licenses/by-sa/2.5/) (CC-BY-SA).
 - For images, run them through <https://tinypng.com> or <https://imageoptim.com> to reduce the page weight.
 - For `SVG`, run the code through [SVGOMG](https://jakearchibald.github.io/svgomg/), and ensure that the `SVG` file has an empty line at the end of the file.
 - Every image must [include descriptive `alt` text](/en-US/docs/MDN/Writing_guidelines/Howto/Images_media#adding_alternative_text_to_images).

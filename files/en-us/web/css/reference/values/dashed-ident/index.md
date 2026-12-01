@@ -1,5 +1,6 @@
 ---
-title: <dashed-ident>
+title: "`<dashed-ident>` CSS type"
+short-title: <dashed-ident>
 slug: Web/CSS/Reference/Values/dashed-ident
 page-type: css-type
 spec-urls: https://drafts.csswg.org/css-values/#dashed-idents
@@ -14,7 +15,7 @@ The syntax of `<dashed-ident>` is similar to CSS identifiers (such as property n
 
 The double dash at the beginning makes them easily identifiable when reading through a CSS code block, and helps to avoid name clashes with standard CSS keywords.
 
-Just like {{cssxref("custom-ident")}}s, `<dashed-ident>`s are defined by the user. However, some `<custom-ident>`s are defined by the CSS language itself; `<dashed-ident>`s will never be defined in CSS.
+Just like {{cssxref("custom-ident")}}s, `<dashed-ident>`s are defined by the user. However, some `<custom-ident>`s are defined by the CSS language itself; `<dashed-ident>`s will always be defined by the user.
 
 ## Examples
 
@@ -75,6 +76,22 @@ h2,
 h3,
 h4 {
   font-palette: --my-palette;
+}
+```
+
+### Using with env() and param()
+
+When a `<dashed-dent>` is used in an external resource in an {{cssxref("env")}} CSS function, it can be updated using the {{cssxref("param")}} CSS function.
+
+```svg
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <path fill="env(--color, black)" d="..." />
+</svg>
+```
+
+```css
+path:hover {
+  link-parameters: param(--color, tomato);
 }
 ```
 

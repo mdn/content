@@ -1,5 +1,6 @@
 ---
-title: offset-path
+title: "`offset-path` CSS property"
+short-title: offset-path
 slug: Web/CSS/Reference/Properties/offset-path
 page-type: css-property
 browser-compat: css.properties.offset-path
@@ -367,7 +368,7 @@ The SVG rectangle that defines the path shape is shown here only to visually dem
 }
 ```
 
-{{EmbedLiveSample('live-sample___offset_path_url', '100%', '250')}}
+{{EmbedLiveSample('offset_path_url', '100%', '250')}}
 
 ### Different shapes
 

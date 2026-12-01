@@ -1,5 +1,6 @@
 ---
-title: text-decoration-style
+title: "`text-decoration-style` CSS property"
+short-title: text-decoration-style
 slug: Web/CSS/Reference/Properties/text-decoration-style
 page-type: css-property
 browser-compat: css.properties.text-decoration-style
@@ -101,6 +102,12 @@ text-decoration-style: unset;
 
 The following creates a red wavy underline:
 
+#### HTML
+
+```html
+<p class="wavy">This text has a wavy red line beneath it.</p>
+```
+
 #### CSS
 
 ```css
@@ -109,12 +116,6 @@ The following creates a red wavy underline:
   text-decoration-style: wavy;
   text-decoration-color: red;
 }
-```
-
-#### HTML
-
-```html
-<p class="wavy">This text has a wavy red line beneath it.</p>
 ```
 
 #### Results

@@ -116,7 +116,7 @@ Note that JavaScript distinguishes between `String` objects and
 
 String literals (denoted by double or single quotes) and strings returned from
 `String` calls in a non-constructor context (that is, called without using
-the {{jsxref("Operators/new", "new")}} keyword) are primitive strings. In contexts where a
+the {{jsxref("new")}} keyword) are primitive strings. In contexts where a
 method is to be invoked on a primitive string or a property lookup occurs, JavaScript
 will automatically wrap the string primitive and call the method or perform the property
 lookup on the wrapper object instead.
@@ -213,6 +213,16 @@ You must be careful which level of characters you are iterating on. For example,
 [..."🇺🇳"]; // [ '🇺', '🇳' ]
 // splits into two "region indicator" letters "U" and "N".
 // All flag emojis are formed by joining two region indicator letters
+```
+
+### The String.prototype object
+
+For legacy reasons, `String.prototype` is a `String` object that wraps the value `""`. It has a {{jsxref("String/length", "length")}} property of value `0`.
+
+```js
+console.log(String.prototype.valueOf()); // "" (expected to throw error)
+console.log(String(String.prototype)); // "" (expected [object Object] for plain objects)
+console.log(String.prototype.length); // 0
 ```
 
 ## Constructor

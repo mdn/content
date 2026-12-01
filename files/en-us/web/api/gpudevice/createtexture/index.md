@@ -105,6 +105,11 @@ The following criteria must be met when calling **`createTexture()`**, otherwise
   - `dimension` is set to `"2d"`.
 - If `usage` includes the `GPUTextureUsage.STORAGE_BINDING` flag:
   - The specified `format` includes the `STORAGE_BINDING` capability (see the [Plain color formats](https://gpuweb.github.io/gpuweb/#plain-color-formats) table for reference).
+- If `usage` includes the `GPUTextureUsage.TRANSIENT_ATTACHMENT` flag:
+  - `usage` is equal to `TRANSIENT_ATTACHMENT | RENDER_ATTACHMENT`.
+  - `dimension` is equal to `"2d"`.
+  - `mipLevelCount` is equal to `1`.
+  - `size.depthOrArrayLayers` is equal to `1`.
 
 ## Tier 1 and Tier 2 texture formats
 
@@ -155,7 +160,7 @@ Enabling this feature allows:
 
 ### Tier2
 
-The Tier 2 set of texture formats supports storage texture formats that don't have support in "core" WebGPU, and are required for advanced usage. To use this set, enable the `texture-formats-tier2` feature (see {{domxref("GPUSupportedFeatures")}}).
+The Tier 2 set of texture formats provides `read-write` storage access to additional texture formats, which is required for advanced usage. To use this set, enable the `texture-formats-tier2` feature (see {{domxref("GPUSupportedFeatures")}}).
 
 Enabling this feature allows using the following [`formats`](#format) with the `STORAGE_BINDING` [`usage`](#usage) (with `read-write` [`access`](/en-US/docs/Web/API/GPUDevice/createBindGroupLayout#access)):
 

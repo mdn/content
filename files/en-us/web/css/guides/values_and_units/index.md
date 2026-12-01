@@ -30,6 +30,7 @@ Every CSS declaration consists of a property/value pair. The value can take vari
 - {{cssxref("atan2()")}}
 - {{cssxref("attr()")}}
 - {{cssxref("calc()")}}
+- {{cssxref("calc-mix()")}}
 - {{cssxref("calc-size()")}}
 - {{cssxref("clamp()")}}
 - {{cssxref("cos()")}}
@@ -38,12 +39,15 @@ Every CSS declaration consists of a property/value pair. The value can take vari
 - {{cssxref("ident()")}}
 - {{cssxref("if()")}}
 - {{cssxref("inherit()")}}
+- {{cssxref("integrity()")}}
 - {{cssxref("log()")}}
 - {{cssxref("max()")}}
 - {{cssxref("min()")}}
 - {{cssxref("mod()")}}
 - {{cssxref("pow()")}}
 - {{cssxref("progress()")}}
+- {{cssxref("random()")}}
+- {{cssxref("random-item()")}}
 - {{cssxref("rem()")}}
 - {{cssxref("round()")}}
 - {{cssxref("sibling-count()")}}
@@ -52,9 +56,10 @@ Every CSS declaration consists of a property/value pair. The value can take vari
 - {{cssxref("sin()")}}
 - {{cssxref("sqrt()")}}
 - {{cssxref("tan()")}}
+- {{cssxref("type()")}}
 - {{cssxref("url_function", "url()")}}
 
-The CSS values and units module also introduces the `calc-mix()`, `crossorigin()`, `first-valid()`, `integrity()`, `random()`, `random-item()`, `referrerpolicy()`, `src()`, `type()`, and `toggle()` functions. Currently, no browsers support these features.
+The CSS values and units module also introduces the `cycle()`, `first-valid()`, and `src()` functions. Currently, no browsers support these features.
 
 ### Data types
 
@@ -76,6 +81,7 @@ The CSS values and units module also introduces the `calc-mix()`, `crossorigin()
 - {{cssxref("number")}}
 - {{cssxref("percentage")}}
 - {{cssxref("&lt;position&gt;")}}
+- {{cssxref("random-key")}}
 - {{cssxref("ratio")}}
 - {{cssxref("resolution")}}
 - [`<rounding-strategy>`](/en-US/docs/Web/CSS/Reference/Values/round#rounding-strategy) (`down`, `up`, `to-zero`)

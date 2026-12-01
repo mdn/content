@@ -1,5 +1,6 @@
 ---
-title: interactivity
+title: "`interactivity` CSS property"
+short-title: interactivity
 slug: Web/CSS/Reference/Properties/interactivity
 page-type: css-property
 status:
@@ -29,19 +30,13 @@ interactivity: unset;
 
 ### Values
 
+This property is specified as one of the following keyword values:
+
 - `auto`
   - : Selected elements are in their default state in terms of inertness. This usually means that they are interactive, but this is [not always the case](#default_inertness). This is the default value.
 
 - `inert`
   - : Selected elements and their descendants are inert.
-
-## Formal definition
-
-{{cssinfo}}
-
-## Formal syntax
-
-{{csssyntax}}
 
 ## Description
 
@@ -65,6 +60,14 @@ Most elements are interactive by default, but this is not always the case:
 
 - An element's ancestor may be set to an inert state, via the `interactive` property or the `inert` attribute.
 - While a modal {{htmlelement("dialog")}} is displayed, the rest of the page is set to an inert state automatically.
+
+## Formal definition
+
+{{cssinfo}}
+
+## Formal syntax
+
+{{csssyntax}}
 
 ## Examples
 

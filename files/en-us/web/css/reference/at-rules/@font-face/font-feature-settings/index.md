@@ -1,5 +1,6 @@
 ---
-title: font-feature-settings
+title: "`font-feature-settings` CSS at-rule descriptor"
+short-title: font-feature-settings
 slug: Web/CSS/Reference/At-rules/@font-face/font-feature-settings
 page-type: css-at-rule-descriptor
 browser-compat: css.at-rules.font-face.font-feature-settings
@@ -82,7 +83,7 @@ p {
 
 #### Result
 
-{{EmbedLiveSample("Enabling swash glyphs using the @font-face rule", 0, 230)}}
+{{EmbedLiveSample("enabling_swash_glyphs_using_the_font-face_at-rule", 0, 230)}}
 
 Line 1 shows the default ornate design of the [MonteCarlo](https://github.com/googlefonts/monte-carlo) font, and line 2 shows the default glyphs being replaced with [swash](https://learn.microsoft.com/en-ca/typography/opentype/spec/features_pt#tag-swsh) glyphs.
 

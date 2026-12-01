@@ -14,11 +14,15 @@ This event is not cancelable and does not bubble.
 
 ## Syntax
 
-Use the event name in methods like {{domxref("EventTarget.addEventListener", "addEventListener()")}}, or set an event handler property.
+Use the event name in {{domxref("EventTarget/addEventListener", "addEventListener()")}}:
 
 ```js-nolint
 addEventListener("devicechange", (event) => { })
+```
 
+Alternatively, assign to the [event handler property](/en-US/docs/Web/API/Document_Object_Model/Events#using_onevent_properties) of the interface:
+
+```js-nolint
 ondevicechange = (event) => { }
 ```
 
@@ -177,7 +181,7 @@ function updateDeviceList() {
 {{domxref("MediaDevices.enumerateDevices", "enumerateDevices()")}} on the
 {{domxref("MediaDevices")}} object referenced in the
 {{domxref("navigator.mediaDevices")}} property, as well as the code that's run when the
-{{jsxref("promise")}} returned by `enumerateDevices()` is fulfilled. The
+{{jsxref("Promise")}} returned by `enumerateDevices()` is fulfilled. The
 fulfillment handler is called when the device list is ready. The list is passed into the
 fulfillment handler as an array of {{domxref("MediaDeviceInfo")}} objects, each
 describing one media input or output device.

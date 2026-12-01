@@ -1,5 +1,6 @@
 ---
-title: scroll-snap-stop
+title: "`scroll-snap-stop` CSS property"
+short-title: scroll-snap-stop
 slug: Web/CSS/Reference/Properties/scroll-snap-stop
 page-type: css-property
 browser-compat: css.properties.scroll-snap-stop
@@ -99,6 +100,8 @@ scroll-snap-stop: unset;
 ```
 
 ### Values
+
+This property is specified as one of the following keyword values:
 
 - `normal`
   - : When the visual {{Glossary("viewport")}} of this element's scroll container is scrolled, it may "pass over" possible snap positions.
@@ -276,7 +279,7 @@ Scroll from left to right and from top to bottom in the X and Y boxes below, res
 
 If required, you can be selective about the items that are `always` stopped at inside the scroll container. This is demonstrated in the example below by targeting odd and even items; you can choose a different strategy based on your requirement. In the example below, scrolling does not "pass over" odd and even items in the second and third boxes, respectively.
 
-{{EmbedLiveSample("Snapping_in_different_axes", "100%", "1080")}}
+{{EmbedLiveSample("setting_different_snap_stops", "100%", "1080")}}
 
 ## Specifications
 

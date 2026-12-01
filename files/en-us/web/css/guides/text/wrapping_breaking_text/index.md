@@ -185,13 +185,13 @@ To add hyphens when words are broken, use the CSS {{cssxref("hyphens")}} propert
 
 You can also use the {{cssxref("hyphenate-character")}} property to use the string of your choice instead of the default hyphenation character at the end of the line (before the hyphenation line break) for the language. The `auto` value selects the correct value to mark a mid-word line break according to the typographic conventions of the current content language.
 
-CSS provides additional hyphenation control: the {{cssxref("hyphenate-limit-chars")}} property can be used to set the minimum word length that allows for hyphenation as well as the minimum number of characters before and after the hyphen.
+CSS provides additional hyphenation control: the {{cssxref("hyphenate-limit-chars")}} property can be used to set the minimum word length that allows for hyphenation as well as the minimum number of characters before and after the hyphen, and the {{cssxref("hyphenate-limit-lines")}} property can be used to limit the number of consecutive hyphenated lines.
 
 ## The `<wbr>` element
 
-If you know where you want a long string to break, then it is also possible to insert the HTML {{HTMLElement("wbr")}} element. This can be useful in cases such as displaying a long URL on a page. You can then add the property in order to break the string in sensible places that will make it easier to read.
+If you know where you want a long string to be allowed to break, you can also use the HTML {{HTMLElement("wbr")}} element. The `<wbr>` element introduces a line break opportunity—if the word overflows, it will wrap at this position. This allows you to preserve meaningful segments in the string, such as long URLs.
 
-In the below example the text breaks in the location of the {{HTMLElement("wbr")}}.
+In the example below, the browser may break the text at the location of the {{HTMLElement("wbr")}}.
 
 ```html live-sample___wbr
 <div class="box">
@@ -217,7 +217,9 @@ In the below example the text breaks in the location of the {{HTMLElement("wbr")
 - The CSS {{cssxref("overflow-wrap")}} property
 - The CSS {{cssxref("white-space")}} property
 - The CSS {{cssxref("text-wrap")}} property
+- The CSS {{cssxref("wrap-inside")}} property
 - The CSS {{cssxref("hyphens")}} property
 - The CSS {{cssxref("hyphenate-character")}} property
 - The CSS {{cssxref("hyphenate-limit-chars")}} property
+- The CSS {{cssxref("hyphenate-limit-lines")}} property
 - [Overflow and Data Loss in CSS](https://www.smashingmagazine.com/2019/09/overflow-data-loss-css/)

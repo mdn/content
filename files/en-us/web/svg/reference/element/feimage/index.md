@@ -14,8 +14,15 @@ The **`<feImage>`** [SVG](/en-US/docs/Web/SVG) filter primitive fetches image da
 
 ## Attributes
 
+### Global attributes
+
+- [Core attributes](/en-US/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Event attributes](/en-US/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### Specific attributes
+
 - {{SVGAttr("crossorigin")}}
-- {{SVGAttr("fetchpriority")}} {{experimental_inline}}
+- {{SVGAttr("fetchpriority")}} {{experimental_inline}} {{non-standard_inline}}
 - {{SVGAttr("preserveAspectRatio")}}
 - {{SVGAttr("href")}}
 - {{SVGAttr("xlink:href")}} {{deprecated_inline}}

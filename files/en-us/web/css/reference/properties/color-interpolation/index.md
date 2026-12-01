@@ -1,5 +1,6 @@
 ---
-title: color-interpolation
+title: "`color-interpolation` CSS property"
+short-title: color-interpolation
 slug: Web/CSS/Reference/Properties/color-interpolation
 page-type: css-property
 browser-compat: css.properties.color-interpolation
@@ -19,6 +20,8 @@ color-interpolation: linearRGB;
 
 ### Values
 
+This property is specified as one of the following keyword values:
+
 - `auto`
   - : Indicates that the user agent can choose either the `sRGB` or `linearRGB` spaces for color interpolation. This option indicates that the author doesn't require that color interpolation occur in a particular color space.
 - `sRGB`
@@ -29,26 +32,7 @@ color-interpolation: linearRGB;
 
 ## Formal definition
 
-<table class="properties">
-  <tbody>
-    <tr>
-      <th scope="row">Value</th>
-      <td><code>auto</code> | <code>sRGB</code> | <code>linearRGB</code></td>
-    </tr>
-    <tr>
-      <th scope="row">Applies to</th>
-      <td>{{SVGElement("linearGradient")}} and {{SVGElement("radialGradient")}}</td>
-    </tr>
-    <tr>
-      <th scope="row">Default value</th>
-      <td><code>auto</code></td>
-    </tr>
-    <tr>
-      <th scope="row">Animatable</th>
-      <td>discrete</td>
-    </tr>
-  </tbody>
-</table>
+{{CSSInfo}}
 
 ## Formal syntax
 

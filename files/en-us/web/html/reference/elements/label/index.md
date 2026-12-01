@@ -1,5 +1,6 @@
 ---
-title: "<label>: The Label element"
+title: "`<label>` HTML label element"
+short-title: <label>
 slug: Web/HTML/Reference/Elements/label
 page-type: html-element
 browser-compat: html.elements.label
@@ -165,7 +166,7 @@ An {{HTMLElement("input")}} element with a `type="button"` declaration and a val
 <input type="text" id="username" />
 ```
 
-{{EmbedLiveSample('Using_the_for_attribute', '200', '50')}}
+{{EmbedLiveSample('defining_an_explicit_label_with_the_for_attribute', '200', '50')}}
 
 ## Technical summary
 

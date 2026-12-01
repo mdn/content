@@ -75,6 +75,7 @@ The {{domxref('CSSKeywordValue')}} interface of the CSS Typed Object Model API c
   - : A tree of subclasses representing numeric values that are more complicated than a single value and unit, including:
     - {{domxref('CSSMathMax')}} - represents the CSS {{cssxref("max","max()")}} function.
     - {{domxref('CSSMathMin')}} - represents the CSS {{cssxref("min","min()")}} function.
+    - {{domxref('CSSMathClamp')}} - represents the CSS {{cssxref("clamp","clamp()")}} function.
     - {{domxref('CSSMathNegate')}} - negates the value passed into it.
     - {{domxref('CSSMathInvert')}} - represents a CSS {{cssxref("calc","calc()")}} value used as `calc(1 / <value>)`. This type is used internally by {{domxref('CSSNumericValue.div','div()')}}, to create an appropriate {{domxref('CSSMathProduct')}}.
     - {{domxref('CSSMathProduct')}} - represents the result obtained by calling {{domxref('CSSNumericValue.mul','mul()')}} or {{domxref('CSSNumericValue.div','div()')}} on {{domxref('CSSNumericValue')}}.
@@ -88,7 +89,7 @@ The {{domxref('CSSKeywordValue')}} interface of the CSS Typed Object Model API c
     - {{domxref('CSSNumericValue.div')}} - Divides the `CSSNumericValue` by the supplied value, throwing an error if `0`.
     - {{domxref('CSSNumericValue.min')}} - Returns the minimum value passed
     - {{domxref('CSSNumericValue.max')}} - Returns the maximum value passed
-    - {{domxref('CSSNumericValue.equals')}} - Returns true if all the values are the exact same type and value, in the same order. Otherwise, false
+    - {{domxref('CSSNumericValue.equals')}} - Returns `true` if every value passed is the same as the `CSSNumericValue`, written with the same values and units, and `false` otherwise
     - {{domxref('CSSNumericValue.to')}} - Converts `value` into another one with the specified _unit._
     - {{domxref('CSSNumericValue.toSum')}}
     - {{domxref('CSSNumericValue.type')}}
