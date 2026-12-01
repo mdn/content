@@ -110,7 +110,7 @@ In this example, a `<model>` element is used to portray a teapot.
 <model alt="a model of a teapot">
   <source src="./teapot.usdz" type="model/vnd.usdz+zip" />
   <source src="./teapot.glb" type="model/gltf+binary" />
-  <img src="./teapot-fallback.png" alt="a fallback image of the 3D teapot" />
+  <img src="./teapot-fallback.jpg" alt="a fallback image of the 3D teapot" />
 </model>
 ```
 
