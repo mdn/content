@@ -14,11 +14,7 @@ The **`type`** read-only property of the {{DOMxRef("CSSPseudoElement")}} interfa
 
 ## Value
 
-A string representing the type of pseudo-element represented by the `CSSPseudoElement`. Possible values are:
-
-- {{cssxref("::after")}}
-- {{cssxref("::before")}}
-- {{cssxref("::marker")}}
+A string representing the type of pseudo-element represented by the `CSSPseudoElement`.
 
 ## Examples
 
