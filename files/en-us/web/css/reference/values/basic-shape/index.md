@@ -76,10 +76,10 @@ This data type is accepted in the value of the following CSS properties:
 The `<basic-shape>` data type is defined using a data type or function chosen from the following list:
 
 - `<basic-shape-rect>`
-  - :  One of three rectangle functions: {{cssxref("basic-shape/inset","inset()")}}, {{cssxref("basic-shape/rect","rect()")}}, or {{cssxref("basic-shape/xywh","xywh()")}}.
+  - : One of three rectangle functions: {{cssxref("basic-shape/inset","inset()")}}, {{cssxref("basic-shape/rect","rect()")}}, or {{cssxref("basic-shape/xywh","xywh()")}}.
 
 - {{cssxref("basic-shape/circle","circle()")}}
-  - : A circle specified as `<radial-size>` defining the circle’s radius and an optional `<position>` defining the center of the circle.
+  - : A circle specified as `<radial-size>` defining the circle's radius and an optional `<position>` defining the center of the circle.
 
 - {{cssxref("basic-shape/ellipse","ellipse()")}}
   - : An ellipse specified by two `<radial-size>` values defining the horizontal and vertical sizes and an optional `<position>` defining the center of the ellipse.
@@ -88,10 +88,10 @@ The `<basic-shape>` data type is defined using a data type or function chosen fr
   - : A polygon specified by a set of comma-separated coordinate pairs, optionally preceded by a {{SVGAttr("fill-rule")}}, a corner-rounding parameter, or both.
 
 - {{cssxref("basic-shape/path","path()")}}
-  - :  A custom shape specified by a quoted SVG path defintion, optionally preceded by a {{SVGAttr("fill-rule")}}.
+  - : A custom shape specified by a quoted SVG path defintion, optionally preceded by a {{SVGAttr("fill-rule")}}.
 
 - {{cssxref("basic-shape/shape","shape()")}}
-  - :  A custom shape starting `from` a coordinate pair, followed by a series of shape commands, optionally preceded by a {{SVGAttr("fill-rule")}}.
+  - : A custom shape starting `from` a coordinate pair, followed by a series of shape commands, optionally preceded by a {{SVGAttr("fill-rule")}}.
 
 ## Description
 
