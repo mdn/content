@@ -759,7 +759,9 @@ To do this, you need to:
 4. Below the block where you define the `driver` variable (just below the `build()` line), add the following block to get the session ID. The session ID is also the Sauce Labs job ID, and `getId()` is the public method for retrieving it from the Selenium session:
 
    ```js
-   const sessionIdPromise = driver.getSession().then((session) => session.getId());
+   const sessionIdPromise = driver
+     .getSession()
+     .then((session) => session.getId());
    ```
 
 5. Finally, replace the `driver.sleep(2000)` block near the bottom of the code with the following:
