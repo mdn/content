@@ -45,23 +45,91 @@ transform: rotate(1.75turn);
 }
 ```
 
+## Associated properties, functions, and at-rule descriptors
+
+This function is accepted in values for the following CSS properties:
+
+- {{cssxref("environment")}}
+- {{cssxref("environment-rotate")}}
+- {{cssxref("font")}}
+- {{cssxref("font-style")}}
+- {{cssxref("image-orientation")}}
+- {{cssxref("offset")}}
+- {{cssxref("offset-rotate")}}
+- {{cssxref("rotate")}}
+
+This function is also accepted as a parameter for the following CSS functions:
+
+- {{cssxref("conic-gradient()")}}
+- {{cssxref("hsl()")}}
+- {{cssxref("hsla()")}}
+- {{cssxref("hue-rotate()")}}
+- {{cssxref("hwb()")}}
+- {{cssxref("jzczhz()")}}
+- {{cssxref("lch()")}}
+- {{cssxref("linear-gradient()")}}
+- {{cssxref("oklch()")}}
+- {{cssxref("ray()")}}
+- {{cssxref("repeating-conic-gradient()")}}
+- {{cssxref("repeating-linear-gradient()")}}
+- {{cssxref("rotate()")}}
+- {{cssxref("rotate3d()")}}
+- {{cssxref("rotateX()")}}
+- {{cssxref("rotateY()")}}
+- {{cssxref("rotateZ()")}}
+- {{cssxref("shape()")}}
+- {{cssxref("skew()")}}
+- {{cssxref("skewX()")}}
+- {{cssxref("skewY()")}}
+
+This function is also accepted in the values of the following CSS at-rule descriptor:
+
+- {{cssxref("@font-face/font-style", "@font-face { font-style }")}}
+
 ## Syntax
 
-The `<angle>` data type consists of a {{cssxref("&lt;number&gt;")}} followed by one of the units listed below. As with all dimensions, there is no space between the unit literal and the number.
-While some legacy uses accept a unitless `0`, you should always include a unit for zero values, such as: `0deg`, `0grad`, `0rad`, or `0turn`.
-
-Optionally, it may be preceded by a single `+` or `-` sign. Positive numbers represent clockwise angles, while negative numbers represent counterclockwise angles. For static properties of a given unit, any angle can be represented by various equivalent values. For example, `90deg` equals `-270deg`, and `1turn` equals `4turn`. For dynamic properties, like when applying an {{cssxref("animation")}} or {{cssxref("transition")}}, the effect will nevertheless be different.
-
-### Units
+Angle values are `<dimension>` values denoted by the following [unit](/en-US/docs/Web/CSS/Guides/Values_and_units) types:
 
 - `deg`
-  - : Represents an angle in [degrees](https://en.wikipedia.org/wiki/Degree_%28angle%29). One full circle is `360deg`. Examples: `0deg`, `90deg`, `14.23deg`.
+  - : Represents an angle in [degrees](https://en.wikipedia.org/wiki/Degree_%28angle%29). One full circle is `360deg`.
 - `grad`
-  - : Represents an angle in [gradians](https://en.wikipedia.org/wiki/Gradian). One full circle is `400grad`. Examples: `0grad`, `100grad`, `38.8grad`.
+  - : Represents an angle in [gradians](https://en.wikipedia.org/wiki/Gradian). One full circle is `400grad`.
 - `rad`
-  - : Represents an angle in [radians](https://en.wikipedia.org/wiki/Radian). One full circle is 2π radians which approximates to `6.2832rad`. `1rad` is 180/π degrees. Examples: `0rad`, `1.0708rad`, `6.2832rad`.
+  - : Represents an angle in [radians](https://en.wikipedia.org/wiki/Radian). One full circle is 2π radians, which is approximately `6.2832rad`, with `1rad` being 180/π degrees.
 - `turn`
-  - : Represents an angle in a number of turns. One full circle is `1turn`. Examples: `0turn`, `0.25turn`, `1.2turn`.
+  - : Represents an angle in a number of turns. One full circle is `1turn`.
+
+## Description
+
+The `<angle>` data type consists of a {{cssxref("&lt;number&gt;")}} followed by one of the units listed below. As with all dimensions, there is no space between the unit literal and the number.
+
+```css
+/* Degrees */
+0deg
+14.23deg
+360deg
+
+/* Gradians */
+0grad
+-100grad
+38.8grad
+400grad
+
+/* Radians */
+0rad
+1.0708rad
+6.2832rad
+
+/* Turns */
+0turn
+0.25turn
+-1.2turn
+1turn
+```
+
+While some legacy uses accept a unitless `0`, you should always include a unit for zero values, such as: `0deg`, `0grad`, `0rad`, or `0turn`.
+
+Optionally, the angle may be preceded by a single `+` or `-` sign. Positive numbers represent clockwise angles, while negative numbers represent counterclockwise angles. For static properties of a given unit, any angle can be represented by various equivalent values. For example, `90deg` equals `-270deg`, and `1turn` equals `4turn`. For dynamic properties, such as when applying an {{cssxref("animation")}} or {{cssxref("transition")}}, the effect will still be different.
 
 ## Examples
 
@@ -121,7 +189,8 @@ Optionally, it may be preceded by a single `+` or `-` sign. Positive numbers rep
 
 - [CSS data types](/en-US/docs/Web/CSS/Reference/Values/Data_types)
 - The {{cssxref("gradient")}} type
-- CSS rotation transforms: [`rotate()`](/en-US/docs/Web/CSS/Reference/Values/transform-function/rotate), [`rotate3d()`](/en-US/docs/Web/CSS/Reference/Values/transform-function/rotate3d), [`rotateX()`](/en-US/docs/Web/CSS/Reference/Values/transform-function/rotateX), [`rotateY()`](/en-US/docs/Web/CSS/Reference/Values/transform-function/rotateY), and [`rotateZ()`](/en-US/docs/Web/CSS/Reference/Values/transform-function/rotateZ)
-- [CSS transforms](/en-US/docs/Web/CSS/Guides/Transforms)
-- [Using CSS transforms](/en-US/docs/Web/CSS/Guides/Transforms/Using)
 - [Using CSS gradients](/en-US/docs/Web/CSS/Guides/Images/Using_gradients)
+- CSS rotation transforms: [`rotate()`](/en-US/docs/Web/CSS/Reference/Values/transform-function/rotate), [`rotate3d()`](/en-US/docs/Web/CSS/Reference/Values/transform-function/rotate3d), [`rotateX()`](/en-US/docs/Web/CSS/Reference/Values/transform-function/rotateX), [`rotateY()`](/en-US/docs/Web/CSS/Reference/Values/transform-function/rotateY), and [`rotateZ()`](/en-US/docs/Web/CSS/Reference/Values/transform-function/rotateZ)
+- [Using CSS transforms](/en-US/docs/Web/CSS/Guides/Transforms/Using)
+- [CSS transforms](/en-US/docs/Web/CSS/Guides/Transforms) module
+- [CSS values and units](/en-US/docs/Web/CSS/Guides/Values_and_units) module
