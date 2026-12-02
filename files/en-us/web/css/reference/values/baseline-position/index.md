@@ -11,9 +11,6 @@ The **`<baseline-position>`** {{glossary("enumerated")}} value type represents a
 
 ## Associated properties
 
-- {{cssxref("-webkit-align-content")}}
-- {{cssxref("-webkit-align-items")}}
-- {{cssxref("-webkit-align-self")}}
 - {{cssxref("align-content")}}
 - {{cssxref("align-items")}}
 - {{cssxref("align-self")}}
