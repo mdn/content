@@ -544,6 +544,23 @@ The {{cssxref("@media/prefers-color-scheme", "prefers-color-scheme")}} media fea
 - `layout.css.prefers-color-scheme.meta-tag.enabled`
   - : Set to `true` to enable.
 
+### `prefers-color-scheme` reflects `<meta name="color-scheme">`
+
+The {{cssxref("random-item")}} CSS function selects one value at random from a list of values, and uses it in a property value.
+([Firefox bug 2092915](https://bugzil.la/2092915)).
+
+| Release channel   | Version added | Enabled by default? |
+| ----------------- | ------------- | ------------------- |
+| Nightly           | 162           | Yes                 |
+| Developer Edition | 162           | No                  |
+| Beta              | 162           | No                  |
+| Release           | 162           | No                  |
+
+- `layout.css.random-item.enabled`
+  - : Set to `true` to enable.
+
+- **`random-item()` CSS function** (`layout.css.random-item.enabled`): The `random-item()` CSS function selects a random value from a provided list. An optional `<random-key>` parameter synchronizes the selection across elements or properties sharing the same key. ([Firefox bug 2092915](https://bugzil.la/2092915))
+
 ## SVG
 
 **No experimental features in this release cycle.**
