@@ -17,6 +17,7 @@ This data type is accepted as a parameter for the following CSS functions:
 - {{cssxref("repeating-conic-gradient()")}}
 -
 
+
 ## Syntax
 
 Refer to the documentation for {{Cssxref("angle")}} and {{Cssxref("percentage")}} for details of the individual syntaxes allowed by this type.
