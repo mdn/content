@@ -109,7 +109,7 @@ These methods return an enumerated value indicating whether support is, or will 
 - `downloadable` means that the implementation supports the requested options, but needs to download a model or some fine-tuning data.
 - `downloading` means that the implementation supports the requested options, but needs to finish an ongoing download.
 - `available` means that the implementation supports the requested options without requiring any new downloads.
-- `unavailable` means that the implementation doesn't support the requested options.
+- `unavailable` means that the implementation doesn't support the requested options, or that the current device can't run the API, for example because of insufficient hardware resources or storage space.
 
 If a download is required, it will be started automatically by the browser once a `LanguageDetector` or `Translator` instance is created using the relevant `create()` method. You can track download progress automatically using a [monitor](#monitoring_download_progress).
 
