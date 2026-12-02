@@ -68,7 +68,6 @@ This data type is accepted in the value of the following CSS properties:
 - {{cssxref("clip-path")}}
 - {{cssxref("offset")}}
 - {{cssxref("offset-path")}}
-- {{cssxref("shape-inside")}}
 - {{cssxref("shape-outside")}}
 
 ## Syntax
