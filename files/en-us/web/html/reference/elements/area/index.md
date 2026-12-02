@@ -87,7 +87,7 @@ This element's attributes include the [global attributes](/en-US/docs/Web/HTML/R
 
 - `hreflang`
   - : Hints at the language of the linked resource. The value must be a valid BCP 47 language tag, such as `en` or `fr-CA`. Use this attribute only if the [`href`](#href) attribute is present.
-  - 
+
 - `interestfor` {{experimental_inline}} {{non-standard_inline}}
   - : Defines the `<area>` element as an **interest invoker**. Its value is the `id` of the target element, which will be affected in some way (normally shown or hidden) when interest is shown or lost on the invoker element (for example, by hovering/unhovering or focusing/blurring it). See [Using interest invokers](/en-US/docs/Web/API/Popover_API/Using_interest_invokers) for more details and examples.
 - `ping`
