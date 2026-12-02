@@ -1,7 +1,7 @@
 ---
 title: "`random-item()` CSS function"
 short-title: random-item()
-slug: Web/CSS/Reference/Values/random-item
+slug: Web/CSS/Reference/Values/random-item-dave
 page-type: css-function
 browser-compat: css.types.random-item
 sidebar: cssref
