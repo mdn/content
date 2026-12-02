@@ -49,8 +49,6 @@ transform: rotate(1.75turn);
 
 This function is accepted in values for the following CSS properties:
 
-- {{cssxref("environment")}}
-- {{cssxref("environment-rotate")}}
 - {{cssxref("font")}}
 - {{cssxref("font-style")}}
 - {{cssxref("image-orientation")}}
@@ -62,10 +60,8 @@ This function is also accepted as a parameter for the following CSS functions:
 
 - {{cssxref("conic-gradient()")}}
 - {{cssxref("hsl()")}}
-- {{cssxref("hsla()")}}
 - {{cssxref("hue-rotate()")}}
 - {{cssxref("hwb()")}}
-- {{cssxref("jzczhz()")}}
 - {{cssxref("lch()")}}
 - {{cssxref("linear-gradient()")}}
 - {{cssxref("oklch()")}}
