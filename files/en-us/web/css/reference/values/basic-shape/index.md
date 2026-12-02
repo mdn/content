@@ -73,6 +73,12 @@ This data type is accepted in the value of the following CSS properties:
 
 ## Syntax
 
+```plain
+<basic-shape> = <basic-shape-rect> | <circle()> | <ellipse()> |  <polygon()> | <path()> | <shape()>
+```
+
+### Values
+
 The `<basic-shape>` data type is defined using a data type or function chosen from the following list:
 
 - `<basic-shape-rect>`
