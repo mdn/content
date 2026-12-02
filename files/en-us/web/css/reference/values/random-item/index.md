@@ -31,7 +31,6 @@ font-family: random-item(--x, {Times, serif}, {Arial, sans-serif}, {Courier, mon
 <h1 id="example-element">
   Random Heading
 </h1>
-<p>Refresh the page to see new random values.</p>
 ```
 
 ```css interactive-example
