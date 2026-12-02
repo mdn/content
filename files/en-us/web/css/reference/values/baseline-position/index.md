@@ -41,7 +41,7 @@ The `<baseline-position>` data type is defined using a keyterm value chosen from
 
 ## Description
 
-The `<baseline-position>` enumerated value type is specified using an optional `first` or `last` modifier with the `baseline` value. 
+The `<baseline-position>` enumerated value type is specified using an optional `first` or `last` modifier with the `baseline` value.
 The `first` and `last` values give a box a baseline alignment preference, defaulting to `first` if the modifier is omitted.
 If a box does not belong to a shared alignment context, then the fallback alignment is used.
 The fallback alignment is also used to align the baseline-sharing group within its {{glossary("alignment container")}}.
