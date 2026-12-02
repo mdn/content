@@ -26,7 +26,7 @@ This data type is also accepted as an argument in the following [CSS functions](
 
 ## Syntax
 
-The `<axis> data type is defined using a keyword value chosen from the following list:
+The `<axis>` data type is defined using a keyword value chosen from the following list:
 
 - `block`
   - : The block axis of the scroller element, which is the axis in the direction perpendicular to the flow of text within a line. For horizontal writing modes, such as standard English, this is the same as `y`, while for vertical writing modes, it is the same as `x`.
