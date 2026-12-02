@@ -47,7 +47,7 @@ transform: rotate(1.75turn);
 
 ## Associated properties, functions, and at-rule descriptors
 
-This function is accepted in values for the following CSS properties:
+This data type is accepted in values for the following CSS properties:
 
 - {{cssxref("font")}}
 - {{cssxref("font-style")}}
@@ -56,7 +56,7 @@ This function is accepted in values for the following CSS properties:
 - {{cssxref("offset-rotate")}}
 - {{cssxref("rotate")}}
 
-This function is also accepted as a parameter for the following CSS functions:
+This data type is also accepted as a parameter for the following CSS functions:
 
 - {{cssxref("conic-gradient()")}}
 - {{cssxref("hsl()")}}
@@ -78,7 +78,7 @@ This function is also accepted as a parameter for the following CSS functions:
 - {{cssxref("skewX()")}}
 - {{cssxref("skewY()")}}
 
-This function is also accepted in the values of the following CSS at-rule descriptor:
+This data type is also accepted in the values of the following CSS at-rule descriptor:
 
 - {{cssxref("@font-face/font-style", "@font-face { font-style }")}}
 
