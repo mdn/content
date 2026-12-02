@@ -3,7 +3,7 @@ title: "`<random-key>` CSS type"
 short-title: <random-key>
 slug: Web/CSS/Reference/Values/random-key
 page-type: css-type
-spec-urls: https://drafts.csswg.org/css-color/#typedef-color-random-key
+spec-urls: https://drafts.csswg.org/css-values-5/#typedef-random-key
 sidebar: cssref
 ---
 
@@ -109,7 +109,7 @@ The `element-scoped` keyword gives each element its own base value, per property
 }
 ```
 
-In this example, each of the elements`.a`, `.b`, and `.c` gets the same value for `width` and `height`, but they are different for each element. The border will also be the same color as the text in each case, but each box's colors are different.
+In this example, each of the elements `.a`, `.b`, and `.c` gets the same value for `width` and `height`, but they are different for each element. The border will also be the same color as the text in each case, but each box's colors are different.
 
 {{EmbedLiveSample("Element", "100%", 300)}}
 
