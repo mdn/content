@@ -9256,16 +9256,6 @@
       "david_ross"
     ]
   },
-  "Learn_web_development/Extensions/Server-side/Express_Nodejs/Displaying_data/Date_formatting_using_moment": {
-    "modified": "2020-10-15T23:02:33.461Z",
-    "contributors": [
-      "hamishwillee",
-      "th7nder",
-      "anorton",
-      "chrisdavidmills",
-      "david_ross"
-    ]
-  },
   "Learn_web_development/Extensions/Server-side/Express_Nodejs/Displaying_data/Genre_detail_page": {
     "modified": "2020-10-16T01:09:32.792Z",
     "contributors": [
@@ -52274,10 +52264,6 @@
       "jpmedley"
     ]
   },
-  "Web/API/PushSubscription/subscriptionId": {
-    "modified": "2020-10-15T21:34:32.460Z",
-    "contributors": ["fscholz", "chrisdavidmills", "Sebastianz", "jpmedley"]
-  },
   "Web/API/PushSubscription/toJSON": {
     "modified": "2020-10-15T21:39:54.251Z",
     "contributors": [
@@ -54879,10 +54865,6 @@
       "Sheppy",
       "Jeremie"
     ]
-  },
-  "Web/API/SVGAnimateColorElement": {
-    "modified": "2020-10-15T21:10:55.137Z",
-    "contributors": ["fscholz", "Sebastianz", "kscarfone", "Sheppy", "Jeremie"]
   },
   "Web/API/SVGAnimateElement": {
     "modified": "2020-10-15T21:10:55.159Z",
@@ -57774,7 +57756,7 @@
     "modified": "2020-10-15T21:40:28.946Z",
     "contributors": ["sideshowbarker", "ExE-Boss", "chrisdavidmills"]
   },
-  "Web/API/SpeechGrammarList/addFromURI": {
+  "Web/API/SpeechGrammarList/addFromUri": {
     "modified": "2020-10-15T21:40:29.759Z",
     "contributors": ["sideshowbarker", "ExE-Boss", "chrisdavidmills"]
   },

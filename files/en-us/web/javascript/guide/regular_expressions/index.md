@@ -21,8 +21,8 @@ You construct a regular expression in one of two ways:
   const re = /ab+c/;
   ```
 
-  Regular expression literals provide compilation of the regular expression when the script is loaded.
-  If the regular expression remains constant, using this can improve performance.
+  The syntax of a regular expression literal is checked when the script is parsed.
+  If the regular expression remains constant, this form is more concise and statically analyzable.
 
 - Or calling the constructor function of the {{jsxref("RegExp")}} object, as follows:
 
@@ -30,14 +30,12 @@ You construct a regular expression in one of two ways:
   const re = new RegExp("ab+c");
   ```
 
-  Using the constructor function provides runtime compilation of the regular expression.
-  Use the constructor function when you know the regular expression pattern will be changing, or you don't know the pattern and are getting it from another source, such as user input.
+  The constructor checks the pattern when it is called.
+  Use the constructor function when part of the pattern depends on an external data source, such as user input, and therefore cannot be explicitly written in source code.
 
 ## Writing a regular expression pattern
 
 A regular expression pattern is composed of simple characters, such as `/abc/`, or a combination of simple and special characters, such as `/ab*c/` or `/Chapter (\d+)\.\d*/`.
-The last example includes parentheses, which are used as a memory device.
-The match made with this part of the pattern is remembered for later use, as described in [Using groups](/en-US/docs/Web/JavaScript/Guide/Regular_expressions/Groups_and_backreferences#using_groups).
 
 ### Using simple patterns
 
@@ -45,6 +43,9 @@ Simple patterns are constructed of characters for which you want to find a direc
 Such a match would succeed in the strings `"Hi, do you know your abc's?"` and `"The latest airplane designs evolved from slabcraft."`.
 In both cases the match is with the substring `"abc"`.
 There is no match in the string `"Grab crab"` because while it contains the substring `"ab c"`, it does not contain the exact substring `"abc"`.
+
+> [!NOTE]
+> Most of the time, code that uses simple regex patterns can be converted to use string methods instead, such as {{jsxref("String.prototype.includes()")}} or {{jsxref("String.prototype.startsWith()")}}. These methods take strings directly, so you don't have to worry about [escaping](#escaping) special characters.
 
 ### Using special characters
 
@@ -55,7 +56,7 @@ In the string `"cbbabbbbcdebc"`, this pattern will match the substring `"abbbbc"
 The following pages provide lists of the different special characters that fit into each category, along with descriptions and examples.
 
 - [Assertions](/en-US/docs/Web/JavaScript/Guide/Regular_expressions/Assertions) guide
-  - : Assertions include boundaries, which indicate the beginnings and endings of lines and words, and other patterns indicating in some way that a match is possible (including look-ahead, look-behind, and conditional expressions).
+  - : Assertions include boundaries, which indicate the beginnings and endings of input, lines, and words, and lookahead and lookbehind assertions, which check the surrounding text.
 - [Character classes](/en-US/docs/Web/JavaScript/Guide/Regular_expressions/Character_classes) guide
   - : Distinguish different types of characters. For example, distinguishing between letters and digits.
 - [Groups and backreferences](/en-US/docs/Web/JavaScript/Guide/Regular_expressions/Groups_and_backreferences) guide
@@ -63,7 +64,7 @@ The following pages provide lists of the different special characters that fit i
 - [Quantifiers](/en-US/docs/Web/JavaScript/Guide/Regular_expressions/Quantifiers) guide
   - : Indicate numbers of characters or expressions to match.
 
-If you want to look at all the special characters that can be used in regular expressions in a single table, see the following:
+The following table summarizes the syntax covered by each guide:
 
 <table class="standard-table">
   <caption>
@@ -150,23 +151,18 @@ If you want to look at all the special characters that can be used in regular ex
 If you need to use any of the special characters literally (actually searching for a `"*"`, for instance), you should escape it by putting a backslash in front of it. For instance, to search for `"a"` followed by `"*"` followed by `"b"`, you'd use `/a\*b/` — the backslash "escapes" the `"*"`, making it literal instead of special.
 
 > [!NOTE]
-> In many cases, when trying match a special character, you can wrap it in a [character class](/en-US/docs/Web/JavaScript/Guide/Regular_expressions/Character_classes) as an alternative to escaping, for example `/a[*]b/`.
+> In many cases, when trying to match a special character, you can wrap it in a [character class](/en-US/docs/Web/JavaScript/Guide/Regular_expressions/Character_classes) as an alternative to escaping, for example `/a[*]b/`.
 
-Similarly, if you're writing a regular expression literal and need to match a slash ("/"), you need to escape that (otherwise, it terminates the pattern).
+Similarly, if you're writing a regular expression literal and need to match a slash ("/") outside a character class, you need to escape it (otherwise, it terminates the pattern).
 For instance, to search for the string "/example/" followed by one or more alphabetic characters, you'd use `/\/example\/[a-z]+/i`—the backslashes before each slash make them literal.
 
 To match a literal backslash, you need to escape the backslash.
-For instance, to match the string "C:\\" where "C" can be any letter, you'd use `/[A-Z]:\\/` — the first backslash escapes the one after it, so the expression searches for a single literal backslash.
+For instance, to match the string "C:\\" where "C" can be any uppercase ASCII letter, you'd use `/[A-Z]:\\/` — the first backslash escapes the one after it, so the expression searches for a single literal backslash.
 
 If using the `RegExp` constructor with a string literal, remember that the backslash is an escape in string literals, so to use it in the regular expression, you need to escape it at the string literal level.
 `/a\*b/` and `new RegExp("a\\*b")` create the same expression, which searches for "a" followed by a literal "\*" followed by "b".
 
-The {{jsxref("RegExp.escape()")}} function returns a new string where all special characters in regex syntax are escaped. This allows you to do `new RegExp(RegExp.escape("a*b"))` to create a regular expression that matches only the string `"a*b"`.
-
-### Using parentheses
-
-Parentheses around any part of the regular expression pattern causes that part of the matched substring to be remembered.
-Once remembered, the substring can be recalled for other use. See [Groups and backreferences](/en-US/docs/Web/JavaScript/Guide/Regular_expressions/Groups_and_backreferences#using_groups) for more details.
+The {{jsxref("RegExp.escape()")}} function returns a new string where all special characters in regex syntax are escaped. This allows you to do `new RegExp(RegExp.escape("a*b"))` to create a regular expression that matches the literal substring `"a*b"`.
 
 ## Using regular expressions in JavaScript
 
@@ -183,8 +179,8 @@ Regular expressions are used with the {{jsxref("RegExp")}} methods {{jsxref("Reg
 | {{jsxref("String/replaceAll", "replaceAll()")}} | Executes a search for all matches in a string, and replaces the matched substrings with a replacement substring. |
 | {{jsxref("String/split", "split()")}}           | Uses a regular expression or a fixed string to break a string into an array of substrings.                       |
 
-When you want to know whether a pattern is found in a string, use the `test()` or `search()` methods; for more information (but slower execution) use the `exec()` or `match()` methods.
-If you use `exec()` or `match()` and if the match succeeds, these methods return an array and update properties of the associated regular expression object and also of the predefined regular expression object, `RegExp`.
+When you want to know whether a pattern is found in a string, use `test()`. To find its position, use `search()`. For the matched text, use `exec()` or `match()`.
+If the match succeeds, `exec()` and `match()` return an array and can update the [legacy static properties of `RegExp`](/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp#static_properties).
 If the match fails, the `exec()` method returns `null` (which coerces to `false`).
 
 In the following example, the script uses the `exec()` method to find a match in a string.
@@ -251,9 +247,7 @@ With these scripts, the match succeeds and returns the array and updates the pro
     <tr>
       <td rowspan="2"><code>myRe</code></td>
       <td><code>lastIndex</code></td>
-      <td>The index at which to start the next match.
-        (This property is set only if the regular expression uses the g option, described in
-        <a href="#advanced_searching_with_flags">Advanced Searching With Flags</a>.)
+      <td>The index at which to start the next match. The <code>exec()</code> method updates this property only if the regular expression uses the <code>g</code> or <code>y</code> flag, described in <a href="#advanced_searching_with_flags">Advanced searching with flags</a>.
       </td>
       <td><code>5</code></td>
     </tr>
@@ -267,7 +261,7 @@ With these scripts, the match succeeds and returns the array and updates the pro
   </tbody>
 </table>
 
-As shown in the second form of this example, you can use a regular expression created with an object initializer without assigning it to a variable.
+As shown in the second form of this example, you can use a regular expression literal without assigning it to a variable.
 If you do, however, every occurrence is a new regular expression.
 For this reason, if you use this form without assigning it to a variable, you cannot subsequently access the properties of that regular expression.
 For example, assume you have this script:
@@ -290,12 +284,12 @@ console.log(`The value of lastIndex is ${/d(b+)d/g.lastIndex}`);
 ```
 
 The occurrences of `/d(b+)d/g` in the two statements are different regular expression objects and hence have different values for their `lastIndex` property.
-If you need to access the properties of a regular expression created with an object initializer, you should first assign it to a variable.
+If you need to access the properties of the same regular expression later, you should first assign it to a variable.
 
 ### Advanced searching with flags
 
 Regular expressions have optional flags that allow for functionality like global searching and case-insensitive searching.
-These flags can be used separately or together in any order, and are included as part of the regular expression.
+Each flag can appear once, in any order. The `u` and `v` flags are mutually exclusive.
 
 | Flag | Description                                                                                   | Corresponding property                          |
 | ---- | --------------------------------------------------------------------------------------------- | ----------------------------------------------- |
@@ -322,7 +316,7 @@ const re = new RegExp("pattern", "flags");
 
 Note that the flags are an integral part of a regular expression. They cannot be added or removed later.
 
-For example, `re = /\w+\s/g` creates a regular expression that looks for one or more characters followed by a space, and it looks for this combination throughout the string.
+For example, `re = /\w+\s/g` creates a regular expression that looks for one or more word characters followed by a whitespace character, and it looks for this combination throughout the string.
 
 ```js
 const re = /\w+\s/g;
@@ -354,7 +348,7 @@ The `i`, `m`, and `s` flags can be enabled or disabled for specific parts of a r
 
 #### Using the global search flag with exec()
 
-{{jsxref("RegExp.prototype.exec()")}} method with the `g` flag returns each match and its position iteratively.
+The {{jsxref("RegExp.prototype.exec()")}} method with the `g` flag returns each match and its position iteratively.
 
 ```js
 const str = "fee fi fo fum";
@@ -372,12 +366,12 @@ In contrast, {{jsxref("String.prototype.match()")}} method returns all matches a
 console.log(str.match(re)); // ["fee ", "fi ", "fo "]
 ```
 
-#### Using unicode regular expressions
+#### Using Unicode regular expressions
 
-The `u` flag is used to create "unicode" regular expressions; that is, regular expressions which support matching against unicode text. An important feature that's enabled in unicode mode is [Unicode property escapes](/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Unicode_character_class_escape). For example, the following regular expression might be used to match against an arbitrary unicode "word":
+The `u` and `v` flags enable Unicode-aware mode, which treats the input as a sequence of Unicode code points. In this mode, you can use [Unicode property escapes](/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Unicode_character_class_escape). For example, the following regular expression might be used to match against an arbitrary Unicode "word":
 
 ```js
-/\p{L}*/u;
+/\p{L}+/u;
 ```
 
 Unicode regular expressions have different execution behavior as well. [`RegExp.prototype.unicode`](/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode) contains more explanation about this.
@@ -456,7 +450,7 @@ form.addEventListener("submit", (event) => {
 - [Regex tester](https://regex101.com/)
   - : An online regex builder/debugger
 - [Regex interactive tutorial](https://regexlearn.com/)
-  - : An online interactive tutorials, Cheat sheet, & Playground.
+  - : Online interactive tutorials, a cheat sheet, and a playground.
 - [Regex visualizer](https://extendsclass.com/regex-tester.html)
   - : An online visual regex tester.
 

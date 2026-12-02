@@ -305,7 +305,7 @@ tfoot tr :nth-child(2) {
 }
 ```
 
-We've used the {{cssxref(":nth-child")}} pseudo-class here; a useful selector that allows you to select a specific numbered child of an element, or a specific sequence. Here we are using it to select specific `<td>` elements inside the <th> elements.
+We use the {{cssxref(":nth-child")}} pseudo-class to match elements by their position among their siblings. For example, `tr :nth-child(2)` is equivalent to `tr *:nth-child(2)`. The space is a [descendant combinator](/en-US/docs/Web/CSS/Reference/Selectors/Descendant_combinator), so the selector matches any descendant of a `<tr>` that is the second child of its parent. In the first declaration of the previous snippet, it matches the second cell in each row.
 
 Note how we've also set specific widths on the table rows, with the rows containing text being set much wider than the rows containing numbers. This is a good idea — the rows containing more content need more space to give them as much chance as possible to have their content on one line. The rows containing less content don't need as much space to display their data, and in fact if you give them lots of space, the data gets a bit lost in the space and is therefore harder to read.
 
@@ -315,7 +315,7 @@ We should also make sure that our data items are aligned to the top of their cel
 th,
 td {
   vertical-align: top;
-  padding: 0.3em;
+  padding: 0.6em;
 }
 ```
 
@@ -356,7 +356,9 @@ tbody tr:nth-child(odd) {
 }
 ```
 
-Earlier on you saw the {{cssxref(":nth-child")}} selector being used to select specific child elements. It can also be given a formula as a parameter, so it will select a sequence of elements. The formula `2n+1` would select all the odd numbered children (1, 3, 5, etc.) and the formula `2n` would select all the even numbered children (2, 4, 6, etc.) We've used the `odd` keyword in our code, which is a shortcut for the `2n+1` formula (`even` is shorthand for `2n`).
+The [alignment selectors](#alignment) apply `:nth-child()` to elements inside a `<tr>`. In `tbody tr:nth-child(odd)`, the pseudo-class is attached to `tr`, so it matches rows inside a `<tbody>` that are in odd-numbered positions among their siblings.
+
+The `odd` keyword is shorthand for the formula `2n+1`, which matches positions 1, 3, 5, and so on. The `even` keyword is shorthand for `2n`, which matches positions 2, 4, 6, and so on.
 
 Again, don't forget to save and refresh to see the result.
 

@@ -6,13 +6,13 @@ browser-compat: javascript.builtins.Temporal
 sidebar: jsref
 ---
 
-The **`Temporal`** object enables date and time management in various scenarios, including built-in time zone and calendar representation, wall-clock time conversions, arithmetics, formatting, and more. It is designed as a full replacement for the {{jsxref("Date")}} object.
+The **`Temporal`** object enables date and time management in various scenarios, including built-in time zone and calendar representation, wall-clock time conversions, arithmetic, formatting, and more. It is designed as a full replacement for the {{jsxref("Date")}} object.
 
 ## Description
 
 Unlike most global objects, `Temporal` is not a constructor. You cannot use it with the [`new` operator](/en-US/docs/Web/JavaScript/Reference/Operators/new) or invoke the `Temporal` object as a function. All properties and methods of `Temporal` are static (just like the {{jsxref("Math")}} object).
 
-`Temporal` has an intricate and powerful API. It exposes over 200 utility methods via several classes, so it could appear very complex. We will provide a high-level overview of how these APIs are related to each other.
+`Temporal` has an intricate and powerful API. It exposes over 200 utility methods via several classes, so it could appear very complex. We will provide a high-level overview of how these APIs are related to each other. You can read the [Representing dates & times](/en-US/docs/Web/JavaScript/Guide/Representing_dates_times) guide for the `Temporal` object, and the [Temporal cookbook](/en-US/docs/Web/JavaScript/Guide/Representing_dates_times/Cookbook) for snippets that implement common use cases (including how to migrate from `Date` to `Temporal`).
 
 ### Background and concepts
 
