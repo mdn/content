@@ -15,8 +15,6 @@ This data type is accepted as a parameter for the following CSS functions:
 
 - {{cssxref("conic-gradient()")}}
 - {{cssxref("repeating-conic-gradient()")}}
--
-
 
 ## Syntax
 
