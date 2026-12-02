@@ -11,6 +11,8 @@ The **`<baseline-position>`** {{glossary("enumerated")}} value type represents a
 
 ## Associated properties
 
+This data type is accepted in the values of the following CSS properties:
+
 - {{cssxref("align-content")}}
 - {{cssxref("align-items")}}
 - {{cssxref("align-self")}}
