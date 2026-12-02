@@ -63,7 +63,7 @@ Here are some initial ideas for how to get involved in some community networks:
 - Check out the [Frontend Developers](https://discord.me/frontenddevelopers) Discord server.
 - Hang out on [MDN's Discord server](/discord).
 - Join a friendly developer-oriented {{glossary("IRC")}} channel such as [Libera.Chat](https://web.libera.chat/).
-- Our learning partner, Scrimba, provides a [strong community and collaboration experience](https://scrimba.com/the-frontend-developer-career-path-c0j/~0xyi?via=mdn) via their Discord server, intending to help their students gain experience in working with others.
+- Our learning partner, Scrimba, provides a [strong community and collaboration experience](https://scrimba.com/frontend-path-c0j/~0xyi?via=mdn) via their Discord server, intending to help their students gain experience in working with others.
 - Find web developers on the social networks, see what they are saying, and join in conversations.
 
 If you are not sure how to participate, you could start off by reading existing threads and observing how experienced folks engage in discussions.
