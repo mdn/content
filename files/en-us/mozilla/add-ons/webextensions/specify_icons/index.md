@@ -5,34 +5,36 @@ page-type: guide
 sidebar: addonsidebar
 ---
 
-Browsers show your extension's icon in several places, including the browser's extension manager and the extension's action button. Each browser decides how large the icon is, how to pick one from the icons you provide, and which image formats it supports.
+Your extension's icon is displayed in several places, including the browser's extension manager and the extension's action button. Each browser decides the icon size and how to pick one from the icons you provide.
 
-This guide explains how to provide icons that work across browsers, using the [`icon_variants`](/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/icon_variants) and [`icons`](/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/icons) manifest keys, the `icon_variants` and `default_icon` properties of the [`action`](/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/action) key, and the {{WebExtAPIRef("action.setIcon()")}} method. It assumes that you know the [anatomy of an extension](/en-US/docs/Mozilla/Add-ons/WebExtensions/Anatomy_of_a_WebExtension), including the `manifest.json` file. Use it when you add icons to an extension, or when your icons look wrong in one browser.
+This guide explains how to provide icons that work across browsers. It assumes that you know the [anatomy of an extension](/en-US/docs/Mozilla/Add-ons/WebExtensions/Anatomy_of_a_WebExtension), including the `manifest.json` file. Use this guide when you add icons to an extension, or when your icons look wrong in one browser.
 
-## Where icons are used
+## Options for setting icons
 
-These manifest keys and APIs set icons:
+All browsers provide the same options for setting icons that are displayed regardless of the browser's theme. However, if you want to provide icons that work well with light and dark themes, the options differ between browsers.
 
-- The [`icon_variants`](/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/icon_variants) and [`icons`](/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/icons) manifest keys set the icon for the extension in the browser's interface, for example in its extension manager.
-- The `icon_variants` and `default_icon` properties of the [`action`](/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/action) manifest key set the icon of the extension's action button. You can change the icon while the extension runs with {{WebExtAPIRef("action.setIcon()")}}, which accepts icon variants in its `variants` property. Manifest V2 extensions use [`browser_action`](/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_action) or [`page_action`](/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/page_action) instead.
+In all browsers:
+
+- The [`icons`](/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/icons) manifest key sets the icon for the extension in the browser's interface, for example in its extension manager.
+- The `default_icon` property of the [`action`](/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/action) manifest key sets the icon of the extension's action button. Manifest V2 extensions use [`browser_action`](/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_action) or [`page_action`](/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/page_action) instead.
+- The {{WebExtAPIRef("action.setIcon()")}} method changes the icon of the action button while the extension runs.
 - The `iconUrl` property of {{WebExtAPIRef("notifications.create()")}} sets the icon of a notification.
-- The `iconVariants` and `icons` properties of {{WebExtAPIRef("menus.create()")}} and {{WebExtAPIRef("menus.update()")}} set the icon of a menu item. Browsers that support them show these icons next to menu items.
+- The `icons` property of {{WebExtAPIRef("menus.create()")}} and {{WebExtAPIRef("menus.update()")}} sets the icon of a menu item. Browsers that support it show these icons next to menu items.
 
-Use `icon_variants` to provide a different set of icons for light and dark appearance, or icons in different formats. Refer to the [Provide icons for dark mode](#provide_icons_for_dark_mode) and [Provide more than one format](#provide_more_than_one_format) sections.
+These options accept PNG icons in all browsers, and SVG icons in Firefox and Safari. Refer to the [Choose image formats](#choose_image_formats) and [Choose icon sizes](#choose_icon_sizes) sections.
 
-The browser chooses the icon of the action button in this order. It uses the first icon that the extension defines, and it skips a key that it doesn't support:
+For setting theme-responsive icons:
 
-1. An icon set with {{WebExtAPIRef("action.setIcon()")}}
-2. `icon_variants` in the `action` key
-3. `default_icon` in the `action` key
-4. `icon_variants` in the manifest
-5. `icons` in the manifest
-
-If the extension doesn't define an icon for the action button, the browser uses the extension's icon, which is the last two items.
+- In Firefox:
+  - An SVG icon that uses a media query on `prefers-color-scheme`, or the `theme_icons` property of the `action` key. Refer to the [Provide icons for dark mode in Firefox](#provide_icons_for_dark_mode_in_firefox) section.
+- In Safari and Chrome:
+  - The [`icon_variants`](/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/icon_variants) manifest key, the `icon_variants` property of the `action` key, the `variants` property of {{WebExtAPIRef("action.setIcon()")}}, and the `iconVariants` property of {{WebExtAPIRef("menus.create()")}} and {{WebExtAPIRef("menus.update()")}} provide groups of icons for light and dark color schemes and in different image formats. Refer to the [Use icon variants](#use_icon_variants) section.
+  > [!NOTE]
+  > Implementation of the icon variant feature in Firefox is planned; see [Firefox bug 1955199](https://bugzil.la/1955199).
 
 ## Choose image formats
 
-PNG and SVG are the recommended formats for icons. An SVG icon scales to any size, and PNG icons work in every browser. Browsers can support other image formats, but support varies.
+PNG and SVG are the recommended formats for icons. SVG icons scale to any size, and PNG icons work in every browser. Browsers can support other image formats, but support varies.
 
 > [!NOTE]
 > Browsers differ in the image formats they support. Firefox and Safari support SVG icons, and Chrome supports only bitmap icons.
@@ -78,13 +80,13 @@ PNG icons work in every browser, including those that don't support SVG icons. P
 
 You need to choose sizes for bitmap icons, such as PNG. You can also use explicit sizes for SVG icons as an art direction choice, for example to provide a simpler version of an SVG icon for small sizes. An SVG icon that works at any size doesn't need explicit sizes. Refer to the [Provide more than one format](#provide_more_than_one_format) section.
 
-The size of an icon is the number of pixels along its width and height. The browser looks for an icon with a pixel count that matches the icon's display size multiplied by the display's pixel density. If the browser can't find an exact match, it picks the smallest icon that's bigger than the ideal size. If all icons are smaller than the ideal size, it picks the biggest icon. The browser scales the icon it picks, which can make it look blurry.
+An icon's size is the number of pixels along its width and height. The browser looks for an icon with a pixel count that matches the icon's display size multiplied by the display's pixel density. If the browser can't find an exact match, it picks the smallest icon that's larger than the ideal size. If all icons are smaller than the ideal size, it picks the largest icon. The browser scales the selected icon, which can make it look blurry.
 
 The pixel density depends on the display:
 
 - On a 2x display, such as a Retina display, an icon needs twice as many pixels.
 - On a 3x display, such as an iPhone, an icon needs three times as many pixels.
-- Displays with fractional scale factors, such as 1.5x, are becoming more common, and Windows lets the user choose scales like these. For a 16 point icon, the browser looks for 24 pixels on a 1.5x display. Provide several sizes, such as 16, 24, 32 and 48 pixels, so the browser can pick a close match.
+- Displays with fractional scale factors, such as 1.5x, are becoming more common, and Windows lets the user choose scales like these. For a 16-point icon, the browser looks for 24 pixels on a 1.5x display. Provide several sizes, such as 16, 24, 32 and 48 pixels, so the browser can pick a close match.
 
 Browsers display icons at different sizes. This table shows the size at which each browser displays the icon in the extension manager, and the recommended set of pixel sizes to provide for 1x and 2x displays and, in Safari, 3x displays:
 
@@ -94,9 +96,9 @@ Browsers display icons at different sizes. This table shows the size at which ea
 | Firefox | Add-ons Manager | 32                  | 32, 64               |
 | Safari  | Settings        | 48                  | 48, 96, 144          |
 
-Browsers can also show your icon in other places, such as alerts and permission prompts, at other sizes. For example, Chrome and Safari use a 16 point icon as the favicon of the extension's pages, and Chrome uses a 128 pixel icon during installation and in the Chrome Web Store. Providing icons in a range of sizes, from 16 pixels to 256 pixels, helps the browser find a close match as the places and sizes change.
+Browsers can also show your icon in other places, such as alerts and permission prompts, at other sizes. For example, Chrome and Safari use a 16-point icon as the favicon of the extension's pages, and Chrome uses a 128-pixel icon during installation and in the Chrome Web Store. Providing icons in a range of sizes, from 16 pixels to 256 pixels, helps the browser find a close match as the places and sizes change.
 
-This table shows the same for the icon of the action button. If you don't specify an action icon, the browser uses the extension's icon at this size:
+This is the corresponding table for the action button icon. If you don't specify an action icon, the browser uses the extension's icon at this size:
 
 | Browser | Interface     | Displayed size (pt) | Recommended set (px) |
 | ------- | ------------- | ------------------- | -------------------- |
@@ -105,11 +107,73 @@ This table shows the same for the icon of the action button. If you don't specif
 | Firefox | Menu panel    | 32                  | 32, 64               |
 | Safari  | Action button | 19                  | 19, 38, 57           |
 
-## Provide icons for dark mode
+## Provide icons for dark mode in Firefox
 
-An icon that works on a light background can be hard to see on a dark one. Use the [`icon_variants`](/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/icon_variants) manifest key to provide icons for both. It is a list of icon groups, and each group can have matching criteria, such as a `color_schemes` property. It is an array of the color schemes the icons in the group are for: `"light"`, `"dark"`, or both. A group without `color_schemes` is for any color scheme. The browser uses the first group that matches the current color scheme and has an icon in a format it supports, so end the list with a group that has no `color_schemes`.
+An icon that works on a light background can be hard to see on a dark one. Firefox offers two ways to provide icons for both.
 
-### Set the extension icon
+### Use an SVG icon with a media query
+
+An SVG icon can use a media query on `prefers-color-scheme` to change its colors for light and dark color schemes. In this example, the icon is black in a light color scheme and white in a dark one:
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <style>
+    circle {
+      fill: black;
+    }
+    @media (prefers-color-scheme: dark) {
+      circle {
+      fill: white;
+     }
+   }
+  </style>
+  <circle cx="8" cy="8" r="7" />
+</svg>
+```
+
+Name the SVG resource in `icons` or in `default_icon` of the `action` key, as described in the [Use one SVG icon](#use_one_svg_icon) section. For a complete example, see [themed-icons](https://github.com/mdn/webextensions-examples/tree/main/themed-icons).
+
+### Use `theme_icons`
+
+The `theme_icons` property of the [`action`](/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/action) key provides a light and a dark icon for each size of the action button icon. These icons work with `default_icon` and replace its icons for the same sizes.
+
+In `theme_icons`, the `dark` icon is the one Firefox shows with themes that use dark text, such as a light theme. The `light` icon is shown with themes that use light text, such as a dark theme. In this example, the icons for dark backgrounds are in the `light` property:
+
+```json
+"action": {
+  "default_icon": {
+    "16": "icons/action-light-16.png",
+    "32": "icons/action-light-32.png"
+  },
+  "theme_icons": [
+    {
+      "dark": "icons/action-light-16.png",
+      "light": "icons/action-dark-16.png",
+      "size": 16
+    },
+    {
+      "dark": "icons/action-light-32.png",
+      "light": "icons/action-dark-32.png",
+      "size": 32
+    }
+  ]
+}
+```
+
+A browser that doesn't support `theme_icons` uses `default_icon`.
+
+## Use icon variants
+
+> [!NOTE]
+> Firefox doesn't support icon variants. They're a future option for Firefox. Until Firefox supports them, it uses the icons in `icons` and `default_icon`, so include those keys as well.
+
+The [`icon_variants`](/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/icon_variants) manifest key is a list of icon groups. Each group can have matching criteria, such as a `color_schemes` property. The browser uses the first group that matches and has an icon in a supported format. Use icon variants to provide a different set of icons for light and dark color schemes, or icons in different formats.
+
+### Provide icons for dark mode
+
+The `color_schemes` property is an array of the color schemes the icons in the group are for: `"light"`, `"dark"`, or both. A group without `color_schemes` is for any color scheme. The browser uses the first group that matches the current color scheme, so end the list with a group that has no `color_schemes`.
+
+#### Set the extension icon
 
 In this example, `icon_variants` has a group of icons for dark backgrounds, followed by a group that has no `color_schemes`. The `icons` key is for browsers that don't support `icon_variants`:
 
@@ -136,9 +200,9 @@ In this example, `icon_variants` has a group of icons for dark backgrounds, foll
 
 A browser that doesn't support `icon_variants` uses `icons`.
 
-### Set the action icon
+#### Set the action icon
 
-In this example, the `action` key has the same groups for the icon of the action button. The `default_icon` property is for browsers that don't support `icon_variants`:
+In this example, the `action` key has the same groups as the previous example for the action button icon. The `default_icon` property is for browsers that don't support `icon_variants`:
 
 ```json
 "action": {
@@ -165,14 +229,9 @@ In this example, the `action` key has the same groups for the icon of the action
 
 The browser uses the groups in `action` for the action button, and it uses `default_icon` if it doesn't support `icon_variants`.
 
-### Other options in Firefox
+You can change these icons while the extension runs with the `variants` property of {{WebExtAPIRef("action.setIcon()")}}.
 
-Firefox has two more ways to provide icons for dark mode:
-
-- The `theme_icons` property of the [`action`](/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/action) key provides a light and dark icon for each size. In `theme_icons`, the `dark` icon is the one for themes with dark text, which is the reverse of `color_schemes` in `icon_variants`. These icons work with `default_icon` and replace its icons for the same sizes.
-- An SVG icon can use a media query on `prefers-color-scheme`.
-
-## Provide more than one format
+### Provide more than one format
 
 To use an SVG icon in the browsers that support it and PNG icons in the others, you can:
 
@@ -208,6 +267,18 @@ Use one image type in each icon group. In this example, the dark color scheme ha
 
 A browser that supports SVG icons uses the SVG group for the current color scheme. A browser that doesn't support SVG icons skips the SVG group and uses the PNG group for the same color scheme.
 
+## How the browser chooses the action icon
+
+The browser chooses the action button icon in this order. It uses the first icon that the extension defines, and it skips a key that it doesn't support:
+
+1. An icon set with {{WebExtAPIRef("action.setIcon()")}}
+2. `icon_variants` in the `action` key
+3. `default_icon` in the `action` key
+4. `icon_variants` in the manifest
+5. `icons` in the manifest
+
+In Firefox, the icons in the `theme_icons` property of the `action` key replace the icons in `default_icon` for the same sizes.
+
 ## How Safari displays the action icon
 
 Safari shows whether the user has granted an extension access to the current page by changing how it renders the action icon. It also adjusts the image before rendering it:
@@ -218,7 +289,7 @@ Safari shows whether the user has granted an extension access to the current pag
 
 ## See also
 
-- [`icon_variants`](/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/icon_variants): manifest key for icons by color scheme
 - [`icons`](/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/icons): manifest key for the extension icon
 - [`action`](/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/action): manifest key for the action button
 - {{WebExtAPIRef("action.setIcon()")}}: set the action icon while the extension runs
+- [`icon_variants`](/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/icon_variants): manifest key for icons by color scheme
