@@ -40,11 +40,11 @@ getCurrentPosition(success, error, options)
           - : The default value: The browser should retrieve precise data, using the underlying device's precise location data setting.
 
         > [!NOTE]
-        > Supporting browsers should have updated permission dialogs to allow users to specify what data accuracy level they are happy with sharing. For example:
+        > The specification doesn't specify precisely how browsers should distinguish between approximate and precise data permissions, for example when prompting users for permission grants. Chrome does the following, but other browsers may use a different approach:
         >
         > - If the value is set to `precise` (or not set at all), the user is asked to choose between approximate and precise data.
-        > - If the value is set to `approximate`, the user is asked if they wish to share approximate data.
-        > - If permission to share approximate data was already granted and a subsequent request specifies `precise`, the user is asked if they wish to change to sharing precise data or stick with approximate.
+        > - If the value is set to `approximate`, the user is asked if they wish to share approximate data. If they grant permission, associated {{domxref("Permissions.query()")}} results will report `granted`.
+        > - If a subsequent `getCurrentLocation()` call then specifies `precise`, the user is prompted again to ask if they wish to grant permission to share precise data or stick with approximate.
     - `enableHighAccuracy` {{optional_inline}}
       - : A boolean value that hints whether the application would like to receive the most accurate possible result at the expense of speed or power consumption.
         - When `true`, the device will provide a more accurate position, if possible, for example using a GPS chip on a mobile device. This may be slower or use more power.
