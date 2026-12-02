@@ -1,7 +1,7 @@
 ---
 title: "`<random-key>` CSS type"
 short-title: <random-key>
-slug: Web/CSS/Reference/Values/random-key
+slug: Web/CSS/Reference/Values/random-key-dave
 page-type: css-type
 spec-urls: https://drafts.csswg.org/css-color/#typedef-color-random-key
 sidebar: cssref
