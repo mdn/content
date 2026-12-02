@@ -10,18 +10,23 @@ sidebar: cssref
 
 The **`<axis>`** {{glossary("enumerated")}} data type specifies the scrolling direction of the {{glossary("scroll container")}} controlling a [scroll timeline](/en-US/docs/Web/CSS/Guides/Scroll-driven_animations/Timelines).
 
-The `<axis>` keyword values are used in the following [CSS functions](/en-US/docs/Web/CSS/Reference/Values/Functions) and properties:
+## Associated properties and functions
+
+This data type is accepted in the value of the following CSS properties:
 
 - {{cssxref("scroll-timeline-axis")}}
 - {{cssxref("scroll-timeline")}} shorthand
-- {{cssxref("animation-timeline/scroll", "scroll()")}}
 - {{cssxref("view-timeline-axis")}}
 - {{cssxref("view-timeline")}} shorthand
+
+This data type is also accepted as an argument in the following [CSS functions](/en-US/docs/Web/CSS/Reference/Values/Functions):
+
+- {{cssxref("animation-timeline/scroll", "scroll()")}}
 - {{cssxref("animation-timeline/view", "view()")}}
 
 ## Syntax
 
-Valid `<axis>` values:
+The `<axis> data type is defined using a keyword value chosen from the following list:
 
 - `block`
   - : The block axis of the scroller element, which is the axis in the direction perpendicular to the flow of text within a line. For horizontal writing modes, such as standard English, this is the same as `y`, while for vertical writing modes, it is the same as `x`.
@@ -49,3 +54,4 @@ Valid `<axis>` values:
 - {{cssxref("animation-timeline")}}
 - [Scroll-driven animation timelines](/en-US/docs/Web/CSS/Guides/Scroll-driven_animations/Timelines) guide
 - [CSS scroll-driven animations](/en-US/docs/Web/CSS/Guides/Scroll-driven_animations) module
+- [CSS animation triggers](/en-US/docs/Web/CSS/Guides/Animation_triggers) module
