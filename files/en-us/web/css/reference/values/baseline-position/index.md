@@ -53,7 +53,6 @@ The fallback alignment is also used to align the baseline-sharing group within i
 
 - The fallback alignment for `baseline` and `first baseline` is `safe self-start` for self-alignment or `safe start` for content distribution.
 - The fallback alignment for `last baseline` is `safe self-end` for self-alignment or `safe end` for content distribution.
-
 ## Specifications
 
 {{Specifications}}
