@@ -50,7 +50,10 @@ The fallback alignment is also used to align the baseline-sharing group within i
 
 Baseline alignment is a positional alignment that aligns alignable features within a shared alignment context (such as cells within a row) by matching up their alignment baselines. For `justify-self` and `align-self`, the aligned feature is the item's margin box. With `justify-content` and `align-content`, the content feature that determines the alignment depends on the layout mode.
 
-If the position of the alignment of the elements within a baseline-sharing group is not fully constrained by baseline alignment (i.e., they could be shifted within their respective alignment containers while maintaining baseline alignment), they are fallback-aligned. The fallback alignment for `baseline` and `first baseline` is `safe self-start` for self-alignment or `safe start` for content distribution. The fallback alignment for `last baseline` is `safe self-end` for self-alignment or `safe end` for content distribution.
+If the alignment position of the elements within a baseline-sharing group is not fully constrained by baseline alignment (i.e., they could be shifted within their respective alignment containers while maintaining baseline alignment), they are fallback-aligned:
+
+- The fallback alignment for `baseline` and `first baseline` is `safe self-start` for self-alignment or `safe start` for content distribution.
+- The fallback alignment for `last baseline` is `safe self-end` for self-alignment or `safe end` for content distribution.
 
 ## Specifications
 
