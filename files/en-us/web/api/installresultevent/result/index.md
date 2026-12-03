@@ -18,7 +18,7 @@ An enumerated value representing the result of the PWA installation. This can be
   - : Installation was successful.
 - `aborted`
   - : Installation was aborted by the user or the user agent.
-- `invalid_data`
+- `invalid-data`
   - : Installation failed because of a data issue such as a badly-formed manifest, or a missing [`manifest`](/en-US/docs/Web/HTML/Reference/Elements/install#manifest) URL or [`manifestId`](/en-US/docs/Web/HTML/Reference/Elements/install#manifestId).
 
 ## Examples

@@ -64,7 +64,7 @@ The `<install>` element's DOM interface, {{domxref("HTMLInstallElement")}}, has 
 ```js
 installElem.addEventListener("installresult", (e) => {
   console.log(`Install result: ${e.result}`);
-  // success, aborted, or invalid_data
+  // success, aborted, or invalid-data
 });
 ```
 

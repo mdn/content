@@ -84,7 +84,7 @@ You can specify absolute or relative URLs for `manifest` and `manifestId` values
 
 Installing an app requires a manifest ID, which represents the app's identity. Previous examples assume that the app manifests specify an [`id`](/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/id) field. This is best practice: see [Always include an `id`](/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/id#always_include_an_id). The browser can find the ID in the manifest, therefore `manifestId` attributes are not required in your `<install>` elements.
 
-If your manifest doesn't include an `id` field, the browser will use the manifest's [`start_url`](/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/start_url) as the ID, and you must include it in the `<install>` element's `manifestId` attribute. If this does not match the ID of the app, installation will fail ({{domxref("InstallResultEvent.result")}} will equal `invalid_data`).
+If your manifest doesn't include an `id` field, the browser will use the manifest's [`start_url`](/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/start_url) as the ID, and you must include it in the `<install>` element's `manifestId` attribute. If this does not match the ID of the app, installation will fail ({{domxref("InstallResultEvent.result")}} will equal `invalid-data`).
 
 For example:
 

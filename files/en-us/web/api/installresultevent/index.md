@@ -40,7 +40,7 @@ installElem.addEventListener("installresult", (e) => {
     case "aborted":
       console.log("Installation was aborted by the user or the user agent.");
       break;
-    case "invalid_data":
+    case "invalid-data":
       console.log(
         "Installation failed because of a data issue, such as a badly-formed manifest or a missing manifest URL or manifestId.",
       );
