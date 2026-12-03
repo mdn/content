@@ -21,7 +21,7 @@ removeProcessingInstruction(processingInstruction)
 - `processingInstruction`
   - : A string indicating the target of the processing instruction to remove, or an object with the following properties:
     - `target`
-      - : A string containing the target of the processing instruction..
+      - : A string containing the target of the processing instruction.
 
 ### Return value
 
