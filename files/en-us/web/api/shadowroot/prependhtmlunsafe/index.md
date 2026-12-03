@@ -20,7 +20,7 @@ browser-compat: api.ShadowRoot.prependHTMLUnsafe
 > [!NOTE]
 > {{domxref("ShadowRoot.prependHTML()")}} should almost always be used (where supported) instead of this method as it is always [XSS-safe](/en-US/docs/Web/API/HTML_Sanitizer_API#safe_methods).
 
-The **`prependHTMLUnsafe()`** method of the {{domxref("ShadowRoot")}} interface is used to parse HTML input into a {{domxref("DocumentFragment")}}, optionally using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API), and insert it into the `ShadowRoot` before the first child of the `ShadowRoot`.
+The **`prependHTMLUnsafe()`** method of the {{domxref("ShadowRoot")}} interface is used to parse HTML input into a {{domxref("DocumentFragment")}} and insert it into the `ShadowRoot` before the first child of the `ShadowRoot`. The method may optionally [sanitize](/en-US/docs/Web/API/HTML_Sanitizer_API) the input while parsing it.
 
 ## Syntax
 
@@ -62,7 +62,7 @@ None (`undefined`).
 
 ## Description
 
-The **`prependHTMLUnsafe()`** method is used to parse HTML input into a {{domxref("DocumentFragment")}}, optionally using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API), and insert it into the `ShadowRoot` before the first child of the `ShadowRoot`.
+The **`prependHTMLUnsafe()`** method is used to parse HTML input into a {{domxref("DocumentFragment")}} and insert it into the `ShadowRoot` before the first child of the `ShadowRoot`. The method may optionally [sanitize](/en-US/docs/Web/API/HTML_Sanitizer_API) the input while parsing it.
 
 The method uses context-aware HTML parsing, which may discard or rearrange elements depending on the parsing context (for example, a {{htmlelement("col")}} element outside of a {{htmlelement("table")}}).
 

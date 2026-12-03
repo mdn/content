@@ -18,7 +18,7 @@ browser-compat: api.Element.setHTMLUnsafe
 > [!NOTE]
 > {{domxref("Element.setHTML()")}} should almost always be used (where supported) instead of this method as it is always [XSS-safe](/en-US/docs/Web/API/HTML_Sanitizer_API#safe_methods).
 
-The **`setHTMLUnsafe()`** method of the {{domxref("Element")}} interface is used to parse HTML input into a {{domxref("DocumentFragment")}}, optionally using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API), and insert it into the DOM as a subtree of the element.
+The **`setHTMLUnsafe()`** method of the {{domxref("Element")}} interface is used to parse HTML input into a {{domxref("DocumentFragment")}} and insert it into the DOM as a subtree of the element. The method may optionally [sanitize](/en-US/docs/Web/API/HTML_Sanitizer_API) the input while parsing it.
 
 ## Syntax
 
@@ -60,7 +60,7 @@ None (`undefined`).
 
 ## Description
 
-The **`setHTMLUnsafe()`** method is used to parse HTML input into a {{domxref("DocumentFragment")}}, optionally using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API), and insert it into the DOM as a subtree of the element.
+The **`setHTMLUnsafe()`** method is used to parse HTML input into a {{domxref("DocumentFragment")}} and insert it into the DOM as a subtree of the element. The method may optionally [sanitize](/en-US/docs/Web/API/HTML_Sanitizer_API) the input while parsing it.
 
 For {{HTMLElement("template")}} elements, the HTML is inserted into the template contents (the template `DocumentFragment`), rather than as direct children.
 
