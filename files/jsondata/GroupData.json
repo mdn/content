@@ -975,7 +975,7 @@
         "WebGLRenderingContext.texElementSubImage2D()",
         "GPUQueue.drawElementImageToTexture()"
       ],
-      "properties": ["HTMLCanvasElement.content", "HTMLElement.drawable"],
+      "properties": ["HTMLCanvasElement.content"],
       "events": [
         "HTMLCanvasElement: elementgeometryupdate",
         "HTMLCanvasElement: paint"

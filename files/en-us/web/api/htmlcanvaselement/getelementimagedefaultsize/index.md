@@ -31,7 +31,7 @@ An object containing the following properties:
   - : The default width of the element, in canvas units.
 
 > [!NOTE]
-> These are live values that will change if, for example, the canvas resolution changes.
+> If the default size changes, for example, when the canvas resolution changes, `getElementImageDefaultSize()` needs to be called again to get the updated size.
 
 ### Exceptions
 

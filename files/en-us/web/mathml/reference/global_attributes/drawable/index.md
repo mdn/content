@@ -6,9 +6,10 @@ browser-compat: mathml.global_attributes.drawable
 sidebar: mathmlref
 ---
 
-The **`drawable`** attribute marks a MathML element as a **paint root**, meaning that it can be rendered independently on a parent {{htmlelement("canvas")}} element with its [`content`](/en-US/docs/Web/HTML/Reference/Elements/canvas#content) attribute set to `drawable`, using the [HTML-in-Canvas API](/en-US/docs/Web/API/HTML-in-Canvas_API).
+The **`drawable`** boolean attribute marks a MathML element as a **paint root**, meaning that it can be rendered independently on a parent {{htmlelement("canvas")}} element with its [`content`](/en-US/docs/Web/HTML/Reference/Elements/canvas#content) attribute set to `drawable`, using the [HTML-in-Canvas API](/en-US/docs/Web/API/HTML-in-Canvas_API).
 
-The `drawable` attribute is a [boolean attribute](/en-US/docs/Web/HTML/Reference/Attributes#boolean_attributes); its presence marks a `<canvas>` descendant as a paint root.
+> [!NOTE]
+> The `drawable` attribute is a content attribute only: it doesn't have a defined DOM property equivalent. To query whether it is set from JavaScript, the best approach is to use {{domxref("Element.hasAttribute()")}}. To set and unset it, use {{domxref("Element.toggleAttribute()")}}.
 
 ## Examples
 

@@ -110,7 +110,7 @@ canvas.addEventListener("paint", () => {
 - {{domxref("HTMLCanvasElement.getElementImageDefaultSize()")}}
   - : Returns an object containing the default size, in canvas units, of an element (or {{domxref("ElementImage")}}) when drawn with {{domxref("CanvasRenderingContext2D.drawElementImage", "drawElementImage()")}} (specifying no destination size).
 - {{domxref("HTMLCanvasElement.getElementTransform()")}}
-  - : Returns the `DOMMatrix` representing the transform currently applied to a `drawable` element (or {{domxref("ElementImage")}})'s underlying DOM presence.
+  - : Returns the `DOMMatrix` representing the transform currently applied to a `drawable` element's underlying DOM presence.
 - {{domxref("HTMLCanvasElement.requestPaint()")}}
   - : Schedules a single {{domxref("HTMLCanvasElement.paint_event", "paint")}} event even if no repaints occurred.
 
@@ -120,11 +120,6 @@ canvas.addEventListener("paint", () => {
   - : Fired when `drawable` elements have been updated and require redrawing to display the changes.
 - {{domxref("HTMLCanvasElement.elementgeometryupdate_event", "elementgeometryupdate")}}
   - : Fired when `drawable` element geometry has been updated via an {{domxref("OffscreenCanvas")}}.
-
-### `HTMLElement`, `SVGElement`, `MathMLElement`
-
-- {{DOMxRef("HTMLElement.drawable")}}, {{DOMxRef("SVGElement.drawable")}}, {{DOMxRef("MathMLElement.drawable")}}
-  - : Marks an element as a **paint root**, meaning that it can be rendered independently on a parent {{htmlelement("canvas")}} element with its [`content`](/en-US/docs/Web/HTML/Reference/Elements/canvas#content) attribute set to `drawable`, using the [HTML-in-Canvas API](/en-US/docs/Web/API/HTML-in-Canvas_API). Reflects the value of the HTML [`drawable`](/en-US/docs/Web/HTML/Reference/Global_attributes/drawable) attribute.
 
 ### 2D canvas context
 

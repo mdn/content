@@ -13,8 +13,8 @@ The **`texElementSubImage2D()`** method of the {{domxref("WebGLRenderingContext"
 ## Syntax
 
 ```js-nolint
-drawElementImage(target, level, xoffset, yoffset, element)
-drawElementImage(target, level, xoffset, yoffset, element, config)
+texElementSubImage2D(target, level, xoffset, yoffset, element)
+texElementSubImage2D(target, level, xoffset, yoffset, element, config)
 ```
 
 ### Parameters

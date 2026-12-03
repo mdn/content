@@ -34,6 +34,9 @@ Each context type comes with a feature to draw `drawable` DOM trees onto the con
 - The {{domxref("WebGLRenderingContext.texElementSubImage2D()")}} method uploads an element into a texture to be used inside a WebGL fragment shader.
 - The {{domxref("GPUQueue.drawElementImageToTexture()")}} method draws an element into a texture to be used inside a WebGPU fragment shader.
 
+> [!NOTE]
+> The `drawable` attribute is a content attribute only: it doesn't have a defined DOM property equivalent. To query whether it is set from JavaScript, the best approach is to use {{domxref("Element.hasAttribute()")}}. To set and unset it, use {{domxref("Element.toggleAttribute()")}}.
+
 ### Nested `drawable` elements
 
 In general, a `drawable` element is drawn onto a canvas context along with all its descendents. The exception is descendents that also have `drawable` set on them — these will be excluded when you render the ancestor level `drawable` element, and must be rendered separately. For example:

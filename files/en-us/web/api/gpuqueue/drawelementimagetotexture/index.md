@@ -20,22 +20,26 @@ drawElementImageToTexture(source, destination)
 
 - `source`
   - : An object describing the texture source. Properties can include:
-    - `element`
+    - `source`
       - : A `drawable` element reference or an {{domxref("ElementImage")}} object representing the DOM element to use in the texture.
-    - `sx` {{optional_inline}}
+    - `sourceX` {{optional_inline}}
       - : A float representing the horizontal coordinate of the top-left corner of the source `element` area to use in the texture. If omitted, defaults to `0`.
-    - `sy` {{optional_inline}}
+    - `sourceY` {{optional_inline}}
       - : A float representing the vertical coordinate of the top-left corner of the source `element` area to use in the texture. If omitted, defaults to `0`.
-    - `swidth` {{optional_inline}}
+    - `sourceWidth` {{optional_inline}}
       - : A float representing the width of the source `element` area to use in the texture. If omitted, defaults to the element's width.
-    - `sheight` {{optional_inline}}
+    - `sourceHeight` {{optional_inline}}
       - : A float representing the height of the source `element` area to use in the texture. If omitted, defaults to the element's height.
 - `destination`
   - : An object describing the texture destination. Properties can include:
-    - `width` {{optional_inline}}
-      - : An integer representing the width of the source when included in the texture, in texels.
-    - `height` {{optional_inline}}
-      - : An integer representing the height of the source when included in the texture, in texels.
+    - `texture`
+      - : The {{domxref("GPUTexture")}} to draw the `element` into.
+    - `size` {{option_inline}}
+      - : An object representing the size to include the source in the texture at. Its properties are:
+        - `width` {{optional_inline}}
+          - : An integer representing the width of the source when included in the texture, in texels.
+        - `height` {{optional_inline}}
+          - : An integer representing the height of the source when included in the texture, in texels.
 
 ### Return value
 

@@ -36,13 +36,13 @@ drawElementImage(element, sx, sy, sw, sh, dx, dy, dw, dh, options)
 - `dh` {{optional_inline}}
   - : A number representing the height of the rendered `element`, in canvas units.
 - `sx` {{optional_inline}}
-  - : A number representing the horizontal coordinate of the top-left corner of the source `element` area to render.
+  - : A number representing the horizontal CSS pixel coordinate of the top-left corner of the source `element` area to render, relative to the element's border box.
 - `sy` {{optional_inline}}
-  - : A number representing the vertical coordinate of the top-left corner of the source `element` area to render.
+  - : A number representing the vertical CSS pixel coordinate of the top-left corner of the source `element` area to render, relative to the element's border box.
 - `sw` {{optional_inline}}
-  - : A number representing the width of the source `element` area to render, in canvas units.
+  - : A number representing the width of the source `element` area to render, in CSS pixels.
 - `sh` {{optional_inline}}
-  - : A number representing the height of the source `element` area to render, in canvas units.
+  - : A number representing the height of the source `element` area to render, in CSS pixels.
 - `options` {{optional_inline}}
   - : An object containing options. This can include:
     - `preserveElementGeometry` {{optional_inline}}
@@ -127,7 +127,7 @@ ctx.drawElementImage(elem, 100, 100, {
 });
 ```
 
-In this case, the underlying geometry won't be updated, and you will have to manually change it using {{domxref("HTMLCanvasElement.updateElementGeometry()")}}. This method takes a {{domxref("DOMMatrix")}} object as its argument, specifying exactly how to transform the geometry. Note that generally you won't need to set `preserveElementGeometry: true`; the automatic geometry synchronization is fine for most use cases.
+In this case, the underlying geometry won't be updated, and you will have to manually change it using {{domxref("HTMLCanvasElement.updateElementGeometry()")}}. This method takes a {{domxref("DOMMatrix")}} object in its options object `canvasTransform` property, specifying exactly how to transform the geometry. Note that generally you won't need to set `preserveElementGeometry: true`; the automatic geometry synchronization is fine for most use cases.
 
 ## Examples
 
@@ -386,7 +386,7 @@ We next define a function called `updateOutputsAndArgs()`. This starts by:
 
 - setting `args` to an empty array
 - looping through all the range inputs and writing each one's value to both a corresponding {{htmlelement("output")}} element and a new array element at the end of `args`
-- adding an additional array element, `{ preserveElementGeometry: "true" }`, at the end of `args`, only if the checkbox is checked.
+- adding an additional array element, `{ preserveElementGeometry: true }`, at the end of `args`, only if the checkbox is checked.
 
 ```js-nolint
   function updateOutputsAndArgs() {
@@ -398,7 +398,7 @@ We next define a function called `updateOutputsAndArgs()`. This starts by:
     }
 
     if (checkbox.checked) {
-      args.push({ preserveElementGeometry: "true" });
+      args.push({ preserveElementGeometry: true });
     }
 ```
 
@@ -471,7 +471,7 @@ function main() {
     }
 
     if (checkbox.checked) {
-      args.push({ preserveElementGeometry: "true" });
+      args.push({ preserveElementGeometry: true });
     }
 
     let textOutput = "drawElementImage(divElem, ";
@@ -524,7 +524,7 @@ Next, adjust the source sliders. As you adjust `sx` and `sy`, the top-left corne
 
 At ths point, focus the `<div>` and note how you can to interact with it and edit its text as expected, regardless of how it is rendered on the `<canvas>`.
 
-Finally, to demonstrate the effect of `preserveElementGeometry: "true"`, set the first eight arguments to something sensible like `0`, `0`, `200`, `100`, `25`, `25`, `200`, `100`. Now check the "Preserve geometry" checkbox to set `{"preserveElementGeometry":"true"}`. Next, move the rendered `<div>` away from where it was before "Preserve geometry" was checked by setting `dx` and `dy` to `200` and `100`. If you now try focusing the `<div>` using the keyboard, it will work as expected. However, if you try focusing it using mouse or touch, you'll note that the `<div>`'s hit area is still where it was before "Preserve geometry" was checked.
+Finally, to demonstrate the effect of `preserveElementGeometry: true`, set the first eight arguments to something sensible like `0`, `0`, `200`, `100`, `25`, `25`, `200`, `100`. Now check the "Preserve geometry" checkbox to set `{ preserveElementGeometry: true }`. Next, move the rendered `<div>` away from where it was before "Preserve geometry" was checked by setting `dx` and `dy` to `200` and `100`. If you now try focusing the `<div>` using the keyboard, it will work as expected. However, if you try focusing it using mouse or touch, you'll note that the `<div>`'s hit area is still where it was before "Preserve geometry" was checked.
 
 If you uncheck "Preserve geometry", the hit area will be automatically updated to where it should be.
 

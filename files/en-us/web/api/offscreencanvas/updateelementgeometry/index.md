@@ -40,7 +40,9 @@ None ({{jsxref("undefined")}}).
 ### Exceptions
 
 - `InvalidStateError` {{domxref("DOMException")}}
-  - : Thrown if the `element` has not yet been painted, meaning there is currently no rendered state to update the geometry of.
+  - : Thrown if the calling `HTMLCanvasElement` isn't the `element`'s nearest drawable ancestor canvas.
+- {{jsxref("TypeError")}}
+  - : Thrown if the value of [`canvasTransform`](#canvastransform) is an invalid {{domxref("DOMMatrix")}}.
 
 ## Examples
 
