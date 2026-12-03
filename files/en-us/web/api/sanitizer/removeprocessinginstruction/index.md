@@ -40,16 +40,23 @@ This example shows how `removeProcessingInstruction()` is used to remove a proce
 
 ```js
 const sanitizer = new Sanitizer({
-  processingInstructions: ["start","end","marker"]
+  processingInstructions: ["start", "end", "marker"],
 });
 
 console.log(JSON.stringify(sanitizer.get().processingInstructions));
-sanitizer.removeProcessingInstruction('marker');
+sanitizer.removeProcessingInstruction("marker");
 console.log(JSON.stringify(sanitizer.get().processingInstructions));
+const untrustedString =
+  '<?start name="placeholder">Loading...<?end><?marker name="placeholder2">';
+const element = document.querySelector("h1");
+element.setHTMLUnsafe(untrustedString, { sanitizer });
+console.log(document.querySelector("h1").innerHTML);
 
-// Outputs:
+// Output:
 // [{"target":"end"},{"target":"marker"},{"target":"start"}]
 // [{"target":"end"},{"target":"start"}]
+// <?start name="placeholder"?>Loading...<?end ?>
+```
 
 ## Specifications
 
@@ -58,4 +65,3 @@ console.log(JSON.stringify(sanitizer.get().processingInstructions));
 ## Browser compatibility
 
 {{Compat}}
-```
