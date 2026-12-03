@@ -218,15 +218,15 @@ _`Element` inherits methods from its parents {{DOMxRef("Node")}}, and its own pa
 - {{DOMxRef("Element.after()")}}
   - : Inserts a set of {{domxref("Node")}} objects or strings in the children list of the `Element`'s parent, just after the `Element`.
 - {{DOMxRef("Element.afterHTML()")}} {{Experimental_Inline}}
-  - : Parses and [sanitizes](/en-US/docs/Web/API/HTML_Sanitizer_API) a string of HTML into a document fragment, and is then inserted into the children list of the `Element`'s parent, just after the `Element`.
+  - : Parses and [sanitizes](/en-US/docs/Web/API/HTML_Sanitizer_API) a string of HTML into a document fragment, which is then inserted into the children list of the `Element`'s parent, just after the `Element`.
 - {{DOMxRef("Element.afterHTMLUnsafe()")}} {{Experimental_Inline}}
-  - : Parses a string of HTML into a document fragment, optionally using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API), and is then inserted into the children list of the `Element`'s parent, just after the `Element`.
+  - : Parses a string of HTML into a document fragment, optionally using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API), which is then inserted into the children list of the `Element`'s parent, just after the `Element`.
 - {{DOMxRef("Element.animate()")}}
   - : A shortcut method to create and run an animation on an element. Returns the created Animation object instance.
 - {{DOMxRef("Element.appendHTML()")}} {{Experimental_Inline}}
-  - : Parses and [sanitizes](/en-US/docs/Web/API/HTML_Sanitizer_API) a string of HTML into a document fragment, and is then inserted into the element after the last child of the element.
+  - : Parses and [sanitizes](/en-US/docs/Web/API/HTML_Sanitizer_API) a string of HTML into a document fragment, which is then inserted into the element after the last child of the element.
 - {{DOMxRef("Element.appendHTMLUnsafe()")}} {{Experimental_Inline}}
-  - : Parses a string of HTML into a document fragment, optionally using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API), and is then inserted into the element after the last child of the element.
+  - : Parses a string of HTML into a document fragment, optionally using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API), which is then inserted into the element after the last child of the element.
 - {{DOMxRef("Element.ariaNotify()")}}
   - : Specifies that a given string of text should be announced by a screen reader.
 - {{DOMxRef("Element.append()")}}
@@ -236,9 +236,9 @@ _`Element` inherits methods from its parents {{DOMxRef("Node")}}, and its own pa
 - {{DOMxRef("Element.before()")}}
   - : Inserts a set of {{domxref("Node")}} objects or strings in the children list of the `Element`'s parent, just before the `Element`.
 - {{DOMxRef("Element.beforeHTML()")}} {{Experimental_Inline}}
-  - : Parses and [sanitizes](/en-US/docs/Web/API/HTML_Sanitizer_API) a string of HTML into a document fragment, and is then inserted into the children list of the `Element`'s parent, just before the `Element`.
+  - : Parses and [sanitizes](/en-US/docs/Web/API/HTML_Sanitizer_API) a string of HTML into a document fragment, which is then inserted into the children list of the `Element`'s parent, just before the `Element`.
 - {{DOMxRef("Element.beforeHTMLUnsafe()")}} {{Experimental_Inline}}
-  - : Parses a string of HTML into a document fragment, optionally using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API), and is then inserted into the children list of the `Element`'s parent, just before the `Element`.
+  - : Parses a string of HTML into a document fragment, optionally using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API), which is then inserted into the children list of the `Element`'s parent, just before the `Element`.
 - {{DOMxRef("Element.checkVisibility()")}}
   - : Returns whether an element is expected to be visible or not based on configurable checks.
 - {{DOMxRef("Element.closest()")}}
@@ -292,9 +292,9 @@ _`Element` inherits methods from its parents {{DOMxRef("Node")}}, and its own pa
 - {{DOMxRef("Element.prepend()")}}
   - : Inserts a set of {{domxref("Node")}} objects or strings before the first child of the element.
 - {{DOMxRef("Element.prependHTML()")}} {{Experimental_Inline}}
-  - : Parses and [sanitizes](/en-US/docs/Web/API/HTML_Sanitizer_API) a string of HTML into a document fragment, and is then inserted into the element before the first child of the element.
+  - : Parses and [sanitizes](/en-US/docs/Web/API/HTML_Sanitizer_API) a string of HTML into a document fragment, which is then inserted into the element before the first child of the element.
 - {{DOMxRef("Element.prependHTMLUnsafe()")}} {{Experimental_Inline}}
-  - : Parses a string of HTML into a document fragment, optionally using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API), and is then inserted into the element before the first child of the element.
+  - : Parses a string of HTML into a document fragment, optionally using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API), which is then inserted into the element before the first child of the element.
 - {{DOMxRef("Element.pseudo()")}} {{experimental_inline}}
   - : Returns a {{domxref("CSSPseudoElement")}} object representing the [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-elements) of the specified type associated with the element.
 - {{DOMxRef("Element.querySelector()")}}
