@@ -13,7 +13,7 @@ The specified text replaces the text in the field, such as the default value tha
 
 Only prompts opened with `prompt()` have a text field. For a user prompt opened with {{domxref("Window.alert()")}} or {{domxref("Window.confirm()")}}, the command returns an `element not interactable` error and leaves the prompt open.
 
-To close the prompt, use [Accept Alert](/en-US/docs/Web/WebDriver/Reference/Classic/Commands/AcceptAlert) or [Dismiss Alert](/en-US/docs/Web/WebDriver/Reference/Classic/Commands/DismissAlert). If you send most other commands while a prompt is open, they apply the session's user prompt handler to it: by default, they dismiss an alert, a confirm or a prompt and return an `unexpected alert open` error. The `unhandledPromptBehavior` [capability](/en-US/docs/Web/WebDriver/Reference/Capabilities) changes how they handle prompts.
+To close the prompt, use [Accept Alert](/en-US/docs/Web/WebDriver/Reference/Classic/Commands/AcceptAlert) or [Dismiss Alert](/en-US/docs/Web/WebDriver/Reference/Classic/Commands/DismissAlert). If you send most other commands while a prompt is open, they apply the session's user prompt handler to it: by default, they dismiss an alert, a confirm or a prompt and return an `unexpected alert open` error. The [`unhandledPromptBehavior`](/en-US/docs/Web/WebDriver/Reference/Capabilities/unhandledPromptBehavior) capability changes how they handle prompts.
 
 While the browser's only session is a WebDriver Classic session that doesn't use [WebDriver BiDi](/en-US/docs/Web/WebDriver/Reference/BiDi), it doesn't show prompts for the {{domxref("Window/beforeunload_event", "beforeunload")}} event.
 
