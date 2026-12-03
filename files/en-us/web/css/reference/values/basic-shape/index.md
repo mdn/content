@@ -84,10 +84,10 @@ The `<basic-shape>` data type is defined using a data type or function chosen fr
   - : One of three rectangle functions: {{cssxref("basic-shape/inset","inset()")}}, {{cssxref("basic-shape/rect","rect()")}}, or {{cssxref("basic-shape/xywh","xywh()")}}.
 
 - {{cssxref("basic-shape/circle","circle()")}}
-  - : A circle specified as `<radial-size>` defining the circle's radius and an optional `<position>` defining the center of the circle.
+  - : A circle specified as a `<radial-size>` defining the circle's radius and an optional `<position>` defining the center of the circle.
 
 - {{cssxref("basic-shape/ellipse","ellipse()")}}
-  - : An ellipse specified by two `<radial-size>` values defining the horizontal and vertical sizes and an optional `<position>` defining the center of the ellipse.
+  - : An ellipse specified by two `<radial-size>` values defining the horizontal and vertical radii and an optional `<position>` defining the center of the ellipse.
 
 - {{cssxref("basic-shape/polygon","polygon()")}}
   - : A polygon specified by a set of comma-separated coordinate pairs, optionally preceded by a {{SVGAttr("fill-rule")}}, a corner-rounding parameter, or both.
@@ -100,7 +100,7 @@ The `<basic-shape>` data type is defined using a data type or function chosen fr
 
 ## Description
 
-The `<basic-shape>` data type is used to create basic shapes including rectangles by [container inset](#syntax_for_rectangles_by_container_insets), by [coordinate distance](#syntax_for_rectangles_by_distance), or by [set dimensions](#syntax_for_rectangles_with_dimensions), [circles](#syntax_for_circles), [ellipses](#syntax_for_ellipses), [polygons](#syntax_for_polygons), [paths](#syntax_for_paths), and [author created shapes](#syntax_for_shapes). These basic shapes are defined using one `<basic_shape>` CSS function, with each value requiring a parameter that follows the shape's function-specific syntax.
+The `<basic-shape>` data type is used to create basic shapes including rectangles (by [container inset](#syntax_for_rectangles_by_container_insets), [coordinate distance](#syntax_for_rectangles_by_distance), or [set dimensions](#syntax_for_rectangles_with_dimensions)), [circles](#syntax_for_circles), [ellipses](#syntax_for_ellipses), [polygons](#syntax_for_polygons), [paths](#syntax_for_paths), and [author created shapes](#syntax_for_shapes). The basic shapes are defined using `<basic-shape>` CSS functions, with each function requiring a parameter that follows the shape's function-specific syntax.
 
 When using this data type to define shapes, the reference box is defined by each property that uses `<basic-shape>` values. The coordinate system for the shape has its origin at the top-left corner of the reference box with the x-axis running to the right and the y-axis running downwards. All the lengths expressed in percentages are resolved from the used dimensions of the reference box.
 
