@@ -24,6 +24,7 @@ const displayMediaOptions = {
   audio: {
     suppressLocalAudioPlayback: false,
   },
+  audioSelection: "preferred",
   preferCurrentTab: false,
   selfBrowserSurface: "exclude",
   systemAudio: "include",
