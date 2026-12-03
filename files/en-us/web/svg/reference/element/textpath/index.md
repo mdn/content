@@ -15,6 +15,17 @@ The text must be enclosed in the `<textPath>` element and its {{SVGAttr("href")}
 
 ## Attributes
 
+### Global attributes
+
+- [Core attributes](/en-US/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Event attributes](/en-US/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### ARIA attributes
+
+- [ARIA attributes](/en-US/docs/Web/SVG/Reference/Attribute#aria_attributes)
+
+### Specific attributes
+
 - {{SVGAttr("href")}}
   - : The URL to the path or basic shape on which to render the text. If the `path` attribute is set, `href` has no effect.
     _Value type_: [**\<URL>**](/en-US/docs/Web/SVG/Guides/Content_type#url); _Default value_: none; _Animatable_: **yes**
@@ -24,7 +35,7 @@ The text must be enclosed in the `<textPath>` element and its {{SVGAttr("href")}
 - {{SVGAttr("method")}}
   - : Which method to render individual glyphs along the path.
     _Value type_: `align` | `stretch`; _Default value_: `align`; _Animatable_: **yes**
-- {{SVGAttr("path")}} {{Experimental_Inline}}
+- {{SVGAttr("path")}}
   - : The path on which the text should be rendered.
     _Value type_: [**\<path_data>**](/en-US/docs/Web/SVG/Reference/Attribute/path#path-data); _Default value_: none; _Animatable_: **yes**
 - {{SVGAttr("side")}} {{Experimental_Inline}}

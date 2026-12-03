@@ -166,7 +166,7 @@ li {
 
 #### Result
 
-{{EmbedLiveSample("Basic", "", "230")}}
+{{EmbedLiveSample("basic_example", "", "230")}}
 
 ## Specifications
 
@@ -182,4 +182,5 @@ li {
 - {{cssxref("row-rule-visibility-items")}}
 - {{cssxref("column-rule")}} shorthand
 - {{cssxref("rule")}} shorthand
+- [Defining rule insets](/en-US/docs/Web/CSS/Guides/Gaps/Rule_insets) guide
 - [CSS gaps](/en-US/docs/Web/CSS/Guides/Gaps) module
