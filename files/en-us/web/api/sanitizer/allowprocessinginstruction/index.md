@@ -57,14 +57,16 @@ console.log(JSON.stringify(sanitizer.get().processingInstructions));
 sanitizer.allowProcessingInstruction("marker");
 console.log(JSON.stringify(sanitizer.get().processingInstructions));
 
+// Output:
+// [{"target":"end"},{"target":"start"}]
+// [{"target":"end"},{"target":"marker"},{"target":"start"}]
+
 const untrustedString = '<?start name="placeholder">Loading...<?end><?other>';
 const element = document.querySelector("h1");
 element.setHTMLUnsafe(untrustedString, { sanitizer });
 console.log(document.querySelector("h1").innerHTML);
 
 // Output:
-// [{"target":"end"},{"target":"start"}]
-// [{"target":"end"},{"target":"marker"},{"target":"start"}]
 // <?start name="placeholder"?>Loading...<?end ?>
 ```
 
