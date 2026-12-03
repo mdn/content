@@ -40,7 +40,10 @@ Possible values include:
 - `downloading`
   - : The browser supports the given configuration, but it has to finish an ongoing download before it can proceed.
 - `unavailable`
-  - : The browser does not support the given configuration. This value is also returned if the specified `sourceLanguage` and `targetLanguage` are the same, or if the Translator API is blocked by a {{httpheader('Permissions-Policy/translator','translator')}} {{httpheader("Permissions-Policy")}}.
+  - : The browser does not support the given configuration. This value is also returned if:
+    - The specified `sourceLanguage` and `targetLanguage` are the same.
+    - The Translator API is blocked by a {{httpheader('Permissions-Policy/translator','translator')}} {{httpheader("Permissions-Policy")}}.
+    - The current device can't run the API, for example, because of insufficient hardware resources or storage space, or limits on concurrent usage or network conditions.
 
 ### Exceptions
 

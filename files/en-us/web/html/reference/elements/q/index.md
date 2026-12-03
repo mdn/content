@@ -47,7 +47,7 @@ This element includes the [global attributes](/en-US/docs/Web/HTML/Reference/Glo
 
 ### Result
 
-{{EmbedLiveSample('Example')}}
+{{EmbedLiveSample('examples')}}
 
 ## Technical summary
 
@@ -122,3 +122,4 @@ This element includes the [global attributes](/en-US/docs/Web/HTML/Reference/Glo
 
 - The {{HTMLElement("blockquote")}} element for long quotations.
 - The {{HTMLElement("cite")}} element for source citations.
+- The CSS {{cssxref("quotes")}} property to specify quotation marks.
