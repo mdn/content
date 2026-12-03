@@ -8,7 +8,7 @@ browser-compat: api.Sanitizer.allowProcessingInstruction
 
 {{APIRef("HTML Sanitizer API")}}
 
-The **`allowProcessingInstruction()`** method of the {{domxref("Sanitizer")}} interface sets that the specified processing instructions is allowed in the output when the sanitizer is used.
+The **`allowProcessingInstruction()`** method of the {{domxref("Sanitizer")}} interface sets that the specified {{glossary("Processing_instruction", "processing instruction")}} is allowed in the output when the sanitizer is used.
 
 ## Syntax
 
@@ -19,17 +19,13 @@ allowProcessingInstruction(processingInstruction)
 ### Parameters
 
 - `processingInstruction`
-  - : A string indicating the name of the allowed processing instruction, or an object with the following properties:
+  - : A string indicating the target of the allowed processing instruction, or an object with the following properties:
     - `target`
       - : A string containing the target of the processing instruction.
 
 ### Return value
 
-`true` if the operation changed the configuration to allow the element, and `false` if the configuration was not changed (usually because the element was already allowed, but potentially because the change could not be made).
-
-Note that `false` might be returned if the internal configuration:
-
-- defines the [`processingInstructions`](/en-US/docs/Web/API/SanitizerConfig#processingInstructions) array and the processing instruction is already present (it does not need to be added again).
+`true` if the operation changed the configuration to allow the processing instruction, and `false` if the configuration was not changed (usually because the processing instruction was already allowed, but potentially because the change could not be made).
 
 ## Description
 
@@ -50,7 +46,7 @@ sanitizer.allowElement("end");
 
 ### How to allow processing instructions
 
-This example shows how `allowProcessingInstruction()` is used to add an element to the sanitizer's [`processingInstructions` configuration](/en-US/docs/Web/API/SanitizerConfig#processinginstructions) (the list of allowed processing instructions).
+This example shows how `allowProcessingInstruction()` is used to add processing instruction targets to the sanitizer's [`processingInstructions` configuration](/en-US/docs/Web/API/SanitizerConfig#processinginstructions) (the list of allowed processing instructions).
 
 ```js
 const sanitizer = new Sanitizer({
@@ -61,9 +57,15 @@ console.log(JSON.stringify(sanitizer.get().processingInstructions));
 sanitizer.allowProcessingInstruction("marker");
 console.log(JSON.stringify(sanitizer.get().processingInstructions));
 
-// Outputs:
+const untrustedString = '<?start name="placeholder">Loading...<?end><?other>';
+const element = document.querySelector("h1");
+element.setHTMLUnsafe(untrustedString, { sanitizer });
+console.log(document.querySelector("h1").innerHTML);
+
+// Output:
 // [{"target":"end"},{"target":"start"}]
 // [{"target":"end"},{"target":"marker"},{"target":"start"}]
+// <?start name="placeholder"?>Loading...<?end ?>
 ```
 
 ## Specifications

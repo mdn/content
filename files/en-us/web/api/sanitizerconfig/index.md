@@ -82,7 +82,7 @@ Note that normally {{domxref("Sanitizer")}} instances are used instead of `Sanit
       - : A string containing the namespace of the attribute, which defaults to `null`.
 
 - `processingInstructions`
-  - : An array indicating the processing instructions to allow when sanitizing HTML.
+  - : An array indicating the {{glossary("Processing_instruction", "processing instruction")}} to allow when sanitizing HTML.
 
 - `comments`
   - : `true` if comments are allowed, and `false` if they are to be removed.

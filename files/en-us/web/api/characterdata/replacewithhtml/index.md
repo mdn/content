@@ -10,7 +10,7 @@ browser-compat: api.CharacterData.replaceWithHTML
 
 {{APIRef("DOM")}}
 
-The **`replaceWithHTML()`** method of the {{domxref("CharacterData")}} interface is an [XSS-safe method](/en-US/docs/Web/API/HTML_Sanitizer_API#safe_methods) to parse and sanitize a string of HTML using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API) and use it to replace the existing `CharacterData`.
+The **`replaceWithHTML()`** method of the {{domxref("CharacterData")}} interface is an [XSS-safe method](/en-US/docs/Web/API/HTML_Sanitizer_API#safe_methods) to parse and sanitize a string of HTML into a {{domxref("DocumentFragment")}} using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API) and use it to replace the existing `CharacterData`.
 
 ## Syntax
 
@@ -49,7 +49,7 @@ None (`undefined`).
 
 ## Description
 
-**`replaceWithHTML()`** is an [XSS-safe method](/en-US/docs/Web/API/HTML_Sanitizer_API#safe_methods) to parse and sanitize a string of HTML using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API) and use it to replace the existing `CharacterData`.
+**`replaceWithHTML()`** is an [XSS-safe method](/en-US/docs/Web/API/HTML_Sanitizer_API#safe_methods) to parse and sanitize a string of HTML into a {{domxref("DocumentFragment")}} using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API) and use it to replace the existing `CharacterData`.
 
 It implements the same sanitization logic as all the other [XSS-safe HTML setters](/en-US/docs/Web/API/HTML_Sanitizer_API#safe_methods).
 
@@ -95,7 +95,7 @@ myText.replaceWithHTML(unsanitizedString, { sanitizer: mySanitizer });
 
 ### Using a custom sanitizer with `removeElements`
 
-Using a custom `SanitizerConfig`, that removes only the {{htmlelement("i")}}, as well as other XSS-unsafe elements and attributes that are always removed by this method.
+Using a custom `SanitizerConfig`, that removes only the {{htmlelement("i")}} element, as well as other XSS-unsafe elements and attributes that are always removed by this method.
 
 ```js
 const unsanitizedString = "<p><i>abc</i><script>alert(1)<" + "/script> def</p>";
@@ -106,7 +106,7 @@ myText.replaceWithHTML(unsanitizedString, {
 });
 // Result is that the following replaces the current text:
 // <p> def</p>
-// Since the <i> is removed, and the <script> is removed by default.
+// The <i> is removed by the custom setting, and the <script> is removed by default.
 ```
 
 ## Specifications

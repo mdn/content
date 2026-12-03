@@ -20,7 +20,7 @@ browser-compat: api.Element.appendHTMLUnsafe
 > [!NOTE]
 > {{domxref("Element.appendHTML()")}} should almost always be used (where supported) instead of this method as it is always [XSS-safe](/en-US/docs/Web/API/HTML_Sanitizer_API#safe_methods).
 
-The **`appendHTMLUnsafe()`** method of the {{domxref("Element")}} interface is used to parse HTML input into a {{domxref("DocumentFragment")}}, optionally using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API) to remove unwanted elements and attributes, and then inserting it into the DOM as the last child of an element.
+The **`appendHTMLUnsafe()`** method of the {{domxref("Element")}} interface is used to parse HTML input into a {{domxref("DocumentFragment")}}, optionally using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API), and insert it into the element after the last child of the element.
 
 ## Syntax
 
@@ -65,7 +65,7 @@ None (`undefined`).
 
 ## Description
 
-The **`appendHTMLUnsafe()`** method is used to parse an HTML input into a {{domxref("DocumentFragment")}}, optionally sanitizing it of unwanted elements and attributes. The `DocumentFragment` is then used to insert it into the DOM as the last child of the given element, rather than replacing the whole child HTML of the given element.
+The **`appendHTMLUnsafe()`** method is used to parse HTML input into a {{domxref("DocumentFragment")}}, optionally using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API), and insert it into the element after the last child of the element.
 
 For {{HTMLElement("template")}} elements, the HTML is inserted into the template contents (the template `DocumentFragment`), rather than as direct children.
 

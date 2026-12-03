@@ -26,7 +26,7 @@ someElement.setHTML(untrustedString);
 console.log(someElement.innerHTML); // abc def
 ```
 
-The other XSS-safe methods, for example {{domxref('ShadowRoot.setHTML()')}} and {{domxref('Document/parseHTML_static','Document.parseHTML()')}}, are used in the same way.
+The other [XSS-safe methods](/en-US/docs/Web/API/HTML_Sanitizer_API#safe_methods) are used in the same way.
 
 ## Using a sanitizer configuration
 
@@ -50,8 +50,7 @@ someElement.setHTML(untrustedString, { sanitizer: sanitizerOne });
 
 ### Allowing unsafe sanitization
 
-Sometimes you might want to inject input that needs to contain potentially unsafe elements or attributes.
-In this case you could use one of the API XSS-unsafe methods such as {{domxref('Element.setHTMLUnsafe()')}}, {{domxref('ShadowRoot.setHTMLUnsafe()')}}, and {{domxref('Document/parseHTMLUnsafe_static','Document.parseHTMLUnsafe()')}}.
+Sometimes you might want to inject input that needs to contain potentially unsafe elements or attributes. In this case you could use one of the [XSS-unsafe methods](/en-US/docs/Web/API/HTML_Sanitizer_API#unsafe_methods) such as {{domxref('Element.setHTMLUnsafe()')}}.
 
 To somewhat reduce the risk, you might first construct the default sanitizer, which only allows XSS-safe elements, and then allow just those unsafe entities that are expected in the input.
 

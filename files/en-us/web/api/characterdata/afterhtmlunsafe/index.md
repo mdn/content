@@ -20,7 +20,7 @@ browser-compat: api.CharacterData.afterHTMLUnsafe
 > [!NOTE]
 > {{domxref("CharacterData.afterHTML()")}} should almost always be used (where supported) instead of this method as it is always [XSS-safe](/en-US/docs/Web/API/HTML_Sanitizer_API#safe_methods).
 
-The **`afterHTMLUnsafe()`** method of the {{domxref("CharacterData")}} interface is used to parse HTML input into a {{domxref("DocumentFragment")}}, optionally using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API) to remove unwanted elements and attributes. The fragment is then inserted into the DOM immediately after the node.
+The **`afterHTMLUnsafe()`** method of the {{domxref("CharacterData")}} interface is used to parse HTML input into a {{domxref("DocumentFragment")}}, optionally using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API), and insert it in the children list of the `CharacterData`'s parent, just after the `CharacterData`.
 
 ## Syntax
 
@@ -65,7 +65,7 @@ None (`undefined`).
 
 ## Description
 
-The **`afterHTMLUnsafe()`** method is used to parse an HTML input into a {{domxref("DocumentFragment")}}, optionally sanitizing it of unwanted elements and attributes. The `DocumentFragment` is then inserted into the DOM immediately after the node.
+The **`afterHTMLUnsafe()`** method is used to parse HTML input into a {{domxref("DocumentFragment")}}, optionally using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API), and insert it in the children list of the `CharacterData`'s parent, just after the `CharacterData`.
 
 The method does nothing if the node has no parent.
 

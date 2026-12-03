@@ -20,7 +20,7 @@ browser-compat: api.Element.afterHTMLUnsafe
 > [!NOTE]
 > {{domxref("Element.afterHTML()")}} should almost always be used (where supported) instead of this method as it is always [XSS-safe](/en-US/docs/Web/API/HTML_Sanitizer_API#safe_methods).
 
-The **`afterHTMLUnsafe()`** method of the {{domxref("Element")}} interface is used to parse HTML input into a {{domxref("DocumentFragment")}}, optionally using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API) to remove unwanted elements and attributes, and then using it to insert the element in the DOM after the HTML element.
+The **`afterHTMLUnsafe()`** method of the {{domxref("Element")}} interface is used to parse HTML input into a {{domxref("DocumentFragment")}}, optionally using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API), and insert it in the children list of the `Element`'s parent, just after the `Element`.
 
 ## Syntax
 
@@ -65,7 +65,7 @@ None (`undefined`).
 
 ## Description
 
-The **`afterHTMLUnsafe()`** method is used to parse an HTML input into a {{domxref("DocumentFragment")}}, optionally sanitizing it of unwanted elements and attributes. The `DocumentFragment` is then used to insert the element into the DOM.
+The **`afterHTMLUnsafe()`** method is used to parse HTML input into a {{domxref("DocumentFragment")}}, optionally using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API), and insert it in the children list of the `Element`'s parent, just after the `Element`.
 
 The method does nothing if the node has no parent.
 

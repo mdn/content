@@ -10,7 +10,7 @@ browser-compat: api.ShadowRoot.prependHTML
 
 {{APIRef("DOM")}}
 
-The **`prependHTML()`** method of the {{domxref("ShadowRoot")}} interface is an [XSS-safe method](/en-US/docs/Web/API/HTML_Sanitizer_API#safe_methods) to parse and sanitize a string of HTML using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API) and insert it into the `ShadowRoot` before the first child of the `ShadowRoot`.
+The **`prependHTML()`** method of the {{domxref("ShadowRoot")}} interface is an [XSS-safe method](/en-US/docs/Web/API/HTML_Sanitizer_API#safe_methods) to parse and sanitize a string of HTML into a {{domxref("DocumentFragment")}} using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API) and insert it into the `ShadowRoot` before the first child of the `ShadowRoot`.
 
 ## Syntax
 
@@ -46,7 +46,7 @@ None (`undefined`).
 
 ## Description
 
-**`prependHTML()`** is an [XSS-safe method](/en-US/docs/Web/API/HTML_Sanitizer_API#safe_methods) to parse and sanitize a string of HTML using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API) and insert it into the `ShadowRoot` before the first child of the `ShadowRoot`.
+**`prependHTML()`** is an [XSS-safe method](/en-US/docs/Web/API/HTML_Sanitizer_API#safe_methods) to parse and sanitize a string of HTML into a {{domxref("DocumentFragment")}} using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API) and insert it into the `ShadowRoot` before the first child of the `ShadowRoot`.
 
 It implements the same sanitization logic as all the other [XSS-safe HTML setters](/en-US/docs/Web/API/HTML_Sanitizer_API#safe_methods).
 
@@ -90,7 +90,7 @@ target.prependHTML(unsanitizedString, { sanitizer: mySanitizer });
 
 ### Using a custom sanitizer with `removeElements`
 
-Using a custom `SanitizerConfig`, that removes only the {{htmlelement("i")}}, as well as other XSS-unsafe elements and attributes that are always removed by this method.
+Using a custom `SanitizerConfig`, that removes only the {{htmlelement("i")}} element, as well as other XSS-unsafe elements and attributes that are always removed by this method.
 
 ```js
 const unsanitizedString = "<p><i>abc</i><script>alert(1)<" + "/script> def</p>";
@@ -101,7 +101,7 @@ target.prependHTML(unsanitizedString, {
 });
 // Result is that the following is prepended to the current shadowroot:
 // <p> def</p>
-// Since the <i> is removed, and the <script> is removed by default.
+// The <i> is removed by the custom setting, and the <script> is removed by default.
 ```
 
 ## Specifications

@@ -20,7 +20,7 @@ browser-compat: api.ShadowRoot.appendHTMLUnsafe
 > [!NOTE]
 > {{domxref("ShadowRoot.appendHTML()")}} should almost always be used (where supported) instead of this method as it is always [XSS-safe](/en-US/docs/Web/API/HTML_Sanitizer_API#safe_methods).
 
-The **`appendHTMLUnsafe()`** method of the {{domxref("ShadowRoot")}} interface is used to parse HTML input into a {{domxref("DocumentFragment")}}, optionally using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API) to remove unwanted elements and attributes, and then inserting it into the DOM as the last child of a shadow root.
+The **`appendHTMLUnsafe()`** method of the {{domxref("ShadowRoot")}} interface is used to parse HTML input into a {{domxref("DocumentFragment")}}, optionally using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API), and insert it into the `ShadowRoot` after the last child of the `ShadowRoot`.
 
 ## Syntax
 
@@ -62,7 +62,7 @@ None (`undefined`).
 
 ## Description
 
-The **`appendHTMLUnsafe()`** method is used to parse an HTML input into a {{domxref("DocumentFragment")}}, optionally sanitizing it of unwanted elements and attributes. The `DocumentFragment` is then used to insert it into the DOM as the last child of the given shadow root.
+The **`appendHTMLUnsafe()`** method is used to parse HTML input into a {{domxref("DocumentFragment")}}, optionally using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API), and insert it into the `ShadowRoot` after the last child of the `ShadowRoot`.
 
 The method uses context-aware HTML parsing, which may discard or rearrange elements depending on the parsing context (for example, a {{htmlelement("col")}} element outside of a {{htmlelement("table")}}).
 

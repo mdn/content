@@ -20,7 +20,7 @@ browser-compat: api.Element.prependHTMLUnsafe
 > [!NOTE]
 > {{domxref("Element.prependHTML()")}} should almost always be used (where supported) instead of this method as it is always [XSS-safe](/en-US/docs/Web/API/HTML_Sanitizer_API#safe_methods).
 
-The **`prependHTMLUnsafe()`** method of the {{domxref("Element")}} interface is used to parse HTML input into a {{domxref("DocumentFragment")}}, optionally using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API) to remove unwanted elements and attributes, and then inserting it into the DOM as the first child of an element.
+The **`prependHTMLUnsafe()`** method of the {{domxref("Element")}} interface is used to parse HTML input into a {{domxref("DocumentFragment")}}, optionally using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API), and insert it into the element before the first child of the element.
 
 ## Syntax
 
@@ -65,7 +65,7 @@ None (`undefined`).
 
 ## Description
 
-The **`prependHTMLUnsafe()`** method is used to parse an HTML input into a {{domxref("DocumentFragment")}}, optionally sanitizing it of unwanted elements and attributes. The `DocumentFragment` is then used to insert it into the DOM as the first child of the given element, rather than replacing the whole child HTML of the given element.
+The **`prependHTMLUnsafe()`** method is used to parse HTML input into a {{domxref("DocumentFragment")}}, optionally using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API), and insert it into the element before the first child of the element.
 
 For {{HTMLElement("template")}} elements, the HTML is inserted into the template contents (the template `DocumentFragment`), rather than as direct children.
 
@@ -163,7 +163,8 @@ const htmlString = "<script src='example.js'></script><p>Other content</p>";
 // Get the target Element with id "target"
 const target = document.getElementById("target");
 
-// No sanitizer is passed, so the <script> element is kept and also executes it after insertion.
+// No sanitizer is passed, so the <script> element is kept
+// The runScripts option is set, so the script is executed after insertion.
 target.prependHTMLUnsafe(htmlString, {
   runScripts: true,
 });

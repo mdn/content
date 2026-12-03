@@ -22,7 +22,7 @@ This configuration removes the following items in addition to the XSS-safe basel
 It therefore provides a sanitizer with a minimal attack surface, which is still suitable for the majority of sanitization use cases.
 
 > [!NOTE]
-> Calling {{domxref("Sanitizer.removeUnsafe()")}}, or passing a custom sanitizer to the safe sanitization method, only removes the XSS-unsafe items.
+> Calling {{domxref("Sanitizer.removeUnsafe()")}}, or passing an empty custom sanitizer to the safe sanitization method, only removes the XSS-unsafe items as defined in the [XSS-safe baseline configuration](/en-US/docs/Web/API/HTML_Sanitizer_API#xss-safe_baseline_configuration).
 > It does not remove the additional elements, attributes, processing instructions, comments, and `data-*` attributes.
 
 The following sections list all the elements, with a &check; mark indicating those that are _allowed_ by the default configuration (the ❌ therefore indicates those that will be removed).

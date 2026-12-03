@@ -77,10 +77,8 @@ While the methods can do so if used with an appropriate sanitizer, they don't ha
 You should mitigate this risk by always passing {{domxref("TrustedHTML")}} objects instead of strings, and [enforcing trusted types](/en-US/docs/Web/API/Trusted_Types_API#using_a_csp_to_enforce_trusted_types) using the [`require-trusted-types-for`](/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/require-trusted-types-for) CSP directive.
 This ensures that the input is passed through a transformation function, which has the chance to [sanitize](/en-US/docs/Web/Security/Attacks/XSS#sanitization) the input to remove potentially dangerous markup (such as {{htmlelement("script")}} elements and event handler attributes), before it is injected.
 
-Using `TrustedHTML` makes it possible to audit and check that sanitization code is effective in just a few places, rather than scattered across all your injection sinks.
+Using `TrustedHTML` makes it possible to audit and check that sanitization code is effective in just a few places, rather than scattered across all your [injection sinks](/en-US/docs/Web/API/Trusted_Types_API#injection_sink_interfaces).
 You should not have to pass a sanitizer to the method when using `TrustedHTML`.
-
-If for any reason you can't use `TrustedHTML` (or even better, one of the safe methods) then the next safest option is to use the unsafe methods with the [default sanitizer configuration](#default_sanitizer_configuration), with limited overrides to allow the necessary elements and attributes preventing you from using the safe methods, though this is still unsafe when used with untrusted HTML.
 
 ##### When should the unsafe methods be used?
 
@@ -146,7 +144,7 @@ The simple rule to avoid this problem is to only ever inject HTML strings using 
 
 ### Sanitizer configurations
 
-A sanitizer configuration defines what HTML will be allowed, replaced, or removed when the sanitizer is used, including elements, attributes, `data-*` attributes, [processing instructions](/en-US/docs/Web/API/ProcessingInstruction) and comments.
+A sanitizer configuration defines what HTML will be allowed, replaced, or removed when the sanitizer is used, including elements, attributes, `data-*` attributes, {{glossary("Processing_instruction", "processing instructions")}} and comments.
 
 There are two mechanisms for defining a sanitizer configuration, either of which can be passed to all the sanitization methods:
 

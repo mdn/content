@@ -8,7 +8,7 @@ browser-compat: api.Sanitizer.removeProcessingInstruction
 
 {{APIRef("HTML Sanitizer API")}}
 
-The **`removeProcessingInstruction()`** method of the {{domxref("Sanitizer")}} interface removes a previously allowed processing instruction from a sanitizer configuration.
+The **`removeProcessingInstruction()`** method of the {{domxref("Sanitizer")}} interface removes a previously allowed {{glossary("Processing_instruction", "processing instruction")}} from a sanitizer configuration.
 
 ## Syntax
 
@@ -19,7 +19,7 @@ removeProcessingInstruction(processingInstruction)
 ### Parameters
 
 - `processingInstruction`
-  - : A string indicating the name of the processing instruction to remove, or an object with the following properties:
+  - : A string indicating the target of the processing instruction to remove, or an object with the following properties:
     - `target`
       - : A string containing the target of the processing instruction..
 
@@ -36,7 +36,7 @@ Note that `false` might be returned if the internal configuration:
 
 ### How to remove processing instructions
 
-This example shows how `removeProcessingInstruction()` is used to add an processing instruction to the sanitizer's [`processingInstructions` configuration](/en-US/docs/Web/API/SanitizerConfig#processinginstructions) (the list of allowed processing instructions).
+This example shows how `removeProcessingInstruction()` is used to remove a processing instruction from the sanitizer's [`processingInstructions` configuration](/en-US/docs/Web/API/SanitizerConfig#processinginstructions) (the list of allowed processing instructions).
 
 ```js
 const sanitizer = new Sanitizer({
