@@ -20,7 +20,7 @@ The directive applies to:
 - Automatic focus through the [`autofocus`](/en-US/docs/Web/HTML/Reference/Global_attributes/autofocus) attribute.
 - Focus changes when showing a {{htmlelement("dialog")}} or [popover](/en-US/docs/Web/HTML/Reference/Global_attributes/popover).
 
-When the policy disallows this feature, these focus changes require transient user activation in the target document.
+When the policy disallows this feature, these focus changes require transient user activation in the initiating document (the document that calls the focus method), not the document that receives focus.
 Calls to `focus()` that are blocked have no effect.
 The policy does not prevent dialogs or popovers from opening, and does not affect user-initiated focus changes, such as clicking an element or pressing the <kbd>Tab</kbd> key.
 
@@ -84,6 +84,9 @@ The embedding page also grants the feature to the trusted iframe using its `allo
   title="Trusted embedded content"
   allow="focus-without-user-activation"></iframe>
 ```
+
+When an `allow` attribute lists a directive without an allowlist, the allowlist defaults to `'src'`.
+So this is equivalent to `allow="focus-without-user-activation 'src'"`.
 
 The iframe's `allow` attribute cannot override a restriction set by the response header.
 
