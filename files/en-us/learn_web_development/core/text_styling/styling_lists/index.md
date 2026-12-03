@@ -127,19 +127,10 @@ ol,
 dl,
 p {
   font-size: 1.5rem;
-}
-
-li,
-p {
   line-height: 1.5;
 }
 
 /* Description list styles */
-
-dd,
-dt {
-  line-height: 1.5;
-}
 
 dt {
   font-weight: bold;
@@ -147,9 +138,8 @@ dt {
 ```
 
 - The first rule sets a sitewide font and a baseline font size of 10px. These are inherited by everything on the page.
-- Rules 2 and 3 set relative font sizes for the headings, different list types (the children of the list elements inherit these), and paragraphs. This means that each paragraph and list will have the same font size and top and bottom spacing, helping to keep the vertical rhythm consistent.
-- Rule 4 sets the same {{cssxref("line-height")}} on the paragraphs and list items — so the paragraphs and each individual list item will have the same spacing between lines. This will also help to keep the vertical rhythm consistent.
-- Rules 5 and 6 apply to the description list. We set the same `line-height` on the description list terms and descriptions as we did with the paragraphs and list items. Again, consistency is good! We also make the description terms have bold font, so they visually stand out easier.
+- Rules 2 and 3 set relative font sizes for the headings, different list types, and paragraphs, and set the same {{cssxref("line-height")}} on the list containers and paragraphs. Because both `font-size` and `line-height` are inherited, the child elements (`<li>`, `<dt>`, and `<dd>`) inherit these values from their parent list elements. This means that each paragraph and list item will have the same font size and line spacing, helping to keep the vertical rhythm consistent.
+- Rule 4 applies to the description list terms (`<dt>`), making them bold so they visually stand out more easily.
 
 When applied to our HTML shown earlier, out code renders like this:
 
@@ -394,9 +384,6 @@ Your finished CSS should look something like this:
 ```css
 ul {
   list-style-type: square;
-}
-
-li {
   line-height: 1.5;
 }
 
@@ -404,6 +391,8 @@ ol {
   list-style-type: lower-alpha;
 }
 ```
+
+Because `line-height` is inherited, setting it on the outer `<ul>` applies to both the unordered list items and the nested ordered list items (though setting `line-height` directly on `li` is also valid as a style choice).
 
 </details>
 
