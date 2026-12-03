@@ -91,7 +91,7 @@ Third-party APIs come in a large variety; some of the more popular ones that you
 - The [Twilio API](https://www.twilio.com/docs), which provides a framework for building voice and video call functionality into your app, sending SMS/MMS from your apps, and more.
 - The [Disqus API](https://disqus.com/api/docs/), which provides a commenting platform that can be integrated into your site.
 - The [Mastodon API](https://docs.joinmastodon.org/api/), which enables you to manipulate features of the Mastodon social network programmatically.
-- The [IFTTT API](https://ifttt.com/developers), which enables integrating multiple APIs through one platform.
+- The [IFTTT API](https://ifttt.ai/developers), which enables integrating multiple APIs through one platform.
 
 ## How do APIs work?
 
