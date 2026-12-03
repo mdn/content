@@ -9,7 +9,7 @@ An **processing instruction** extends an {{Glossary("HTML")}} or {{Glossary("XML
 
 Processing instructions, as the name suggests, specify how to process a document. They can include stylesheets for XML documents, placeholders for HTML documents, or other instructions.
 
-Processing instructions start with `<?` and end with `?>` (although, in HTML only, they may also end with just `>`), contain a `target` (or name) and may contain one or more attributes in between.  In non-supporting browsers, processing instructions will be interpreted as comments and represented as {{domxref("Comment")}} objects in the DOM tree.
+Processing instructions start with `<?` and end with `?>` (although, in HTML only, they may also end with just `>`), contain a `target` (or name) and may contain one or more attributes in between. In non-supporting browsers, processing instructions will be interpreted as comments and represented as {{domxref("Comment")}} objects in the DOM tree.
 
 ## XML example
 
