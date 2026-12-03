@@ -198,11 +198,13 @@ In this example, we match words that either end with "our" or "or".
 const britishText = "He asked his neighbour a favour.";
 const americanText = "He asked his neighbor a favor.";
 
-const regexpEnding = /\w+ou?r/g;
-// \w+ One or several letters
+const regexpEnding = /\b\w*ou?r\b/g;
+// \b  Start at a word boundary
+// \w* match zero or more word characters,
 // o   followed by an "o",
 // u?  optionally followed by a "u"
 // r   followed by an "r"
+// \b  at the end of the word
 
 console.table(britishText.match(regexpEnding));
 // ["neighbour", "favour"]
@@ -224,7 +226,7 @@ console.log(text.match(greedyRegexp)[0]);
 // almost all of the text matches (leaves out the dot character)
 
 const nonGreedyRegexp = /[\w ]+?/; // Notice the question mark
-console.log(text.match(nonGreedyRegexp));
+console.log(text.match(nonGreedyRegexp)[0]);
 // "I"
 // The match is the smallest one possible
 ```
@@ -236,5 +238,5 @@ console.log(text.match(nonGreedyRegexp));
 - [Assertions](/en-US/docs/Web/JavaScript/Guide/Regular_expressions/Assertions) guide
 - [Groups and backreferences](/en-US/docs/Web/JavaScript/Guide/Regular_expressions/Groups_and_backreferences) guide
 - [`RegExp`](/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp)
-- [Regular expressions](/en-US/docs/Web/JavaScript/Guide/Regular_expressions) reference
+- [Regular expressions](/en-US/docs/Web/JavaScript/Reference/Regular_expressions) reference
 - [Quantifier: `*`, `+`, `?`, `{n}`, `{n,}`, `{n,m}`](/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Quantifier)

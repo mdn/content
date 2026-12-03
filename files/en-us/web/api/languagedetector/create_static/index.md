@@ -55,6 +55,7 @@ A {{jsxref("Promise")}} that fulfills with a `LanguageDetector` object instance.
   - : Thrown if:
     - The language tags specified in `expectedInputLanguages` are invalid, or not supported.
     - An AI model to support the specified `expectedInputLanguages` is not available.
+    - The current device can't run the API, for example, because of insufficient hardware resources or storage space, or limits on concurrent usage or network conditions.
 - `OperationError` {{domxref("DOMException")}}
   - : General-purpose exception thrown if `LanguageDetector` creation failed for any other reason.
 

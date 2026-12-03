@@ -155,6 +155,7 @@ css.selectors.headingfunction
 CSS_RGBCOLOR
 csslint
 cssref
+CSSRGB
 cssruleview
 cssxref
 ctron
@@ -721,7 +722,9 @@ sdch
 sdrag
 searchjl
 searchplugins
+sectionfooter
 sectionhead
+sectionheader
 security.insecure_connection_text.pbmode
 seekbackward
 seekforward

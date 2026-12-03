@@ -463,7 +463,7 @@ Document rules can also be used in conjunction with `"expects_no_vary_search"`, 
   {
     "prefetch": [
       {
-        { "where": { "href_matches": "/users?id=*" } },
+        "where": { "href_matches": "/users?id=*" },
         "expects_no_vary_search": "params=(\"id\")"
       }
     ]
@@ -488,7 +488,7 @@ Multiple params can be provided in a space-separated array:
   {
     "prefetch": [
       {
-        { "where": { "href_matches": "/users?id=*" } },
+        "where": { "href_matches": "/users?id=*" },
         "expects_no_vary_search": "params=(\"id\" \"order\" \"lang\")"
       }
     ]
@@ -552,13 +552,17 @@ Or to identify individual rules:
 <script type="speculationrules">
   {
     "prefetch": [
-      "tag": "my-prefetch-rule",
-      "urls": ["next.html"]
+      {
+        "tag": "my-prefetch-rule",
+        "urls": ["next.html"]
+      }
     ],
     "prerender": [
-      "tag": "my-prerender-rule",
-      "urls": ["next2.html"]
-    ],
+      {
+        "tag": "my-prerender-rule",
+        "urls": ["next2.html"]
+      }
+    ]
   }
 </script>
 ```
