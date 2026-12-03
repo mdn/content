@@ -8,7 +8,7 @@ browser-compat: api.Sanitizer.removeProcessingInstruction
 
 {{APIRef("HTML Sanitizer API")}}
 
-The **`removeProcessingInstruction()`** method of the {{domxref("Sanitizer")}} interface removes a previously allowed {{glossary("Processing_instruction", "processing instruction")}} from a sanitizer configuration.
+The **`removeProcessingInstruction()`** method of the {{domxref("Sanitizer")}} interface removes a previously allowed {{glossary("processing instruction")}} from a sanitizer configuration.
 
 ## Syntax
 

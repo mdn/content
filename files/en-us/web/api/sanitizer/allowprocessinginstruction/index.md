@@ -8,7 +8,7 @@ browser-compat: api.Sanitizer.allowProcessingInstruction
 
 {{APIRef("HTML Sanitizer API")}}
 
-The **`allowProcessingInstruction()`** method of the {{domxref("Sanitizer")}} interface sets that the specified {{glossary("Processing_instruction", "processing instruction")}} is allowed in the output when the sanitizer is used.
+The **`allowProcessingInstruction()`** method of the {{domxref("Sanitizer")}} interface sets that the specified {{glossary("processing instruction")}} is allowed in the output when the sanitizer is used.
 
 ## Syntax
 

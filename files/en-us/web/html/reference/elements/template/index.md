@@ -107,7 +107,7 @@ Other attributes prefixed with `shadowroot` allow declarative customization of t
 
 Traditionally, HTML is delivered in order and read, processed, and displayed from top to bottom. To change that order, you can either hide or rearrange elements with CSS or update the DOM produced by the HTML afterwards with JavaScript. However, many pages are composed of multiple parts that may be ready to render at different times, or that may be more important to deliver to the user earlier.
 
-The `<template>` element allows for delivering HTML {{glossary("Out_of_order_patching", "out-of-order")}}, which involves replacing {{glossary("Processing_instruction", "processing instruction")}} markers with the contents of the `<template>` element (also referred to as **patching**).
+The `<template>` element allows for delivering HTML {{glossary("Out_of_order_patching", "out-of-order")}}, which involves replacing {{glossary("processing instruction")}} markers with the contents of the `<template>` element (also referred to as **patching**).
 
 For example, a `<?marker name="my-identifier">` processing instruction marker can be patched with the contents of a `<template for="my-identifier">` element supplied much later in the HTML. See the [Using `<template for>` for patching](#using_template_for_for_patching) example.
 
