@@ -55,7 +55,7 @@ const end = Temporal.ZonedDateTime.from(
   "2024-11-04T01:00:00-05:00[America/New_York]",
 );
 console.log(end.since(start).toString()); // PT25H
-console.log(end.since(start, { largestUnit: "days" }).toString()); // PT1D
+console.log(end.since(start, { largestUnit: "days" }).toString()); // P1D
 
 const start2 = Temporal.ZonedDateTime.from(
   "2024-03-10T01:00:00-05:00[America/New_York]",
@@ -64,7 +64,7 @@ const end2 = Temporal.ZonedDateTime.from(
   "2024-03-11T01:00:00-04:00[America/New_York]",
 );
 console.log(end2.since(start2).toString()); // PT23H
-console.log(end2.since(start2, { largestUnit: "days" }).toString()); // PT1D
+console.log(end2.since(start2, { largestUnit: "days" }).toString()); // P1D
 ```
 
 For this reason, the returned duration is purely time-based with no date portion by default, so that it stays unambiguous.
