@@ -125,7 +125,7 @@ The `<angle>` data type consists of a {{cssxref("&lt;number&gt;")}} followed by 
 
 While some legacy uses accept a unitless `0`, you should always include a unit for zero values, such as: `0deg`, `0grad`, `0rad`, or `0turn`.
 
-Optionally, the angle may be preceded by a single `+` or `-` sign. Positive numbers represent clockwise angles, while negative numbers represent counterclockwise angles. For static properties of a given unit, any angle can be represented by various equivalent values. For example, `90deg` equals `-270deg`, and `1turn` equals `4turn`. For dynamic properties, such as when applying an {{cssxref("animation")}} or {{cssxref("transition")}}, the effect will still be different.
+Optionally, the angle may be preceded by a single `+` or `-` sign. Positive numbers represent clockwise angles, while negative numbers represent counterclockwise angles.  Angles can be represented by various generally equivalent values. For example, `90deg` equals `-270deg`, and `1turn` equals `4turn`. However, if animating or transitioning `<angle>` values, generally equivalent values can create very different effects. For example, no transition occurs when rotating an element between two `90deg` values, but an animation between the generally equivalent `90deg` and `-270deg` will be a full rotation.
 
 ## Examples
 
