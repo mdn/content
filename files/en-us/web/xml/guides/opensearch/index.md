@@ -136,7 +136,7 @@ If there is a mistake in your XML description file, you could run into errors wh
 - Make sure that your XML description file is well-formed. You can check by loading the file directly into a browser. Ampersands (`&`) in the `template` URL must be escaped as `&amp;`, and tags must be closed with a trailing slash or a matching end tag.
 - Make sure to include the `xmlns` attribute—without it, you could get the error message like "Firefox could not download the search plugin".
 - You **must** include a `text/html` URL — search engines including only Atom or [RSS](/en-US/docs/Glossary/RSS) URL types (which is valid, but Firefox doesn't support) will also generate the "could not download the search plugin" error.
-- Remotely fetched favicons must not be larger than 10KB (see [Firefox bug 361923](https://bugzil.la/361923)).
+- Remotely fetched favicons must not be larger than 20KB (see [source code](https://github.com/mozilla-firefox/firefox/blob/84642cd6b003e8de9ed671c1d9e19dc898a91d2b/toolkit/components/search/SearchUtils.sys.mjs#L260) and [Firefox bug 361923 (closed)](https://bugzil.la/361923) ([fix commit](https://github.com/mozilla-firefox/firefox/commit/d2ae92d9b8d8552ce97210391c79e4a5e393fdc5))).
 - As mentioned earlier, browsers may not activate site search shortcuts by default. Check the browser's settings and make sure the search engine is activated.
 
 In addition, the search plugin service provides a logging mechanism that may be useful to plugin developers. Use `about:config` to set the pref `browser.search.log` to `true`. Then, logging information will appear in Firefox's [Browser Console](https://firefox-source-docs.mozilla.org/devtools-user/browser_console/index.html) (Tools ➤ Browser Tools ➤ Browser Console) when search plugins are added.
