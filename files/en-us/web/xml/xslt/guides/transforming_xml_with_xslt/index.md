@@ -2,6 +2,8 @@
 title: Transforming XML with XSLT
 slug: Web/XML/XSLT/Guides/Transforming_XML_with_XSLT
 page-type: guide
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

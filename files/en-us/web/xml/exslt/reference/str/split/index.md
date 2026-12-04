@@ -2,6 +2,8 @@
 title: str:split()
 slug: Web/XML/EXSLT/Reference/str/split
 page-type: exslt-function
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 
