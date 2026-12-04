@@ -14,7 +14,7 @@ The **`selectorText`** read-only property of the {{DOMxRef("CSSPseudoElement")}}
 
 ## Value
 
-A string representing the normalized text of the selector used to select the pseudo-element.
+A string representing the normalized selector text used to select the pseudo-element.
 
 ## Description
 
@@ -34,7 +34,7 @@ For some pseudo-elements, the argument that `selectorText` reports can be writte
   });
   ```
 
-Physical directions depend on the writing mode and direction. `::scroll-button(left)` for example selects the button at the inline-start side in left-to-right text, but the inline-end side in right-to-left text. Two `CSSPseudoElement` objects with different `selectorText` values may therefore refer to the same button, and the same `selectorText` can refer to different buttons in different writing modes.
+Physical directions depend on the writing mode and direction — `::scroll-button(left)` for example, selects the button at the inline-start side in left-to-right text, but the inline-end side in right-to-left text. Two `CSSPseudoElement` objects with different `selectorText` values may therefore refer to the same button, and the same `selectorText` can refer to different buttons in different writing modes.
 
 ## Examples
 
