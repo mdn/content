@@ -50,7 +50,7 @@ The {{DOMxRef("CSSPseudoElement.element")}} and {{DOMxRef("CSSPseudoElement.pare
 
 ### Basic example using Element.pseudo
 
-Give the following HTML:
+Given the following HTML:
 
 ```html
 <p>This paragraph is <q>Great</q>.</p>
@@ -65,7 +65,7 @@ console.log(cssPseudoElement.element); // [object HTMLQuoteElement]
 console.log(cssPseudoElement.type); // ::before
 ```
 
-It is fair to say that the `CSSPseudoElement` represents the opening quotation mark, as modern browsers tend to automatically add quotation marks around text inside a `<q>` element.
+The `CSSPseudoElement` represents the opening quotation mark: modern browsers tend to automatically add quotation marks around text inside a `<q>` element.
 
 ## Specifications
 
