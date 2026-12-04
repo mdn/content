@@ -20,7 +20,7 @@ A string representing the normalized text of the selector used to select the pse
 
 The `selectorText` property provides a way to access the normalized selector text that identifies the pseudo-element. This is often the same as the text returned by the {{DOMxRef("CSSPseudoElement.type")}} property. For example, if the pseudo-element represented by `CSSPseudoElement` is `::before`, then its `type` and `selectorText` will both equal `::before`.
 
-However, if the represented pseudo-element takes an argument, `type` returns only the pseudo-element name, while `selectorText` includes the argument. For example, if `CSSPseudoElement` represents a {{cssxref("::view-transition-group()")}} with its argument set to `header`, its `type` will equal `::view-transition-group()` but its `selectorText` will equal `::view-transition-group(header)`.
+However, if the represented pseudo-element takes an argument, `type` returns only the pseudo-element name, while `selectorText` includes the argument. For example, if `CSSPseudoElement` represents a {{cssxref("::view-transition-group()")}} with its argument set to `header`, its `type` will equal `::view-transition-group` but its `selectorText` will equal `::view-transition-group(header)`.
 
 For some pseudo-elements, the argument that `selectorText` reports can be written in physical or logical terms depending on how the `CSSPseudoElement` was created. For example, the {{cssxref("::scroll-button()")}} pseudo-element can take physical values such as `left` and `right`, and logical values such as `inline-start` and `inline-end`.
 
