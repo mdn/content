@@ -111,8 +111,6 @@ Investigate these list elements using your [browser developer tools](/en-US/docs
 When styling lists, you need to adjust their styles so they keep the same vertical spacing as their surrounding elements (such as paragraphs and images; sometimes called vertical rhythm), and the same horizontal spacing as each other. Some typical CSS styling and spacing text might look like this:
 
 ```css live-sample___initial-style live-sample___list-style-type live-sample___list-style-position live-sample___custom-bullets live-sample___finished-style
-/* General styles */
-
 html {
   font-family: "Helvetica", "Arial", sans-serif;
   font-size: 10px;
@@ -130,18 +128,18 @@ p {
   line-height: 1.5;
 }
 
-/* Description list styles */
-
 dt {
   font-weight: bold;
 }
 ```
 
 - The first rule sets a sitewide font and a baseline font size of 10px. These are inherited by everything on the page.
-- Rules 2 and 3 set relative font sizes for the headings, different list types, and paragraphs, and set the same {{cssxref("line-height")}} on the list containers and paragraphs. Because both `font-size` and `line-height` are inherited, the child elements (`<li>`, `<dt>`, and `<dd>`) inherit these values from their parent list elements. This means that each paragraph and list item will have the same font size and line spacing, helping to keep the vertical rhythm consistent.
-- Rule 4 applies to the description list terms (`<dt>`), making them bold so they visually stand out more easily.
+- Rules 2 and 3 set relative font sizes for the headings, different list types, and paragraphs, and set the same {{cssxref("line-height")}} on the list types and paragraphs. This means each paragraph and list item gets the same font size and vertical line spacing, helping to keep the vertical rhythm consistent.
+  > [!NOTE]
+  > Because both `font-size` and `line-height` are inherited, the list child elements (`<li>`, `<dt>`, and `<dd>`) inherit these values from their parents.
+- Rule 4 sets a bold {{cssxref("font-weight")}} on the description list terms (`<dt>`), making them visually stand out more easily.
 
-When applied to our HTML shown earlier, out code renders like this:
+When applied to our HTML shown earlier, the code renders like this:
 
 {{embedlivesample("initial-style", "100%", 400)}}
 
@@ -392,7 +390,17 @@ ol {
 }
 ```
 
-Because `line-height` is inherited, setting it on the outer `<ul>` applies to both the unordered list items and the nested ordered list items (though setting `line-height` directly on `li` is also valid as a style choice).
+Here we've set `line-height` on the outer `<ul>`, and again, inheritance comes into play — the `line-height` is inherited by all `<li>` elements, both those inside the `<ul>` and those nested deeper inside the `<ol>`. You could set the `line-height` directly on the `<li>` instead:
+
+```css
+ul {
+  list-style-type: square;
+}
+
+li {
+  line-height: 1.5;
+}
+```
 
 </details>
 
