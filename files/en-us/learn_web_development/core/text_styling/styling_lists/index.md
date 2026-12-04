@@ -137,7 +137,7 @@ dt {
 - Rules 2 and 3 set relative font sizes for the headings, different list types, and paragraphs, and set the same {{cssxref("line-height")}} on the list types and paragraphs. This means each paragraph and list item gets the same font size and vertical line spacing, helping to keep the vertical rhythm consistent.
   > [!NOTE]
   > Because both `font-size` and `line-height` are inherited, the list child elements (`<li>`, `<dt>`, and `<dd>`) inherit these values from their parents.
-- Rule 4 sets a bold {{cssxref("font-weight")}} on the description list terms (`<dt>`), making them visually stand out more easily.
+- Rule 4 sets a bold {{cssxref("font-weight")}} on the description list terms (`<dt>`), making them visually stand out.
 
 When applied to our HTML shown earlier, the code renders like this:
 
