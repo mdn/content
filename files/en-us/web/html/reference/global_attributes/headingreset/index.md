@@ -21,7 +21,7 @@ This is a [boolean attribute](/en-US/docs/Glossary/Boolean/HTML); it takes effec
 
 When a browser computes the [heading level](/en-US/docs/Web/HTML/Reference/Global_attributes/headingoffset#description) of a heading element, it walks up the ancestor chain and adds up the [`headingoffset`](/en-US/docs/Web/HTML/Reference/Global_attributes/headingoffset) values it finds. The `headingreset` attribute stops that walk: offsets set on the element itself still count, but no ancestor above it contributes an offset.
 
-Use this attribute for content that is not part of the structure of the surrounding document, such as a {{htmlelement("dialog")}}, a popover, or markup inserted from another source. Their headings then take the level of their element name.
+Use this attribute for content that is not part of the structure of the surrounding document, such as a {{htmlelement("dialog")}}, a popover, or markup inserted from another source. The headings in that content are then not affected by offsets from the page around it.
 
 If the element carries both `headingoffset` and `headingreset`, its own offset applies and everything above it is discarded.
 
@@ -64,6 +64,7 @@ In this example, the outer offset of `3` never reaches the heading. Only the off
 
 ## See also
 
+- {{domxref("HTMLElement.headingReset")}} that reflects this attribute
 - [`headingoffset`](/en-US/docs/Web/HTML/Reference/Global_attributes/headingoffset) global attribute
 - [`<h1>`–`<h6>`](/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements) elements
 - [`aria-level`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-level) attribute
