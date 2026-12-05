@@ -8,13 +8,13 @@ browser-compat: api.Window.sessionStorage
 
 {{APIRef("Web Storage API")}}
 
-The read-only **`sessionStorage`** property accesses a session {{DOMxRef("Storage")}} object for the current {{glossary("origin")}}. `sessionStorage` is similar to {{DOMxRef("Window.localStorage", "localStorage")}}; the difference is that while `localStorage` is partitioned by origin only, `sessionStorage` is partitioned by both origin and browser tabs (top-level browsing contexts). The data in `sessionStorage` is only kept for the duration of the page session.
+The read-only **`sessionStorage`** property accesses a session {{DOMxRef("Storage")}} object for the current {{glossary("origin")}}. `sessionStorage` is similar to {{DOMxRef("Window.localStorage", "localStorage")}}, but it is additionally scoped to browser tabs (top-level browsing contexts). Some browsers may also partition storage used by cross-site iframes by top-level site. The data in `sessionStorage` is associated with the page session and is generally cleared when that session ends, although browsers may restore pages and their session data.
 
-- Whenever a document is loaded in a particular tab in the browser, a unique page session gets created and assigned to that particular tab. That page session is accessible only in that particular tab. The main document, and all embedded {{glossary("browsing context", "browsing contexts")}} (iframes), are grouped by their origin and each origin has access to its own separate storage area.
+- Whenever a document is loaded in a particular tab in the browser, a page session is created and assigned to that particular tab. That page session is accessible only in that tab. The main document and embedded {{glossary("browsing context", "browsing contexts")}} (iframes) with the same origin can access the same storage area within that tab. Some browsers may additionally partition storage used by cross-site iframes by top-level site, so the same origin embedded in different top-level sites may have separate storage areas.
 - If the page has an {{domxref("Window.opener", "opener")}}, the `sessionStorage` is initially a copy of the opener's `sessionStorage` object. However, they are still separate and changes to one do not affect the other. To prevent the `sessionStorage` from being copied, use one of the techniques that remove `opener` (see {{domxref("Window.opener")}}).
-- A page session lasts as long as the tab or the browser is open, and survives over page reloads and restores.
+- A page session normally lasts as long as its tab is open and survives page reloads; browsers may restore a page session after a restart.
 - Opening a page in a new tab or window creates a new session with the value of the top-level browsing context, which differs from how session cookies work.
-- Closing the tab/window ends the session and clears the data in `sessionStorage`.
+- Closing the tab/window normally ends the session and clears the data in `sessionStorage`, although a browser may restore the page session.
 
 ## Value
 

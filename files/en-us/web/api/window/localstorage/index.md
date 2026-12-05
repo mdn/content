@@ -29,7 +29,7 @@ A {{DOMxRef("Storage")}} object which can be used to access the current origin's
 
 The keys and the values stored with `localStorage` are in the {{glossary("UTF-16")}} string format. As with objects, integer keys are automatically converted to strings.
 
-`localStorage` data **is specific to the protocol of the document**. In particular, for a site loaded over HTTP (e.g., `http://example.com`), `localStorage` returns a different object than `localStorage` for the corresponding site loaded over HTTPS (e.g., `https://example.com`).
+`localStorage` data **is specific to the protocol of the document**. In particular, for a site loaded over HTTP (e.g., `http://example.com`), `localStorage` returns a different object than `localStorage` for the corresponding site loaded over HTTPS (e.g., `https://example.com`). Some browsers additionally partition storage used by cross-site iframes by top-level site, so the same origin embedded in different top-level sites may have separate storage areas. Documents with different origins do not share a storage area. Storage is intended to persist across browser sessions, but browsers may clear it because of user settings, privacy policies, eviction, or other reasons.
 
 For documents loaded from `file:` URLs (that is, files opened in the browser directly from the user's local filesystem, rather than being served from a web server) the requirements for `localStorage` behavior are undefined and may vary among different browsers.
 

@@ -29,10 +29,10 @@ localStorage.setItem("colorSetting", "#a4509b");
 
 The two mechanisms within Web Storage are as follows:
 
-- `sessionStorage` maintains a separate storage area for each given origin that's available for the duration of the page session (as long as the browser is open, including page reloads and restores).
-- `localStorage` does the same thing, but persists even when the browser is closed and reopened.
+- `sessionStorage` maintains a separate storage area for each given origin that's available for the duration of the page session, including page reloads and restores. A page session normally ends when its tab is closed, although browsers may restore pages and their session data.
+- `localStorage` is intended to persist when the browser is closed and reopened, but browsers may clear it because of user settings, privacy policies, eviction, or other reasons.
 
-These mechanisms are available via the {{domxref("Window.sessionStorage")}} and {{domxref("Window.localStorage")}} properties (to be more precise, in supporting browsers the `Window` object implements the `WindowLocalStorage` and `WindowSessionStorage` objects, which the `localStorage` and `sessionStorage` properties are members of) — invoking one of these will create an instance of the {{domxref("Storage")}} object, through which data items can be set, retrieved, and removed. A different Storage object is used for the `sessionStorage` and `localStorage` for each origin — they function and are controlled separately.
+These mechanisms are available via the {{domxref("Window.sessionStorage")}} and {{domxref("Window.localStorage")}} properties (to be more precise, in supporting browsers the `Window` object implements the `WindowLocalStorage` and `WindowSessionStorage` objects, which the `localStorage` and `sessionStorage` properties are members of) — invoking one of these will create an instance of the {{domxref("Storage")}} object, through which data items can be set, retrieved, and removed. A different Storage object is used for the `sessionStorage` and `localStorage` for each storage area — they function and are controlled separately.
 
 So, for example, initially calling `localStorage` on a document will return a {{domxref("Storage")}} object; calling `sessionStorage` on a document will return a different {{domxref("Storage")}} object. Both of these can be manipulated in the same way, but separately.
 
@@ -180,7 +180,7 @@ However, there's no generic way to store arbitrary data types. Furthermore, the 
 
 The {{domxref("Window/storage_event", "storage")}} event is fired whenever a change is made to the {{domxref("Storage")}} object of another document that shares the same storage space. This won't work on the same page that is making the changes — it is really a way for other pages on the origin using the storage to sync any changes that are made. Pages on other origins can't access the same storage objects.
 
-For `localStorage`, the storage space is shared between all tabs with the same origin. For `sessionStorage`, the storage space is only shared within the tab, among all iframes from the same origin.
+For `localStorage`, the storage space is normally shared between documents with the same origin. However, some browsers additionally partition storage used by cross-site iframes by top-level site, giving the same origin a separate storage area in each top-level site. For `sessionStorage`, the storage space is scoped to the tab and is shared among same-origin documents in that tab; browser-specific privacy partitioning may further restrict sharing.
 
 On the events page (see [events.js](https://github.com/mdn/dom-examples/blob/main/web-storage/event.js)) the only JavaScript is as follows:
 
