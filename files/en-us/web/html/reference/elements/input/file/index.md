@@ -175,9 +175,11 @@ Because of this, you should make sure that the `accept` attribute is backed up b
 
 ### Detecting cancellations
 
-The `cancel` event is fired when the user does not change their selection, reselecting the previously selected files. The `cancel` event is also fired when the file picker dialog gets closed, or canceled, via the "cancel" button or the <kbd>escape</kbd> key.
+The `cancel` event is fired when the file picker dialog gets closed, or canceled, via the "cancel" button or the <kbd>escape</kbd> key, without the user changing their selection.
 
-For example, the following code will log to the console if the user closes the popup without selecting a file:
+Browsers have some freedom in how they handle the cases where the user re-selects the same files that were already selected, or cancels the dialog when files are already selected. Depending on the browser, these actions may fire either `cancel` or `change`. A `change` event with an empty {{domxref("HTMLInputElement.files", "files")}} list can also mean that the user cleared their selection by canceling the dialog.
+
+For example, the following code will log to the console whether the user selected files or closed the popup without selecting any:
 
 ```js
 const elem = document.createElement("input");
@@ -186,8 +188,10 @@ elem.addEventListener("cancel", () => {
   console.log("Canceled.");
 });
 elem.addEventListener("change", () => {
-  if (elem.files.length === 1) {
-    console.log("File selected: ", elem.files[0]);
+  if (elem.files.length > 0) {
+    console.log("Files selected: ", elem.files);
+  } else {
+    console.log("Canceled.");
   }
 });
 elem.click();
