@@ -8,7 +8,9 @@ browser-compat: api.HTMLInputElement.cancel_event
 
 {{APIRef("HTML DOM")}}
 
-The **`cancel`** event fires on an {{HTMLElement("input")}} element when the user cancels the file picker dialog via the <kbd>Esc</kbd> key or the cancel button and when the user re-selects the same files that were previously selected of `type="file"`.
+The **`cancel`** event fires on an {{HTMLElement("input")}} element of `type="file"` when the user cancels the file picker dialog via the <kbd>Esc</kbd> key or the cancel button without changing their selection.
+
+Whether re-selecting the same files, or canceling the dialog when files are already selected, fires `cancel` or {{domxref("HTMLElement/change_event", "change")}} is up to the browser. A `change` event with an empty {{domxref("HTMLInputElement.files", "files")}} list can also mean that the user canceled the dialog.
 
 This event is not cancelable but can bubble.
 
@@ -61,8 +63,10 @@ elem.addEventListener("cancel", () => {
 });
 
 elem.addEventListener("change", () => {
-  if (elem.files.length === 1) {
-    result.textContent = "File Selected.";
+  if (elem.files.length > 0) {
+    result.textContent = "File selected.";
+  } else {
+    result.textContent = "Canceled.";
   }
 });
 ```
@@ -71,7 +75,7 @@ elem.addEventListener("change", () => {
 
 {{ EmbedLiveSample('Canceling an input element', '100%', '100px') }}
 
-Open the file selector, then close the selection dialog with the escape key or the cancel button. Both of these will cause the cancel event to be fired. Also, try selecting a local file on your machine; then reopen the file selection window and reselect the same file. This too causes the cancel event to be fired.
+Open the file selector, then close the selection dialog with the escape key or the cancel button. Both of these will cause the `cancel` event to be fired. Also, try selecting a local file on your machine, then reopen the file selection window and either reselect the same file or cancel the dialog. Depending on the browser, this fires either `cancel` or `change`.
 
 ## Specifications
 
