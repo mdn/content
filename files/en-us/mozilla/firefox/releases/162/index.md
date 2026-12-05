@@ -21,7 +21,7 @@ Firefox 162 is the current [Beta version of Firefox](https://www.firefox.com/en-
 ### HTML
 
 - The `sectionheader` and `sectionfooter` ARIA roles are now supported. They identify the header and footer of a section, distinct from the page-level landmark roles [`banner`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/banner_role) and [`contentinfo`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/contentinfo_role). ([Firefox bug 1893684](https://bugzil.la/1893684))
-- The [`headingoffset`](/en-US/docs/Web/HTML/Reference/Global_attributes/headingoffset) attribute is now enabled by default, allowing you to shift the computed heading level of headings within a subtree by a specified amount. ([Firefox bug 2044348](https://bugzil.la/2044348))
+- The [`headingoffset`](/en-US/docs/Web/HTML/Reference/Global_attributes/headingoffset) and [`headingreset`](/en-US/docs/Web/HTML/Reference/Global_attributes/headingreset) global attributes are now supported, along with the corresponding {{domxref("HTMLElement.headingOffset")}} and {{domxref("HTMLElement.headingReset")}} properties. The `headingoffset` attribute increases the computed heading level of the headings inside an element. For example, if a reusable card uses an `<h1>` for its title, putting the card inside `<section headingoffset="1">` makes the title a level 2 heading, without changing the card's markup. The `headingreset` attribute stops the offsets of ancestor elements from applying. ([Firefox bug 2044348](https://bugzil.la/2044348))
 
 <!-- #### Removals -->
 
@@ -37,6 +37,7 @@ Firefox 162 is the current [Beta version of Firefox](https://www.firefox.com/en-
 
 - The [CSS Typed Object Model (CSS Typed OM)](/en-US/docs/Web/API/CSS_Typed_OM_API) API is now enabled by default on all channels. It exposes CSS property values as typed JavaScript objects, accessible through {{domxref("HTMLElement.attributeStyleMap")}} and {{domxref("Element.computedStyleMap()")}}, and provides [CSS numeric factory functions](/en-US/docs/Web/API/CSS/factory_functions_static) such as `CSS.px()` and `CSS.em()`. ([Firefox bug 2089681](https://bugzil.la/2089681))
 - The `border-area` value for the {{cssxref("background-clip")}} property is now supported. It clips the background to the area inside the element's border, including beneath any transparent border areas. ([Firefox bug 2093287](https://bugzil.la/2093287))
+- The {{cssxref(":heading")}} and {{cssxref(":heading_function", ":heading()")}} pseudo-classes are now supported. `:heading` matches all heading elements (`<h1>` to `<h6>`), whatever their computed heading level, and `:heading()` matches the heading elements whose computed heading level is in a comma-separated list of integers, such as `:heading(2, 3)`. ([Firefox bug 2044348](https://bugzil.la/2044348))
 
 <!-- #### Removals -->
 
