@@ -12,16 +12,16 @@ The **`toLocaleString()`** method of {{jsxref("TypedArray")}} instances returns 
 {{InteractiveExample("JavaScript Demo: TypedArray.prototype.toLocaleString()")}}
 
 ```js interactive-example
-const uint8 = new Uint32Array([500, 8123, 12]);
+const uint32 = new Uint32Array([500, 8123, 12]);
 
-console.log(uint8.toLocaleString());
+console.log(uint32.toLocaleString());
 // Expected output (with es-ES as the default locale): "500,8123,12"
 
-console.log(uint8.toLocaleString("en-GB"));
+console.log(uint32.toLocaleString("en-GB"));
 // Expected output: "500,8,123,12"
 
 console.log(
-  uint8.toLocaleString("de-DE", { style: "currency", currency: "EUR" }),
+  uint32.toLocaleString("de-DE", { style: "currency", currency: "EUR" }),
 );
 // Expected output: "500,00 €,8.123,00 €,12,00 €"
 ```
