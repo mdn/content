@@ -121,4 +121,4 @@ p {
 ## See also
 
 - {{cssxref('text-decoration')}}
-- {{cssxref('text-decoration-skip')}}
+- {{cssxref('text-decoration-skip-spaces')}}
