@@ -19,6 +19,12 @@ An example of using `prefers-color-scheme` in SVGs can be found in the ["Inherit
 Using `prefers-color-scheme` is allowed in [cross-origin](/en-US/docs/Web/Security/Defenses/Same-origin_policy#cross-origin_network_access) `<svg>` and `<iframe>` elements. Cross-origin elements are elements retrieved from a different host than the page that is referencing them.
 To learn more about SVGs, see the [SVG documentation](/en-US/docs/Web/SVG) and for more information about iframes, see the [iframe documentation](/en-US/docs/Web/HTML/Reference/Elements/iframe).
 
+## Color scheme set by the page
+
+A page declares the color schemes it supports with [`<meta name="color-scheme">`](/en-US/docs/Web/HTML/Reference/Elements/meta/name/color-scheme). When its `content` attribute lists a single scheme, such as `light`, `dark` or `only light`, `prefers-color-scheme` matches that scheme instead of the user's preference. When it lists both schemes, such as `light dark`, `prefers-color-scheme` follows the user's preference. The {{cssxref("color-scheme")}} property doesn't have this effect, even when it's set on the root element. This behavior is experimental. See [Browser compatibility](#browser_compatibility) for support.
+
+The media feature updates when a script adds, changes or removes the `<meta>` element. {{domxref("MediaQueryList")}} objects then fire a {{domxref("MediaQueryList/change_event", "change")}} event. This lets a theme switcher control every `prefers-color-scheme` query in the page, including those in the `media` attribute of {{htmlelement("source")}} elements, by setting the `content` attribute. See [Theme switcher with images](#theme_switcher_with_images) for an example.
+
 ## Syntax
 
 - `light`
@@ -148,6 +154,47 @@ for (const img of document.querySelectorAll("img")) {
 ```
 
 {{EmbedLiveSample("inherited_color_scheme_in_embedded_elements")}}
+
+### Theme switcher with images
+
+The following example lets the user pick a light or dark theme for the page, or follow their system setting.
+
+The page's {{htmlelement("head")}} contains a `<meta name="color-scheme">` element that starts with `light dark`, so `prefers-color-scheme` follows the user's preference.
+
+```html
+<meta name="color-scheme" content="light dark" />
+```
+
+The page's {{htmlelement("body")}} contains the theme picker. A {{htmlelement("picture")}} element uses `prefers-color-scheme` in the `media` attribute of its {{htmlelement("source")}} element to choose a logo for the current scheme.
+
+```html
+<label>
+  Theme
+  <select id="theme">
+    <option value="light dark">System</option>
+    <option value="light">Light</option>
+    <option value="dark">Dark</option>
+  </select>
+</label>
+
+<picture>
+  <source srcset="logo-dark.png" media="(prefers-color-scheme: dark)" />
+  <img src="logo-light.png" alt="Company logo" />
+</picture>
+```
+
+When the user picks a theme, the script copies the option's value to the `content` attribute. Picking "Light" or "Dark" leaves a single scheme, so `prefers-color-scheme` matches it and the browser loads the logo for that scheme. Picking "System" restores `light dark`.
+
+```js
+const meta = document.querySelector('meta[name="color-scheme"]');
+const select = document.querySelector("#theme");
+
+select.addEventListener("change", () => {
+  meta.content = select.value;
+});
+```
+
+Styles in `@media (prefers-color-scheme: dark)` blocks follow the same choice, so the page needs no separate class or attribute for the theme.
 
 ## Specifications
 
