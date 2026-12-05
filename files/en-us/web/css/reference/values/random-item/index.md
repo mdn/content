@@ -61,6 +61,10 @@ random-item(element-scoped, red, green, blue)
 random-item(property-scoped, red, green, blue)
 random-item(property-index-scoped, red, green, blue)
 random-item(--my-key element-scoped, red, green, blue)
+
+/* With items that contain commas */
+random-item(--my-key, {Times, serif}, sans-serif, monospace)
+random-item(--my-key, {Times, serif}, {Arial, sans-serif})
 ```
 
 ### Parameters
@@ -71,6 +75,9 @@ The `random-item(<random-key>, <items>)` function accepts the following paramete
   - : Controls which functions in the document should share a random base value. Specified as `auto`, a {{cssxref("dashed-ident")}}, one of the scope keywords `element-scoped`, `property-scoped`, or `property-index-scoped`, optionally combined with a `<dashed-ident>`, or `fixed <number>`.
 - `<items>`
   - : A comma-separated list of one or more values to choose from. Each item should be a valid value for the place where the function is used.
+
+  > [!NOTE]
+  > If an `<item>` contains a comma (`,`) it can be wrapped in curly brackets to prevent them becoming separate items (e.g., `Times, serif` would become `{Times, serif}` so that it would return the value `Times, serif` and not `Times` or `serif`).
 
 ### Return value
 
@@ -181,7 +188,7 @@ This example shows how to use `<random-key>` across multiple `random-item()` fun
 
 #### CSS
 
-Both `random-item()` functions use the same `<random-key>`, `--theme element-scoped`. The `--theme` name makes the two properties share a random base value, and `element-scoped` gives each element its own random base value. Because both `random-item()` functions have the same number of items, the background color and border color are always chosen from the same position in their lists.
+Both `random-item()` functions use the same `<random-key>`, `--theme element-scoped`. The `--theme` name makes the two properties share a random base value, and `element-scoped` gives each element its own random base value. Because both `random-item()` functions have the same number of items, the background color and border color are always chosen from the same position in their lists. If they each had a different number of items this would not work.
 
 ```css
 ul {
