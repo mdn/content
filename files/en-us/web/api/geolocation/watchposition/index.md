@@ -64,6 +64,7 @@ target = {
 };
 
 options = {
+  accuracyMode: "approximate",
   enableHighAccuracy: false,
   timeout: 5000,
   maximumAge: 0,
