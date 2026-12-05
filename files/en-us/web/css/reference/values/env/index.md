@@ -21,6 +21,9 @@ env(viewport-segment-right 0 0);
 env(safe-area-inset-right, 1em);
 env(titlebar-area-y, 40px);
 env(viewport-segment-width 0 0, 40%);
+
+/* With a nested function in the first argument */
+env(var(--inset-name), 1em);
 ```
 
 ```svg
@@ -62,6 +65,8 @@ The `env( <environment-variable> | <dashed-ident>, <fallback> | <declaration-val
 The `env()` function is used to insert the value of a globally-scoped, [user-agent-defined environment variable](/en-US/docs/Web/CSS/Guides/Environment_variables/Using#browser-defined_environment_variables) into your CSS. The `env()` function can be used as a property value or in place of any part of a property value or descriptor (for example, in [Media query rules](/en-US/docs/Web/CSS/Reference/At-rules/@media)).
 
 The function accepts an `<environment-variable>` as its first argument. This is a case-sensitive {{cssxref("&lt;custom-ident>")}} equal to the [name of the environment variable](/en-US/docs/Web/CSS/Guides/Environment_variables/Using#browser-defined_environment_variables) to be substituted, but it can also include additional space-separated values if required. For example, `env(viewport-segment-width 0 0)` would return the width of the top or left segment in the case of a device with multiple viewport segments.
+
+The first argument can also contain a nested substitution function, such as {{cssxref("var()")}}. The nested function is substituted first, and its result is used as the environment variable name. For example, if `--inset-name` is set to `safe-area-inset-top`, `env(var(--inset-name), 1em)` is the same as `env(safe-area-inset-top, 1em)`.
 
 The second argument, if provided, is the fallback value, which is used if the environment variable referenced in the first argument is not supported or doesn't exist. The fallback can be another environment variable, even with its own fallback.
 

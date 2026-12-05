@@ -60,6 +60,9 @@ attr(data-something, "default")
 
 /* With namespace */
 attr(color|myAttr type(*), red)
+
+/* With a nested function in the attribute name */
+attr(var(--attr-name) px, 0px)
 ```
 
 ### Parameters
@@ -73,7 +76,7 @@ attr(<attr-name> <attr-type>? , <fallback-value>?)
 The parameters are:
 
 - `<attr-name>`
-  - : The attribute name whose value should be retrieved from the selected HTML element(s).
+  - : The attribute name whose value should be retrieved from the selected HTML element(s). The name can also come from a nested substitution function, such as {{cssxref("var()")}}. For example, if `--attr-name` is set to `data-width`, `attr(var(--attr-name) px)` is the same as `attr(data-width px)`.
     - Namespaces
       - : The attribute name can contain a [`namespace`](/en-US/docs/Web/CSS/Guides/Namespaces) which allows the targeting elements of [XML](/en-US/docs/Web/XML)-based markup languages such as [SVG](/en-US/docs/Web/SVG) or [MathML](/en-US/docs/Web/MathML).
 
