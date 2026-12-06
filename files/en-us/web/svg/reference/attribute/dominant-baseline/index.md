@@ -111,12 +111,17 @@ text {
   - : The baseline-identifier for the dominant-baseline is set to be `central`. The derived baseline-table is constructed from the defined baselines in a baseline-table in the font. That font baseline-table is chosen using the following priority order of baseline-table names: `ideographic`, `alphabetic`, `hanging`, `mathematical`. The baseline-table font-size is changed to the value of the {{SVGAttr("font-size")}} attribute on this element.
 - `middle`
   - : The baseline-identifier for the dominant-baseline is set to be `middle`. The derived baseline-table is constructed from the defined baselines in a baseline-table in the font. That font baseline-table is chosen using the following priority order of baseline-table names: `alphabetic`, `ideographic`, `hanging`, `mathematical`. The baseline-table font-size is changed to the value of the {{SVGAttr("font-size")}} attribute on this element.
-- `text-after-edge`
-  - : The baseline-identifier for the dominant-baseline is set to be `text-after-edge`. The derived baseline-table is constructed from the defined baselines in a baseline-table in the font. The choice of which font baseline-table to use from the baseline-tables in the font is browser dependent. The baseline-table font-size is changed to the value of the {{SVGAttr("font-size")}} attribute on this element.
-- `text-before-edge`
-  - : The baseline-identifier for the dominant-baseline is set to be `text-before-edge`. The derived baseline-table is constructed from the defined baselines in a baseline-table in the font. The choice of which baseline-table to use from the baseline-tables in the font is browser dependent. The baseline-table font-size is changed to the value of the {{SVGAttr("font-size")}} attribute on this element.
+- `text-bottom`
+  - : The _line-under_ edge is used as the baseline, which is usually the bottom edge of the font's em box.
 - `text-top`
-  - : This value uses the top of the em box as the baseline.
+  - : The _line-over_ edge is used as the baseline, which is usually the top edge of the font's em box.
+
+To support legacy content, browsers may also accept the following aliases from earlier versions of the SVG specification. Check the [browser compatibility](#browser_compatibility) table for which values each browser supports.
+
+- `text-after-edge`
+  - : An alias for `text-bottom`.
+- `text-before-edge`
+  - : An alias for `text-top`.
 
 ### SVG
 
