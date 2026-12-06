@@ -95,6 +95,8 @@ backdrop-filter: unset;
 
 The `backdrop-filter` property applies filter effects to the pixels painted _behind_ an element, up to the nearest ancestor that is a **backdrop root**. Content above the backdrop root is not affected.
 
+A value other than `none` creates a new [stacking context](/en-US/docs/Web/CSS/Guides/Positioned_layout/Stacking_context). It also makes the element the [containing block](/en-US/docs/Web/CSS/Guides/Display/Containing_block#identifying_the_containing_block) for its descendants with `position: absolute` or `position: fixed`, unless the element is the document's root element.
+
 ### Backdrop root
 
 A backdrop root is an element that establishes a boundary for `backdrop-filter` effects. The following elements are backdrop roots:
