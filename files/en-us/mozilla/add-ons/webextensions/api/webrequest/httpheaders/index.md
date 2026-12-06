@@ -19,6 +19,14 @@ An `array` of `object`s. Each object has the following properties:
 - `binaryValue` {{optional_inline}}
   - : `array` of `integer`. Value of the HTTP header if it cannot be represented by UTF-8, represented as bytes (0..255). Either this property or `value` must be present.
 
+### Duplicate header names
+
+Because HTTP messages can include multiple header fields with the same name (such as `Set-Cookie`), browsers differ in whether objects in a `webRequest.HttpHeaders` array can share the same `name`:
+
+- **Chrome** preserves each header line as a separate object in the array, so the same `name` can appear multiple times.
+- **Firefox** deduplicates header names by merging values into a single object, joining them with `", "` (except `Set-Cookie`, `WWW-Authenticate`, and `Proxy-Authenticate`, which are joined with `"\n"`).
+- **Safari** deduplicates header names by merging values into a single object, joining them with a comma.
+
 {{WebExtExamples}}
 
 ## Browser compatibility
