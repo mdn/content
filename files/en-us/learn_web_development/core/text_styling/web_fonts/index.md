@@ -198,5 +198,6 @@ Once you're done with the challenge, you can move on to learning about [CSS layo
 
 - [Variable fonts guide](/en-US/docs/Web/CSS/Guides/Fonts/Variable_fonts)
 - [Fonts knowledge](https://fonts.google.com/knowledge), Google Fonts
+- [Font stacks & fallback checker](https://susnet.co.uk/resources/font-stacks/)
 
 {{PreviousMenuNext("Learn_web_development/Core/Text_styling/Styling_links", "Learn_web_development/Core/Text_styling/Typesetting_a_homepage", "Learn_web_development/Core/Text_styling")}}
