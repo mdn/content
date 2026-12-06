@@ -18,6 +18,11 @@ For example, to indicate that a document should use `cornflowerblue` as a theme 
 
 To set the media to which the theme color metadata applies, include the [`media`](/en-US/docs/Web/HTML/Reference/Elements/meta#media) attribute with a valid media query list (see the [`theme-color` media query example](#using_a_media_query_with_theme-color)).
 
+> [!NOTE]
+> Browsers differ in where they use the theme color.
+> For example, Chrome on Android uses it to color the browser's toolbar, while Chrome on desktop and Safari 26 and later on macOS and iOS only use it for installed web apps, such as a web app added to the Dock or Home Screen.
+> See [Browser compatibility](#browser_compatibility) for details.
+
 ## Usage notes
 
 A `<meta name="theme-color">` element has the following additional attributes:
