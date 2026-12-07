@@ -26,14 +26,14 @@ ident(-- attr(id))
 
 ### Parameters
 
-The `ident()` function accepts one or more values, separated by spaces. Each value can be one of the following:
+This function accepts one or more space-separated values from the following list:
 
 - {{cssxref("string")}}
-  - : A quoted string, such as `"item-"`.
+  - : A sequence of characters surrounded by either double (`"`) or single (`'`) quotes.
 - {{cssxref("integer")}}
-  - : An integer, such as `1`.
+  - : A positive or negative whole number.
 - {{cssxref("ident")}}
-  - : An identifier, such as `card`.
+  - : A sequence of characters without quotes.
 
 ### Return value
 
