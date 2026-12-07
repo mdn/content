@@ -57,7 +57,7 @@ You might need to replace the ICE servers that a connection uses when:
 - The connection needs to use a different set of ICE servers, for example because the user has moved to a new region.
   In this case, call `setConfiguration()` with the new servers, and then [restart ICE](/en-US/docs/Web/API/WebRTC_API/Session_lifetime#ice_restart) so that the connection is renegotiated using them.
 
-Some options can't be changed after the connection is created.
+Some options can't be changed after the connection is created, or after `setLocalDescription()` has been called: see `InvalidModificationError` under [Exceptions](#exceptions).
 Any option that is left out of the configuration takes its default value, so leaving out one of these options can throw an `InvalidModificationError`.
 To update some options and keep the rest, get the current configuration with {{domxref("RTCPeerConnection.getConfiguration()", "getConfiguration()")}}, change the options you need, and then pass it to `setConfiguration()`.
 
