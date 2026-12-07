@@ -607,7 +607,11 @@ h2 {
 
 ## Rounded corners
 
-You can add rounded corners to a box using the {{cssxref("border-radius")}} property and associated longhands that relate to each corner of the box. Two lengths or percentages may be used as a value, the first value defining the horizontal radius, and the second the vertical radius. In a lot of cases, you will only pass in one value, which will be used for both.
+You can add rounded corners to a box using the {{cssxref("border-radius")}} shorthand or a longhand property for an individual corner.
+
+In the shorthand, `border-radius: 10px 20px` sets the top-left and bottom-right corners to `10px` and the other two corners to `20px`. A slash separates the horizontal and vertical radii, so `border-radius: 10px / 20px` gives all four corners a horizontal radius of `10px` and a vertical radius of `20px`.
+
+For an individual corner, a longhand accepts one or two values. A single value sets both radii. With two values, the first sets the horizontal radius and the second sets the vertical radius.
 
 For example, to give all four corners of a box a `10px` radius:
 
