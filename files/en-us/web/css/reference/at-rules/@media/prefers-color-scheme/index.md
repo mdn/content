@@ -8,7 +8,14 @@ sidebar: cssref
 ---
 
 The **`prefers-color-scheme`** [CSS](/en-US/docs/Web/CSS) [media feature](/en-US/docs/Web/CSS/Guides/Media_queries/Using#targeting_media_features) is used to detect if a user has requested light or dark color themes.
-A user indicates their preference through an operating system setting (e.g., light or dark mode) or a user agent setting.
+A user indicates their preference through an operating system setting (e.g., light or dark mode) or a user agent setting. A page that declares a single color scheme with [`<meta name="color-scheme">`](/en-US/docs/Web/HTML/Reference/Elements/meta/name/color-scheme) overrides this preference, as described in [Color scheme set by the page](#color_scheme_set_by_the_page).
+
+## Syntax
+
+- `light`
+  - : Indicates that user has notified that they prefer an interface that has a light theme, or has not expressed an active preference.
+- `dark`
+  - : Indicates that user has notified that they prefer an interface that has a dark theme.
 
 ## Embedded elements
 
@@ -21,16 +28,9 @@ To learn more about SVGs, see the [SVG documentation](/en-US/docs/Web/SVG) and f
 
 ## Color scheme set by the page
 
-A page declares the color schemes it supports with [`<meta name="color-scheme">`](/en-US/docs/Web/HTML/Reference/Elements/meta/name/color-scheme). When its `content` attribute lists a single scheme, such as `light`, `dark` or `only light`, `prefers-color-scheme` matches that scheme instead of the user's preference. When it lists both schemes, such as `light dark`, `prefers-color-scheme` follows the user's preference. The {{cssxref("color-scheme")}} property doesn't have this effect, even when it's set on the root element. This behavior is experimental. See [Browser compatibility](#browser_compatibility) for support.
+A page declares the color schemes it supports with [`<meta name="color-scheme">`](/en-US/docs/Web/HTML/Reference/Elements/meta/name/color-scheme). When its `content` attribute lists a single scheme, such as `light`, `dark` or `only light`, `prefers-color-scheme` matches that scheme instead of the user's preference. When it lists both schemes, such as `light dark`, `prefers-color-scheme` follows the user's preference. The {{cssxref("color-scheme")}} property doesn't have this effect, even when it's set on the root element.
 
-The media feature updates when a script adds, changes or removes the `<meta>` element. {{domxref("MediaQueryList")}} objects then fire a {{domxref("MediaQueryList/change_event", "change")}} event. This lets a theme switcher control every `prefers-color-scheme` query in the page, including those in the `media` attribute of {{htmlelement("source")}} elements, by setting the `content` attribute. See [Theme switcher with images](#theme_switcher_with_images) for an example.
-
-## Syntax
-
-- `light`
-  - : Indicates that user has notified that they prefer an interface that has a light theme, or has not expressed an active preference.
-- `dark`
-  - : Indicates that user has notified that they prefer an interface that has a dark theme.
+The media feature updates when a script adds, changes or removes the `<meta>` element. {{domxref("MediaQueryList")}} objects then fire a {{domxref("MediaQueryList/change_event", "change")}} event. A theme switcher can change the `content` attribute of the `<meta>` element to control every `prefers-color-scheme` query in the page, including those in the `media` attribute of {{htmlelement("source")}} elements. See [Theme switcher with images](#theme_switcher_with_images) for an example.
 
 ## Examples
 
@@ -157,7 +157,9 @@ for (const img of document.querySelectorAll("img")) {
 
 ### Theme switcher with images
 
-The following example lets the user pick a light or dark theme for the page, or follow their system setting.
+This example demonstrates how a script controls every `prefers-color-scheme` query in a page by letting the user pick a light or dark theme for the page, or follow their system setting.
+
+#### HTML
 
 The page's {{htmlelement("head")}} contains a `<meta name="color-scheme">` element that starts with `light dark`, so `prefers-color-scheme` follows the user's preference.
 
@@ -183,6 +185,25 @@ The page's {{htmlelement("body")}} contains the theme picker. A {{htmlelement("p
 </picture>
 ```
 
+#### CSS
+
+The {{cssxref("border-color")}} of the `<picture>` element changes with the theme. The `@media (prefers-color-scheme: dark)` block follows the theme the script sets, so the page needs no separate class or attribute for the theme.
+
+```css
+picture {
+  display: inline-block;
+  border: 4px solid #333333;
+}
+
+@media (prefers-color-scheme: dark) {
+  picture {
+    border-color: #dddddd;
+  }
+}
+```
+
+#### JavaScript
+
 When the user picks a theme, the script copies the option's value to the `content` attribute. Picking "Light" or "Dark" leaves a single scheme, so `prefers-color-scheme` matches it and the browser loads the logo for that scheme. Picking "System" restores `light dark`.
 
 ```js
@@ -193,8 +214,6 @@ select.addEventListener("change", () => {
   meta.content = select.value;
 });
 ```
-
-Styles in `@media (prefers-color-scheme: dark)` blocks follow the same choice, so the page needs no separate class or attribute for the theme.
 
 ## Specifications
 

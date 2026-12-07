@@ -19,7 +19,7 @@ For example, to indicate that a document prefers dark mode but also supports lig
 ```
 
 Your styles can adapt to the current color scheme using the {{cssxref("@media/prefers-color-scheme", "prefers-color-scheme")}} CSS media feature.
-When the `content` attribute lists a single color scheme, such as `light` or `dark`, `prefers-color-scheme` matches that scheme instead of the user's preference. This behavior is experimental. See [Color scheme set by the page](/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-color-scheme#color_scheme_set_by_the_page) for details.
+When the `content` attribute lists a single color scheme, such as `light` or `dark`, `prefers-color-scheme` matches that scheme instead of the user's preference. See [Color scheme set by the page](/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-color-scheme#color_scheme_set_by_the_page) for details.
 
 ## Usage notes
 
