@@ -15,6 +15,10 @@ Firefox 162 was released on [December 8, 2026](https://whattrainisitnow.com/rele
 
 - The `sectionheader` and `sectionfooter` ARIA roles are now supported. They identify the header and footer of a section, distinct from the page-level landmark roles [`banner`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/banner_role) and [`contentinfo`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/contentinfo_role). ([Firefox bug 1893684](https://bugzil.la/1893684))
 - The [`headingoffset`](/en-US/docs/Web/HTML/Reference/Global_attributes/headingoffset) attribute is now enabled by default, allowing you to shift the computed heading level of headings within a subtree by a specified amount. ([Firefox bug 2044348](https://bugzil.la/2044348))
+- The `blocking="render"` attribute of the {{HTMLElement("link",,"blocking")}}, {{HTMLElement("script",,"blocking")}}, and {{HTMLElement("style",,"blocking")}} elements is now supported.
+  This lets you {{Glossary("Render blocking", "block rendering")}} of the page until the marked stylesheet has loaded or script has run, so the page doesn't first appear unstyled or incomplete.
+  You can also use [`<link rel="expect">`](/en-US/docs/Web/HTML/Reference/Attributes/rel#expect) with `blocking="render"` to block rendering until a particular element in the document has been parsed.
+  ([Firefox bug 2088945](https://bugzil.la/2088945)).
 
 ### CSS
 
@@ -35,7 +39,11 @@ Firefox 162 was released on [December 8, 2026](https://whattrainisitnow.com/rele
 #### DOM
 
 - The `document.parsed`, `document.contentLoaded`, and `document.loaded` properties are now supported. Each returns a {{jsxref("Promise")}} that resolves when the document has finished parsing, when `DOMContentLoaded` has fired, or when `load` has fired, respectively. ([Firefox bug 2091511](https://bugzil.la/2091511))
-- Cross-document [view transitions](/en-US/docs/Web/API/View_Transition_API) are now enabled by default on all channels. When two pages opt in by declaring {{cssxref("@view-transition")}} `{ navigation: auto; }` in their CSS, navigating between them plays a view transition animation. ([Firefox bug 2088945](https://bugzil.la/2088945))
+- [Cross-document view transitions](/en-US/docs/Web/API/View_Transition_API/Using#basic_mpa_view_transition) are now supported, using the {{cssxref("@view-transition")}} at-rule.
+  These animate the change between two same-origin pages when the user navigates from one to the other in a multi-page application.
+  The at-rule's `types` descriptor can set [view transition types](/en-US/docs/Web/API/View_Transition_API/Using_types#using_types_with_cross-document_view_transitions_via_view-transition), so you can apply different animations to different kinds of navigation.
+  The transition can be customized with JavaScript using the {{domxref("Window.pageswap_event", "pageswap")}} and {{domxref("Window.pagereveal_event", "pagereveal")}} events, and the at-rule can be inspected using the {{domxref("CSSViewTransitionRule")}} interface.
+  ([Firefox bug 2088945](https://bugzil.la/2088945)).
 - [Declarative Web Push](/en-US/docs/Web/API/Push_API) is now supported, allowing pages to subscribe to push notifications using an HTML `<link rel="push">` element, without requiring a service worker registration step in JavaScript. ([Firefox bug 1935325](https://bugzil.la/1935325))
 - Mouse buttons 4 and 5 (typically the _Browser Back_ and _Browser Forward_ buttons, if present) now fire {{domxref("Element/mousedown_event", "mousedown")}}, {{domxref("Element/mouseup_event", "mouseup")}}, and {{domxref("Element/auxclick_event", "auxclick")}} events on desktop, with the {{domxref("MouseEvent.button")}} property set to `3` and `4`, respectively. Calling {{domxref("Event.preventDefault()", "preventDefault()")}} on the `mouseup` event (but not `auxclick`) stops the back or forward navigation, so you can use the buttons for your own actions. ([Firefox bug 2073171](https://bugzil.la/2073171), [Firefox bug 2094975](https://bugzil.la/2094975))
 - The `raw-secret` and `raw-public` key format aliases are now supported in the [Web Crypto API](/en-US/docs/Web/API/Web_Crypto_API). These can be used as the `format` argument to {{domxref("SubtleCrypto.importKey()")}} and {{domxref("SubtleCrypto.exportKey()")}}. ([Firefox bug 2086697](https://bugzil.la/2086697))
