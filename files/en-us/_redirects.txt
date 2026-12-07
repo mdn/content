@@ -10070,10 +10070,14 @@
 /en-US/docs/Web/API/PublicKeyCredentialRequestOptions/rpId	/en-US/docs/Web/API/CredentialsContainer/get
 /en-US/docs/Web/API/PublicKeyCredentialRequestOptions/timeout	/en-US/docs/Web/API/CredentialsContainer/get
 /en-US/docs/Web/API/PublicKeyCredentialRequestOptions/userVerification	/en-US/docs/Web/API/CredentialsContainer/get
-/en-US/docs/Web/API/PushManager.register	/en-US/docs/Web/API/PushManager/register
-/en-US/docs/Web/API/PushManager.registrations	/en-US/docs/Web/API/PushManager/registrations
-/en-US/docs/Web/API/PushManager.unregister	/en-US/docs/Web/API/PushManager/unregister
+/en-US/docs/Web/API/PushManager.register	/en-US/docs/Web/API/PushManager
+/en-US/docs/Web/API/PushManager.registrations	/en-US/docs/Web/API/PushManager
+/en-US/docs/Web/API/PushManager.unregister	/en-US/docs/Web/API/PushManager
+/en-US/docs/Web/API/PushManager/hasPermission	/en-US/docs/Web/API/PushManager
+/en-US/docs/Web/API/PushManager/register	/en-US/docs/Web/API/PushManager
+/en-US/docs/Web/API/PushManager/registrations	/en-US/docs/Web/API/PushManager
 /en-US/docs/Web/API/PushManager/supportedContentEncodings	/en-US/docs/Web/API/PushManager/supportedContentEncodings_static
+/en-US/docs/Web/API/PushManager/unregister	/en-US/docs/Web/API/PushManager
 /en-US/docs/Web/API/PushSubscription/subscriptionId	/en-US/docs/Web/API/PushSubscription
 /en-US/docs/Web/API/Push_API/Using_the_Push_API	/en-US/docs/Web/API/Push_API
 /en-US/docs/Web/API/RTCAnswerOptions	/en-US/docs/Web/API/RTCPeerConnection/createAnswer

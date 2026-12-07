@@ -25,17 +25,6 @@ This interface is accessed via the {{domxref("ServiceWorkerRegistration.pushMana
 - {{domxref("PushManager.subscribe()")}}
   - : Subscribes to a push service. It returns a {{jsxref("Promise")}} that resolves to a {{domxref("PushSubscription")}} object containing details of a push subscription. A new push subscription is created if the current service worker does not have an existing subscription.
 
-### Deprecated methods
-
-- {{domxref("PushManager.hasPermission()")}} {{deprecated_inline}} {{non-standard_inline}}
-  - : Returns a {{jsxref("Promise")}} that resolves to the `PushPermissionStatus` of the requesting webapp, which will be one of `granted`, `denied`, or `default`. Replaced by {{domxref("PushManager.permissionState()")}}.
-- {{domxref("PushManager.register()")}} {{deprecated_inline}} {{non-standard_inline}}
-  - : Subscribes to a push subscription. Replaced by {{domxref("PushManager.subscribe()")}}.
-- {{domxref("PushManager.registrations()")}} {{deprecated_inline}} {{non-standard_inline}}
-  - : Retrieves existing push subscriptions. Replaced by {{domxref("PushManager.getSubscription()")}}.
-- {{domxref("PushManager.unregister()")}} {{deprecated_inline}} {{non-standard_inline}}
-  - : Unregisters and deletes a specified subscription endpoint. In the updated API, a subscription is unregistered by calling the {{domxref("PushSubscription.unsubscribe()")}} method.
-
 ## Example
 
 ```js
