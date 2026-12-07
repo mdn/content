@@ -88,9 +88,7 @@ The background images are defined with {{cssxref("background-image")}}. The imag
 - {{cssxref("background-image")}}
 - {{cssxref("background-origin")}}
 - {{cssxref("background-position")}}
-- {{cssxref("background-repeat-x")}}
-- {{cssxref("background-repeat-y")}}
-- {{cssxref("background-repeat")}} shorthand
+- {{cssxref("background-repeat")}}
 - {{cssxref("background-size")}}
 - {{cssxref("background")}} shorthand
 - {{cssxref("background-position-x")}}

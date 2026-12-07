@@ -13056,6 +13056,8 @@
 /en-US/docs/Web/CSS/Properties	/en-US/docs/Web/CSS/Reference/Properties
 /en-US/docs/Web/CSS/Pseudo-classes	/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes
 /en-US/docs/Web/CSS/Pseudo-elements	/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-elements
+/en-US/docs/Web/CSS/Reference/Properties/background-repeat-x	/en-US/docs/Web/CSS/Reference/Properties/background-repeat
+/en-US/docs/Web/CSS/Reference/Properties/background-repeat-y	/en-US/docs/Web/CSS/Reference/Properties/background-repeat
 /en-US/docs/Web/CSS/Reference/object-position	/en-US/docs/Web/CSS/Reference/Properties/object-position
 /en-US/docs/Web/CSS/Replaced_element	/en-US/docs/Web/CSS/Guides/Images/Replaced_element_properties
 /en-US/docs/Web/CSS/Scaling_of_SVG_backgrounds	/en-US/docs/Web/CSS/Guides/Backgrounds_and_borders/Scaling_SVG_backgrounds
