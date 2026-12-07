@@ -156,7 +156,7 @@ rt {
 
 In the second paragraph, where `ruby-overhang` is set to `spaces`, the annotation text does not overlap boxes adjacent to the base ruby text.
 
-By contrast, in the first paragraph, where `ruby-overhang` is set to the default `auto` value, the red box encasing the ruby text slightly overlaps parts of the non-`<ruby>` content.
+By contrast, in the first paragraph, where `ruby-overhang` is set to the default `auto` value, the red box encasing the ruby text slightly overlaps the non-`<ruby>` content.
 
 ## Specifications
 
