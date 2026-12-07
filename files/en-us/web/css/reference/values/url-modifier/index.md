@@ -57,11 +57,13 @@ URL modifiers let you control how a resource referenced in CSS is requested, in 
 
 URL modifiers are written after the URL string, separated by spaces. A URL can have any number of modifiers:
 
+<!-- prettier-ignore-start -->
 ```css
 .hero {
   background-image: url("https://example.com/hero.jpg" cross-origin(anonymous) referrer-policy(no-referrer));
 }
 ```
+<!-- prettier-ignore-end -->
 
 URL modifiers can only be used when the URL is a quoted string inside a `url()` or `src()` function. They can't be used with an unquoted URL, such as `url(image.png)`, or with a URL written as a bare string, such as in `@import "style.css"`.
 
@@ -85,11 +87,13 @@ The {{cssxref("param()")}} modifier sets a link parameter, which an external res
 
 In this example, the browser only uses the background image if its content matches the hash given in `integrity()`. Because the image is on a different origin, `cross-origin()` is used to request it using CORS, which is required for the integrity check.
 
+<!-- prettier-ignore-start -->
 ```css
 .hero {
   background-image: url("https://images.example.com/hero.jpg" cross-origin(anonymous) integrity("sha384-oqVuAfXRKap7fdgcCY5uykM6+R9GqQ8K/uxy9rx7HNQlGYl1kPzQho1wx4JwY8wC"));
 }
 ```
+<!-- prettier-ignore-end -->
 
 If the image's content doesn't match the hash, for example because it was changed on the server, the image isn't used.
 
@@ -97,11 +101,13 @@ If the image's content doesn't match the hash, for example because it was change
 
 In this example, the browser doesn't send a {{httpheader("Referer")}} header when requesting the background image, so the image server can't tell which page requested it.
 
+<!-- prettier-ignore-start -->
 ```css
 .banner {
   background-image: url("https://images.example.com/banner.jpg" referrer-policy(no-referrer));
 }
 ```
+<!-- prettier-ignore-end -->
 
 ## Specifications
 
