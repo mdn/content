@@ -71,7 +71,7 @@ Firefox 162 is the current [Beta version of Firefox](https://www.firefox.com/en-
 
 - {{domxref("RTCAudioSourceStats")}} are now supported, providing statistics about a local audio track attached to an {{domxref("RTCPeerConnection")}}, accessible via {{domxref("RTCStatsReport")}}. ([Firefox bug 1728364](https://bugzil.la/1728364))
 - MP3 audio streams are now supported in [Media Source Extensions (MSE)](/en-US/docs/Web/API/Media_Source_Extensions_API). You can append MP3 data to a {{domxref("SourceBuffer")}} for use with {{domxref("MediaSource")}}. ([Firefox bug 1169485](https://bugzil.la/1169485))
-- The `iceCandidatePoolSize` option of the {{domxref("RTCPeerConnection.RTCPeerConnection", "RTCPeerConnection()")}} constructor and {{domxref("RTCPeerConnection.setConfiguration()")}} is now supported. It lets you gather ICE candidates in advance, before {{domxref("RTCPeerConnection.setLocalDescription()")}} is called, so that a connection can be set up faster. ([Firefox bug 1529398](https://bugzil.la/1529398))
+- The [`iceCandidatePoolSize`](/en-US/docs/Web/API/RTCPeerConnection/RTCPeerConnection#icecandidatepoolsize) option of the {{domxref("RTCPeerConnection.RTCPeerConnection", "RTCPeerConnection()")}} constructor and {{domxref("RTCPeerConnection.setConfiguration()")}} is now supported. It lets you gather ICE candidates in advance, before {{domxref("RTCPeerConnection.setLocalDescription()")}} is called, so that a connection can be set up faster. ([Firefox bug 1529398](https://bugzil.la/1529398))
 
 #### Removals
 
