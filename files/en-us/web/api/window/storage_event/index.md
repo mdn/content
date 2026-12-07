@@ -9,9 +9,8 @@ browser-compat: api.Window.storage_event
 {{APIRef("HTML DOM")}}
 
 The **`storage`** event of the {{domxref("Window")}} interface fires when another document that shares the same storage area (either {{domxref("Window/localStorage", "localStorage")}} or {{domxref("Window/sessionStorage", "sessionStorage")}}) as the current window updates that storage area. The event is _not_ fired on the window that made the change.
-
-- For `localStorage`, the event is fired in all other {{Glossary("browsing context", "browsing contexts")}} that are in the same origin as the initiating document. This includes other tabs with the same origin.
-- For `sessionStorage`, the event is fired in all other {{Glossary("browsing context", "browsing contexts")}} that are in the same origin and the same top-level browsing context as the initiating document. This only includes embedded iframes, if any, in the same tab, and not other tabs.
+- For `localStorage`, the event is fired in other browsing contexts that share the same storage area as the initiating document. This generally includes same-origin documents, subject to storage partitioning in contexts such as cross-site iframes.
+- For `sessionStorage`, the event is fired in other browsing contexts that share the same origin, top-level browsing context, and session storage area as the initiating document. This includes same-tab embedded iframes, but not other tabs.
 
 This event is not cancelable and does not bubble.
 
