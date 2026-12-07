@@ -116,7 +116,7 @@ A newly-created {{domxref("RTCPeerConnection")}} object, configured as described
 When you wish to provide your own certificates for use by an {{domxref("RTCPeerConnection")}} instead of having the `RTCPeerConnection` generate them automatically, you do so by calling the static {{domxref("RTCPeerConnection.generateCertificate_static", "RTCPeerConnection.generateCertificate()")}} function.
 
 The `certificates` option can't be changed after the connection is created.
-If a later call to {{domxref("RTCPeerConnection.setConfiguration", "setConfiguration()")}} passes different certificates, it throws an `InvalidModificationError`.
+If a later call to {{domxref("RTCPeerConnection.setConfiguration", "setConfiguration()")}} passes different certificates or leaves out certificates that were passed to the constructor, it throws an `InvalidModificationError`.
 
 This attribute supports providing multiple certificates because even though a given DTLS connection uses only one certificate, providing multiple certificates allows support for multiple encryption algorithms. The implementation of `RTCPeerConnection` will choose which certificate to use based on the algorithms it and the remote peer support, as determined during DTLS handshake.
 
