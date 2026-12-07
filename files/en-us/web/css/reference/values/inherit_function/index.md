@@ -13,12 +13,12 @@ The **`inherit()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Re
 
 ```css
 /* Basic usage */
-inherit(--theme-color)
 inherit(--depth)
+inherit(--theme-color)
 
 /* With a fallback */
-inherit(--theme-color, black)
 inherit(--depth, 0)
+inherit(--theme-color, black)
 
 /* With an empty fallback */
 inherit(--spacing,)
@@ -79,12 +79,12 @@ You can also combine several of the parent's values. For example, for the corner
 
 Another use case is swapping the values of two custom properties, for example to invert an element's colors compared to its parent's colors.
 
-You can't do this with `var()` either. The declarations `--fg: var(--bg)` and `--bg: var(--fg)` refer to each other, which creates a cycle and makes both declarations invalid. With `inherit()`, each declaration refers to the parent's value instead, so there is no cycle:
+You can't do this with `var()` either. The declarations `--foreground: var(--background)` and `--background: var(--foreground)` refer to each other, which creates a cycle and makes both declarations invalid. With `inherit()`, each declaration refers to the parent's value instead, so there is no cycle:
 
 ```css
 .inverted {
-  --fg: inherit(--bg);
-  --bg: inherit(--fg);
+  --foreground: inherit(--background);
+  --background: inherit(--foreground);
 }
 ```
 
@@ -239,28 +239,28 @@ We include two sections, a light one and a dark one. Each section contains a but
 
 #### CSS
 
-Each section sets its foreground and background colors as the `--fg` and `--bg` custom properties, which the sections and buttons use for their {{cssxref("color")}} and {{cssxref("background-color")}}. The `.inverted` class sets each custom property to the parent's value of the other one. The other styles are hidden for brevity.
+Each section sets its foreground and background colors as the `--foreground` and `--background` custom properties, which the sections and buttons use for their {{cssxref("color")}} and {{cssxref("background-color")}}. The `.inverted` class sets each custom property to the parent's value of the other one. The other styles are hidden for brevity.
 
 ```css
 .light {
-  --fg: black;
-  --bg: wheat;
+  --foreground: black;
+  --background: wheat;
 }
 
 .dark {
-  --fg: white;
-  --bg: darkslategray;
+  --foreground: white;
+  --background: darkslategray;
 }
 
 section,
 button {
-  color: var(--fg);
-  background-color: var(--bg);
+  color: var(--foreground);
+  background-color: var(--background);
 }
 
 .inverted {
-  --fg: inherit(--bg);
-  --bg: inherit(--fg);
+  --foreground: inherit(--background);
+  --background: inherit(--foreground);
 }
 ```
 
