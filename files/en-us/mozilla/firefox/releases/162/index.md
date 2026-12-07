@@ -81,13 +81,15 @@ Firefox 162 is the current [Beta version of Firefox](https://www.firefox.com/en-
 
 <!-- #### Removals -->
 
-<!-- ### WebDriver conformance (WebDriver BiDi, Marionette) -->
+### WebDriver conformance (WebDriver BiDi, Marionette)
 
-<!-- #### General -->
+#### WebDriver BiDi
 
-<!-- #### WebDriver BiDi -->
+- Implemented capability matching for the `session.new` command. Firefox now checks the `browserName`, `browserVersion`, and `platformName` capabilities against the running browser, and returns a `session not created` error if they don't match. ([Firefox bug 1836288](https://bugzil.la/1836288)).
 
-<!-- #### Marionette -->
+#### Marionette
+
+- Fixed the `marionette.navigate-after-click.enabled` and `marionette.navigate-after-click.timeout` preferences, which previously had no effect. You can now use them to turn off the wait for a possible navigation after an element click, or to change how long it lasts. ([Firefox bug 2086148](https://bugzil.la/2086148)).
 
 ## Changes for add-on developers
 

@@ -111,8 +111,6 @@ Investigate these list elements using your [browser developer tools](/en-US/docs
 When styling lists, you need to adjust their styles so they keep the same vertical spacing as their surrounding elements (such as paragraphs and images; sometimes called vertical rhythm), and the same horizontal spacing as each other. Some typical CSS styling and spacing text might look like this:
 
 ```css live-sample___initial-style live-sample___list-style-type live-sample___list-style-position live-sample___custom-bullets live-sample___finished-style
-/* General styles */
-
 html {
   font-family: "Helvetica", "Arial", sans-serif;
   font-size: 10px;
@@ -127,17 +125,6 @@ ol,
 dl,
 p {
   font-size: 1.5rem;
-}
-
-li,
-p {
-  line-height: 1.5;
-}
-
-/* Description list styles */
-
-dd,
-dt {
   line-height: 1.5;
 }
 
@@ -147,11 +134,12 @@ dt {
 ```
 
 - The first rule sets a sitewide font and a baseline font size of 10px. These are inherited by everything on the page.
-- Rules 2 and 3 set relative font sizes for the headings, different list types (the children of the list elements inherit these), and paragraphs. This means that each paragraph and list will have the same font size and top and bottom spacing, helping to keep the vertical rhythm consistent.
-- Rule 4 sets the same {{cssxref("line-height")}} on the paragraphs and list items — so the paragraphs and each individual list item will have the same spacing between lines. This will also help to keep the vertical rhythm consistent.
-- Rules 5 and 6 apply to the description list. We set the same `line-height` on the description list terms and descriptions as we did with the paragraphs and list items. Again, consistency is good! We also make the description terms have bold font, so they visually stand out easier.
+- Rules 2 and 3 set relative font sizes for the headings, different list types, and paragraphs, and set the same {{cssxref("line-height")}} on the list types and paragraphs. This means each paragraph and list item gets the same font size and vertical line spacing, helping to keep the vertical rhythm consistent.
+  > [!NOTE]
+  > Because both `font-size` and `line-height` are inherited, the list child elements (`<li>`, `<dt>`, and `<dd>`) inherit these values from their parents.
+- Rule 4 sets a bold {{cssxref("font-weight")}} on the description list terms (`<dt>`), making them visually stand out.
 
-When applied to our HTML shown earlier, out code renders like this:
+When applied to our HTML shown earlier, the code renders like this:
 
 {{embedlivesample("initial-style", "100%", 400)}}
 
@@ -394,14 +382,23 @@ Your finished CSS should look something like this:
 ```css
 ul {
   list-style-type: square;
-}
-
-li {
   line-height: 1.5;
 }
 
 ol {
   list-style-type: lower-alpha;
+}
+```
+
+Here we've set `line-height` on the outer `<ul>`, and again, inheritance comes into play — the `line-height` is inherited by all `<li>` elements, both those inside the `<ul>` and those nested deeper inside the `<ol>`. You could set the `line-height` directly on the `<li>` instead:
+
+```css
+ul {
+  list-style-type: square;
+}
+
+li {
+  line-height: 1.5;
 }
 ```
 
