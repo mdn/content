@@ -78,9 +78,9 @@ filter(url("photo.jpg"), url("filters.svg#noise"))
 The `filter()` function accepts two comma-separated parameters:
 
 - {{cssxref("image")}}
-  - : The image to filter. This can be any `<image>` value, such as a {{cssxref("url_function", "url()")}} or a [gradient](/en-US/docs/Web/CSS/Reference/Values/gradient).
+  - : The image to filter.
 - `<filter-value-list>`
-  - : One or more filter effects, separated by spaces, to apply to the image. This accepts the same values as the {{cssxref("filter")}} property: {{cssxref("filter-function")}} values, such as {{cssxref("filter-function/blur", "blur()")}} or {{cssxref("filter-function/sepia", "sepia()")}}, and `url()` references to SVG {{SVGElement("filter")}} elements.
+  - : One or more space-separated filter effects to apply to the image. Accepts the same values as the {{cssxref("filter")}} property: {{cssxref("filter-function")}} values and `url()` references to SVG {{SVGElement("filter")}} elements.
 
 ### Return value
 
@@ -88,7 +88,7 @@ An {{cssxref("image")}}: the original image with the filters applied.
 
 ## Description
 
-The `filter()` function lets you apply filter effects to a single image, wherever an `<image>` value is accepted, such as in the {{cssxref("background-image")}}, {{cssxref("border-image-source")}}, or {{cssxref("list-style-image")}} properties.
+The `filter()` function lets you apply filter effects to a single image, wherever an `<image>` value is accepted, such as in the {{cssxref("background-image")}}, {{cssxref("border-image-source")}}, or {{cssxref("list-style-image")}} properties. The image to filter can itself be any `<image>` value, such as a {{cssxref("url_function", "url()")}} or a [gradient](/en-US/docs/Web/CSS/Reference/Values/gradient), and the filter effects can be any of the effects available to the `filter` property, such as {{cssxref("filter-function/blur", "blur()")}} or {{cssxref("filter-function/sepia", "sepia()")}}.
 
 This is different from the {{cssxref("filter")}} property, which applies filter effects to the whole element, including its text, borders, and children. With `filter()`, you can, for example, blur or darken a background image to make the text on top of it easier to read, without affecting the text.
 
