@@ -26,7 +26,7 @@ inherit(--spacing,)
 
 ### Parameters
 
-The `inherit()` function accepts the following parameters:
+This function accepts the following parameters:
 
 - {{cssxref("dashed-ident", "&lt;custom-property-name&gt;")}}
   - : The name of the custom property whose value you want to get from the parent element.
