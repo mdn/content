@@ -45,6 +45,8 @@ These types include keywords and identifiers as well as strings, and URLs.
   - : A quoted string, such as used for a value of the {{cssxref("content")}} property.
 - {{cssxref("url_value", "&lt;url&gt;")}}
   - : A pointer to a resource, for example as the value of {{cssxref("background-image")}}.
+- {{cssxref("url-modifier")}}
+  - : A modifier that changes how a `<url>` is interpreted, or how the resource it points to is requested.
 
 ## Numeric data types
 
@@ -213,6 +215,7 @@ The [CSS shapes](/en-US/docs/Web/CSS/Guides/Shapes) and [CSS borders and box dec
 - {{cssxref("time-percentage")}}
 - {{cssxref("transform-function")}}
 - {{cssxref("url_value", "&lt;url&gt;")}}
+- {{cssxref("url-modifier")}}
 
 ## Specifications
 

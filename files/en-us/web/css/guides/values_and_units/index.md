@@ -90,7 +90,7 @@ The CSS values and units module also introduces the `cycle()`, `first-valid()`, 
 - {{cssxref("time-percentage")}}
 - {{cssxref("time")}}
 - {{cssxref("url_value", "&lt;url&gt;")}}
-- [`<url-modifier>`](/en-US/docs/Web/CSS/Reference/Values/url_function#url-modifier)
+- {{cssxref("url-modifier")}}
 
 The CSS values and units module also introduces the {{cssxref("frequency")}} and {{cssxref("frequency-percentage")}} data types. Currently, no browsers support these features.
 

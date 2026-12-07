@@ -68,8 +68,8 @@ content: url(star.svg) url(star.svg) url(star.svg) url(star.svg) url(star.svg);
 
     The quotes are generally optional—they are required if the URL includes parentheses, whitespace, or quotes (unless these characters are escaped), or if the address includes control characters above 0x7e. Normal string syntax rules apply: double quotes cannot occur inside double quotes and single quotes cannot occur inside single quotes unless escaped.
 
-- `<url-modifier>`
-  - : In the future, the `url()` function may support specifying a modifier, an identifier or a functional notation, which alters the meaning of the URL string. This is not supported and not fully defined in the specification.
+- {{cssxref("url-modifier")}}
+  - : Zero or more space-separated modifiers that change how the URL is interpreted, or how the resource is requested. URL modifiers can only be used when the URL is a quoted string.
 
 ## Formal syntax
 
