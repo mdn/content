@@ -309,7 +309,13 @@ Before we do that, we should first run a _database migration_. This updates our 
 
 Django uses an Object-Relational-Mapper (ORM) to map model definitions in the Django code to the data structure used by the underlying database. As we change our model definitions, Django tracks the changes and can create database migration scripts (in **/catalog/migrations/**) to automatically migrate the underlying data structure in the database to match the model.
 
-When we created the website, Django automatically added a number of models for use by the admin section of the site (which we'll look at later). Run the following commands to define tables for those models in the database (make sure you are in the directory that contains **manage.py**):
+When we created the website, Django automatically added a number of models for use by the admin section of the site (which we'll look at later).
+
+> [!NOTE]
+> This tutorial uses Django's default `User` model for simplicity.
+> For your own projects, Django recommends setting up a [custom user model](https://docs.djangoproject.com/en/6.1/topics/auth/customizing/#using-a-custom-user-model-when-starting-a-project) before running your first database migration, because changing the user model after creating database tables is significantly more difficult.
+
+Run the following commands to define tables for those models in the database (make sure you are in the directory that contains **manage.py**):
 
 ```bash
 python3 manage.py makemigrations
