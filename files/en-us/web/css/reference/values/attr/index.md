@@ -57,12 +57,10 @@ attr(data-size type(<length> | <percentage>))
 attr(data-count type(<number>), 0)
 attr(data-width px, inherit)
 attr(data-something, "default")
+attr(var(--attr-name) px, 0px)
 
 /* With namespace */
 attr(color|myAttr type(*), red)
-
-/* With a nested function in the attribute name */
-attr(var(--attr-name) px, 0px)
 ```
 
 ### Parameters
@@ -76,7 +74,7 @@ attr(<attr-name> <attr-type>? , <fallback-value>?)
 The parameters are:
 
 - `<attr-name>`
-  - : The attribute name whose value should be retrieved from the selected HTML element(s). The name can also come from a nested substitution function, such as {{cssxref("var()")}}. For example, if `--attr-name` is set to `data-width`, `attr(var(--attr-name) px)` is the same as `attr(data-width px)`.
+  - : The attribute name whose value should be retrieved from the selected HTML element(s).
     - Namespaces
       - : The attribute name can contain a [`namespace`](/en-US/docs/Web/CSS/Guides/Namespaces) which allows the targeting elements of [XML](/en-US/docs/Web/XML)-based markup languages such as [SVG](/en-US/docs/Web/SVG) or [MathML](/en-US/docs/Web/MathML).
 
@@ -128,6 +126,8 @@ When an `<attr-type>` is set, `attr()` will try to parse the attribute into that
 If no `<fallback-value>` is set, the return value will default to an empty string when no `<attr-type>` is set or the [guaranteed-invalid value](/en-US/docs/Glossary/guaranteed_invalid_value) when an `<attr-type>` is set.
 
 ## Description
+
+The attribute name can also come from a nested substitution function, such as {{cssxref("var()")}}. The nested function is substituted first, and its result is used as the attribute name. For example, if `--attr-name` is set to `data-width`, `attr(var(--attr-name) px)` is the same as `attr(data-width px)`.
 
 ### Limitations and security
 
