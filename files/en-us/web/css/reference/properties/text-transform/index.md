@@ -72,6 +72,8 @@ The `text-transform` property takes into account language-specific case mapping 
 
 The language is defined by the [`lang`](/en-US/docs/Web/HTML/Reference/Global_attributes/lang) HTML attribute or the [`xml:lang`](/en-US/docs/Web/SVG/Reference/Attribute/xml:lang) XML attribute.
 
+Changing case can change the meaning of a word. For example, in English, `eta` can refer to the seventh letter of the Greek alphabet, while `ETA` can mean _estimated time of arrival_. Text can also combine writing systems, so `uppercase` and `lowercase` can change cased characters in text that mostly uses a script without case distinctions. Consider the conventions of the text's language before applying either keyword to localized content.
+
 > [!NOTE]
 > Support for language-specific cases varies between browsers, so check the [browser compatibility table](#browser_compatibility).
 
@@ -106,9 +108,6 @@ text-transform: unset;
 
 - `uppercase`
   - : Is a keyword that converts all characters to uppercase.
-
-    > [!WARNING]
-    > Not all writing systems distinguish between uppercase and lowercase. When text includes a script without case, `uppercase` may still transform embedded Latin or other cased characters. Consider the conventions of the text's language before applying this value to localized content.
 - `lowercase`
   - : Is a keyword that converts all characters to lowercase.
 - `none`
