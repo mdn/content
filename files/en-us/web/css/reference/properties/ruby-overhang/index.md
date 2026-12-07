@@ -76,7 +76,7 @@ The `ruby-overhang` property controls whether ruby annotation text boxes ({{html
 
 When ruby annotation text is not allowed to overhang — due to a set `ruby-overhang` value of `spaces` or `none` — the `<ruby>` element behaves like an inline box, as if its {{cssxref("display")}} property were set to `inline` with only its own contents rendered within its boundaries and adjacent container content not crossing the boundary box. The only exception is [space characters](https://drafts.csswg.org/css-ruby-1/#ruby-overhang:~:text=For%20this%20purpose%2C%20spaces%20are%20any%20of%20the%20following) at the edges of adjacent containers — the ruby text will still overlap those.
 
-When the default `auto` value is set, `<rt>` element content can overhang, so it may overlap the `<ruby>` container box, partially rendering over or under surrounding inline-level content. Content will not overhang if doing so would overlap adjacent `<rt>` elements or elements with a `display` value resolving to `ruby-base` or `ruby-text`.
+When the default `auto` value is set, `<rt>` element content can overhang, so it may overlap part of the `<ruby>` container box, partially rendering over or under surrounding inline-level content. The `<rt>` content will not overhang if doing so would overlap adjacent `<rt>` elements or elements with a `display` value resolving to `ruby-base` or `ruby-text`.
 
 ## Formal definition
 
