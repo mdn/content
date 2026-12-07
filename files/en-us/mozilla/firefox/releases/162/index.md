@@ -1,61 +1,34 @@
 ---
-title: Firefox 162 release notes for developers (Beta)
-short-title: Firefox 162 (Beta)
+title: Firefox 162 release notes for developers (Stable)
+short-title: Firefox 162 (Stable)
 slug: Mozilla/Firefox/Releases/162
 page-type: firefox-release-notes-active
 sidebar: firefox
 ---
 
 This article provides information about the changes in Firefox 162 that affect developers.
-Firefox 162 is the current [Beta version of Firefox](https://www.firefox.com/en-US/channel/desktop/#beta) and ships on [December 8, 2026](https://whattrainisitnow.com/release/?version=162).
-
-> [!NOTE]
-> The release notes for this Firefox version are still a work in progress.
-
-<!-- Authors: Please uncomment any headings you are writing notes for -->
+Firefox 162 was released on [December 8, 2026](https://whattrainisitnow.com/release/?version=162).
 
 ## Changes for web developers
-
-<!-- ### Developer Tools -->
 
 ### HTML
 
 - The `sectionheader` and `sectionfooter` ARIA roles are now supported. They identify the header and footer of a section, distinct from the page-level landmark roles [`banner`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/banner_role) and [`contentinfo`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/contentinfo_role). ([Firefox bug 1893684](https://bugzil.la/1893684))
 - The [`headingoffset`](/en-US/docs/Web/HTML/Reference/Global_attributes/headingoffset) attribute is now enabled by default, allowing you to shift the computed heading level of headings within a subtree by a specified amount. ([Firefox bug 2044348](https://bugzil.la/2044348))
 
-<!-- #### Removals -->
-
-<!-- ### MathML -->
-
-<!-- #### Removals -->
-
-<!-- ### SVG -->
-
-<!-- #### Removals -->
-
 ### CSS
 
 - The [CSS Typed Object Model (CSS Typed OM)](/en-US/docs/Web/API/CSS_Typed_OM_API) API is now enabled by default on all channels. It exposes CSS property values as typed JavaScript objects, accessible through {{domxref("HTMLElement.attributeStyleMap")}} and {{domxref("Element.computedStyleMap()")}}, and provides [CSS numeric factory functions](/en-US/docs/Web/API/CSS/factory_functions_static) such as `CSS.px()` and `CSS.em()`. ([Firefox bug 2089681](https://bugzil.la/2089681))
 - The `border-area` value for the {{cssxref("background-clip")}} property is now supported. It clips the background to the area inside the element's border, including beneath any transparent border areas. ([Firefox bug 2093287](https://bugzil.la/2093287))
-
-<!-- #### Removals -->
 
 ### JavaScript
 
 - Regular expression buffer boundary assertions (`\A` and `\z`) are now supported. `\A` matches only at the start of the input string and `\z` only at the end, regardless of the `m` (multiline) flag — unlike `^` and `$`, which are affected by `m`. ([Firefox bug 2059792](https://bugzil.la/2059792))
 - Multiple [`<script type="importmap">`](/en-US/docs/Web/HTML/Reference/Elements/script/type/importmap) elements are now supported by default on all channels. Import maps are merged in document order, with later entries overriding earlier ones for the same specifier. ([Firefox bug 2093267](https://bugzil.la/2093267))
 
-<!-- #### Removals -->
-
 ### HTTP
 
 - Streaming request bodies are now supported by default on all channels. You can pass a {{domxref("ReadableStream")}} as the `body` of a {{domxref("Request")}}, enabling incremental upload without buffering the full payload first. ([Firefox bug 2089458](https://bugzil.la/2089458))
-
-<!-- #### Removals -->
-
-<!-- ### Security -->
-
-<!-- #### Removals -->
 
 ### APIs
 
@@ -77,10 +50,6 @@ Firefox 162 is the current [Beta version of Firefox](https://www.firefox.com/en-
 
 - Some non-standard {{domxref("Gamepad")}} interface attributes that were only available in Firefox are now deprecated and will log a console warning. ([Firefox bug 2089662](https://bugzil.la/2089662))
 
-<!-- ### WebAssembly -->
-
-<!-- #### Removals -->
-
 ### WebDriver conformance (WebDriver BiDi, Marionette)
 
 #### WebDriver BiDi
@@ -94,10 +63,6 @@ Firefox 162 is the current [Beta version of Firefox](https://www.firefox.com/en-
 ## Changes for add-on developers
 
 - {{WebExtAPIRef("omnibox.setDefaultSuggestion")}} now returns a {{jsxref("Promise")}}. Previously, it returned `undefined`. This change provides compatibility with Chrome. ([Firefox bug 2090052](https://bugzil.la/2090052))
-
-<!-- ### Removals -->
-
-<!-- ### Other -->
 
 ## Experimental web features
 
