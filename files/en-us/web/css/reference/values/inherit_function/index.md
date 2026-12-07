@@ -41,13 +41,13 @@ The parent element's [computed value](/en-US/docs/Web/CSS/Guides/Cascade/Propert
 
 The `inherit()` function returns the value of a custom property on the parent element. You can optionally provide a fallback value, which is used if the parent element doesn't have a value for the custom property.
 
-The `inherit()` function is similar to the {{cssxref("inherit")}} keyword, which sets a property to the parent element's value of the same property. However, `inherit()` has the following differences:
+This function is similar to the {{cssxref("inherit")}} keyword, which sets a property to the parent element's value of the same property. However, `inherit()` has the following differences:
 
 - It returns the parent's value of the custom property you specify, which doesn't need to be the property you're setting.
 - It can be used as part of a value, for example inside a {{cssxref("calc()")}} function, instead of being the whole value.
 - It accepts a fallback value.
 
-The `inherit()` function only accepts custom properties. Standard properties, such as `width` or `color`, aren't supported.
+Only custom properties can be used. Standard properties, such as `width` or `color`, aren't supported.
 
 ### Fallback values
 
