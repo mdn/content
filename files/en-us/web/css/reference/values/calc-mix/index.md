@@ -64,7 +64,7 @@ calc-mix(100% - 2rem 60%, 20rem 40%)
 The `calc-mix()` function accepts one or more comma-separated items. Each item consists of the following:
 
 - {{cssxref("calc-sum", "&lt;calc-sum&gt;")}}
-  - : A value or calculation that resolves to a {{cssxref("number")}}, a {{cssxref("dimension")}} (such as a {{cssxref("length")}} or an {{cssxref("angle")}}), or a {{cssxref("percentage")}}. All of the values must resolve to the same [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types).
+  - : A value or calculation that resolves to a {{cssxref("number")}}, a {{cssxref("dimension")}}, or a {{cssxref("percentage")}}. All of the values must resolve to the same [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types).
 - {{cssxref("percentage")}} {{optional_inline}}
   - : A percentage between `0%` and `100%`, which sets how much the value contributes to the result. This is called the _mix percentage_.
 
