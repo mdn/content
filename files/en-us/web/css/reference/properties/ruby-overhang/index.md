@@ -74,7 +74,7 @@ This property is specified as one of the following keyword values:
 
 The `ruby-overhang` property controls whether ruby annotation text boxes ({{htmlelement("rt")}}) may overlap adjacent text outside their {{htmlelement("ruby")}} container boxes.
 
-When ruby annotation text is not allowed to overhang — due to a set `ruby-overhang` value of `spaces` or `none` — the `<ruby>` element behaves like an inline box, as if its {{cssxref("display")}} property were set to `inline` with only its own contents rendered within its boundaries and adjacent container content not crossing the boundary box. The only exception is [space characters](https://drafts.csswg.org/css-ruby-1/#ruby-overhang:~:text=For%20this%20purpose%2C%20spaces%20are%20any%20of%20the%20following) at the edges of adjacent containers — the ruby text will still overlap those. If the overhanging ruby text (`<rt>`) is wider than the ruby content it is annotating, equal space is added on both sides of the `<ruby>` content to account for the overhanging text.
+When ruby annotation text is not allowed to overhang — due to a `ruby-overhang` value of `spaces` — the `<ruby>` element behaves like an inline box, as if its {{cssxref("display")}} property were set to `inline` with only its own contents rendered within its boundaries and adjacent container content not crossing the boundary box. The only exception is [space characters](https://drafts.csswg.org/css-ruby-1/#ruby-overhang:~:text=For%20this%20purpose%2C%20spaces%20are%20any%20of%20the%20following) at the edges of adjacent containers — the ruby text will still overlap those. If the overhanging ruby text (`<rt>`) is wider than the ruby content it is annotating, equal space is added on both sides of the `<ruby>` content to account for the overhanging text.
 
 When the default `auto` value is set, `<rt>` element content can overhang, so it may overlap part of the `<ruby>` container box, partially rendering over or under surrounding inline-level content. The `<rt>` content will not overhang if doing so would overlap adjacent `<rt>` elements or elements with a `display` value resolving to `ruby-base` or `ruby-text`.
 
@@ -123,6 +123,10 @@ p {
   margin: 0.5rem;
 }
 
+h2 {
+  margin-left: 0.5rem;
+}
+
 rt {
   font-size: 28px;
 }
@@ -142,11 +146,21 @@ h2 {
 }
 ```
 
-We include a red `2px outline` on the {{htmlelement("rt")}} elements to highlight the text annotation:
+We include a red `2px outline` on the {{htmlelement("rt")}} elements to highlight the text annotation, and outlines and background colors on the {{htmlelement("p")}} and {{htmlelement("ruby")}} elements so that you can see exactly where their boundaries are and the spacing differences due to the `ruby-overhang` values:
 
 ```css
 rt {
   outline: 2px solid red;
+}
+
+p {
+  background: cornsilk;
+  outline: 1px solid lightcoral;
+}
+
+ruby {
+  background: aliceblue;
+  outline: royalblue 1px solid;
 }
 ```
 
@@ -156,7 +170,7 @@ rt {
 
 In the second paragraph, where `ruby-overhang` is set to `spaces`, the annotation text does not overlap boxes adjacent to the base ruby text.
 
-By contrast, in the first paragraph, where `ruby-overhang` is set to the default `auto` value, the red box encasing the ruby text slightly overlaps the non-`<ruby>` content.
+By contrast, in the first paragraph, where `ruby-overhang` is set to the default `auto` value, the red box encasing the ruby text overlaps the non-`<ruby>` content.
 
 ## Specifications
 
