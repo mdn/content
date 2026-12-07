@@ -2,6 +2,8 @@
 title: <xsl:param>
 slug: Web/XML/XSLT/Reference/Element/param
 page-type: xslt-element
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 
