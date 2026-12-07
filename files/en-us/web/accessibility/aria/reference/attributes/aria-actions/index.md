@@ -6,7 +6,7 @@ page-type: aria-attribute
 sidebar: accessibilitysidebar
 ---
 
-The global `aria-actions` attribute allows you to expose secondary functions within a composite control to screen reader users as actions when they focus on the main control. This can result in improved discoverability and user experience — a complex control can have its functions presented granularly by the screen reader but still be presented a single tab stop.
+The global `aria-actions` attribute allows you to expose secondary functions within a composite control to screen reader users as actions when they focus on the main control. This can result in improved discoverability and user experience — a complex control can have its functions presented granularly by the screen reader but still be presented as a single tab stop.
 
 ## Description
 
