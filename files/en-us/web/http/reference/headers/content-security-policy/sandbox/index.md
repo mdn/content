@@ -36,7 +36,7 @@ Content-Security-Policy: sandbox <value>;
 Content-Security-Policy: sandbox <value> <value>;
 ```
 
-The directive value can be omitted to apply all sandbox restrictions, or can optionally be one or more space-separated tokens from the following values to lift particular restrictions:
+The directive value can be omitted to apply all sandbox restrictions, or can be one or more space-separated values from the following list to lift particular restrictions:
 
 - `allow-downloads`
   - : Allows downloading files through an {{HTMLElement("a")}} or {{HTMLElement("area")}} element with the [download](/en-US/docs/Web/HTML/Reference/Elements/a#download) attribute, as well as through the navigation that leads to a download of a file.
@@ -77,6 +77,8 @@ The directive value can be omitted to apply all sandbox restrictions, or can opt
 ## Examples
 
 ### Lifting a single restriction
+
+This policy allows the page to run scripts, while keeping all other sandbox restrictions:
 
 ```http
 Content-Security-Policy: sandbox allow-scripts;
