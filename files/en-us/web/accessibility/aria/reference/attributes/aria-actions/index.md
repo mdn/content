@@ -6,11 +6,11 @@ page-type: aria-attribute
 sidebar: accessibilitysidebar
 ---
 
-The global `aria-actions` attribute allows you to expose secondary functions within a composite control to screen reader users as actions when they focus on the main control. This can result in improved discoverability and user experience — a complex control can have its functions presented granularly by the screen reader but still be presented as a single tab stop.
+The global `aria-actions` attribute allows you to expose secondary functions within a composite control to screen reader users as actions when they focus on the main control. This can improve discoverability and user experience — a complex control can have its functions presented granularly by the screen reader but still be navigated as a single tab stop.
 
 ## Description
 
-Several modern UI patterns involve a control or widget that is considered as a single entity (for example, in terms of focus) but which has "secondary actions" that can be performed on it. Examples include the close button on a tab, a delete button on a shopping list app, or edit and delete buttons on an address book entry.
+Several modern UI patterns involve a control or widget that is considered a single entity (for example, in terms of focus) but which has "secondary actions" that can be performed on it. Examples include the close button on a tab, a delete button on a shopping list app, or edit and delete buttons on an address book entry.
 
 For example, we might have a shopping list item represented by an {{htmlelement("li")}} with two buttons inside it, one button representing the shopping item that can be focused to perform the primary action (for example, check the item off the list once it's in your shopping trolley), and another button to delete the item if you no longer want to buy it.
 
@@ -25,7 +25,7 @@ For example, we might have a shopping list item represented by an {{htmlelement(
 </ul>
 ```
 
-This makes sense to a sighted user, but enabling such controls to be discovered by assistive technology (AT) in a sensible way is challenging. The buttons are announced as two separate entities by a screen reader, and their relationship is not made particularly clear.
+This makes sense to a sighted user, but enabling sensible discovery of such controls by assistive technology (AT) is challenging. The buttons are announced as two separate entities, and their relationship is not particularly clear.
 
 We can improve this situation using the `aria-actions` attribute:
 
@@ -41,9 +41,9 @@ We can improve this situation using the `aria-actions` attribute:
 </ul>
 ```
 
-We give each control that represents a secondary action an ID, and then reference the IDs in a space-separated list in the primary control's `aria-actions` attribute. We also set a [`tabindex`](/en-US/docs/Web/HTML/Reference/Global_attributes/tabindex) of `-1` so that the secondary controls are not focusable except through script. The result of this is that a screen reader will announce the primary control when focused before saying that it has actions available. VoiceOver for example will make these available in its Actions menu, and selecting an action will have the same effect as clicking its associated button.
+We give each control that represents a secondary action an ID, and then reference the IDs in a space-separated list in the primary control's `aria-actions` attribute. We also set a [`tabindex`](/en-US/docs/Web/HTML/Reference/Global_attributes/tabindex) of `-1` to stop the secondary controls from being focused except through script. As a result, a screen reader will announce the primary control when focused then say it has actions available. VoiceOver, for example, will make these available in its Actions menu, and selecting an action will have the same effect as clicking its associated button.
 
-You have to use JavaScript to program the button click functionality and provide some kind of alternative keyboard accessibility for the secondary actions, but this is achievable.
+You have to use JavaScript to program the click functionality and provide alternative keyboard accessibility for the secondary actions, but this is achievable.
 
 The examples in this article use {{htmlelement("button")}} controls, but you can use pretty much any interactive element to represent the primary and secondary action controls, including links, form inputs, and arbitrary markup with roles such as [`button`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/button_role), [`checkbox`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/checkbox_role), or [`link`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/link_role).
 
@@ -54,7 +54,7 @@ You can return an array of references to the elements representing a control's s
 ## Values
 
 - `<string>`
-  - : The value is string containing one or more space-separated values representing the IDs of the controls that are secondary actions to the primary control the attribute is set on.
+  - : The value is a string containing one or more space-separated values representing the IDs of the controls that are secondary actions to the primary control the attribute is set on.
 
 ## Associated roles
 
@@ -64,7 +64,7 @@ Any role representing an interactive control, such as `button`, `checkbox`, or `
 
 ### Basic usage
 
-This example presents two basic shopping item controls, each with a secondary delete action, showing how the secondary actions can be associated with the primary controls and exposed by AT.
+This example creates two basic shopping item controls, each with a secondary delete action, showing how the secondary actions can be associated with the primary controls and exposed by AT.
 
 #### HTML
 
@@ -112,7 +112,7 @@ button {
 
 #### JavaScript
 
-We get references to all the buttons then add a `click` event handler to each one. In each case, activating the delete button toggles the `deleted` class on the primary action button, changing its style so that it "deletes" and "undeletes", and focuses it.
+We get references to all the buttons, then add a `click` event handler to each one. In each case, activating the delete button toggles the `deleted` class on the primary action button, changing its style so that it "deletes" and "undeletes", and focuses it.
 
 ```js live-sample___basic-usage
 const deleteBtns = document.querySelectorAll(".delete");
@@ -130,7 +130,7 @@ deleteBtns.forEach((btn) => {
 
 {{embedlivesample("basic-usage", "100%", "150")}}
 
-Try clicking one of the delete buttons to show how the delete styling is toggled on and off. Now test the example with a screen reader — focus one of the primary controls and note how the screen reader announces that actions are available. When you open the Actions menu for the primary control, you will see the delete action appear under the secondary control button's `aria-label` text — "Delete item".
+Click one of the delete buttons to toggle the delete styling on and off. Now test the example with a screen reader — focus one of the primary controls and note how the screen reader announces that actions are available. When you open the Actions menu for the primary control, you will see the delete action appear under the secondary control button's `aria-label` text — "Delete item".
 
 The primary control doesn't actually do anything in this case — this is fine for the demo, as the point is to demonstrate exposing the secondary actions.
 
@@ -140,7 +140,7 @@ This example builds on the previous one, presenting a working shopping list app 
 
 #### HTML
 
-The shopping list HTML is similar to the previous example, except that we will generate each list item dynamically with JavaScript. Additionally, we have a {{htmlelement("form")}} containing a text {{htmlelement("input")}} to enter new shopping items, a heading, and some text instructions.
+The shopping list HTML is similar to the previous example, except that we will generate each list item dynamically with JavaScript. Additionally, we have a {{htmlelement("form")}} containing a text {{htmlelement("input")}} to enter new shopping items, a heading, and text instructions.
 
 ```html live-sample___shopping-list
 <h1>Shopping list</h1>
@@ -248,11 +248,11 @@ const list = document.querySelector("ul");
 let count = 0;
 ```
 
-Next, we add a `submit` handler to our `<form>`. Inside, we call `preventDefault()` on the event object to stop the form submitting, create a unique `id` value, and increment the `count` variable. We then insert a new list item inside the `<ul>` with two buttons. The primary action button is given an `aria-actions` attribute containing the ID and an [`aria-description`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-description) to describe to AT users what the button does. The primary button also contains two {{htmlelement("span")}} elements — `name` contains the shopping item name, and `status` contains a status message informing AT users whether the item has been bought or not.
+Next, we add a `submit` handler to our `<form>`. Inside, we call `preventDefault()` on the event object to stop the form from submitting, create a unique `id` value, and increment the `count` variable. We then insert a new list item inside the `<ul>` with two buttons. The primary action button is given an `aria-actions` attribute containing the ID and an [`aria-description`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-description) to describe to AT users what the button does. The primary button also contains two {{htmlelement("span")}} elements — `name` contains the shopping item name, and `status` contains a status message informing AT users whether the item has been bought or not.
 
 The secondary button is given a `class` of `delete`, an `id` equal to the ID (associating it with the primary action as a secondary action), a `tabindex` of `-1` to remove standard keyboard focus, and a descriptive `aria-label`.
 
-Finally for the `submit` handler, we insert the value entered into the form `<input>` into the name `<span>`, and empty the `<input>` value ready for the next item to be entered.
+Finally, we insert the form `<input>` value into the name `<span>` and empty the `<input>` value, ready for the next item entry.
 
 ```js live-sample___shopping-list
 form.addEventListener("submit", (e) => {
