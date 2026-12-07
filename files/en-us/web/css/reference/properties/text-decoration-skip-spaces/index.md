@@ -37,7 +37,6 @@ text-decoration-skip-spaces: all;
 
 ```css interactive-example
 p {
-  text-decoration: underline;
   font-family: Arial, Helvetica, sans-serif;
   font-size: 2em;
   color: red;
