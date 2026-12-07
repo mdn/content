@@ -91,7 +91,7 @@ The `text-decoration-skip-spaces` property controls which spaces are skipped whe
 
 The default value is `start end`, which skips spaces at the start and end of lines of text, but not in the middle, between words. You can also use `start` and `end` on their own, to skip spaces only at the start or end of the text, `all` to skip spaces between words as well as at the start and end, or `none` to skip no spaces.
 
-The behavior of `text-decoration-skip-spaces` follows the {{cssxref("direction")}} and {{cssxref("writing-mode")}} of the text. For example, if the text direction is `ltr`, `text-decoration-skip-spaces: end` will skip spaces at the right-hand end of the text; if the text direction is `rtl`, it will skip spaces at the left-hand end
+The behavior of `text-decoration-skip-spaces` follows the {{cssxref("direction")}} and {{cssxref("writing-mode")}} of the text. For example, if the text direction is `ltr`, `text-decoration-skip-spaces: end` will skip spaces at the right-hand end of the text; if the text direction is `rtl`, it will skip spaces at the left-hand end.
 
 ## Formal definition
 
