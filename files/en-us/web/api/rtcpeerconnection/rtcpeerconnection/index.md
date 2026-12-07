@@ -61,7 +61,7 @@ new RTCPeerConnection(configuration)
         Once `setLocalDescription()` has been called, the value can't be changed.
 
         > [!NOTE]
-        > Candidates gathered in advance use resources on the STUN and TURN servers for as long as they are held.
+        > Candidates gathered in advance use resources on the {{Glossary("STUN")}} and {{Glossary("TURN")}} servers listed in `iceServers` for as long as they are held.
 
     - `iceServers` {{optional_inline}}
       - : An array of objects, each describing one server which may be used by the ICE agent; these are typically STUN and/or TURN servers. If this isn't specified, the connection attempt will be made with no STUN or TURN server available, which limits the connection to local peers. Each object may have the following properties:
