@@ -57,7 +57,7 @@ A custom property that is registered with an {{cssxref("@property")}} rule and a
 
 ### Use cases
 
-The `inherit()` function is useful whenever an element needs its parent's value of a custom property, instead of its own value. Two common use cases are described below, but `inherit()` can be used with any custom property.
+The `inherit()` function is useful whenever an element needs its parent's value of a custom property, instead of its own value. Some common use cases are described below, but `inherit()` can be used with any custom property.
 
 #### Building on the parent's value
 
@@ -73,20 +73,22 @@ You can't do this with {{cssxref("var()")}}. A declaration such as `--depth: cal
 
 The outermost `.box` element's parent doesn't have a `--depth` value, so the fallback value of `0` is used and the element's `--depth` is `1`. Each nested `.box` element then adds `1` to its parent's value. See [Styling elements by nesting depth](#styling_elements_by_nesting_depth) for a complete example.
 
-#### Using the parent's value of an overridden custom property
+You can also combine several of the parent's values. For example, for the corners of nested rounded boxes to line up, each box's corner radius needs to be its parent's corner radius minus its parent's padding. See [Matching nested corner radii](#matching_nested_corner_radii) for a complete example.
 
-Another use case is when an element sets a custom property to its own value, but also needs the value its parent uses. Once an element sets a custom property, `var()` returns the element's own value, so the parent's value is no longer available through `var()`. With `inherit()`, you can still refer to the parent's value:
+#### Swapping values
+
+Another use case is swapping the values of two custom properties, for example to invert an element's colors compared to its parent's colors.
+
+You can't do this with `var()` either. The declarations `--fg: var(--bg)` and `--bg: var(--fg)` refer to each other, which creates a cycle and makes both declarations invalid. With `inherit()`, each declaration refers to the parent's value instead, so there is no cycle:
 
 ```css
-.panel {
-  /* The panel's own color */
-  background-color: var(--panel-color);
-  /* The color of the panel's parent */
-  border-color: inherit(--panel-color, gray);
+.inverted {
+  --fg: inherit(--bg);
+  --bg: inherit(--fg);
 }
 ```
 
-See [Using the parent's color for a border](#using_the_parents_color_for_a_border) for a complete example.
+See [Swapping foreground and background colors](#swapping_foreground_and_background_colors) for a complete example.
 
 ### Substitution
 
@@ -159,53 +161,39 @@ Each `.box` element sets its `--depth` custom property to its parent's `--depth`
 
 Each nested box has a darker background than its parent.
 
-### Using the parent's color for a border
+### Matching nested corner radii
 
-This example demonstrates how to use `inherit()` to refer to a parent element's value of a custom property that an element overrides.
+This example demonstrates how to use `inherit()` to make the rounded corners of nested boxes line up.
 
 #### HTML
 
-We include three panels, each nested inside the previous one. Each panel has a class that sets its color.
+We include three cards, each nested inside the previous one.
 
 ```html
-<div class="panel blue">
-  Outer
-  <div class="panel pink">
-    Middle
-    <div class="panel yellow">Inner</div>
+<div class="card">
+  <div class="card">
+    <div class="card">Content</div>
   </div>
 </div>
 ```
 
 #### CSS
 
-Each color class sets the `--panel-color` custom property. Each panel uses its own `--panel-color` value for its {{cssxref("background-color")}}, and its parent's `--panel-color` value for its {{cssxref("border-color")}}. The outer panel's parent doesn't have a `--panel-color` value, so its border uses the `gray` fallback value. The other styles are hidden for brevity.
+Each card sets its `--radius` custom property to its parent's `--radius` value minus its parent's `--padding` value. The outermost card's parent doesn't have these values, so the fallback values of `3rem` and `0px` are used. The {{cssxref("max()")}} function prevents the radius from becoming negative in deeply nested cards. The other styles are hidden for brevity.
 
 ```css
-.blue {
-  --panel-color: lightblue;
-}
-
-.pink {
-  --panel-color: lightpink;
-}
-
-.yellow {
-  --panel-color: khaki;
-}
-
-.panel {
-  background-color: var(--panel-color);
-  border-color: inherit(--panel-color, gray);
+.card {
+  --padding: 1rem;
+  --radius: max(0px, calc(inherit(--radius, 3rem) - inherit(--padding, 0px)));
+  padding: var(--padding);
+  border-radius: var(--radius);
 }
 ```
 
 ```css hidden
-.panel {
-  margin-top: 0.5rem;
-  padding: 0.5rem 1rem;
-  border-width: 8px;
-  border-style: solid;
+.card {
+  background-color: rgb(0 0 128 / 15%);
+  font-size: 1.25rem;
 }
 ```
 
@@ -226,9 +214,90 @@ Each color class sets the `--panel-color` custom property. Each panel uses its o
 
 #### Result
 
-{{EmbedLiveSample("Using the parent's color for a border", "", 250)}}
+{{EmbedLiveSample("Matching nested corner radii", "", 200)}}
 
-The outer panel has a gray border. The middle panel has a blue border, matching the outer panel's background, and the inner panel has a pink border, matching the middle panel's background.
+The outer card has a corner radius of `3rem`, the middle card `2rem`, and the inner card `1rem`, so the curves of the corners are evenly spaced.
+
+### Swapping foreground and background colors
+
+This example demonstrates how to use `inherit()` to swap two custom properties, so that an element's colors are the inverse of its parent's colors.
+
+#### HTML
+
+We include two sections, a light one and a dark one. Each section contains a button that should use the section's colors, swapped.
+
+```html
+<section class="light">
+  <p>Light section</p>
+  <button class="inverted">Inverted button</button>
+</section>
+<section class="dark">
+  <p>Dark section</p>
+  <button class="inverted">Inverted button</button>
+</section>
+```
+
+#### CSS
+
+Each section sets its foreground and background colors as the `--fg` and `--bg` custom properties, which the sections and buttons use for their {{cssxref("color")}} and {{cssxref("background-color")}}. The `.inverted` class sets each custom property to the parent's value of the other one. The other styles are hidden for brevity.
+
+```css
+.light {
+  --fg: black;
+  --bg: wheat;
+}
+
+.dark {
+  --fg: white;
+  --bg: darkslategray;
+}
+
+section,
+button {
+  color: var(--fg);
+  background-color: var(--bg);
+}
+
+.inverted {
+  --fg: inherit(--bg);
+  --bg: inherit(--fg);
+}
+```
+
+```css hidden
+section {
+  margin-bottom: 0.5rem;
+  padding: 0.5rem 1rem 1rem;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 0.25rem;
+  font-size: 1rem;
+}
+```
+
+```css hidden
+@layer no-support {
+  @supports not (color: inherit(--a, red)) {
+    body::before {
+      content: "Your browser doesn't support the inherit() function";
+      background-color: wheat;
+      display: block;
+      text-align: center;
+      padding: 1rem 0;
+      margin-bottom: 1rem;
+    }
+  }
+}
+```
+
+#### Result
+
+{{EmbedLiveSample("Swapping foreground and background colors", "", 250)}}
+
+In the light section, the button has wheat text on a black background. In the dark section, the button has dark slate gray text on a white background. The same `.inverted` class works in both sections, because it swaps whichever colors the parent uses.
 
 ## Specifications
 
