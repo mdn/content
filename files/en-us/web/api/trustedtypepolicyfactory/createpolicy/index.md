@@ -54,20 +54,35 @@ const escapeHTMLPolicy = trustedTypes.createPolicy("myEscapePolicy", {
 
 ### Creating a default policy
 
-On a site where Trusted Types are enforced via a Content Security Policy with the [`require-trusted-types-for`](/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/require-trusted-types-for) directive set to `'script'`, any injection sink expects a Trusted Type object. In the case that a string is inserted instead, a [default policy](/en-US/docs/Web/API/Trusted_Types_API#the_default_policy) will be used.
+On a site where Trusted Types are enforced via a Content Security Policy with the [`require-trusted-types-for`](/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/require-trusted-types-for) directive set to `'script'`, all injection sinks will only accept Trusted Type objects. If a string is passed to an injection sink, then:
 
-The default policy logs a message to the console to remind the developer to refactor this part of the application to use a Trusted Type object. It also appends details of the use of the default policy, type, and injection sink to the returned value.
+- If the policy factory has defined a [default policy](/en-US/docs/Web/API/Trusted_Types_API#the_default_policy), then this will be used automatically.
+- Otherwise, the browser will throw an error.
+
+The following code defines a default policy which implements {{domxref("TrustedTypePolicy.createScriptURL()")}}. The implementation logs a message to the console to remind the developer to use trusted types. It also appends details of the use of the default policy, type, and injection sink to the returned value.
 
 ```js
 trustedTypes.createPolicy("default", {
   createScriptURL(s, type, sink) {
-    console.log("Please refactor.");
+    console.log("Please use trusted types.");
     return `${s}?default-policy-used&type=${encodeURIComponent(
       type,
     )}&sink=${encodeURIComponent(sink)}`;
   },
 });
 ```
+
+With this policy as the default, it will be used if the site's code tries to assign a string to an injection sink that accepts a {{domxref("TrustedScriptURL")}} object, such as {{domxref("HTMLScriptElement.src")}}:
+
+```js
+const scriptElement = document.querySelector("script");
+scriptElement.src = "https://cdn.example/script.js";
+// Please use trusted types.
+console.log(scriptElement.src);
+// https://cdn.example/script.js?default-policy-used&type=TrustedScriptURL&sink=HTMLScriptElement%20src
+```
+
+See also [The default policy](/en-US/docs/Web/API/Trusted_Types_API#the_default_policy). Note that default policies should only be used while you are transitioning from legacy code that passes input directly to injection sinks, to code that uses trusted types explicitly.
 
 ## Specifications
 
