@@ -70,7 +70,7 @@ Firefox 162 is the current [Beta version of Firefox](https://www.firefox.com/en-
 
 #### Media, WebRTC, and Web Audio
 
-- {{domxref("RTCAudioSourceStats")}} are now supported, providing statistics about a local audio track attached to an {{domxref("RTCPeerConnection")}}, accessible via {{domxref("RTCStatsReport")}}. ([Firefox bug 1728364](https://bugzil.la/1728364))
+- The {{domxref("RTCAudioSourceStats.audioLevel", "audioLevel")}}, {{domxref("RTCAudioSourceStats.totalAudioEnergy", "totalAudioEnergy")}}, and {{domxref("RTCAudioSourceStats.totalSamplesDuration", "totalSamplesDuration")}} properties of {{domxref("RTCAudioSourceStats")}} are now supported. These report the volume and duration of the audio captured from a local track that is being sent over an {{domxref("RTCPeerConnection")}}, so you can, for example, show a microphone level meter or check that audio is actually being sent. You can find them in the `media-source` statistics returned by {{domxref("RTCPeerConnection.getStats()")}} for audio tracks. ([Firefox bug 1728364](https://bugzil.la/1728364))
 - MP3 audio streams are now supported in [Media Source Extensions (MSE)](/en-US/docs/Web/API/Media_Source_Extensions_API). You can append MP3 data to a {{domxref("SourceBuffer")}} for use with {{domxref("MediaSource")}}. ([Firefox bug 1169485](https://bugzil.la/1169485))
 
 #### Removals
@@ -81,13 +81,15 @@ Firefox 162 is the current [Beta version of Firefox](https://www.firefox.com/en-
 
 <!-- #### Removals -->
 
-<!-- ### WebDriver conformance (WebDriver BiDi, Marionette) -->
+### WebDriver conformance (WebDriver BiDi, Marionette)
 
-<!-- #### General -->
+#### WebDriver BiDi
 
-<!-- #### WebDriver BiDi -->
+- Implemented capability matching for the `session.new` command. Firefox now checks the `browserName`, `browserVersion`, and `platformName` capabilities against the running browser, and returns a `session not created` error if they don't match. ([Firefox bug 1836288](https://bugzil.la/1836288)).
 
-<!-- #### Marionette -->
+#### Marionette
+
+- Fixed the `marionette.navigate-after-click.enabled` and `marionette.navigate-after-click.timeout` preferences, which previously had no effect. You can now use them to turn off the wait for a possible navigation after an element click, or to change how long it lasts. ([Firefox bug 2086148](https://bugzil.la/2086148)).
 
 ## Changes for add-on developers
 
@@ -105,5 +107,5 @@ You can find more such features on the [Experimental features](/en-US/docs/Mozil
 
 - **`ident()` CSS function** (`layout.css.ident-function.enabled`): The `ident()` CSS function accepts a string argument and returns it as a CSS identifier, enabling dynamic identifier construction in CSS. ([Firefox bug 2088337](https://bugzil.la/2088337))
 - **`inherit()` CSS function** (`layout.css.inherit-function.enabled`): The `inherit()` CSS function takes the inherited value of a CSS property and allows optional modifications, making it possible to derive computed values from the inherited value. ([Firefox bug 2091710](https://bugzil.la/2091710))
-- **`random-item()` CSS function** (`layout.css.random-item.enabled`): The `random-item()` CSS function selects a random value from a provided list. An optional `<random-key>` parameter synchronizes the selection across elements or properties sharing the same key. ([Firefox bug 2092915](https://bugzil.la/2092915))
+- **`random-item()` CSS function** (`layout.css.random-item.enabled`): The {{cssxref("random-item")}} CSS function selects one value at random from a list of values, and uses it in a property value. ([Firefox bug 2092915](https://bugzil.la/2092915))
 - **Cookie blocking for `file:` URLs** (Nightly only): A new preference blocks cookies for `file:` URLs, preventing local HTML files from setting or reading cookies. ([Firefox bug 2094146](https://bugzil.la/2094146))
