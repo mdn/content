@@ -114,7 +114,7 @@ We include two paragraphs with identical `<ruby>` content and structures, but di
 
 #### CSS
 
-We set `ruby-overhang: auto` on the first paragraph, and `ruby-overhang: spaces` on the second. We also include a fallback value of `ruby-overhang: none` for browsers that don't support `spaces`:
+We explicitly set the default value on the first paragraph, specifying `ruby-overhang: auto`. We set `ruby-overhang: spaces` on the second paragraph, preceded by `ruby-overhang: none` as a fallback for browsers that don't support `spaces`:
 
 ```css hidden
 p {
