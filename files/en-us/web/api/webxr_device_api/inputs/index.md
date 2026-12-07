@@ -191,8 +191,9 @@ The most direct way to decide which controller is primary is to have a user-defi
 
 ```js
 const primaryInputSource =
-  xrSession.inputSources.find((src) => src.handedness === user.handedness) ??
-  xrSession.inputSources[0];
+  Array.from(xrSession.inputSources).find(
+    (src) => src.handedness === user.handedness,
+  ) ?? xrSession.inputSources[0];
 ```
 
 This snippet of code starts by assuming that the first input source is the primary, but then looks for one whose {{domxref("XRInputSource.handedness", "handedness")}} matches the one specified in the `user` object. If it matches, that input source is selected as the primary.
