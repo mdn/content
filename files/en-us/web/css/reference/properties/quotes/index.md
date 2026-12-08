@@ -85,7 +85,8 @@ This property is specified as one of the following keywords or a space-separated
 
 The `quotes` property specifies the quotation marks (values) used by the {{cssxref("content")}} property's `open-quote` and `close-quote` keywords.
 
-This property is mostly relevant to the {{htmlelement("q")}} element, as user agents add `content: open-quote` and `content: close-quote` as [generated content](/en-US/docs/Web/CSS/Reference/Properties/content) before and after the element's contents, respectively, but is relevant any time the {{cssxref("content")}} property value is set to a [`<quote>`](/en-US/docs/Web/CSS/Reference/Properties/content#quote) value.
+The `quotes` property is relevant when an element or pseudo-element has its {{cssxref("content")}} property set to a [`<quote>`](/en-US/docs/Web/CSS/Reference/Properties/content#quote) value.
+The most common example is the {{htmlelement("q")}} element, because user agents add `content: open-quote` and `content: close-quote` as [generated content](/en-US/docs/Web/CSS/Reference/Properties/content) before and after the element's contents, respectively.
 
 The characters typically used as quotation marks depend on the language. Each language generally has a list of one or more pairs of quotation marks used to enclose quotes and quotes nested within other quotes. The first pair of quotes encloses a quotation. The next pair encloses the quotation nested inside it, and so on.
 
