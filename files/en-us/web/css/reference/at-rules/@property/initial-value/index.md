@@ -63,7 +63,7 @@ window.CSS.registerProperty({
 
 ### Setting an initial value using `random()`
 
-In this example the {{cssxref("random")}} CSS function is set to choose a random degree between `-12deg` and `12deg`. Without a [`fixed <number>`](/en-US/docs/Web/CSS/Reference/Values/random-key#fixed_number) or [`<dashed-ident>`](/en-US/docs/Web/CSS/Reference/Values/dashed-ident) the `random()` CSS function defaults to [`auto`](/en-US/docs/Web/CSS/Reference/Values/random-key#the_auto_keyword) which is equivalent to specifying `element-scoped property-index-scoped` which means the `random()` would not behave as computationally independent.
+In this example, the {{cssxref("random()")}} CSS function is set to choose a random angle between `-12deg` and `12deg`. Without a [`fixed <number>`](/en-US/docs/Web/CSS/Reference/Values/random-key#fixed_number) or {{cssxref("dashed-ident")}}, the `random()` CSS function defaults to [`auto`](/en-US/docs/Web/CSS/Reference/Values/random-key#the_auto_keyword), which is equivalent to specifying `element-scoped property-index-scoped`. This means that `random()` wouldn't be computationally independent.
 
 ```html hidden
 <div></div>
