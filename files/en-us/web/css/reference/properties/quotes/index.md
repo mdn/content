@@ -407,8 +407,9 @@ p {
 ```
 
 #### Result
-{{EmbedLiveSample("Nested quotes in a different language", "100%", 380)}}
-
+
+{{EmbedLiveSample("Nested quotes in a different language", "100%", 380)}}
+
 With `auto`, each nested quotation gets quotation marks for its parent's language:
 
 - The Japanese quotation is inside a paragraph with `lang="en"` (English), so it gets English quotation marks (`“` and `”`): `“日本語 …”`. With custom quotes, it instead uses the first pair of custom quotation marks (`$` and `&`), which it inherits from the list item: `$日本語 …&`.
