@@ -912,6 +912,20 @@ The `ML-KEM-512`, `ML-KEM-768`, and `ML-KEM-1024` algorithm names are supported,
 - `dom.webcrypto.encapsulation.enabled`
   - : Set to `true` to enable.
 
+### Load Promises
+
+The `document.parsed`, `document.contentLoaded`, and `document.loaded` properties are now supported. Each returns a {{jsxref("Promise")}} that resolves when the document has finished parsing, when `DOMContentLoaded` has fired, or when `load` has fired, respectively. ([Firefox bug 2091511](https://bugzil.la/2091511))
+
+| Release channel   | Version added | Enabled by default? |
+| ----------------- | ------------- | ------------------- |
+| Nightly           | 162           | No                  |
+| Developer Edition | 162           | No                  |
+| Beta              | 162           | No                  |
+| Release           | 162           | No                  |
+
+- `dom.document.load_promises.enabled`
+  - : Set to `true` to enable.
+
 ## Security and privacy
 
 ### Insecure page labeling
