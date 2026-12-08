@@ -83,20 +83,18 @@ This property is specified as one of the following keywords or a space-separated
 
 ## Description
 
-The `quotes` property specifies the quotation marks (values) used by the {{cssxref("content")}} property's `open-quote` and `close-quote` keywords.
+The `quotes` property specifies the quotation marks (values) used by the {{cssxref("content")}} property's `open-quote` and `close-quote` keywords. This includes the quotation marks of {{htmlelement("q")}} elements, which browsers add using `open-quote` and `close-quote`.
 
 The `quotes` property is relevant when an element or pseudo-element has its {{cssxref("content")}} property set to a [`<quote>`](/en-US/docs/Web/CSS/Reference/Properties/content#quote) value.
 The most common example is the {{htmlelement("q")}} element, because user agents add `content: open-quote` and `content: close-quote` as [generated content](/en-US/docs/Web/CSS/Reference/Properties/content) before and after the element's contents, respectively.
 
 The characters typically used as quotation marks depend on the language. Each language generally has a list of one or more pairs of quotation marks used to enclose quotes and quotes nested within other quotes. The first pair of quotes encloses a quotation. The next pair encloses the quotation nested inside it, and so on.
 
-Which pair of quotes is used depends on the depth, or nesting level, of quotes: the number of occurrences of `open-quote` (or `no-open-quote`) in all generated text before the current occurrence, minus the number of occurrences of closing quotes, either as `close-quote` or `no-close-quote`. If the depth is `0`, the first pair is used; if the depth is `1`, the second pair is used, and so on.
+Which pair of quotes is used depends on the **depth**, or nesting level, of quotes. The _depth_ is the number of occurrences of `open-quote` (or `no-open-quote`) in all generated text before the current occurrence, minus the number of occurrences of closing quotes, either as `close-quote` or `no-close-quote`. If the depth is `0`, the first pair is used; if the depth is `1`, the second pair is used, and so on. If the depth of a quote is greater than the number of quote pairs, the last pair of quotes in the series is used.
 
-Quotations nested more deeply than the number of pairs use the last pair of quotes in the series.
+Most languages have only two pairs of quotation marks; the first pair for regular quotes and the second pair for nested quotes, no matter how deep the nesting. For example, English uses `“` and `”` around a quotation, and `‘` and `’` around all more deeply nested quotations. German uses `„` and `“`, then `‚` and `‘`, and Japanese uses `「` and `」`, then `『` and `』`.
 
-Most languages have only two pairs. For example, English uses `“` and `”` around a quotation, and `‘` and `’` around all more deeply nested quotations. German uses `„` and `“`, then `‚` and `‘`, and Japanese uses `「` and `」`, then `『` and `』`.
-
-The `quotes` property is inherited, so a nested quotation uses the same quotation marks as its parent unless you set a different value on it, using a selector such as `q q`. Setting a new value doesn't reset the nesting depth: the pair that is used still depends on how deeply the quotation is nested in the whole document, not on where the new value was set.
+The `quotes` property is inherited, so a nested quotation uses the same quotation marks as its parent unless you set a different value on it, such as by setting a different `quotes` value within a `q q` selector block. Setting a different value doesn't reset the nesting depth: the pair that is used still depends on how deeply the quotation is nested in the whole document, not on where the new value was set.
 
 ### Language-based quotation marks
 
@@ -106,7 +104,7 @@ Each nested quotation also gets quotation marks for its parent's language, using
 
 ### Using one set of quotation marks for nested quotations
 
-The `match-parent` value makes an element's `open-quote` and `close-quote` values use the same set of quotation marks as its parent element, whatever the element's language. This includes the quotation marks of {{htmlelement("q")}} elements, which browsers add using `open-quote` and `close-quote`. Nested elements inherit the same set, even if they are in a different language. If the parent's `quotes` value is `auto`, the set is the one for the parent's language. For example, if a Japanese quotation in an English paragraph is set to `match-parent`, a German quotation inside it gets the English second-level quotation marks (`‘` and `’`). If the parent has custom quotation marks, the element uses the same set.
+The `match-parent` value makes an element's `open-quote` and `close-quote` values use the same set of quotation marks as its parent element, whatever the element's language. Nested elements inherit the same set, even if they are in a different language. If the parent's `quotes` value is `auto`, the set is the one for the parent's language. For example, if a Japanese quotation in an English paragraph is set to `match-parent`, a German quotation inside it gets the English second-level quotation marks (`‘` and `’`). If the parent has custom quotation marks, the nested quoted element uses the same set.
 
 ### Custom quotation marks
 
@@ -122,7 +120,7 @@ q:lang(fr) {
 
 ### Removing quotation marks
 
-The `none` value prevents the browser from inserting quotation marks, which is useful if quotation marks are already in the text or if quotations are shown differently. It makes `open-quote` and `close-quote` behave like `no-open-quote` and `no-close-quote` keywords. These values change the nesting level without inserting quotation marks. A quotation with `quotes: none` won't have quotes added via generated content, but it still counts as a nesting level, so any quotation nested inside it with generated quotation marks will get the second-level pair.
+The `none` value prevents the browser from inserting quotation marks, which is useful if quotation marks are already in the text or if quotations are shown differently. It makes `open-quote` and `close-quote` behave like `no-open-quote` and `no-close-quote` keywords. These values change the nesting level without inserting quotation marks. A first-level quotation with `quotes: none` won't have quotes added via generated content, but it still counts as a nesting level, so any quotation nested inside it with generated quotation marks will get the second-level pair.
 
 ## Formal definition
 
@@ -183,7 +181,7 @@ li {
 
 {{EmbedLiveSample('default_quotes_and_overrides', "100%", 200)}}
 
-By default, browsers provide language-specific quotation marks when the `<q>` element is used. If the `quotes` property is defined, the values provided override the browser defaults. Note the `quotes` property is inherited. The `quotes` property is set on the `<li>` with the `specialQuotes` class, but the quotes are applied to the `<q>` elements.
+By default, browsers provide language-specific quotation marks when the `<q>` element is used. If the `quotes` property is defined, the values provided override the browser defaults. As the `quotes` property is inherited, we are setting the `quotes` property on the `<li>` with the `specialQuotes` class, while the quotes are applied to the `<q>` elements.
 
 Note that each open-quote and close-quote is replaced by one of the strings from the value of quotes, based on the depth of nesting.
 
@@ -269,9 +267,7 @@ In this example, instead of using the `<q>` element, we are adding quotation mar
 
 ### Text as quotes and empty quotes
 
-This example demonstrates using `<string>` values that aren't quotation marks.
-
-The open quote indicates the speaker. As there is no opening quotation mark, the closing quote is set to be empty. We set `auto` for the nested quotes. These nested quotes will be bookended by whatever the language dictates is normal for nested quotes.
+This example demonstrates using `<string>` values that aren't quotation marks. We create open quotes that indicate the speaker rather than adding quotation marks and, as there are no opening quotation marks, we'll create empty closing quotes.
 
 #### HTML
 
@@ -290,7 +286,7 @@ The open quote indicates the speaker. As there is no opening quotation mark, the
 
 #### CSS
 
-The opening "quote" indicates the speaker, and the closing quote is an empty string (because nothing needs closing visually). Because `quotes` is inherited, we reset the `<q>` elements to auto so they use the language's own quotation marks instead of the speaker text. Because the speaker text has already opened one level of quotation, the `<q>` elements are rendered as nested quotes, using the language's second-level quotation marks.
+For each `quotes` value, we set the opening "quote" to indicate the speaker and the closing quote to an empty string (because nothing needs closing visually), while nested quotes are set to `auto`. By using `auto`, the nested quotes will be surrounded by the nested quotation characters that are normal for the parent's inherited language. Because `quotes` is inherited, and we reset the nested `<q>` elements to `auto`, they use the language's own quotation marks instead of the speaker text set on the parent. As the speaker text is a first-level quotation, the nested `<q>` elements are second-level, rendered as nested quotes using the language's second-level quotation marks.
 
 ```css
 [data-speaker="karen" i] {
@@ -319,13 +315,13 @@ li {
 
 ### Nested quotes in a different language
 
-This example compares `auto` and `match-parent` for quotations nested inside other quotations that are in a different language.
+This example compares `auto` and `match-parent` for quotations nested inside other quotations that are in a different language, both with and without customized quotes.
 
 #### HTML
 
 Each list item below contains an English paragraph that quotes Japanese text, which quotes German text, which quotes French text. The text of each quotation names its language, so you can see which quotation marks it gets.
 
-The first two list items use the default quotation marks for the outer quotation. The last two have a `custom` class, which sets custom quotation marks.
+The first two list items use the default quotation marks for the outer quotation. The last two have a `custom` class, which we'll use to set custom quotation marks.
 
 ```html
 <ul>
