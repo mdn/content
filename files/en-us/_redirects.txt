@@ -11449,7 +11449,6 @@
 /en-US/docs/Web/API/notification_1/vibrate	/en-US/docs/Web/API/Notification/vibrate
 /en-US/docs/Web/API/onMSVideoOptimalLayoutChanged	/en-US/docs/Web/API/HTMLVideoElement
 /en-US/docs/Web/API/onMSVideoOptimalLayoutChanged_	/en-US/docs/Web/API/HTMLVideoElement
-/en-US/docs/Web/API/origin	/en-US/docs/Web/API/Window/origin
 /en-US/docs/Web/API/performance_property	/en-US/docs/Web/API/Window/performance
 /en-US/docs/Web/API/queueMicrotask	/en-US/docs/Web/API/Window/queueMicrotask
 /en-US/docs/Web/API/range.cloneContents	/en-US/docs/Web/API/Range/cloneContents
