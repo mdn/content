@@ -494,6 +494,20 @@ The {{cssxref("random-item")}} CSS function selects one value at random from a l
 - `layout.css.random-item.enabled`
   - : Set to `true` to enable.
 
+### `ident()` CSS function
+
+The {{cssxref("ident_function", "ident()")}} CSS function joins one or more strings, integers, and identifiers into a single CSS identifier, for example to build a name from a {{cssxref("var()")}} or {{cssxref("attr()")}} value. It can be used in CSS property values where an identifier is accepted. ([Firefox bug 2088337](https://bugzil.la/2088337)).
+
+| Release channel   | Version added | Enabled by default? |
+| ----------------- | ------------- | ------------------- |
+| Nightly           | 162           | Yes                 |
+| Developer Edition | 162           | No                  |
+| Beta              | 162           | No                  |
+| Release           | 162           | No                  |
+
+- `layout.css.ident-function.enabled`
+  - : Set to `true` to enable.
+
 ## SVG
 
 **No experimental features in this release cycle.**
