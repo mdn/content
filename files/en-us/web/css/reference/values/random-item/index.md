@@ -77,7 +77,7 @@ The `random-item(<random-key>, <items>)` function accepts the following paramete
   - : A comma-separated list of one or more values to choose from. Each item should be a valid value for the place where the function is used.
 
   > [!NOTE]
-  > If an `<item>` contains a comma (`,`) it can be wrapped in curly brackets to prevent them becoming separate items (e.g., `Times, serif` would become `{Times, serif}` so that it would return the value `Times, serif` and not `Times` or `serif`).
+  > If an item contains a comma (`,`), wrap it in curly braces to keep it as one item. For example, `{Times, serif}` is one item with the value `Times, serif`, not two items, `Times` and `serif`.
 
 ### Return value
 
