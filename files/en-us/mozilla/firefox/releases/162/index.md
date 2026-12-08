@@ -79,7 +79,7 @@ These features are shipping in Firefox 162 but are disabled by default.
 To experiment with them, search for the appropriate preference on the `about:config` page and set it to `true`.
 You can find more such features on the [Experimental features](/en-US/docs/Mozilla/Firefox/Experimental_features) page.
 
-- **`ident()` CSS function** (`layout.css.ident-function.enabled`): The `ident()` CSS function accepts a string argument and returns it as a CSS identifier, enabling dynamic identifier construction in CSS. ([Firefox bug 2088337](https://bugzil.la/2088337))
+- **`ident()` CSS function** (`layout.css.ident-function.enabled`): The `ident()` CSS function joins one or more strings, integers, and identifiers into a single CSS identifier, for example to build a name from a {{cssxref("var()")}} or {{cssxref("attr()")}} value. It can be used wherever an identifier is accepted. This feature is enabled by default in Nightly. ([Firefox bug 2088337](https://bugzil.la/2088337))
 - **`inherit()` CSS function** (`layout.css.inherit-function.enabled`): The `inherit()` CSS function takes the inherited value of a CSS property and allows optional modifications, making it possible to derive computed values from the inherited value. ([Firefox bug 2091710](https://bugzil.la/2091710))
 - **`random-item()` CSS function** (`layout.css.random-item.enabled`): The {{cssxref("random-item")}} CSS function selects one value at random from a list of values, and uses it in a property value. ([Firefox bug 2092915](https://bugzil.la/2092915))
 - **Cookie blocking for `file:` URLs** (Nightly only): A new preference blocks cookies for `file:` URLs, preventing local HTML files from setting or reading cookies. ([Firefox bug 2094146](https://bugzil.la/2094146))
