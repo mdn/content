@@ -188,7 +188,7 @@ This example shows how to use `<random-key>` across multiple `random-item()` fun
 
 #### CSS
 
-Both `random-item()` functions use the same `<random-key>`, `--theme element-scoped`. The `--theme` name makes the two properties share a random base value, and `element-scoped` gives each element its own random base value. Because both `random-item()` functions have the same number of items, the background color and border color are always chosen from the same position in their lists. If they each had a different number of items this would not work.
+Both `random-item()` functions use the same `<random-key>`, `--theme element-scoped`. The `--theme` name makes the two properties share a random base value, and `element-scoped` gives each element its own random base value. Because both `random-item()` functions have the same number of items, the background color and border color are always chosen from the same position in their lists. If the lists had different numbers of items, the chosen positions wouldn't always match.
 
 ```css
 ul {
