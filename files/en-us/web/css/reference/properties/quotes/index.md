@@ -348,7 +348,7 @@ The first two list items use the default quotation marks for the outer quotation
     </p>
   </li>
   <li class="custom auto">
-    Custom quotes, <code>auto</code>:
+    <code>auto</code> with custom quotes:
     <p lang="en">
       English
       <q lang="ja"
@@ -357,7 +357,7 @@ The first two list items use the default quotation marks for the outer quotation
     </p>
   </li>
   <li class="custom match-parent">
-    Custom quotes, <code>match-parent</code>:
+    <code>match-parent</code> with custom quotes:
     <p lang="en">
       English
       <q lang="ja"
