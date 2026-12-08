@@ -1,5 +1,5 @@
 ---
-title: Computationally Independent
+title: Computationally independent
 slug: Glossary/Computationally_independent
 page-type: glossary-definition
 sidebar: glossarysidebar
