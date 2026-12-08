@@ -8,7 +8,7 @@ status:
 browser-compat: api.Element.replaceWithHTMLUnsafe
 ---
 
-{{APIRef("DOM")}}
+{{APIRef("DOM")}}{{SeeCompatTable}}
 
 > [!WARNING]
 > This method parses its input as HTML, writing the result into the DOM.
