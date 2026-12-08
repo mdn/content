@@ -13,5 +13,6 @@ On the other hand, [relative length units](/en-US/docs/Web/CSS/Reference/Values/
 
 ## See also
 
-- [`initial-value`](/en-US/docs/Web/CSS/Reference/At-rules/@property/initial-value) `@property` descriptor
-- [Computationally independent](https://drafts.css-houdini.org/css-properties-values-api-1/#computationally-independent) on CSS Properties and Values API Level 1
+- {{cssxref("@property/initial-value", "initial-value")}} `@property` descriptor
+- [Computationally independent](https://drafts.css-houdini.org/css-properties-values-api-1/#computationally-independent) in the CSS Properties and Values API Level 1 specification
+- [Registering CSS custom properties](/en-US/docs/Web/CSS/Guides/Properties_and_values_API/Registering_properties)
