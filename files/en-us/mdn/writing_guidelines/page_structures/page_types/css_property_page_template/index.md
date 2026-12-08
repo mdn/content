@@ -124,6 +124,8 @@ Include the common use cases as a code block and describe the component subvalue
 Include a sentence, like one of the following, to convey how the property's value is constructed:
 
 ```md
+This property is specified as one value:
+
 This property is specified as one of the following keyword values:
 
 This property is specified as a single value from the following list:
@@ -151,6 +153,10 @@ If the property is part of a shorthand, include alternative ways of declaring th
 The `property-name` property, along with the \{{cssxref("sibling-property")}} property, can also be set by using the \{{cssxref("shorthand-property")}} shorthand.
 ```
 
+## Accessibility
+
+This is an optional section. Include accessibility guidelines, best practices, and potential concerns that developers should be aware of while using this property. You can also include workarounds or solutions where applicable.
+
 ## Formal definition
 
 `\{{CSSInfo}}`
@@ -162,10 +168,6 @@ _To use this macro, remove the backticks and backslash in the markdown file._
 `\{{CSSSyntax}}`
 
 _To use this macro, remove the backticks and backslash in the markdown file._
-
-## Accessibility
-
-This is an optional section. Include accessibility guidelines, best practices, and potential concerns that developers should be aware of while using this property. You can also include workarounds or solutions where applicable.
 
 ## Examples
 

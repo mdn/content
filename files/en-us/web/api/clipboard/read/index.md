@@ -208,7 +208,7 @@ We also add code to reload and clear the example when the "Reload" button is pre
 const reload = document.querySelector("#reload");
 
 reload.addEventListener("click", () => {
-  window.location.reload(true);
+  window.location.reload();
 });
 ```
 
@@ -301,7 +301,7 @@ We also add code to reload and clear the example when the "Reload" button is pre
 const reload = document.querySelector("#reload");
 
 reload.addEventListener("click", () => {
-  window.location.reload(true);
+  window.location.reload();
 });
 ```
 
@@ -361,7 +361,7 @@ Notes:
 
 - Even though the butterfly image is a JPG file, when read from the clipboard it is a PNG.
 - If prompted, you will need to grant permission in order to paste the image.
-- This may not work on chromium browsers as the sample frame is not granted the [Permissions-Policy](/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy) `clipboard-read` and `clipboard-write` permissions ([required by Chromium browsers](/en-US/docs/Web/API/Clipboard_API#security_considerations)).
+- This may not work on Chromium browsers because the sample frame is not granted the [Permissions-Policy](/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy) {{httpheader("Permissions-Policy/clipboard-read", "clipboard-read")}} and {{httpheader("Permissions-Policy/clipboard-write", "clipboard-write")}} permissions. See [Clipboard API security considerations](/en-US/docs/Web/API/Clipboard_API#security_considerations).
 
 ### Reading unsanitized HTML from the clipboard
 
@@ -627,7 +627,7 @@ function buildTable(headers, rows) {
 const reload = document.querySelector("#reload_custom");
 
 reload.addEventListener("click", () => {
-  window.location.reload(true);
+  window.location.reload();
 });
 ```
 
