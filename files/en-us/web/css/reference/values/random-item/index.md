@@ -3,9 +3,13 @@ title: "`random-item()` CSS function"
 short-title: random-item()
 slug: Web/CSS/Reference/Values/random-item
 page-type: css-function
+status:
+  - experimental
 browser-compat: css.types.random-item
 sidebar: cssref
 ---
+
+{{SeeCompatTable}}
 
 The **`random-item()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) picks one value at random from a list of values, and uses it in a property value.
 
