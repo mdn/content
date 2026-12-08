@@ -212,7 +212,7 @@ In this example, as `--defaultSize` is registered, `.a`, `.b`, and `.c` will be 
 @property --defaultSize {
   syntax: "<length> | <percentage>";
   inherits: true;
-  initial-value: random(--foo, 100px, 200px);
+  initial-value: random(--my-key, 100px, 200px);
 }
 :root {
   --random-angle: random(0deg, 360deg);
