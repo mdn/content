@@ -56,7 +56,7 @@ const escapeHTMLPolicy = trustedTypes.createPolicy("myEscapePolicy", {
 
 On a site where Trusted Types are enforced via a Content Security Policy with the [`require-trusted-types-for`](/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/require-trusted-types-for) directive set to `'script'`, all injection sinks will only accept Trusted Type objects. If a string is passed to an injection sink, then:
 
-- If the policy factory has defined a [default policy](/en-US/docs/Web/API/Trusted_Types_API#the_default_policy), then this will be used automatically.
+- If the policy factory has defined a [default policy](/en-US/docs/Web/API/Trusted_Types_API#the_default_policy) it will be used automatically.
 - Otherwise, the browser will throw an error.
 
 The following code defines a default policy which implements {{domxref("TrustedTypePolicy.createScriptURL()")}}. The implementation logs a message to the console to remind the developer to use trusted types. It also appends details of the use of the default policy, type, and injection sink to the returned value.
