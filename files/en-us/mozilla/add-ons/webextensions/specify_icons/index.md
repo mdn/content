@@ -11,7 +11,7 @@ This guide explains how to provide icons that work across browsers. It assumes t
 
 ## Options for setting icons
 
-All browsers provide the same options for setting icons that are displayed regardless of the browser's theme. However, if you want to provide icons that work well with light and dark themes, the options differ between browsers.
+All browsers support the same options for setting icons that don't change with the theme. The options for setting icons for light and dark themes differ between browsers.
 
 In all browsers:
 
@@ -25,12 +25,11 @@ These options accept PNG icons in all browsers, and SVG icons in Firefox and Saf
 
 For setting theme-responsive icons:
 
-- In Firefox:
-  - An SVG icon that uses a media query on `prefers-color-scheme`, or the `theme_icons` property of the `action` key. Refer to the [Provide icons for dark mode in Firefox](#provide_icons_for_dark_mode_in_firefox) section.
-- In Safari and Chrome:
-  - The [`icon_variants`](/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/icon_variants) manifest key, the `icon_variants` property of the `action` key, the `variants` property of {{WebExtAPIRef("action.setIcon()")}}, and the `iconVariants` property of {{WebExtAPIRef("menus.create()")}} and {{WebExtAPIRef("menus.update()")}} provide groups of icons for light and dark color schemes and in different image formats. Refer to the [Use icon variants](#use_icon_variants) section.
-  > [!NOTE]
-  > Implementation of the icon variant feature in Firefox is planned; see [Firefox bug 1955199](https://bugzil.la/1955199).
+- In Firefox, use an SVG icon that uses a media query on `prefers-color-scheme`, or the `theme_icons` property of the `action` key. Refer to the [Provide icons for dark mode in Firefox](#provide_icons_for_dark_mode_in_firefox) section.
+- In Safari and Chrome, use the [`icon_variants`](/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/icon_variants) manifest key, the `icon_variants` property of the `action` key, the `variants` property of {{WebExtAPIRef("action.setIcon()")}}, and the `iconVariants` property of {{WebExtAPIRef("menus.create()")}} and {{WebExtAPIRef("menus.update()")}}. They provide groups of icons for light and dark color schemes and in different image formats. Refer to the [Use icon variants](#use_icon_variants) section.
+
+> [!NOTE]
+> Implementation of the icon variant feature in Firefox is planned; see [Firefox bug 1955199](https://bugzil.la/1955199).
 
 ## Choose image formats
 
@@ -39,7 +38,7 @@ PNG and SVG are the recommended formats for icons. SVG icons scale to any size, 
 > [!NOTE]
 > Browsers differ in the image formats they support. Firefox and Safari support SVG icons, and Chrome supports only bitmap icons.
 
-To provide icons in more than one format, refer to the [Provide more than one format](#provide_more_than_one_format) section.
+To provide icons in more than one format in browsers that support `icon_variants`, refer to the [Provide more than one format](#provide_more_than_one_format) section.
 
 ### Use one SVG icon
 
@@ -123,9 +122,9 @@ An SVG icon can use a media query on `prefers-color-scheme` to change its colors
     }
     @media (prefers-color-scheme: dark) {
       circle {
-      fill: white;
-     }
-   }
+        fill: white;
+      }
+    }
   </style>
   <circle cx="8" cy="8" r="7" />
 </svg>
@@ -137,7 +136,7 @@ Name the SVG resource in `icons` or in `default_icon` of the `action` key, as de
 
 The `theme_icons` property of the [`action`](/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/action) key provides a light and a dark icon for each size of the action button icon. These icons work with `default_icon` and replace its icons for the same sizes.
 
-In `theme_icons`, the `dark` icon is the one Firefox shows with themes that use dark text, such as a light theme. The `light` icon is shown with themes that use light text, such as a dark theme. In this example, the icons for dark backgrounds are in the `light` property:
+In `theme_icons`, the `dark` icon is the one Firefox shows with themes that use dark text, such as a light theme. The `light` icon is shown with themes that use light text, such as a dark theme. This is the reverse of `color_schemes` in `icon_variants`, where `dark` is for dark backgrounds. In this example, the `light` property holds the icons for dark backgrounds:
 
 ```json
 "action": {
@@ -165,7 +164,7 @@ A browser that doesn't support `theme_icons` uses `default_icon`.
 ## Use icon variants
 
 > [!NOTE]
-> Firefox doesn't support icon variants. They're a future option for Firefox. Until Firefox supports them, it uses the icons in `icons` and `default_icon`, so include those keys as well.
+> Firefox doesn't support icon variants. Until it does, it uses the icons in `icons` and `default_icon`, so include those keys as well.
 
 The [`icon_variants`](/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/icon_variants) manifest key is a list of icon groups. Each group can have matching criteria, such as a `color_schemes` property. The browser uses the first group that matches and has an icon in a supported format. Use icon variants to provide a different set of icons for light and dark color schemes, or icons in different formats.
 
