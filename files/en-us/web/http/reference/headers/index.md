@@ -250,6 +250,8 @@ Range requests are useful for applications like media players that support rando
 
 - {{HTTPHeader("Cross-Origin-Embedder-Policy")}} (COEP)
   - : Allows a server to declare an embedder policy for a given document.
+- {{HTTPHeader("Cross-Origin-Embedder-Policy-Report-Only")}}
+  - : Reports on cross-origin resources loaded in `no-cors` mode that would be blocked by {{HTTPHeader("Cross-Origin-Embedder-Policy")}}, without blocking them.
 - {{HTTPHeader("Cross-Origin-Opener-Policy")}} (COOP)
   - : Prevents other domains from opening/controlling a window.
 - {{HTTPHeader("Cross-Origin-Resource-Policy")}} (CORP)
