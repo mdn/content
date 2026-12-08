@@ -82,7 +82,7 @@ div {
 @property --my-angle {
   syntax: "<angle>";
   inherits: false;
-  initial-value: random(fixed 0.2, -12deg, 12deg);
+  initial-value: random(--my-key, -12deg, 12deg);
 }
 div {
   rotate: var(--my-angle);
