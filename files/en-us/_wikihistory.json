@@ -38989,10 +38989,6 @@
       "markg"
     ]
   },
-  "Web/API/HTMLMediaElement/seekToNextFrame": {
-    "modified": "2020-10-15T21:47:23.495Z",
-    "contributors": ["fscholz", "Sheppy"]
-  },
   "Web/API/HTMLMediaElement/seekable": {
     "modified": "2020-11-02T10:13:09.602Z",
     "contributors": [
