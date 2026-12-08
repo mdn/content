@@ -39,7 +39,6 @@ Firefox 162 was released on [December 8, 2026](https://whattrainisitnow.com/rele
 
 #### DOM
 
-- The `document.parsed`, `document.contentLoaded`, and `document.loaded` properties are now supported. Each returns a {{jsxref("Promise")}} that resolves when the document has finished parsing, when `DOMContentLoaded` has fired, or when `load` has fired, respectively. ([Firefox bug 2091511](https://bugzil.la/2091511))
 - [Cross-document view transitions](/en-US/docs/Web/API/View_Transition_API/Using#basic_mpa_view_transition) are now supported, using the {{cssxref("@view-transition")}} at-rule.
   These animate the change between two same-origin pages when the user navigates from one to the other in a multi-page application.
   The at-rule's `types` descriptor can set [view transition types](/en-US/docs/Web/API/View_Transition_API/Using_types#using_types_with_cross-document_view_transitions_via_view-transition), so you can apply different animations to different kinds of navigation.
