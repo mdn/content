@@ -15,22 +15,13 @@ Web/WebDriver/Reference/WebElement
 # Linked from the module page; reference pages may not have been written yet.
 Web/CSS/column-rule-inset
 Web/CSS/column-rule-inset-end
-Web/CSS/column-rule-inset-junction
-Web/CSS/column-rule-inset-junction-start
 Web/CSS/column-rule-inset-start
 Web/CSS/row-rule-inset
 Web/CSS/row-rule-inset-end
-Web/CSS/row-rule-inset-junction
-Web/CSS/row-rule-inset-junction-end
-Web/CSS/row-rule-inset-junction-start
 Web/CSS/row-rule-inset-start
 Web/CSS/rule-inset
 Web/CSS/rule-inset-end
-Web/CSS/rule-inset-junction
-Web/CSS/rule-inset-junction-end
-Web/CSS/rule-inset-junction-start
 Web/CSS/rule-inset-start
-Web/CSS/rule-overlap
 
 # CSS animation draft features.
 # Linked before standalone reference pages are available.
@@ -107,8 +98,6 @@ Web/SVG/Reference/Attribute/xlink:role
 # WebDriver route migration and reference gaps.
 # Likely links left by restructuring or pages not yet added.
 Web/WebDriver/Reference/BiDi/Modules/browser/setClientWindowState
-Web/WebDriver/Reference/BiDi/Modules/script/callFunction
-Web/WebDriver/Reference/BiDi/Modules/script/stackTrace
 Web/WebDriver/Reference/Capabilities/browserName
 Web/WebDriver/Reference/Capabilities/browserVersion
 Web/WebDriver/Reference/Capabilities/goog/chromeOptions
@@ -342,7 +331,6 @@ Web/API/EXT_disjoint_timer_query_webgl2
 Web/API/Element/getBoxQuads
 Web/API/LayoutWorklet
 Web/API/MediaTrackConstraints/resizeMode
-Web/API/MediaTrackSettings/resizeMode
 Web/API/PresentationAvailability/change_event
 Web/API/PresentationConnection/close_event
 Web/API/PresentationConnection/connect_event
