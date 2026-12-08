@@ -86,7 +86,7 @@ This element's attributes include the [global attributes](/en-US/docs/Web/HTML/R
     This attribute may be omitted; if so, the `<area>` element does not represent a hyperlink.
 
 - `hreflang`
-  - : Hints at the language of the linked resource. The value must be a valid BCP 47 language tag, such as `en` or `fr-CA`. Use this attribute only if the [`href`](#href) attribute is present.
+  - : Hints at the language of the [`href`](#href) attribute's linked resource as a valid {{glossary("BCP 47 language tag")}}, such as `en` or `fr-CA`.
 
 - `interestfor` {{experimental_inline}} {{non-standard_inline}}
   - : Defines the `<area>` element as an **interest invoker**. Its value is the `id` of the target element, which will be affected in some way (normally shown or hidden) when interest is shown or lost on the invoker element (for example, by hovering/unhovering or focusing/blurring it). See [Using interest invokers](/en-US/docs/Web/API/Popover_API/Using_interest_invokers) for more details and examples.
@@ -128,7 +128,7 @@ This element's attributes include the [global attributes](/en-US/docs/Web/HTML/R
     > Setting `target="_blank"` on `<area>` elements implicitly provides the same `rel` behavior as setting [`rel="noopener"`](/en-US/docs/Web/HTML/Reference/Attributes/rel/noopener) which does not set `window.opener`. See [browser compatibility](#browser_compatibility) for support status.
 
 - `type`
-  - : Hints at the MIME type of the linked resource, such as `application/pdf`. Use this attribute only if the [`href`](#href) attribute is present.
+  - : Hints at type of the linked resource as a valid [MIME type](/en-US/docs/Web/HTTP/Guides/MIME_types), such as `application/pdf`. Relevant only if the [`href`](#href) attribute is present.
 
 ## Examples
 
