@@ -18,11 +18,11 @@ The **`AbstractRange`** abstract interface is the base class upon which all {{Gl
 
 - {{domxref("AbstractRange.collapsed", "collapsed")}} {{ReadOnlyInline}}
   - : A Boolean value which is `true` if the range is _collapsed_. A collapsed range is a range whose start position and end position are the same, resulting in a zero-character-long range.
-- {{domxref("AbstractRange.endContainer", "endContainer")}} {{ReadOnlyInline}}
+- {{domxref("AbstractRange.endContainer", "endContainer")}} {{ReadOnlyInline}} {{deprecated_inline}}
   - : The {{domxref("Node")}} object in which the end of the range, as specified by the `endOffset` property, is located.
 - {{domxref("AbstractRange.endOffset", "endOffset")}} {{ReadOnlyInline}}
   - : An integer value indicating the offset, in characters, from the beginning of the node's contents to the last character of the range represented by the range object. This value must be less than the length of the `endContainer` node.
-- {{domxref("AbstractRange.startContainer", "startContainer")}} {{ReadOnlyInline}}
+- {{domxref("AbstractRange.startContainer", "startContainer")}} {{ReadOnlyInline}} {{deprecated_inline}}
   - : The DOM {{domxref("Node")}} in which the beginning of the range, as specified by the `startOffset` property, is located.
 - {{domxref("AbstractRange.startOffset", "startOffset")}} {{ReadOnlyInline}}
   - : An integer value indicating the offset, in characters, from the beginning of the node's contents to the first character of the contents referred to by the range object. This value must be less than the length of the node indicated in `startContainer`.
