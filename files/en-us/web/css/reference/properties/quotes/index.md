@@ -73,7 +73,7 @@ This property is specified as one of the following keywords or a space-separated
 - `none`
   - : Specifies that the `open-quote` and `close-quote` values of the {{cssxref("content")}} property produce no quotation marks, as if `no-open-quote` and `no-close-quote` were set, respectively.
 - `auto`
-  - : Specifies that quotation marks that are typographically appropriate for the inherited language (i.e., via the [`lang`](/en-US/docs/Web/HTML/Reference/Global_attributes/lang) attribute set on the parent or other ancestor) should be used. This is the default value.
+  - : Specifies that typographically appropriate quotation marks for the inherited language (i.e., via the [`lang`](/en-US/docs/Web/HTML/Reference/Global_attributes/lang) attribute set on the parent or other ancestor) should be used. This is the default value.
 - `match-parent`
   - : Specifies that the quotation marks from the same set of quotation-mark pairs as its parent element should be used, even if the element's language differs from its parent's. The specific pair of opening and closing quotation marks used depends on the quote's nesting level.
 - {{cssxref("&lt;string&gt;")}}
