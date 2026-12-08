@@ -29,8 +29,24 @@ Web/CSS/animation-delay-end
 
 # CSS grammar productions.
 # These syntax terms may not need standalone reference pages.
+Web/CSS/calc-mix
 Web/CSS/calc-product
 Web/CSS/calc-value
+Web/CSS/integrity
+
+# CSS features without reference pages.
+# Mentioned in guides, value pages, and templates; may be proposals or not yet documented.
+Web/CSS/background-filter
+Web/CSS/background-repeat-x
+Web/CSS/background-repeat-y
+Web/CSS/bookmark-label
+Web/CSS/cue
+Web/CSS/cue-after
+Web/CSS/cue-before
+Web/CSS/fill-image
+Web/CSS/shape-inside
+Web/CSS/stroke-image
+Web/CSS/white-space-trim
 
 # Vendor-specific or obsolete CSS.
 # Includes vendor-prefixed features and older SVG text properties.
@@ -98,6 +114,14 @@ Web/SVG/Reference/Attribute/xlink:role
 # WebDriver route migration and reference gaps.
 # Likely links left by restructuring or pages not yet added.
 Web/WebDriver/Reference/BiDi/Modules/browser/setClientWindowState
+Web/WebDriver/Reference/BiDi/Modules/network/addIntercept
+Web/WebDriver/Reference/BiDi/Modules/network/authRequired
+Web/WebDriver/Reference/BiDi/Modules/network/continueRequest
+Web/WebDriver/Reference/BiDi/Modules/network/continueResponse
+Web/WebDriver/Reference/BiDi/Modules/network/failRequest
+Web/WebDriver/Reference/BiDi/Modules/network/provideResponse
+Web/WebDriver/Reference/BiDi/Modules/permissions/setPermission
+Web/WebDriver/Reference/BiDi/Modules/script/message
 Web/WebDriver/Reference/Capabilities/browserName
 Web/WebDriver/Reference/Capabilities/browserVersion
 Web/WebDriver/Reference/Capabilities/goog/chromeOptions
@@ -327,10 +351,20 @@ Web/API/BluetoothDevice/gattserverdisconnected_event
 Web/API/BluetoothDevice/watchAdvertisements
 Web/API/BluetoothRemoteGATTCharacteristic/characteristicvaluechanged_event
 Web/API/CSSMarginRule
+Web/API/EXT_clip_control
+Web/API/EXT_clip_control/clipControlEXT
 Web/API/EXT_disjoint_timer_query_webgl2
+Web/API/EXT_texture_mirror_clamp_to_edge
 Web/API/Element/getBoxQuads
+Web/API/HTMLElement/headingOffset
+Web/API/HTMLElement/headingReset
 Web/API/LayoutWorklet
 Web/API/MediaTrackConstraints/resizeMode
+Web/API/NodeRange
+Web/API/PerformanceResourceTiming/workerCacheLookupStart
+Web/API/PerformanceResourceTiming/workerFinalRouterSource
+Web/API/PerformanceResourceTiming/workerMatchedRouterSource
+Web/API/PerformanceResourceTiming/workerRouterEvaluationStart
 Web/API/PresentationAvailability/change_event
 Web/API/PresentationConnection/close_event
 Web/API/PresentationConnection/connect_event
@@ -355,6 +389,11 @@ Web/API/RTCSentRtpStreamStats/bytesSent
 Web/API/RTCSentRtpStreamStats/framesEncoded
 Web/API/RTCSentRtpStreamStats/packetsSent
 Web/API/SFrameTransform
+Web/API/SFrameTransform
+Web/API/SVGFEImageElement/referrerPolicy
+Web/API/SVGImageElement/referrerPolicy
+Web/API/SVGScriptElement/referrerPolicy
+Web/API/Sanitizer/setJavascriptURLs
 Web/API/ShadowRoot/getSelection
 Web/API/SourceBufferList/addsourcebuffer_event
 Web/API/SourceBufferList/removesourcebuffer_event
