@@ -407,7 +407,8 @@ p {
 ```
 
 #### Result
-
+{{EmbedLiveSample("Nested quotes in a different language", "100%", 380)}}
+
 With `auto`, each nested quotation gets quotation marks for its parent's language:
 
 - The Japanese quotation is inside a paragraph with `lang="en"` (English), so it gets English quotation marks (`“` and `”`): `“日本語 …”`. With custom quotes, it instead uses the first pair of custom quotation marks (`$` and `&`), which it inherits from the list item: `$日本語 …&`.
@@ -418,8 +419,6 @@ With `match-parent`, the nested quotations use the same set as the outer quotati
 
 - The Japanese quotation is inside a paragraph with `lang="en"` (English), so it uses the English set. It's the outer quotation, so it gets the first pair (`“` and `”`): `“日本語 …”`. With custom quotes, the paragraph has the custom quotation marks (inherited from the list item), so the Japanese quotation uses that set and gets its first pair (`$` and `&`): `$日本語 …&`.
 - The German and French quotations inherit the English set, even though their `lang` attributes are different, so they get English second-level quotation marks (`‘` and `’`): `‘Deutsch …’` and `‘français’`. With custom quotes, they inherit the custom set: the German quotation gets the second pair (`#` and `@`): `#Deutsch …@`, and the French quotation, which is nested more deeply than the number of pairs, reuses the last pair: `#français@`.
-
-{{EmbedLiveSample("Nested quotes in a different language", "100%", 380)}}
 
 ## Specifications
 
