@@ -72,7 +72,7 @@ In this example, the {{cssxref("random()")}} CSS function is set to choose a ran
 ```css hidden
 div {
   width: 100px;
-  aspect-ratio: 1/1;
+  aspect-ratio: 1 / 1;
   margin: 10px;
   background-color: tomato;
 }
