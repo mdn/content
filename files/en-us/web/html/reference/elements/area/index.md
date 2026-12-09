@@ -7,7 +7,7 @@ browser-compat: html.elements.area
 sidebar: htmlsidebar
 ---
 
-The **`<area>`** [HTML](/en-US/docs/Web/HTML) element defines an area inside an image map that has predefined clickable areas. An _image map_ allows geometric areas on an image to be associated with {{Glossary("Hyperlink", "hypertext links")}}.
+The **`<area>`** [HTML](/en-US/docs/Web/HTML) element defines an area inside an image map that has predefined clickable areas. An _image map_ allows geometric areas on an image to be associated with {{Glossary("Hyperlink", "hypertext links")}}. 
 
 This element is used only within a {{HTMLElement("map")}} element.
 
