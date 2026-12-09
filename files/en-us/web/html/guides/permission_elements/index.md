@@ -101,7 +101,7 @@ The invalid reasons are as follows:
 Permission elements have several constraints on the CSS styles that can be applied to them, which fall into the following categories:
 
 - [**Styles that invalidate the element**](#styles_that_invalidate_the_element)
-  - : The element is invalidated with the reason `style_invalid` when these constraints are not adhered to, to enforce fundamental accessibility.
+  - : The element is invalidated with the reason `style_invalid` when these constraints are not met, to enforce fundamental accessibility.
 - [**Styles constrained to a specific value or range**](#styles_constrained_to_a_specific_value_or_range)
   - : These constraints are applied automatically for certain properties, to aid with accessibility and enforce a certain look and feel.
 - [**Styles that can be freely applied**](#styles_that_can_be_freely_applied)
