@@ -74,7 +74,7 @@ On most desktop browsers, the install prompt is in the URL bar. On mobile, the i
 
 Once installed, the PWA behaves just like other installed applications: clicking on the application icon opens the PWA, even when the user is offline.
 
-When an installed PWA is launched, it can be displayed in its own standalone window, without the full browser UI, although that depends on the way the developer configured the [web app manifest](/en-US/docs/Web/Progressive_web_apps/Manifest). In any case, it still effectively runs in a browser window, even if the usual browser UI elements such as the address bar and back button aren't visible. The application will be found in the same specific folder where the OS saves other applications.
+When an installed PWA is launched, it can be displayed in its own standalone window, without the full browser UI, although that depends on the way the developer configured the [web app manifest](/en-US/docs/Web/Progressive_web_apps/Manifest). In any case, it still effectively runs in a browser window, even if the usual browser UI elements such as the address bar and back button aren't visible. The application will be found in the same folder in which the OS saves other applications.
 
 PWAs installed by a browser remain specific to that browser. This means that the browser used to install a PWA is the one used to run that PWA. If you install the same PWA using multiple browsers, the different instances will behave like separate apps and will not share any data.
 
