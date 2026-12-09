@@ -41,7 +41,7 @@ This data type is accepted as a value for the following CSS properties:
 This data type is specified as one of the following values:
 
 - {{cssxref("number")}}
-  - : A positive value between `0` to `1`, inclusive
+  - : A positive value between `0` to `1`, inclusive.
 - {{cssxref("percentage")}}
   - : A `<percentage>` between `0%` to `100%`, inclusive.
 
