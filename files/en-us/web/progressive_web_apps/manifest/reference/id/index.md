@@ -43,7 +43,7 @@ The `id` can also be used by services that collect lists of web apps to uniquely
 
 ### Always include an `id`
 
-It is best practice to always include an `id` in your manifest:
+You should always include an `id` in your manifest, because:
 
 - The browser can find the ID in the manifest, therefore `manifestId` attributes are not required when installing your app via `<install>` or `install()`.
 - It keeps the app's identity stable if its `start_url` changes. If the manifest does not include an `id`, the browser uses the app's `start_url` as the `id`.
