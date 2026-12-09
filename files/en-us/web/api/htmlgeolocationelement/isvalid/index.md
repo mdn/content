@@ -12,7 +12,7 @@ browser-compat: api.HTMLGeolocationElement.isValid
 
 The **`isValid`** read-only property of the {{domxref("HTMLGeolocationElement")}} interface returns a boolean value indicating whether the associated {{htmlelement("geolocation")}} element is valid or invalid. When a `<geolocation>` element is invalid (see [invalidation and blocking](/en-US/docs/Web/HTML/Guides/Permission_elements#validation_and_blocking)), it is prevented from functioning.
 
-You can return the reason why it is invalid via the {{domxref("HTMLGeolocationElement.invalidReason")}} property.
+You can return the reason it is invalid via the {{domxref("HTMLGeolocationElement.invalidReason")}} property.
 
 ## Value
 
