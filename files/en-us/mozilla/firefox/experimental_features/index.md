@@ -508,6 +508,21 @@ The {{cssxref("ident_function", "ident()")}} CSS function joins one or more stri
 - `layout.css.ident-function.enabled`
   - : Set to `true` to enable.
 
+### `inherit()` CSS function
+
+The [`inherit()`](/en-US/docs/Web/CSS/Reference/Values/inherit_function) CSS function returns the parent element's computed value for a [custom property](/en-US/docs/Web/CSS/Reference/Properties/--*) and accepts an optional fallback. This makes it possible to to derive a new value from the parent's value or the fallback, for example when nesting `inherit()` inside `calc()`.
+([Firefox bug 2091710](https://bugzil.la/2091710)).
+
+| Release channel   | Version added | Enabled by default? |
+| ----------------- | ------------- | ------------------- |
+| Nightly           | 162           | Yes                 |
+| Developer Edition | 162           | No                  |
+| Beta              | 162           | No                  |
+| Release           | 162           | No                  |
+
+- `layout.css.inherit-function.enabled`
+  - : Set to `true` to enable.
+
 ## SVG
 
 **No experimental features in this release cycle.**
@@ -924,6 +939,20 @@ The `ML-KEM-512`, `ML-KEM-768`, and `ML-KEM-1024` algorithm names are supported,
 | Release           | 157           | No                  |
 
 - `dom.webcrypto.encapsulation.enabled`
+  - : Set to `true` to enable.
+
+### Load Promises
+
+The `document.parsed`, `document.contentLoaded`, and `document.loaded` properties are now supported. Each returns a {{jsxref("Promise")}} that resolves when the document has finished parsing, when `DOMContentLoaded` has fired, or when `load` has fired, respectively. ([Firefox bug 2091511](https://bugzil.la/2091511))
+
+| Release channel   | Version added | Enabled by default? |
+| ----------------- | ------------- | ------------------- |
+| Nightly           | 162           | No                  |
+| Developer Edition | 162           | No                  |
+| Beta              | 162           | No                  |
+| Release           | 162           | No                  |
+
+- `dom.document.load_promises.enabled`
   - : Set to `true` to enable.
 
 ## Security and privacy

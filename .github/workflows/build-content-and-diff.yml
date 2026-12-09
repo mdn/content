@@ -24,11 +24,15 @@ jobs:
     env:
       CONTENT_ROOT: ${{ github.workspace }}/files
     steps:
-      - name: Checkout content at base
+      - name: Fetch PR merge commit and its parents
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 2
           persist-credentials: false
+
+      # Not `pull_request.base.sha`, which can lag behind the merge commit's base.
+      - name: Checkout content at base
+        run: git checkout --detach HEAD^1
 
       - name: Setup Node.js environment for base
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
