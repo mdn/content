@@ -8,7 +8,7 @@ on:
       - completed
 
 permissions:
-  # Download artifact from lint workflow.
+  # Download lint artifact from `PR checks` run.
   actions: read
   # Post inline review comments via reviewdog.
   pull-requests: write
