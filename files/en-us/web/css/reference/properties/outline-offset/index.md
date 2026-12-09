@@ -69,7 +69,7 @@ outline-offset: unset;
 This property is specified as a single value from the following list:
 
 - {{cssxref("&lt;length&gt;")}}
-  - : The width of the space between the element and its outline. A negative value places the outline inside the element. A value of `0` places the outline so that there is no space between it and the element.
+  - : Specifies the width of the space between the element and its outline. A negative value places the outline inside the element. A value of `0` places the outline so that there is no space between it and the element.
 - `inset`
   - : Specifies that the outline is placed inside the element's border edge, insetting the outline by the outline's own thickness.
 
