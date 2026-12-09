@@ -54,14 +54,15 @@ The CSS color modules also introduce the {{CSSXref("color_value/device-cmyk", "d
 
 ### Data types
 
+- {{cssxref("alpha-value")}}
 - {{cssxref("&lt;color&gt;")}}
 - [`<color-function>`](#functions)
-- {{cssxref("hex-color")}}
-- {{cssxref("named-color")}}
-- {{cssxref("alpha-value")}}
-- {{cssxref("hue")}}
-- {{cssxref("system-color")}}
 - [`<colorspace-params>`](/en-US/docs/Web/CSS/Reference/Values/color_value/color#using_predefined_color_spaces_with_color)
+- {{cssxref("hex-color")}}
+- {{cssxref("hue")}}
+- {{cssxref("named-color")}}
+- {{cssxref("opacity-value")}}
+- {{cssxref("system-color")}}
 
 ### Glossary terms and keywords
 
