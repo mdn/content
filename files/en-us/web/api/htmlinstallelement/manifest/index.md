@@ -20,7 +20,9 @@ It reflects the value of the `<install>` [`manifest`](/en-US/docs/Web/HTML/Refer
 
 A string representing the URL of the web app manifest.
 
-Regardless of whether a relative or absolute `manifest` URL is set, getting the property value always results in the resolved absolute URL, unless the `manifest` attribute is not set on the `<install>` element, in which case the value is `null`.
+If the `manifest` attribute is set on the element, this property is a string representing the URL of the web app manifest. The property value is always an absolute URL: if the attribute value is given as a relative URL, it is resolved relative to the base URL of the current document.
+
+If the `manifest` attribute is not set on this element, then this value is `null`.
 
 ## Examples
 
