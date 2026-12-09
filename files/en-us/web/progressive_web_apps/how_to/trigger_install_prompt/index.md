@@ -217,7 +217,7 @@ Either way, we must reset our state after calling `prompt()`, because we can onl
 
 ## Responding if the app is already installed
 
-Depending on the browser and platform, the browser may still offer its own UI to install the app. This means that the app may still be installed without going through our in-app install UI. If this happens, we want to disable the in-app install UI, or we will show it in an app that's already been installed.
+Depending on the browser and platform, the browser may still offer [its own UI to install the app](/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable#installation_from_browser_chrome). This means that the app may still be installed without going through our in-app install UI. If this happens, we want to disable the in-app install UI, or we will show it in an app that's already been installed.
 
 To do this we can listen to the {{domxref("Window.appinstalled_event", "appinstalled")}} event, which fires in the global {{domxref("Window")}} scope when the app has been installed:
 
