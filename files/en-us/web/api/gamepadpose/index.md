@@ -16,21 +16,21 @@ This interface is accessible through the {{domxref("Gamepad.pose")}} property.
 
 ## Instance properties
 
-- {{domxref("GamepadPose.hasOrientation")}} {{ReadOnlyInline}} {{deprecated_inline}}
+- {{domxref("GamepadPose.hasOrientation")}} {{ReadOnlyInline}} {{deprecated_inline}} {{non-standard_inline}}
   - : Returns a boolean indicating whether the gamepad is capable of returning orientation information (`true`) or not (`false`).
-- {{domxref("GamepadPose.hasPosition")}} {{ReadOnlyInline}} {{deprecated_inline}}
+- {{domxref("GamepadPose.hasPosition")}} {{ReadOnlyInline}} {{deprecated_inline}} {{non-standard_inline}}
   - : Returns a boolean indicating whether the gamepad is capable of returning position information (`true`) or not (`false`).
-- {{domxref("GamepadPose.position")}} {{ReadOnlyInline}} {{deprecated_inline}}
+- {{domxref("GamepadPose.position")}} {{ReadOnlyInline}} {{deprecated_inline}} {{non-standard_inline}}
   - : Returns the position of the {{domxref("Gamepad")}} as a 3D vector.
-- {{domxref("GamepadPose.linearVelocity")}} {{ReadOnlyInline}} {{deprecated_inline}}
+- {{domxref("GamepadPose.linearVelocity")}} {{ReadOnlyInline}} {{deprecated_inline}} {{non-standard_inline}}
   - : Returns the linear velocity of the {{domxref("Gamepad")}}, in meters per second.
-- {{domxref("GamepadPose.linearAcceleration")}} {{ReadOnlyInline}} {{deprecated_inline}}
+- {{domxref("GamepadPose.linearAcceleration")}} {{ReadOnlyInline}} {{deprecated_inline}} {{non-standard_inline}}
   - : Returns the linear acceleration of the {{domxref("Gamepad")}}, in meters per second per second.
-- {{domxref("GamepadPose.orientation")}} {{ReadOnlyInline}} {{deprecated_inline}}
+- {{domxref("GamepadPose.orientation")}} {{ReadOnlyInline}} {{deprecated_inline}} {{non-standard_inline}}
   - : Returns the orientation of the {{domxref("Gamepad")}}, as a quaternion value.
-- {{domxref("GamepadPose.angularVelocity")}} {{ReadOnlyInline}} {{deprecated_inline}}
+- {{domxref("GamepadPose.angularVelocity")}} {{ReadOnlyInline}} {{deprecated_inline}} {{non-standard_inline}}
   - : Returns the angular velocity of the {{domxref("Gamepad")}}, in radians per second.
-- {{domxref("GamepadPose.angularAcceleration")}} {{ReadOnlyInline}} {{deprecated_inline}}
+- {{domxref("GamepadPose.angularAcceleration")}} {{ReadOnlyInline}} {{deprecated_inline}} {{non-standard_inline}}
   - : Returns the angular acceleration of the {{domxref("Gamepad")}}, in meters per second per second.
 
 ## Examples

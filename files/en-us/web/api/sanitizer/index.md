@@ -18,13 +18,13 @@ The **`Sanitizer`** interface of the [HTML Sanitizer API](/en-US/docs/Web/API/HT
 
 - {{domxref('Sanitizer.allowElement()')}}
   - : Sets an element as allowed by the sanitizer, optionally with an array of attributes that are allowed or disallowed.
-- {{domxref('Sanitizer.allowProcessingInstruction()')}}
+- {{domxref('Sanitizer.allowProcessingInstruction()')}} {{experimental_inline}}
   - : Sets a processing instruction that will be allowed by the sanitizer.
 - {{domxref('Sanitizer.get()')}}
   - : Returns the current `Sanitizer` configuration as a {{domxref('SanitizerConfig')}} dictionary instance.
 - {{domxref('Sanitizer.removeElement()')}}
   - : Sets an element to be removed by the sanitizer.
-- {{domxref('Sanitizer.removeProcessingInstruction()')}}
+- {{domxref('Sanitizer.removeProcessingInstruction()')}} {{experimental_inline}}
   - : Removes a processing instruction so it is no longer allowed by the sanitizer.
 - {{domxref('Sanitizer.removeUnsafe()')}}
   - : Updates the sanitizer configuration so that it will remove any XSS-unsafe HTML.

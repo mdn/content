@@ -8447,6 +8447,7 @@
 /en-US/docs/Web/API/DedicatedWorkerGlobalScope/onmessage	/en-US/docs/Web/API/DedicatedWorkerGlobalScope/message_event
 /en-US/docs/Web/API/DedicatedWorkerGlobalScope/onmessageerror	/en-US/docs/Web/API/DedicatedWorkerGlobalScope/messageerror_event
 /en-US/docs/Web/API/DelayNode.delayTime	/en-US/docs/Web/API/DelayNode/delayTime
+/en-US/docs/Web/API/DelegatedInkTrailPresenter/expectedImprovement	/en-US/docs/Web/API/DelegatedInkTrailPresenter
 /en-US/docs/Web/API/DeprecationReport/anticipatedRemoval	/en-US/docs/Web/API/DeprecationReport
 /en-US/docs/Web/API/DeprecationReport/columnNumber	/en-US/docs/Web/API/DeprecationReport
 /en-US/docs/Web/API/DeprecationReport/id	/en-US/docs/Web/API/DeprecationReport
@@ -9135,6 +9136,7 @@
 /en-US/docs/Web/API/HTMLMediaElement/onencrypted	/en-US/docs/Web/API/HTMLMediaElement
 /en-US/docs/Web/API/HTMLMediaElement/onerror	/en-US/docs/Web/API/HTMLMediaElement/error_event
 /en-US/docs/Web/API/HTMLMediaElement/onwaitingforkey	/en-US/docs/Web/API/HTMLMediaElement
+/en-US/docs/Web/API/HTMLMediaElement/seekToNextFrame	/en-US/docs/Web/API/HTMLMediaElement
 /en-US/docs/Web/API/HTMLMenuItemElement	/en-US/docs/Web/API/HTMLMenuElement
 /en-US/docs/Web/API/HTMLMetaElement/charset	/en-US/docs/Web/HTML/Reference/Elements/meta#charset
 /en-US/docs/Web/API/HTMLObjectElement/tabIndex	/en-US/docs/Web/API/HTMLObjectElement/type
@@ -9386,7 +9388,7 @@
 /en-US/docs/Web/API/IndexedDB_API/Synchronous_API	/en-US/docs/Web/API/IndexedDB_API
 /en-US/docs/Web/API/IndexedDB_API/Transaction	/en-US/docs/Web/API/IDBTransaction
 /en-US/docs/Web/API/InkPresenter	/en-US/docs/Web/API/DelegatedInkTrailPresenter
-/en-US/docs/Web/API/InkPresenter/expectedImprovement	/en-US/docs/Web/API/DelegatedInkTrailPresenter/expectedImprovement
+/en-US/docs/Web/API/InkPresenter/expectedImprovement	/en-US/docs/Web/API/DelegatedInkTrailPresenter
 /en-US/docs/Web/API/InkPresenter/presentationArea	/en-US/docs/Web/API/DelegatedInkTrailPresenter/presentationArea
 /en-US/docs/Web/API/InkPresenter/updateInkTrailStartPoint	/en-US/docs/Web/API/DelegatedInkTrailPresenter/updateInkTrailStartPoint
 /en-US/docs/Web/API/Input.mozGetFileNameArray	/en-US/docs/Web/API/HTMLInputElement

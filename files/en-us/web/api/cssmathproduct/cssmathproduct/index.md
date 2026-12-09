@@ -3,12 +3,10 @@ title: "CSSMathProduct: CSSMathProduct() constructor"
 short-title: CSSMathProduct()
 slug: Web/API/CSSMathProduct/CSSMathProduct
 page-type: web-api-constructor
-status:
-  - experimental
 browser-compat: api.CSSMathProduct.CSSMathProduct
 ---
 
-{{APIRef("CSS Typed Object Model API")}}{{AvailableInWorkers}}{{SeeCompatTable}}
+{{APIRef("CSS Typed Object Model API")}}{{AvailableInWorkers}}
 
 The **`CSSMathProduct()`** constructor creates a new {{domxref("CSSMathProduct")}} object representing the product of the arguments passed into it.
 
