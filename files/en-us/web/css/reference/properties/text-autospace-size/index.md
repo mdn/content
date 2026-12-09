@@ -3,9 +3,13 @@ title: "`text-autospace-size` CSS property"
 short-title: text-autospace-size
 slug: Web/CSS/Reference/Properties/text-autospace-size
 page-type: css-property
+status:
+  - experimental
 browser-compat: css.properties.text-autospace-size
 sidebar: cssref
 ---
+
+{{SeeCompatTable}}
 
 The **`text-autospace-size`** [CSS](/en-US/docs/Web/CSS) property sets the size of space that the {{cssxref("text-autospace")}} property adds between Chinese/Japanese/Korean (CJK) characters and non-CJK letters and numbers.
 

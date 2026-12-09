@@ -3,13 +3,9 @@ title: Use-As-Dictionary header
 short-title: Use-As-Dictionary
 slug: Web/HTTP/Reference/Headers/Use-As-Dictionary
 page-type: http-header
-status:
-  - experimental
 browser-compat: http.headers.Use-As-Dictionary
 sidebar: http
 ---
-
-{{SeeCompatTable}}
 
 The HTTP **`Use-As-Dictionary`** response header lists the matching criteria that the {{glossary("Compression Dictionary Transport")}} dictionary can be used for, for future requests.
 

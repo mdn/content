@@ -48,7 +48,7 @@ Some basic `setInterval` and `clearInterval` action will allow you to create per
 ```js
 let vibrateInterval;
 
-// Starts vibration at passed in level
+// Starts vibration for the passed-in duration
 function startVibrate(duration) {
   navigator.vibrate(duration);
 }

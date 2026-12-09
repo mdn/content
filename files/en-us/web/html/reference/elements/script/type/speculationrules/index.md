@@ -124,7 +124,7 @@ Each object can contain the following properties:
 - `"expects_no_vary_search"` {{experimental_inline}}
   - : A string providing a hint to the browser as to what {{httpheader("No-Vary-Search")}} header value will be set on responses for documents that it is receiving prefetch/prerender requests for. The browser can use this to determine ahead of time whether it is more useful to wait for an existing prefetch/prerender to finish, or start a new fetch request when the speculation rule is matched. See the [`"expects_no_vary_search"` example](#expects_no_vary_search_example) for more explanation of how this can be used.
 
-- `"form_submission"` {{experimental_inline}}
+- `"form_submission"` {{experimental_inline}} {{non-standard_inline}}
   - : A boolean value.
     When `true`, matching URLs are prerendered for a form submission navigation.
     Defaults to `false`, in which case a form submission can't activate the prerender.

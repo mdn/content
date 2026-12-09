@@ -43,7 +43,7 @@ Possible values include:
   - : The browser does not support the given configuration. This value is also returned if:
     - The specified `sourceLanguage` and `targetLanguage` are the same.
     - The Translator API is blocked by a {{httpheader('Permissions-Policy/translator','translator')}} {{httpheader("Permissions-Policy")}}.
-    - The current device can't run the API, for example, because of insufficient hardware resources or storage space, or limits on concurrent usage or network conditions.
+    - The current device can't run the API, for example, because of insufficient hardware resources or storage space, limits on concurrent usage, or a data saver setting on a metered connection.
 
 ### Exceptions
 
