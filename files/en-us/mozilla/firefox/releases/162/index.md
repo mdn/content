@@ -11,9 +11,12 @@ Firefox 162 was released on [December 8, 2026](https://whattrainisitnow.com/rele
 
 ## Changes for web developers
 
+### Accessibility
+
+- The [`sectionheader`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/sectionheader_role) and [`sectionfooter`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/sectionfooter_role) ARIA roles are now supported. They identify the header and footer of a section, distinct from the page-level landmark roles [`banner`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/banner_role) and [`contentinfo`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/contentinfo_role). A {{HTMLElement("header")}} or {{HTMLElement("footer")}} element nested in an `<article>`, `<aside>`, `<main>`, `<nav>`, or `<section>` element now has the `sectionheader` or `sectionfooter` role, instead of `generic`. ([Firefox bug 1893684](https://bugzil.la/1893684)).
+
 ### HTML
 
-- The `sectionheader` and `sectionfooter` ARIA roles are now supported. They identify the header and footer of a section, distinct from the page-level landmark roles [`banner`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/banner_role) and [`contentinfo`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/contentinfo_role). ([Firefox bug 1893684](https://bugzil.la/1893684))
 - The [`headingoffset`](/en-US/docs/Web/HTML/Reference/Global_attributes/headingoffset) and [`headingreset`](/en-US/docs/Web/HTML/Reference/Global_attributes/headingreset) global attributes are now supported, along with the corresponding {{domxref("HTMLElement.headingOffset")}} and {{domxref("HTMLElement.headingReset")}} properties. The `headingoffset` attribute increases the computed heading level of the headings inside an element. For example, if a reusable card uses an `<h1>` for its title, putting the card inside `<section headingoffset="1">` makes the title a level 2 heading, without changing the card's markup. The `headingreset` attribute stops the offsets of ancestor elements from applying to the headings inside the element it's set on. ([Firefox bug 2044348](https://bugzil.la/2044348))
 - The `blocking="render"` attribute of the {{HTMLElement("link",,"blocking")}}, {{HTMLElement("script",,"blocking")}}, and {{HTMLElement("style",,"blocking")}} elements is now supported.
   This lets you {{Glossary("Render blocking", "block rendering")}} of the page until the marked stylesheet has loaded or script has run, so the page doesn't first appear unstyled or incomplete.
