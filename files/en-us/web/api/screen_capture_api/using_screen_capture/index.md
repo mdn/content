@@ -129,6 +129,7 @@ const displayMediaOptions = {
     suppressLocalAudioPlayback: true,
   },
   surfaceSwitching: "include",
+  audioSelection: "preferred",
   selfBrowserSurface: "exclude",
   systemAudio: "exclude",
 };
@@ -139,6 +140,7 @@ In this example the display surface captured is to be the whole window. The audi
 In addition, the app is hinting to the user agent that it should:
 
 - Provide a control during screen sharing to allow the user to dynamically switch the shared tab.
+- Steer the user towards sharing audio along with the video.
 - Hide the current tab from the list of options presented to the user when capture is requested.
 - Not include the system audio among the possible audio sources offered to the user.
 

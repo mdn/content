@@ -35,9 +35,9 @@ getDisplayMedia(options)
       - : A boolean or a {{domxref("MediaTrackConstraints")}} instance; the default value is `false`.
         A value of `true` indicates that the returned {{domxref("MediaStream")}} will contain an audio track, if audio is supported and available for the display surface chosen by the user.
     - `audioSelection` {{Experimental_Inline}} {{optional_inline}}
-      - : An enumerated value that provides a hint to specify whether the browser should steer the user towards sharing audio along with the video. Browsers may choose, for example, to show a warning that audio is required for the best experience, if the user turns audio sharing off in the sharing choices dialog box. The value can be:
+      - : An enumerated value that hints to the browser to steer the user towards sharing audio along with the video. Browsers may choose, for example, to show a warning that audio is required for the best experience if the user turns audio sharing off in the "Choose what to share" options presented to the user. This option only has an effect if [`audio`](#audio) is also requested. Possible values are:
         - `preferred`
-          - : The browser should indicate to the user that audio sharing is preferred.
+          - : Hints that the browser should indicate to the user that audio sharing is preferred.
     - `controller` {{Experimental_Inline}} {{optional_inline}}
       - : A {{domxref("CaptureController")}} object instance containing methods that can be used to further manipulate the capture session if included.
     - `monitorTypeSurfaces` {{Experimental_Inline}} {{optional_inline}}
