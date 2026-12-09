@@ -355,11 +355,12 @@ The {{cssxref("link-parameters")}} CSS property and {{cssxref("param")}} CSS fun
 
 ### Truncating content with `line-clamp`
 
-The {{cssxref("line-clamp")}} CSS property now works without the `-webkit-` vendor prefix, though at this stage it does not support the `no-ellipsis` and `<string>` values. ([Firefox bug 2042986](https://bugzil.la/2042986)).
+The {{cssxref("line-clamp")}} CSS property now works without the `-webkit-` vendor prefix. It limits a block's content to a number of lines, to the height of its container (`auto`), or to the smaller of the two, and can show an ellipsis, a custom <string>, or nothing (`no-ellipsis`) where the content is cut off. Support is partial: in some layout cases, particularly height-based clamping with auto, don't work yet. The prefixed `-webkit-line-clamp` property is now an alias of `line-clamp`.
+([Firefox bug 2042986](https://bugzil.la/2042986)).
 
 | Release channel   | Version added | Enabled by default? |
 | ----------------- | ------------- | ------------------- |
-| Nightly           | 154           | No                  |
+| Nightly           | 163           | No                  |
 | Developer Edition | 154           | No                  |
 | Beta              | 154           | No                  |
 | Release           | 154           | No                  |
