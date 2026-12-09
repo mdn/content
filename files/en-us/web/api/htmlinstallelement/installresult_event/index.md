@@ -36,7 +36,7 @@ If a PWA landing page has an `<install>` element included on it:
 <install></install>
 ```
 
-We can track whether the installation was successful when the install button is pressed using an `installresult` event listener, querying the event object's {{domxref("InstallResultEvent.result", "result")}} property:
+We can track whether the installation was successful when the install button is pressed by using an `installresult` event listener and querying the event object's {{domxref("InstallResultEvent.result", "result")}} property:
 
 ```js
 const installElem = document.querySelector("install");
