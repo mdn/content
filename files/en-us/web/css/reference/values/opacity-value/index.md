@@ -45,8 +45,6 @@ This data type is specified as one of the following values:
 - {{cssxref("percentage")}}
   - : A `<percentage>` between `0%` to `100%`, inclusive.
 
-Values outside the ranges, though valid, are clamped to the nearest limit in the range.
-
 ## Description
 
 The value of an `<opacity-value>` is given as either a {{cssxref("number")}} or a {{cssxref("percentage")}}, specifying the opacity to be applied to the element. The resulting opacity is applied to the entire element, rather than a particular color.

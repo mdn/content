@@ -155,3 +155,4 @@ Only two elements are fully opaque: the first rectangle and the line. The first 
 - {{cssxref("background-color")}}
 - {{cssxref("color_value", "&lt;color>")}}
 - {{cssxref("basic-shape")}} data type
+- [CSS filter effects](/en-US/docs/Web/CSS/Guides/Filter_effects) module

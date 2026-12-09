@@ -68,7 +68,7 @@ This property is specified as one value:
 
 The `opacity` property specifies the transparency of an element and the degree to which content behind an element is hidden. It applies to the element as a whole, including its contents, even though the value is not inherited by child elements. Thus, the element and its children all have the same opacity relative to the element's background, even if they have different opacities relative to one another.
 
-The `<opacity-value>` is a {{cssxref("number")}} in the range `0.0` to `1.0`, inclusive, or a {{cssxref("percentage")}} in the range `0%` to `100%`, inclusive, representing the opacity of the channel (that is, the value of its alpha channel). Any value outside the interval, though valid, is clamped to the nearest limit in the range.
+The `<opacity-value>` is a {{cssxref("number")}} in the range `0.0` to `1.0`, inclusive, or a {{cssxref("percentage")}} in the range `0%` to `100%`, inclusive, representing the opaqueness. Any value outside the interval, though valid, is clamped to the nearest limit in the range.
 
 | Value                                                  | Meaning                                                                       |
 | ------------------------------------------------------ | ----------------------------------------------------------------------------- |
