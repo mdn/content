@@ -115,10 +115,10 @@ You can specify the manifest URL of the app to install inside the `install()` me
   <button id="install1">Install app1</button>
 </p>
 <p>
-  <button id="install2">Install app1</button>
+  <button id="install2">Install app2</button>
 </p>
 <p>
-  <button id="install3">Install app1</button>
+  <button id="install3">Install app3</button>
 </p>
 ```
 
