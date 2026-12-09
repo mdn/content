@@ -2,6 +2,8 @@
 title: <xsl:variable>
 slug: Web/XML/XSLT/Reference/Element/variable
 page-type: xslt-element
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 
