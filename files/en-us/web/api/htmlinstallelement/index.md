@@ -41,7 +41,7 @@ _Also inherits events from its parent interface, {{domxref("HTMLElement")}}._
 
 ## Description
 
-The `HTMLInstallElement` interface represents the {{htmlelement("install")}} element, which creates a button to install a [progressive web app (PWA)](/en-US/docs/Glossary/Progressive_web_apps) on the user's device. The button is more consistent and flexible, and is easier to discover than the browser's built-in install functionality.
+The `HTMLInstallElement` interface represents the {{htmlelement("install")}} element, which creates a button to install a [progressive web app (PWA)](/en-US/docs/Glossary/Progressive_web_apps) on the user's device. The button is more consistent, flexible, and easier to discover than the browser's built-in install functionality.
 
 You can check whether an installation was successful by listening for the {{domxref("HTMLInstallElement.installresult_event", "installresult")}} event and querying the event object's {{domxref("InstallResultEvent.result", "result")}} property.
 
