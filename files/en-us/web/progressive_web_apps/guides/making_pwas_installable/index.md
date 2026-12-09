@@ -5,7 +5,7 @@ page-type: guide
 sidebar: pwasidebar
 ---
 
-One of the defining aspects of a PWA is that it can be installated on the device, like a platform-specific app. Once installed, a PWA appears to users on their device with its own icon on the homescreen, and they can launch it directly from the operating system in its own distinct window (rather than in a browser tab), like any other standalone app. To make a web app [installable](#installability), we need to follow a few steps, after which it can be [installed directly from web UI](#installation-from-web-ui) and [browser chrome](#installation_from_browser_chrome), or packaged and [made available in an app store](#installation-from-an-app-store).
+One of the defining aspects of a PWA is that it can be installed on the device, like a platform-specific app. Once installed, a PWA appears to users on their device with its own icon on the homescreen, and they can launch it directly from the operating system in its own distinct window (rather than in a browser tab), like any other standalone app. To make a web app [installable](#installability), we need to follow a few steps, after which it can be [installed directly from web UI](#installation-from-web-ui) and [browser chrome](#installation_from_browser_chrome), or packaged and [made available in an app store](#installation-from-an-app-store).
 
 In this guide, we'll discuss the important aspects of making PWAs installable, and summarize the installation options.
 
