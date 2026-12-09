@@ -2,6 +2,8 @@
 title: <xsl:transform>
 slug: Web/XML/XSLT/Reference/Element/transform
 page-type: xslt-element
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

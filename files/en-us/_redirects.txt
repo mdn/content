@@ -8447,6 +8447,7 @@
 /en-US/docs/Web/API/DedicatedWorkerGlobalScope/onmessage	/en-US/docs/Web/API/DedicatedWorkerGlobalScope/message_event
 /en-US/docs/Web/API/DedicatedWorkerGlobalScope/onmessageerror	/en-US/docs/Web/API/DedicatedWorkerGlobalScope/messageerror_event
 /en-US/docs/Web/API/DelayNode.delayTime	/en-US/docs/Web/API/DelayNode/delayTime
+/en-US/docs/Web/API/DelegatedInkTrailPresenter/expectedImprovement	/en-US/docs/Web/API/DelegatedInkTrailPresenter
 /en-US/docs/Web/API/DeprecationReport/anticipatedRemoval	/en-US/docs/Web/API/DeprecationReport
 /en-US/docs/Web/API/DeprecationReport/columnNumber	/en-US/docs/Web/API/DeprecationReport
 /en-US/docs/Web/API/DeprecationReport/id	/en-US/docs/Web/API/DeprecationReport
@@ -9135,6 +9136,7 @@
 /en-US/docs/Web/API/HTMLMediaElement/onencrypted	/en-US/docs/Web/API/HTMLMediaElement
 /en-US/docs/Web/API/HTMLMediaElement/onerror	/en-US/docs/Web/API/HTMLMediaElement/error_event
 /en-US/docs/Web/API/HTMLMediaElement/onwaitingforkey	/en-US/docs/Web/API/HTMLMediaElement
+/en-US/docs/Web/API/HTMLMediaElement/seekToNextFrame	/en-US/docs/Web/API/HTMLMediaElement
 /en-US/docs/Web/API/HTMLMenuItemElement	/en-US/docs/Web/API/HTMLMenuElement
 /en-US/docs/Web/API/HTMLMetaElement/charset	/en-US/docs/Web/HTML/Reference/Elements/meta#charset
 /en-US/docs/Web/API/HTMLObjectElement/tabIndex	/en-US/docs/Web/API/HTMLObjectElement/type
@@ -9386,7 +9388,7 @@
 /en-US/docs/Web/API/IndexedDB_API/Synchronous_API	/en-US/docs/Web/API/IndexedDB_API
 /en-US/docs/Web/API/IndexedDB_API/Transaction	/en-US/docs/Web/API/IDBTransaction
 /en-US/docs/Web/API/InkPresenter	/en-US/docs/Web/API/DelegatedInkTrailPresenter
-/en-US/docs/Web/API/InkPresenter/expectedImprovement	/en-US/docs/Web/API/DelegatedInkTrailPresenter/expectedImprovement
+/en-US/docs/Web/API/InkPresenter/expectedImprovement	/en-US/docs/Web/API/DelegatedInkTrailPresenter
 /en-US/docs/Web/API/InkPresenter/presentationArea	/en-US/docs/Web/API/DelegatedInkTrailPresenter/presentationArea
 /en-US/docs/Web/API/InkPresenter/updateInkTrailStartPoint	/en-US/docs/Web/API/DelegatedInkTrailPresenter/updateInkTrailStartPoint
 /en-US/docs/Web/API/Input.mozGetFileNameArray	/en-US/docs/Web/API/HTMLInputElement
@@ -10070,10 +10072,15 @@
 /en-US/docs/Web/API/PublicKeyCredentialRequestOptions/rpId	/en-US/docs/Web/API/CredentialsContainer/get
 /en-US/docs/Web/API/PublicKeyCredentialRequestOptions/timeout	/en-US/docs/Web/API/CredentialsContainer/get
 /en-US/docs/Web/API/PublicKeyCredentialRequestOptions/userVerification	/en-US/docs/Web/API/CredentialsContainer/get
-/en-US/docs/Web/API/PushManager.register	/en-US/docs/Web/API/PushManager/register
-/en-US/docs/Web/API/PushManager.registrations	/en-US/docs/Web/API/PushManager/registrations
-/en-US/docs/Web/API/PushManager.unregister	/en-US/docs/Web/API/PushManager/unregister
+/en-US/docs/Web/API/PushManager.register	/en-US/docs/Web/API/PushManager
+/en-US/docs/Web/API/PushManager.registrations	/en-US/docs/Web/API/PushManager
+/en-US/docs/Web/API/PushManager.unregister	/en-US/docs/Web/API/PushManager
+/en-US/docs/Web/API/PushManager/hasPermission	/en-US/docs/Web/API/PushManager
+/en-US/docs/Web/API/PushManager/register	/en-US/docs/Web/API/PushManager
+/en-US/docs/Web/API/PushManager/registrations	/en-US/docs/Web/API/PushManager
 /en-US/docs/Web/API/PushManager/supportedContentEncodings	/en-US/docs/Web/API/PushManager/supportedContentEncodings_static
+/en-US/docs/Web/API/PushManager/unregister	/en-US/docs/Web/API/PushManager
+/en-US/docs/Web/API/PushSubscription/subscriptionId	/en-US/docs/Web/API/PushSubscription
 /en-US/docs/Web/API/Push_API/Using_the_Push_API	/en-US/docs/Web/API/Push_API
 /en-US/docs/Web/API/RTCAnswerOptions	/en-US/docs/Web/API/RTCPeerConnection/createAnswer
 /en-US/docs/Web/API/RTCConfiguration	/en-US/docs/Web/API/RTCPeerConnection/RTCPeerConnection
@@ -13055,6 +13062,8 @@
 /en-US/docs/Web/CSS/Properties	/en-US/docs/Web/CSS/Reference/Properties
 /en-US/docs/Web/CSS/Pseudo-classes	/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes
 /en-US/docs/Web/CSS/Pseudo-elements	/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-elements
+/en-US/docs/Web/CSS/Reference/Properties/background-repeat-x	/en-US/docs/Web/CSS/Reference/Properties/background-repeat
+/en-US/docs/Web/CSS/Reference/Properties/background-repeat-y	/en-US/docs/Web/CSS/Reference/Properties/background-repeat
 /en-US/docs/Web/CSS/Reference/object-position	/en-US/docs/Web/CSS/Reference/Properties/object-position
 /en-US/docs/Web/CSS/Replaced_element	/en-US/docs/Web/CSS/Guides/Images/Replaced_element_properties
 /en-US/docs/Web/CSS/Scaling_of_SVG_backgrounds	/en-US/docs/Web/CSS/Guides/Backgrounds_and_borders/Scaling_SVG_backgrounds

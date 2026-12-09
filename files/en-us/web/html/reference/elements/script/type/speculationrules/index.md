@@ -124,7 +124,7 @@ Each object can contain the following properties:
 - `"expects_no_vary_search"` {{experimental_inline}}
   - : A string providing a hint to the browser as to what {{httpheader("No-Vary-Search")}} header value will be set on responses for documents that it is receiving prefetch/prerender requests for. The browser can use this to determine ahead of time whether it is more useful to wait for an existing prefetch/prerender to finish, or start a new fetch request when the speculation rule is matched. See the [`"expects_no_vary_search"` example](#expects_no_vary_search_example) for more explanation of how this can be used.
 
-- `"form_submission"` {{experimental_inline}}
+- `"form_submission"` {{experimental_inline}} {{non-standard_inline}}
   - : A boolean value.
     When `true`, matching URLs are prerendered for a form submission navigation.
     Defaults to `false`, in which case a form submission can't activate the prerender.
@@ -463,7 +463,7 @@ Document rules can also be used in conjunction with `"expects_no_vary_search"`, 
   {
     "prefetch": [
       {
-        { "where": { "href_matches": "/users?id=*" } },
+        "where": { "href_matches": "/users?id=*" },
         "expects_no_vary_search": "params=(\"id\")"
       }
     ]
@@ -488,7 +488,7 @@ Multiple params can be provided in a space-separated array:
   {
     "prefetch": [
       {
-        { "where": { "href_matches": "/users?id=*" } },
+        "where": { "href_matches": "/users?id=*" },
         "expects_no_vary_search": "params=(\"id\" \"order\" \"lang\")"
       }
     ]
@@ -552,13 +552,17 @@ Or to identify individual rules:
 <script type="speculationrules">
   {
     "prefetch": [
-      "tag": "my-prefetch-rule",
-      "urls": ["next.html"]
+      {
+        "tag": "my-prefetch-rule",
+        "urls": ["next.html"]
+      }
     ],
     "prerender": [
-      "tag": "my-prerender-rule",
-      "urls": ["next2.html"]
-    ],
+      {
+        "tag": "my-prerender-rule",
+        "urls": ["next2.html"]
+      }
+    ]
   }
 </script>
 ```

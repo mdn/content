@@ -2,8 +2,6 @@
 title: Compression Dictionary Transport
 slug: Web/HTTP/Guides/Compression_dictionary_transport
 page-type: guide
-status:
-  - experimental
 browser-compat:
   - html.elements.link.rel.compression-dictionary
   - http.headers.Accept-Encoding.dcb
@@ -16,8 +14,6 @@ browser-compat:
 spec-urls: https://www.rfc-editor.org/info/rfc9842/
 sidebar: http
 ---
-
-{{SeeCompatTable}}
 
 **Compression Dictionary Transport** is a way of using a shared compression dictionary to dramatically reduce the transport size of HTTP responses.
 

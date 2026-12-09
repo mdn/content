@@ -17,7 +17,9 @@ Scroll anchoring adjusts the scroll position to compensate for the changes outsi
 
 ## How do I turn on scroll anchoring?
 
-You don't! The feature is enabled by default in supporting browsers. In most cases anchored scrolling is exactly what you want — content jumping is a poor experience for anyone.
+Scroll anchoring is enabled by default in supporting browsers. The browser still respects a page's CSS opt-out. To restore the default behavior in your own page, remove `overflow-anchor: none` or set `overflow-anchor: auto` on the element that opted out.
+
+Scroll anchoring only compensates for layout changes. A page can still move the viewport directly, for example by calling {{domxref("Window.scrollTo()")}}.
 
 ## What if I need to debug it?
 
@@ -33,7 +35,7 @@ The [CSS scroll anchoring module](/en-US/docs/Web/CSS/Guides/Scroll_anchoring) p
 
 The only possible values are `auto` or `none`:
 
-- `auto` is the initial value; as long as the user's browser supports scroll anchoring, the behavior will happen, and they should see fewer content jumps.
+- `auto` lets the browser consider the element when selecting an anchor.
 - `none` means that you have explicitly opted the document, or part of the document, out of scroll anchoring.
 
 To opt out the entire document, you can set it on the {{htmlelement("body")}} element:
@@ -52,7 +54,7 @@ To opt out of scroll anchoring for a section of the document, set `overflow-anch
 }
 ```
 
-If opting out of scroll anchoring on the document or a section thereof, a descendant of an opted-out area cannot be opted back in. For example, if you opt out the entire document, you can't set `overflow-anchor: auto` on a descendant node to turn scroll anchoring back on for a subsection.
+Setting `overflow-anchor: auto` on a descendant of an opted-out element cannot make that descendant eligible as an anchor for the same scroll container. A nested scroll container can still anchor its own scrolling unless it also has `overflow-anchor: none`.
 
 ### Suppression triggers
 
