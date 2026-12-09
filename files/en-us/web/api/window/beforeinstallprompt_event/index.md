@@ -11,7 +11,7 @@ browser-compat: api.Window.beforeinstallprompt_event
 The **`beforeinstallprompt`** event fires when the browser has detected that a website can be [installed as a Progressive Web App](/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable).
 
 > [!NOTE]
-> You are advised to use the {{htmlelement("install")}} element or {{domxref("Navigator.install()")}} method to create an in-app install UI, instead of `beforeinstallprompt`. Both are most intuitive and easier to use. The `beforeinstallprompt` event should only be used as a fallback for non-supporting browsers. See [Trigger installation from your app UI](/en-US/docs/Web/Progressive_web_apps/How_to/Trigger_install_prompt) for more guidance.
+> You are advised to use the {{htmlelement("install")}} element or {{domxref("Navigator.install()")}} method to create an in-app install UI, instead of `beforeinstallprompt`. Both are more intuitive and easier to use. The `beforeinstallprompt` event should only be used as a fallback for non-supporting browsers. See [Trigger installation from your app UI](/en-US/docs/Web/Progressive_web_apps/How_to/Trigger_install_prompt) for more guidance.
 
 There's no guaranteed time this event is fired, but it usually happens on page load.
 
