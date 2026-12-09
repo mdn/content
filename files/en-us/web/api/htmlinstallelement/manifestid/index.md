@@ -14,7 +14,7 @@ The **`manifestId`** property of the {{domxref("HTMLInstallElement")}} interface
 
 It reflects the value of the `<install>` [`manifestId`](/en-US/docs/Web/HTML/Reference/Elements/install#manifestId) attribute.
 
-`manifestId` values can be absolute or relative URLs. If a relative URL is specified, it is resolved against the current document's base URL.
+`manifestId` values can be absolute or relative URLs, but the `manifestId` is always an absolute URL: if the attribute value is relative, it is resolved against the current document's base URL.
 
 ## Value
 

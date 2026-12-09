@@ -5,7 +5,7 @@ page-type: how-to
 sidebar: pwasidebar
 ---
 
-By default, [installable](/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable#installability) web apps can be installed as PWAs using the [browser-provided chrome UI](/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable#installation_from_browser_chrome).
+By default, [installable](/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable#installability) web apps can be installed as PWAs using the [browser-provided UI](/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable#installation_from_browser_ui).
 
 In addition, you can implement your own in-app install UI, which will trigger the same install prompt as the browser chrome UI. The benefits of this are:
 
@@ -35,8 +35,15 @@ Installing an app requires a manifest ID, which represents the app's identity. T
 If you just want to allow the user to install the current site they are looking at as a PWA, you can provide an `<install>` element with no attributes, and the browser will find the information it needs from app's manifest via its [`<link rel="manifest">`](/en-US/docs/Web/HTML/Reference/Attributes/rel/manifest) element.
 
 ```html
-<install></install>
+<install>
+  <p>
+    This site can be installed as an app on your device:
+    <a href="/install">see the instructions</a>.
+  </p>
+</install>
 ```
+
+The fallback content inside the `<install></install>` tags is rendered in browsers that do not support `<install>`.
 
 ### Install multiple apps
 
@@ -217,7 +224,7 @@ Either way, we must reset our state after calling `prompt()`, because we can onl
 
 ## Responding if the app is already installed
 
-Depending on the browser and platform, the browser may still offer [its own UI to install the app](/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable#installation_from_browser_chrome). This means that the app may still be installed without going through our in-app install UI. If this happens, we want to disable the in-app install UI, or we will show it in an app that's already been installed.
+Depending on the browser and platform, the browser may still offer [its own UI to install the app](/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable#installation_from_browser_ui). This means that the app may still be installed without going through our in-app install UI. If this happens, we want to disable the in-app install UI, or we will show it in an app that's already been installed.
 
 To do this we can listen to the {{domxref("Window.appinstalled_event", "appinstalled")}} event, which fires in the global {{domxref("Window")}} scope when the app has been installed:
 
@@ -251,20 +258,44 @@ if (psApp) {
 }
 ```
 
-This method could also be used to suppress the browser's install UI based on the availability of a platform-specific app. For example, it could be combined with `beforeinstallprompt`:
+It could also be combined with `install()`, for example. We could have an install `<button>` and a link to open the platform-specific app, which are both initially hidden:
+
+```html
+<button id="install-button" hidden>Install our web app</button>
+<a href="..." id="open-native-app" hidden>Open our native app</a>
+```
 
 ```js
-window.addEventListener("beforeinstallprompt", async (event) => {
-  const relatedApps = await navigator.getInstalledRelatedApps();
+const installButton = document.querySelector("#install-button");
+const openAppLink = document.querySelector("#open-native-app");
+```
 
-  // Search for a specific installed platform-specific app
+We could then create a function that checks whether the platform-specific app is installed. If so, we display the link to it. If not, we display the web app install `<button>` and add a click handler that calls `install()` when it is clicked:
+
+```js
+async function setupInstallUI() {
+  const relatedApps = await navigator.getInstalledRelatedApps();
   const psApp = relatedApps.find((app) => app.id === "com.example.myapp");
 
   if (psApp) {
-    event.preventDefault();
-    // Update UI as appropriate
+    openAppLink.hidden = false;
+  } else {
+    installButton.hidden = false;
+    installButton.addEventListener("click", async () => {
+      try {
+        await navigator.install();
+      } catch (error) {
+        console.error(error);
+      }
+    });
   }
-});
+}
+```
+
+We then run the `setupInstallUI()` function to start everything off:
+
+```js
+setupInstallUI();
 ```
 
 ## See also

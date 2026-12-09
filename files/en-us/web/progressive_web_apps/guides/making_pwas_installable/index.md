@@ -5,13 +5,13 @@ page-type: guide
 sidebar: pwasidebar
 ---
 
-One of the defining aspects of a PWA is that it can be installed on the device, like a platform-specific app. Once installed, a PWA appears to users on their device with its own icon on the homescreen, and they can launch it directly from the operating system in its own distinct window (rather than in a browser tab), like any other standalone app. To make a web app [installable](#installability), we need to follow a few steps, after which it can be [installed directly from web UI](#installation-from-web-ui) and [browser chrome](#installation_from_browser_chrome), or packaged and [made available in an app store](#installation-from-an-app-store).
+One of the defining aspects of a PWA is that it can be promoted by the browser for installation, and treated like a platform-specific app. Once installed, a PWA appears to users on their device with its own icon on the homescreen, and they can launch it directly from the operating system in its own distinct window (rather than in a browser tab), like any other standalone app. To make a web app [installable](#installability), we need to follow a few steps, after which it can be [installed directly from web UI](#installation-from-web-ui) and the [browser's own UI](#installation_from_browser_ui), or packaged and [made available in an app store](#installation-from-an-app-store).
 
 In this guide, we'll discuss the important aspects of making PWAs installable, and summarize the installation options.
 
 ## Installability
 
-For a web app to be installable in a supporting browser, it needs to meet some technical requirements. We can consider these the minimum requirements for a web app to be a PWA.
+For a web app to be promoted for installation by a supporting browser, it needs to meet some technical requirements. We can consider these the minimum requirements for a web app to be a PWA.
 
 > [!NOTE]
 > While not a requirement for a PWA to be installable, many PWAs use [service workers](/en-US/docs/Web/API/Service_Worker_API) to provide an offline experience.
@@ -52,7 +52,7 @@ The manifest contains a single JSON object containing a collection of members, e
 ```
 
 > [!NOTE]
-> Chrome for desktop and Android, Safari for desktop, and Edge for desktop also support users installing _any_ website as an app, whether or not it has a manifest file. However, using a manifest file is advised: a wider variety of browsers can install the app, the browser chrome and web UI can provide more intuitive installation mechanisms, and developers can customize installation behavior.
+> Chrome for desktop and Android, Safari for desktop, and Edge for desktop also support users installing _any_ website as an app, whether or not it has a manifest file. However, sites without a manifest are not considered to be PWAs and come with numerous disadvantages. You should include a manifest: a wider variety of browsers can install the app, the browser chrome and web UI can provide more intuitive installation mechanisms, and developers can customize installation behavior.
 
 #### Required manifest members
 
@@ -74,24 +74,29 @@ For a PWA to be installable it must be served using the `https` protocol, or fro
 
 This is a more stringent requirement than [secure context](/en-US/docs/Web/Security/Defenses/Secure_Contexts), which considers resources loaded from `file://` URLs to be secure.
 
-## Installation from web UI
+## Installation from the web
 
-When a web app meets the installability criteria described earlier, you can implement an install button directly in your app's UI that users can press to open the install prompt. This is by far the most intuitive way to provide installation functionality for your users — it enables a PWA to provide some context and a reason for the user to install the PWA, and can help make the install flow easier to discover and more consistent across browsers.
+When a web app meets the installability criteria described earlier, users are given an install button to press to open the install prompt and install the site they are looking at as a PWA. This is convenient and also means the PWA is discoverable through web search. In addition, if a user encounters your PWA using a browser that can't install it, they can use it just like a normal website.
 
-Distributing your PWA as a website also means it is discoverable through web search and, if a user encounters your PWA using a browser that can't install it, they can use it just like a normal website.
+It is possible to create an install button directly in the UI of your website; most browsers also provide an app install mechanism as part of their own UI.
 
-There are a couple of different ways to create an install button in the web UI:
+### Installation from web UI
 
-- The {{domxref("Navigator.install()")}} method and the {{htmlelement("install")}} element provide programmatic and declarative mechanisms for a developer to create their own PWA install buttons, either to directly install the current website as a PWA, or to install other apps as part of an suite of apps or a homegrown app store. The `<install>` element is the easiest method, requiring no JavaScript for the basic installation. The `install()` method can be used if you don't want to use the default browser-provided install button and want to opt for a more customized install UI.
+Creating an install button in the web UI is by far the most intuitive way to provide installation functionality for your users — it enables a PWA to provide some context and a reason for the user to install the PWA, and can help make the install flow easier to discover and more consistent across browsers.
+
+There are a few different ways to do this:
+
+- The {{htmlelement("install")}} element provides a declarative mechanism to create your own PWA install buttons, either to directly install the current website as a PWA or to install other apps as part of a suite of apps or a homegrown app store. The `<install>` element is the easiest method, requiring no JavaScript for basic installation.
+- The {{domxref("Navigator.install()")}} method provides a programmatic mechanism for creating PWA install controls, which works in a similar fashion to the `<install>` element. JavaScript is required, but it allows you to customize your install UI in any way you want.
 - The [`beforeinstallprompt`](/en-US/docs/Web/API/Window/beforeinstallprompt_event) event is fired on the global [`Window`](/en-US/docs/Web/API/Window) object as soon as the browser has determined that the PWA is installable. This event has a [`prompt()`](/en-US/docs/Web/API/BeforeInstallPromptEvent/prompt) method that shows the install prompt. You can call `prompt()` from inside your own custom install button to trigger installing the site as a PWA. The `beforeinstallprompt` event is an older mechanism that is less intuitive than `install()` or `<install>`, and should only be used as a fallback for non-supporting browsers.
 
 For more information on using these features, see our [Trigger installation from your PWA](/en-US/docs/Web/Progressive_web_apps/How_to/Trigger_install_prompt) how-to.
 
-## Installation from browser chrome
+### Installation from browser UI
 
-Installable web apps will also be made available for installation in the browser chrome UI. This is somewhat less discoverable and intuitive than having an install button available in the web UI, but it is a useful default that will be available even if the developer doesn't provide an install button.
+Installable web apps will also be made available for installation in the browser's own UI. This is somewhat less discoverable and intuitive than having an install button available in the web UI, but it is a useful default that will be available even if the developer doesn't provide an install button.
 
-The exact nature of the browser chrome install UI varies by browser and platform. For example, a browser might include an "Install" icon in the URL bar when the user navigates to the page:
+The exact nature of the browser install UI varies by browser and platform. For example, a browser might include an "Install" icon in the URL bar when the user navigates to the page:
 
 ![Chrome URL bar, showing PWA install icon](pwa-install.png)
 
@@ -99,7 +104,7 @@ When the user selects the icon, the browser displays a prompt asking if they wan
 
 The prompt displays the name and icon for the PWA, taken from the [`name`](/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/name) and [`icons`](/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/icons) manifest members.
 
-Support for browser chrome installation varies by browser and by platform.
+Support for browser installation varies by browser and by platform.
 
 - On desktop:
   - Chromium browsers support installing PWAs that have a manifest file on all supported desktop operating systems.
@@ -126,9 +131,6 @@ Your app must meet the installability prerequisites. The process for packaging a
 The [PWABuilder](https://docs.pwabuilder.com/#/builder/quick-start) tool simplifies the process of packaging and publishing a PWA for various app stores. It supports the Google Play Store, Microsoft Store, Meta Quest Store, and iOS App Store.
 
 If you have added your app to the app store, users can install it from there, just like a platform-specific app.
-
-> [!NOTE]
-> It is possible for developers to create their own app catalog that includes install buttons for different apps using the {{domxref("Navigator.install()")}} method and the {{htmlelement("install")}} element (see [Installation from web UI](#installation_from_web_ui)).
 
 ## Customizing the installation prompt
 

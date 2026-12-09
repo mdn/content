@@ -43,18 +43,20 @@ While installing a PWA only takes a couple of clicks, the result of installing i
 
 Depending on the PWA, device, and features of the operating system and browser, installing a PWA may enable native-like features such as giving the app its own standalone window or registering it as a file handler, more deeply integrating it with the user's device.
 
-### The browser chrome installation UI
+A website that can be installed as a PWA needs some way to indicate to the user that it can be installed, and to let them do so if they wish. There are two different methods to accomplish this:
 
-The browser chrome user interface for installing PWAs differs by device and OS combination.
+- The browser automatically provides a built-in UI for installing any site that meets the PWA [installability criteria](/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable#installability).
+- Websites can implement their own installation UI using the {{htmlelement("install")}} element or the {{domxref("Navigator.install()")}} API. See [Trigger installation from your PWA](/en-US/docs/Web/Progressive_web_apps/How_to/Trigger_install_prompt) for more details.
+
+### The browser's built-in installation UI
+
+The browser's own user interface for installing PWAs differs by device and OS combination.
 
 - The "Add to home screen" user interface installs a PWA on Safari on iOS.
 - Other browsers, including Chrome for Android, include the app installation command in the browser settings menu.
 - In Chrome and Edge on desktop, when the user navigates to the page, if the page is a PWA and the PWA is not currently installed by the browser, an installation icon will be visible in the URL bar:
 
   ![PWA install prompt in URL bar](pwa-install.png)
-
-> [!NOTE]
-> You can include PWA install buttons inside web app UIs using the {{domxref("Navigator.install()")}} method and the {{htmlelement("install")}} element. These features aim to provide more flexibility over the PWA install process, and more consistency across browsers and platforms. See [Trigger installation from your PWA](/en-US/docs/Web/Progressive_web_apps/How_to/Trigger_install_prompt) for more details.
 
 ### The install prompt
 
