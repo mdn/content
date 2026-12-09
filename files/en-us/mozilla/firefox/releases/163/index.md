@@ -72,6 +72,8 @@ Firefox 163 is the current [Beta version of Firefox](https://www.firefox.com/en-
 
 ## Changes for add-on developers
 
+- Adds {{WebExtAPIRef("dns.dohSettings")}}, which enables extensions to configure the browser's DNS over HTTPS (DoH) settings. ([Firefox bug 1455425](https://bugzil.la/1455425))
+
 <!-- ### Removals -->
 
 <!-- ### Other -->
