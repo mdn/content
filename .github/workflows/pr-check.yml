@@ -146,3 +146,14 @@ jobs:
         run: |
           jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<< "$NEEDS"
           exit 1
+
+  # Temporary: reports the check that `main` still requires, until it requires the aggregate.
+  check-redirects:
+    if: ${{ !cancelled() }}
+    needs: all-checks-passed-or-skipped
+    runs-on: ubuntu-latest
+    steps:
+      # Explicit failure, as a job skipped by a failed need would satisfy the required check.
+      - name: Fail if the aggregate check did not pass
+        if: needs.all-checks-passed-or-skipped.result != 'success'
+        run: exit 1
