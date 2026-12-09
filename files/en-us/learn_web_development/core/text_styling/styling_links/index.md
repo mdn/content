@@ -111,7 +111,7 @@ a:active {
 
 This order is important because link styles build on one another. For example, the styles in the first rule will apply to all the subsequent ones. When a link is activated, it's usually also hovered over. If you put these in the wrong order, and you're changing the same properties in each ruleset, things won't work as you expect. To remember the order, you could try using a mnemonic like **L**o**V**e **F**ears **HA**te.
 
-The mnemonic starts with `:link`, but our first rule uses `a` instead. `a` selects all links, while `a:link` selects only unvisited links that have an `href`. `a:link` is rarely used in real projects, so we leave it out.
+The mnemonic starts with **L** for `:link`, but our first rule uses `a` instead. `a` selects all links, while `a:link` selects only unvisited links that have an `href`. `a:link` is rarely used in real projects, so we will leave it out.
 
 Now let's add some more information to get this styled properly:
 
