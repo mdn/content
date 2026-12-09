@@ -63,7 +63,7 @@ The value can be one to four space-separated values from the following list:
 
 `line-clamp` is used to limit the block size (height in horizontal languages; width in vertical languages) of an element to exactly fit a given or computed number of line boxes of the element's content, and optionally to add an indication that the content has been truncated. This prevents parts of lines of text from being clipped through in a hidden-overflow situation, or text simply spilling out of the element box when overflow is visible.
 
-The point along the element's block axis where the bottom of the last line box sits is called the _clamp point_. For example, in an element given `line-clamp: 3;` where the first three box lines are each 20 pixels tall, the clamp point will be at 60 pixels. I the first line box is increased to 25 pixels tall, say by an inflated first-letter, then the clamp point will be at 65 pixels (25 + 20 + 20).
+The point along the element's block axis where the bottom of the last line box sits is called the _clamp point_. For example, in an element given `line-clamp: 3;` where the first three box lines are each 20 pixels tall, the clamp point will be at 60 pixels. If the first line box is increased to 25 pixels tall, say by an inflated first-letter, then the clamp point will be at 65 pixels (25 + 20 + 20).
 
 Note that, while there can be an indicator that text has been truncated (by default, an ellipsis), there is no mechanism to access the content that was removed past the clamp point. Therefore, `line-clamp` should only be used when it is possible to access the removed content through other means, such as an expansion widget or a link to a page containing the full content.
 
