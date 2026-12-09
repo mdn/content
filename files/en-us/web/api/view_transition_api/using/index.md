@@ -79,7 +79,7 @@ The most interesting parts of the tree structure are as follows:
 - {{cssxref("::view-transition-old()")}} targets the static snapshot of the old view, and {{cssxref("::view-transition-new()")}} targets the live snapshot of the new view. Both of these render as replaced content, in the same manner as an {{htmlelement("img")}} or {{htmlelement("video")}}, meaning that they can be styled with properties like {{cssxref("object-fit")}} and {{cssxref("object-position")}}.
 
 > [!NOTE]
-> It is possible to target different DOM elements with different custom view transition animations by setting a different {{cssxref("view-transition-name")}} on each one. In such cases, a `::view-transition-group()` is created for each one. See [Different animations for different elements](#different_animations_for_different_elements) for an example.
+> It is possible to target different DOM elements with different custom view transition animations by setting a different {{cssxref("view-transition-name")}} on each one, creating a dedicated `::view-transition-group()` for each (see [Different animations for different elements](#different_animations_for_different_elements)). You can also create [nested view transition groups](/en-US/docs/Web/API/View_Transition_API/Using#nested_view_transition_groups) using the {{cssxref("view-transition-group")}} property.
 
 > [!NOTE]
 > As you'll see later, to customize the outbound and inbound animations you need to target the {{cssxref("::view-transition-old()")}} and {{cssxref("::view-transition-new()")}} pseudo-elements with your animations, respectively.
@@ -214,7 +214,7 @@ figcaption {
 }
 ```
 
-With this CSS applied, the generated pseudo-element tree will now look like this:
+With this CSS applied, the generated [pseudo-element tree](#the_view_transition_pseudo-element_tree) will now look like this:
 
 ```plain
 html
@@ -309,6 +309,99 @@ This works because, by default, `::view-transition-group()` transitions `width` 
 
 > [!NOTE]
 > [Smooth transitions with the View Transition API](https://developer.chrome.com/docs/web-platform/view-transitions/) contains several other customization examples.
+
+## Nested view transition groups
+
+By default, when a view transition runs, the [generated pseudo-element tree](#the_view_transition_pseudo-element_tree) contains a separate `::view-transition-group()` pseudo-element for every element with a `view-transition-name`, and all of these groups are direct children of the `::view-transition` pseudo-element. This is a "flat" pseudo-element tree, which has the same structure whatever the nesting of the original elements in the DOM.
+
+A flat tree means effects that rely on an element's descendants being children of it don't carry over into the transition. For example, if a `<dialog>` element has a `view-transition-name` and {{cssxref("overflow", "overflow: clip")}} set and contains a paragraph with its own `view-transition-name`, the dialog clips the paragraph in the live page. During the transition, however, the paragraph's group is a sibling of the dialog's group. The dialog therefore can't clip it, so the paragraph animates separately from the dialog, which is probably not what you want.
+
+The same problem applies to other effects that operate on a tree of content, such as:
+
+- Other clipping effects including {{cssxref("clip-path")}}
+- {{cssxref("opacity")}}
+- {{cssxref("mask-image")}}
+- {{cssxref("filter")}}
+- 3D [transforms](/en-US/docs/Web/CSS/Guides/Transforms)
+
+The {{cssxref("view-transition-group")}} property solves this problem by letting you nest view transition groups. Setting `view-transition-group: contain` on an element makes its group a parent group, and the groups of its descendants that have a `view-transition-name` (and the default `view-transition-group` value of `normal`) are nested inside it instead of being direct children of `::view-transition`. The nested groups are placed inside a {{cssxref("::view-transition-group-children()")}} pseudo-element, which you can style to apply an effect to all of the nested groups at once (for example, applying `overflow: clip` to it clips the nested groups to the parent group).
+
+As an example, if we take the following HTML snippet:
+
+```html
+<section class="panel">
+  <h2>Panel</h2>
+  <p>Details</p>
+</section>
+```
+
+And apply this CSS to it:
+
+```css
+.panel {
+  view-transition-name: panel;
+  view-transition-group: contain;
+}
+
+.panel h2 {
+  view-transition-name: heading;
+}
+
+.panel p {
+  view-transition-name: details;
+}
+```
+
+The result is that the `<section>` element generates a parent group, and the other groups are nested inside it. When a view transition animates those elements, the generated pseudo-element tree is as follows (for elements that exist in both the old and new states; an element that is only in one state has only the matching `old` or `new` pseudo-element):
+
+```plain
+::view-transition
+└─ ::view-transition-group(panel)
+   ├─ ::view-transition-image-pair(panel)
+   │  ├─ ::view-transition-old(panel)
+   │  └─ ::view-transition-new(panel)
+   └─ ::view-transition-group-children(panel)
+      ├─ ::view-transition-group(heading)
+      │  └─ ::view-transition-image-pair(heading)
+      │     ├─ ::view-transition-old(heading)
+      │     └─ ::view-transition-new(heading)
+      └─ ::view-transition-group(details)
+         └─ ::view-transition-image-pair(details)
+            ├─ ::view-transition-old(details)
+            └─ ::view-transition-new(details)
+```
+
+Without `view-transition-group: contain` set, the same page would produce a flat tree in which `panel`, `heading`, and `details` are all direct children of `::view-transition`:
+
+```plain
+::view-transition
+├─ ::view-transition-group(panel)
+│  └─ ::view-transition-image-pair(panel)
+│     ├─ ::view-transition-old(panel)
+│     └─ ::view-transition-new(panel)
+├─ ::view-transition-group(heading)
+│  └─ ::view-transition-image-pair(heading)
+│     ├─ ::view-transition-old(heading)
+│     └─ ::view-transition-new(heading)
+└─ ::view-transition-group(details)
+   └─ ::view-transition-image-pair(details)
+      ├─ ::view-transition-old(details)
+      └─ ::view-transition-new(details)
+```
+
+You can also control nesting via the `view-transition-group` values of the descendants of the element that creates the parent group:
+
+- Setting `nearest` nests an element's group inside the group of its nearest ancestor with a `view-transition-name`, even if that ancestor's `view-transition-group` value is `normal`.
+- Setting a `<custom-ident>` nests it inside the group with that name, which allows an element to nest inside a group other than its nearest ancestor's.
+- The default `normal` value causes the group to be nested inside the group of its nearest ancestor that is a parent group, meaning one whose `view-transition-group` value is something other than `normal`. Ancestors whose value is `normal` are skipped. If there is no such ancestor, the group is a direct child of {{cssxref("::view-transition")}}. A group with this value doesn't nest its `normal` descendants, but it can still contain groups that target it with `nearest` or a `<custom-ident>`.
+
+For some examples that show nested view transition groups in use, see:
+
+- [view-transition-group value comparison example](https://mdn.github.io/dom-examples/view-transitions/view-transition-groups-value-comparison/) ([source code](https://github.com/mdn/dom-examples/tree/main/view-transitions/view-transition-groups-value-comparison))
+- [view-transition-group example](https://mdn.github.io/dom-examples/view-transitions/view-transition-groups-example/) ([source code](https://github.com/mdn/dom-examples/tree/main/view-transitions/view-transition-groups-example))
+- [Prevent clipping issues (and more) in view transitions by using nested view transition groups](https://developer.chrome.com/docs/css-ui/view-transitions/nested-view-transition-groups) on developer.chrome.com (2025)
+
+Also see the {{cssxref("view-transition-group")}} reference page for walkthroughs of the linked examples.
 
 ## Controlling view transitions with JavaScript
 
