@@ -11,7 +11,7 @@ sidebar: cssref
 
 {{SeeCompatTable}}
 
-The **`row-rule-inset`** [shorthand](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properties) [CSS](/en-US/docs/Web/CSS) property can be used to offset the starts and ends of row rule segment cap and junction endpoints to the same or different values.
+The **`row-rule-inset`** [shorthand](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properties) [CSS](/en-US/docs/Web/CSS) property can be used to offset all row rule segment cap and junction endpoints to the same or different values.
 
 {{InteractiveExample("CSS Demo: row-rule-inset")}}
 
@@ -123,7 +123,7 @@ row-rule-inset: 0 / 1em;
 row-rule-inset: -5px / -25%;
 
 /* cap-start cap-end / junction-start junction-end */
-row-rule-inset: 0 1em/ -5px -25%;
+row-rule-inset: 0 1em / -5px -25%;
 row-rule-inset: -1em 1em / overlap-join 5%;
 
 /* Global values */
@@ -145,11 +145,11 @@ This property is specified as one to four values from the following list:
 
 ## Description
 
-The `row-rule-inset` shorthand property can be used to set the {{cssxref("row-rule-inset-cap-start")}}, {{cssxref("row-rule-inset-cap-end")}} {{cssxref("row-rule-inset-junction-start")}}, and {{cssxref("row-rule-inset-junction-end")}} properties, insetting or outsetting both the start and end edges of both [cap and junction segment endpoints](/en-US/docs/Web/CSS/Guides/Gaps/Rule_insets#junction_and_cap_edges) in a single declaration. Positive values reduce (or inset) the segment size, while negative values increase (or outset) it. The default value is `0`.
+The `row-rule-inset` shorthand property can be used to set the {{cssxref("row-rule-inset-cap-start")}}, {{cssxref("row-rule-inset-cap-end")}} {{cssxref("row-rule-inset-junction-start")}}, and {{cssxref("row-rule-inset-junction-end")}} properties, insetting or outsetting all row [cap and junction segment endpoints](/en-US/docs/Web/CSS/Guides/Gaps/Rule_insets#junction_and_cap_edges) in a single declaration. Positive values reduce (or inset) the segment size, while negative values increase (or outset) it. The default value is `0`.
 
 If one value is specified, all four properties are set to that value.
 
-If two values are specified, `row-rule-inset-cap-start` and `row-rule-junction-start` are set to the first value and `-row-rule-inset-cap-end` and `row-rule-inset-junction-end` are set to the second.
+If two values are specified, `row-rule-inset-cap-start` and `row-rule-inset-junction-start` are set to the first value and `row-rule-inset-cap-end` and `row-rule-inset-junction-end` are set to the second.
 
 If there is a slash between the two values, `row-rule-inset-cap-start` and `row-rule-inset-cap-end` are set to the first value while `row-rule-inset-junction-start` and `row-rule-inset-junction-end` are set to the second value.
 
@@ -383,7 +383,7 @@ We include a list with 25 items:
 
 #### CSS
 
-We create a 6-columns grid container with a `20px` {{cssxref("gap")}} between adjacent items. We specify the {{cssxref("row-rule")}} and {{cssxref("column-rule")}} properties, adding column and row rules in those gaps. We set the row rules to be drawn on top of the column rules with the {{cssxref("rule-overlap")}} property, and set the {{cssxref("rule-break")}} property to have the rules break at every `intersection`. We also add a {{cssxref("border")}} to delineate the edges of the container. Finally, we set the `row-rule-inset` property to `16px / 32px`, insetting all cap endpoints by `16px` and all junction endpoints by `32px`.
+We create a 6-column grid container with a `20px` {{cssxref("gap")}} between adjacent items. We specify the {{cssxref("row-rule")}} and {{cssxref("column-rule")}} properties, adding column and row rules in those gaps. We set the row rules to be drawn on top of the column rules with the {{cssxref("rule-overlap")}} property, and set the {{cssxref("rule-break")}} property to break the rules at every `intersection`. We also add a {{cssxref("border")}} to delineate the container edges. Finally, we set the `row-rule-inset` property to `16px / 32px`, insetting all cap endpoints by `16px` and all junction endpoints by `32px`.
 
 ```css
 ul {
