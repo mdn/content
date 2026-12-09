@@ -494,6 +494,21 @@ The {{cssxref("random-item")}} CSS function selects one value at random from a l
 - `layout.css.random-item.enabled`
   - : Set to `true` to enable.
 
+### `inherit()` CSS function
+
+The [`inherit()`](/en-US/docs/Web/CSS/Reference/Values/inherit_function) CSS function returns the parent element's computed value for a [custom property](/en-US/docs/Web/CSS/Reference/Properties/--*) and accepts an optional fallback. This makes it possible to to derive a new value from the parent's value or the fallback, for example when nesting `inherit()` inside `calc()`.
+([Firefox bug 2091710](https://bugzil.la/2091710)).
+
+| Release channel   | Version added | Enabled by default? |
+| ----------------- | ------------- | ------------------- |
+| Nightly           | 162           | Yes                 |
+| Developer Edition | 162           | No                  |
+| Beta              | 162           | No                  |
+| Release           | 162           | No                  |
+
+- `layout.css.inherit-function.enabled`
+  - : Set to `true` to enable.
+
 ## SVG
 
 **No experimental features in this release cycle.**
