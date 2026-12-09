@@ -93,7 +93,7 @@ For example:
 This function is accepted in values for the following CSS properties:
 
 - \{{cssxref("filter")}}
-- \{{cssxref("background-filter")}}
+- \{{cssxref("backdrop-filter")}}
 ```
 
 ## Syntax
