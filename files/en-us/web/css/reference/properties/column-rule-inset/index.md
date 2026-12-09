@@ -455,7 +455,7 @@ function doEverything() {
 }
 ```
 
-{{EmbedLiveSample("Two-value syntax", "", "400")}}
+{{EmbedLiveSample("Two-value syntax", "", "420")}}
 
 Toggle the slash. When present, the first value specifies the cap endpoints (at the container's edge) while the second value specifies the junction endpoints. When removed, the first value specifies the starts, or tops, of the column rules and the second specifies the end, or bottom, insets. You can also use the sliders to change either or both values.
 
