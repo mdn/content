@@ -55843,33 +55843,6 @@
       "wesj"
     ]
   },
-  "Web/API/Screen/mozBrightness": {
-    "modified": "2020-10-15T21:20:21.065Z",
-    "contributors": [
-      "ExE-Boss",
-      "fscholz",
-      "cvrebert",
-      "Sebastianz",
-      "teoli",
-      "MHasan",
-      "kscarfone",
-      "namolmes",
-      "Sheppy",
-      "jswisher"
-    ]
-  },
-  "Web/API/Screen/mozEnabled": {
-    "modified": "2020-10-15T21:20:02.821Z",
-    "contributors": [
-      "mfuji09",
-      "ExE-Boss",
-      "fscholz",
-      "teoli",
-      "jsx",
-      "kscarfone",
-      "Sheppy"
-    ]
-  },
   "Web/API/Screen/orientation": {
     "modified": "2020-10-15T21:23:42.968Z",
     "contributors": [
