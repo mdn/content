@@ -72,10 +72,10 @@ trustedTypes.createPolicy("default", {
 });
 ```
 
-With this policy as the default, it will be used if the site's code tries to assign a string to an injection sink that accepts a {{domxref("TrustedScriptURL")}} object, such as {{domxref("HTMLScriptElement.src")}}:
+If code then assigns a string to a sink that accepts a {{domxref("TrustedScriptURL")}} (such as {{domxref("HTMLScriptElement.src")}}) the browser calls the default policy's `createScriptURL()` and uses its return value:
 
 ```js
-const scriptElement = document.querySelector("script");
+const scriptElement = document.createElement("script");
 scriptElement.src = "https://cdn.example/script.js";
 // Please use trusted types.
 console.log(scriptElement.src);
