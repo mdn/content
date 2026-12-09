@@ -315,7 +315,7 @@ inset.addEventListener("input", () => {
 
 #### Result
 
-{{EmbedLiveSample("Basic usage", "", "330")}}
+{{EmbedLiveSample("Basic usage", "", "350")}}
 
 Change the size of the inset. Note how all the column segments grow and shrink equally.
 
