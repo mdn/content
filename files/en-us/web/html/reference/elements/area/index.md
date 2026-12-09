@@ -126,7 +126,6 @@ This element's attributes include the [global attributes](/en-US/docs/Web/HTML/R
 
     > [!NOTE]
     > Setting `target="_blank"` on `<area>` elements implicitly provides the same `rel` behavior as setting [`rel="noopener"`](/en-US/docs/Web/HTML/Reference/Attributes/rel/noopener) which does not set `window.opener`. See [browser compatibility](#browser_compatibility) for support status.
-
 - `type`
   - : Hints at type of the linked resource as a valid [MIME type](/en-US/docs/Web/HTTP/Guides/MIME_types), such as `application/pdf`. Relevant only if the [`href`](#href) attribute is present.
 
