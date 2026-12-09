@@ -3,9 +3,13 @@ title: "`random-item()` CSS function"
 short-title: random-item()
 slug: Web/CSS/Reference/Values/random-item
 page-type: css-function
+status:
+  - experimental
 browser-compat: css.types.random-item
 sidebar: cssref
 ---
+
+{{SeeCompatTable}}
 
 The **`random-item()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) picks one value at random from a list of values, and uses it in a property value.
 
@@ -61,6 +65,10 @@ random-item(element-scoped, red, green, blue)
 random-item(property-scoped, red, green, blue)
 random-item(property-index-scoped, red, green, blue)
 random-item(--my-key element-scoped, red, green, blue)
+
+/* With items that contain commas */
+random-item(--my-key, {Times, serif}, sans-serif, monospace)
+random-item(--my-key, {Times, serif}, {Arial, sans-serif})
 ```
 
 ### Parameters
@@ -71,6 +79,9 @@ The `random-item(<random-key>, <items>)` function accepts the following paramete
   - : Controls which functions in the document should share a random base value. Specified as `auto`, a {{cssxref("dashed-ident")}}, one of the scope keywords `element-scoped`, `property-scoped`, or `property-index-scoped`, optionally combined with a `<dashed-ident>`, or `fixed <number>`.
 - `<items>`
   - : A comma-separated list of one or more values to choose from. Each item should be a valid value for the place where the function is used.
+
+  > [!NOTE]
+  > If an item contains a comma (`,`), wrap it in curly braces to keep it as one item. For example, `{Times, serif}` is one item with the value `Times, serif`, not two items, `Times` and `serif`.
 
 ### Return value
 
@@ -181,7 +192,7 @@ This example shows how to use `<random-key>` across multiple `random-item()` fun
 
 #### CSS
 
-Both `random-item()` functions use the same `<random-key>`, `--theme element-scoped`. The `--theme` name makes the two properties share a random base value, and `element-scoped` gives each element its own random base value. Because both `random-item()` functions have the same number of items, the background color and border color are always chosen from the same position in their lists.
+Both `random-item()` functions use the same `<random-key>`, `--theme element-scoped`. The `--theme` name makes the two properties share a random base value, and `element-scoped` gives each element its own random base value. Because both `random-item()` functions have the same number of items, the background color and border color are always chosen from the same position in their lists. If the lists had different numbers of items, the chosen positions wouldn't always match.
 
 ```css
 ul {

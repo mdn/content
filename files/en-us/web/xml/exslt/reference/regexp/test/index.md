@@ -2,6 +2,8 @@
 title: regexp:test()
 slug: Web/XML/EXSLT/Reference/regexp/test
 page-type: exslt-function
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

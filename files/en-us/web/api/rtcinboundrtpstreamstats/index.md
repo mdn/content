@@ -48,7 +48,7 @@ The statistics can be obtained by iterating the {{domxref("RTCStatsReport")}} re
 - {{domxref("RTCInboundRtpStreamStats.frameWidth", "frameWidth")}}
   - : A positive integer that indicates the width of the last decoded frame, in pixels.
     _Undefined for audio streams and before the first frame is decoded._
-- {{domxref("RTCInboundRtpStreamStats.freezeCount", "freezeCount")}} {{experimental_inline}}
+- {{domxref("RTCInboundRtpStreamStats.freezeCount", "freezeCount")}}
   - : A positive integer that indicates the total number of video freezes experienced by this receiver.
     _Undefined for audio streams._
 - {{domxref("RTCInboundRtpStreamStats.headerBytesReceived", "headerBytesReceived")}}
@@ -75,7 +75,7 @@ The statistics can be obtained by iterating the {{domxref("RTCStatsReport")}} re
     This is the value of the corresponding {{domxref("RTCRtpTransceiver.mid")}} unless that is null, in which case the statistic property is not present.
 - {{domxref("RTCInboundRtpStreamStats.packetsDiscarded", "packetsDiscarded")}}
   - : A positive integer that indicates the total number of RTP packets discarded by the jitter buffer due to late or early-arrival.
-- {{domxref("RTCInboundRtpStreamStats.pauseCount", "pauseCount")}} {{experimental_inline}}
+- {{domxref("RTCInboundRtpStreamStats.pauseCount", "pauseCount")}}
   - : A positive integer that indicates the number of video pauses experienced by this receiver.
     _Undefined for audio streams._
 - {{domxref("RTCInboundRtpStreamStats.playoutId", "playoutId")}} {{experimental_inline}}
@@ -99,13 +99,13 @@ The statistics can be obtained by iterating the {{domxref("RTCStatsReport")}} re
 - {{domxref("RTCInboundRtpStreamStats.totalDecodeTime", "totalDecodeTime")}}
   - : A number that indicates the total time spent decoding frames in this stream, in seconds.
     _Undefined for audio streams._
-- {{domxref("RTCInboundRtpStreamStats.totalFreezesDuration", "totalFreezesDuration")}} {{experimental_inline}}
+- {{domxref("RTCInboundRtpStreamStats.totalFreezesDuration", "totalFreezesDuration")}}
   - : A positive number that indicates the total time that the stream has spent frozen, in seconds.
     _Undefined for audio streams._
 - {{domxref("RTCInboundRtpStreamStats.totalInterFrameDelay", "totalInterFrameDelay")}}
   - : A positive number that indicates the total time spent between consecutively rendered frames, recorded just after a frame has been rendered.
     _Undefined for audio streams._
-- {{domxref("RTCInboundRtpStreamStats.totalPausesDuration", "totalPausesDuration")}} {{experimental_inline}}
+- {{domxref("RTCInboundRtpStreamStats.totalPausesDuration", "totalPausesDuration")}}
   - : A positive number that indicates the total time that the stream has spent with paused video, in seconds.
     _Undefined for audio streams._
 - {{domxref("RTCInboundRtpStreamStats.totalProcessingDelay", "totalProcessingDelay")}}

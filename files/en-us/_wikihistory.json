@@ -38989,10 +38989,6 @@
       "markg"
     ]
   },
-  "Web/API/HTMLMediaElement/seekToNextFrame": {
-    "modified": "2020-10-15T21:47:23.495Z",
-    "contributors": ["fscholz", "Sheppy"]
-  },
   "Web/API/HTMLMediaElement/seekable": {
     "modified": "2020-11-02T10:13:09.602Z",
     "contributors": [
@@ -52078,16 +52074,6 @@
       "kscarfone"
     ]
   },
-  "Web/API/PushManager/hasPermission": {
-    "modified": "2020-10-15T21:34:03.164Z",
-    "contributors": [
-      "fscholz",
-      "Sebastianz",
-      "jpmedley",
-      "chrisdavidmills",
-      "kscarfone"
-    ]
-  },
   "Web/API/PushManager/permissionState": {
     "modified": "2020-10-15T21:34:46.597Z",
     "contributors": [
@@ -52097,37 +52083,6 @@
       "chrisdavidmills",
       "jpmedley",
       "Callahad"
-    ]
-  },
-  "Web/API/PushManager/register": {
-    "modified": "2020-10-15T21:23:44.253Z",
-    "contributors": [
-      "mfuji09",
-      "ExE-Boss",
-      "fscholz",
-      "Sebastianz",
-      "chrisdavidmills",
-      "jpmedley",
-      "teoli",
-      "kscarfone",
-      "Jeremie",
-      "Willyaranda",
-      "nikhilm"
-    ]
-  },
-  "Web/API/PushManager/registrations": {
-    "modified": "2020-10-15T21:24:16.479Z",
-    "contributors": [
-      "mfuji09",
-      "ExE-Boss",
-      "fscholz",
-      "Sebastianz",
-      "chrisdavidmills",
-      "jpmedley",
-      "teoli",
-      "kscarfone",
-      "Jeremie",
-      "nikhilm"
     ]
   },
   "Web/API/PushManager/subscribe": {
@@ -52156,21 +52111,6 @@
   "Web/API/PushManager/supportedContentEncodings_static": {
     "modified": "2020-10-15T21:57:40.045Z",
     "contributors": ["fscholz", "jpmedley"]
-  },
-  "Web/API/PushManager/unregister": {
-    "modified": "2020-10-15T21:23:58.300Z",
-    "contributors": [
-      "mfuji09",
-      "ExE-Boss",
-      "fscholz",
-      "Sebastianz",
-      "chrisdavidmills",
-      "jpmedley",
-      "teoli",
-      "kscarfone",
-      "Jeremie",
-      "Willyaranda"
-    ]
   },
   "Web/API/PushMessageData": {
     "modified": "2020-10-24T04:46:09.914Z",

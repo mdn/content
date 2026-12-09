@@ -2,6 +2,8 @@
 title: <xsl:choose>
 slug: Web/XML/XSLT/Reference/Element/choose
 page-type: xslt-element
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 
