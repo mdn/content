@@ -12,6 +12,8 @@ The **`PushManager.getSubscription()`** method of the {{domxref("PushManager")}}
 
 It returns a {{jsxref("Promise")}} that resolves to a {{domxref("PushSubscription")}} object containing details of an existing subscription. If no existing subscription exists, this resolves to a `null` value.
 
+When called through {{domxref("Window.pushManager")}}, it retrieves the subscription that belongs to the root of the page's origin, rather than to a service worker registration.
+
 ## Syntax
 
 ```js-nolint

@@ -22,6 +22,8 @@ _Inherits properties from its parent, {{domxref("ExtendableEvent")}}. Additional
 
 - {{domxref("PushEvent.data")}} {{ReadOnlyInline}}
   - : Returns a reference to a {{domxref("PushMessageData")}} object containing data sent to the {{domxref("PushSubscription")}}.
+- {{domxref("PushEvent.notification")}} {{ReadOnlyInline}} {{Experimental_Inline}}
+  - : Returns a {{domxref("Notification")}} object describing the notification of a [declarative push message](/en-US/docs/Web/API/Push_API#declarative_push_messages) that the service worker can change, or `null`.
 
 ## Instance methods
 
