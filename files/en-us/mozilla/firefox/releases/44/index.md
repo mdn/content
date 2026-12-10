@@ -188,7 +188,7 @@ _No change._
 
 ## Security
 
-- RC4 is now also disabled by default on Beta and Release versions of the browser ([Firefox bug 1201025](https://bugzil.la/1201025)) and the whitelist is now empty by default ([Firefox bug 1215796](https://bugzil.la/1215796)).
+- RC4 is now also disabled by default on Beta and Release versions of the browser ([Firefox bug 1201025](https://bugzil.la/1201025)) and the allowlist is now empty by default ([Firefox bug 1215796](https://bugzil.la/1215796)).
 
 ## Changes for add-on and Mozilla developers
 

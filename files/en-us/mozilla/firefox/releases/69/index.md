@@ -126,7 +126,7 @@ This article provides information about the changes in Firefox 69 that will affe
 
 ### Other changes
 
-- There are now [Group Policy options](https://github.com/mozilla/policy-templates/blob/master/README.md#extensionsettings) to blacklist all extensions except the ones that have been whitelisted ([Firefox bug 1522823](https://bugzil.la/1522823)).
+- There are now [Group Policy options](https://github.com/mozilla/policy-templates/blob/master/README.md#extensionsettings) to denylist all extensions except the ones that have been allowlisted ([Firefox bug 1522823](https://bugzil.la/1522823)).
 
 ## See also
 

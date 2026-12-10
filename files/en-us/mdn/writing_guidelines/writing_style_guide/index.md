@@ -93,11 +93,15 @@ MDN has a wide and diverse audience.
 We strongly encourage keeping text as inclusive as possible.
 Some terms, while not intending to be offensive, may alienate readers of certain backgrounds, such as:
 
+<!-- vale MDN.InclusiveTerms = NO -->
+
 - Avoid using the terms **master** and **slave** and instead use **main** and **replica**.
 - Replace **whitelist** and **blacklist** with **allowlist** and **denylist**.
 - **Sanity** should be replaced with **coherence**.
 - Instead of **dummy**, use **placeholder**.
 - You should not need to use the terms **crazy** and **insane** in documentation; however, if the case arises, consider using **fantastic** instead.
+
+<!-- vale MDN.InclusiveTerms = YES -->
 
 Avoid figurative idioms with depictions of violence or cruelty, which trigger certain audiences and set the wrong tone for documentation. For example:
 

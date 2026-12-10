@@ -218,7 +218,7 @@ The following changes were made to the {{domxref("CanvasRenderingContext2D")}} i
 
 #### Miscellaneous CSS changes
 
-- The {{cssxref("text-shadow")}} property now caps the blur radius to 300px for sanity and performance reasons.
+- The {{cssxref("text-shadow")}} property now caps the blur radius to 300px for practical and performance reasons.
 - The {{cssxref("overflow")}} property no longer applies to table-group elements (`<thead>`, `<tbody>`, and `<tfoot>`).
 - The `-moz-appearance` property now supports the `-moz-win-borderless-glass` value, which applies a borderless Aero Glass look to an element.
 - The [`-moz-device-pixel-ratio`](/en-US/docs/Web/CSS/Reference/At-rules/@media/-moz-device-pixel-ratio) media feature has been added, allowing the use of the device pixels per CSS pixel ratio to be used in [Media Queries](/en-US/docs/Web/CSS/Guides/Media_queries/Using).
@@ -381,7 +381,7 @@ Several changes were made to the `<xul:tabbrowser>` element that impact extensio
 
 #### Remote XUL support removed
 
-Remote XUL is no longer supported; this affects XUL documents being served through HTTP; also, you can no longer load XUL documents using `file://` URLs unless you create the preference `dom.allow_XUL_XBL_for_file` and set it to `true`. There is, however, a whitelist feature that can be used to allow specific domains to load remote XUL.
+Remote XUL is no longer supported; this affects XUL documents being served through HTTP; also, you can no longer load XUL documents using `file://` URLs unless you create the preference `dom.allow_XUL_XBL_for_file` and set it to `true`. There is, however, an allowlist feature that can be used to allow specific domains to load remote XUL.
 
 #### Miscellaneous XUL changes
 

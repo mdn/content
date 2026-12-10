@@ -107,7 +107,7 @@ If you're a developer trying to get a handle on all the new features in Firefox 
 ### User experience
 
 - **Easier password management.** An information bar at the top of the browser window now appears to allow you to save passwords after a successful login.
-- **Simplified add-on installation.** You can now install extensions from third-party download sites in fewer clicks, thanks to the removal of the add-on download site whitelist.
+- **Simplified add-on installation.** You can now install extensions from third-party download sites in fewer clicks, thanks to the removal of the add-on download site allowlist.
 - **New Download Manager.** The download manager makes it easier to locate your downloaded files.
 - **Resumable downloads.** You can now resume downloads after restarting the browser or resetting your network connection.
 - **Full page zoom.** From the View menu and using keyboard shortcuts, you can now zoom in and out on the content of entire pages — this scales not just the text but the layout and images as well.

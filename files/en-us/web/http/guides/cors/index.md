@@ -80,7 +80,7 @@ A _simple request_ is one that **meets all the following conditions**:
 >
 > - [Require preflight for non-standard CORS-safelisted request headers Accept, Accept-Language, and Content-Language](https://webkit.org/b/165178)
 > - [Allow commas in Accept, Accept-Language, and Content-Language request headers for simple CORS](https://webkit.org/b/165566)
-> - [Switch to a blacklist model for restricted Accept headers in simple CORS requests](https://webkit.org/b/166363)
+> - <!-- vale MDN.InclusiveTerms = NO -->[Switch to a blacklist model for restricted Accept headers in simple CORS requests](https://webkit.org/b/166363)<!-- vale MDN.InclusiveTerms = YES -->
 >
 > No other browsers implement these extra restrictions because they're not part of the spec.
 
