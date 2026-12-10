@@ -2,6 +2,8 @@
 title: Common XSLT Errors
 slug: Web/XML/XSLT/Guides/Common_errors
 page-type: guide
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

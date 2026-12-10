@@ -3,10 +3,12 @@ title: "Sanitizer: removeProcessingInstruction() method"
 short-title: removeProcessingInstruction()
 slug: Web/API/Sanitizer/removeProcessingInstruction
 page-type: web-api-instance-method
+status:
+  - experimental
 browser-compat: api.Sanitizer.removeProcessingInstruction
 ---
 
-{{APIRef("HTML Sanitizer API")}}
+{{APIRef("HTML Sanitizer API")}}{{SeeCompatTable}}
 
 The **`removeProcessingInstruction()`** method of the {{domxref("Sanitizer")}} interface removes a previously allowed {{glossary("processing instruction")}} from a sanitizer configuration.
 
