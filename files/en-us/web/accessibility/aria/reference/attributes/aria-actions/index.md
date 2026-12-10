@@ -43,11 +43,7 @@ We can improve this situation using the `aria-actions` attribute:
 
 We give each control that represents a secondary action an ID, and then reference the IDs in a space-separated list in the primary control's `aria-actions` attribute. We also set a [`tabindex`](/en-US/docs/Web/HTML/Reference/Global_attributes/tabindex) of `-1` to stop the secondary controls from being focused except through script. As a result, a screen reader will announce the primary control when focused then say it has actions available. VoiceOver, for example, will make these available in its Actions menu, and selecting an action will have the same effect as clicking its associated button.
 
-You have to use JavaScript to program the click functionality and provide alternative keyboard accessibility for the secondary actions, but this is achievable.
-
-The examples in this article use {{htmlelement("button")}} controls, but you can use pretty much any interactive element to represent the primary and secondary action controls, including links, form inputs, and arbitrary markup with roles such as [`button`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/button_role), [`checkbox`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/checkbox_role), or [`link`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/link_role).
-
-The controls need to be siblings. The association won't work if they are nested inside one another, or in different parts of the DOM tree.
+The examples in this article use {{htmlelement("button")}} controls with `click` handlers. However, you can use pretty much any interactive element to represent the primary and secondary action controls, including links, form inputs, submit buttons, and arbitrary markup with roles such as [`button`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/button_role), [`checkbox`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/checkbox_role), or [`link`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/link_role).
 
 You can return an array of references to the elements representing a control's secondary actions (as referenced in its `aria-actions` attribute) using the {{domxref("Element.ariaActionsElements")}} property.
 
