@@ -22,6 +22,7 @@ Firefox 162 was released on [December 8, 2026](https://whattrainisitnow.com/rele
   This lets you {{Glossary("Render blocking", "block rendering")}} of the page until the marked stylesheet has loaded or script has run, so the page doesn't first appear unstyled or incomplete.
   You can also use [`<link rel="expect">`](/en-US/docs/Web/HTML/Reference/Attributes/rel#expect) with `blocking="render"` to block rendering until a particular element in the document has been parsed.
   ([Firefox bug 2088945](https://bugzil.la/2088945)).
+- A document can now contain more than one [`<script type="importmap">`](/en-US/docs/Web/HTML/Reference/Elements/script/type/importmap) element. The import maps are [merged](/en-US/docs/Web/HTML/Reference/Elements/script/type/importmap#merging_multiple_import_maps) into a single import map as they're registered, so you no longer need to declare all module mappings up front in one import map. ([Firefox bug 2093267](https://bugzil.la/2093267)).
 
 ### CSS
 
@@ -32,7 +33,6 @@ Firefox 162 was released on [December 8, 2026](https://whattrainisitnow.com/rele
 ### JavaScript
 
 - Regular expression buffer boundary assertions (`\A` and `\z`) are now supported. `\A` matches only at the start of the input string and `\z` only at the end, regardless of the `m` (multiline) flag — unlike `^` and `$`, which are affected by `m`. ([Firefox bug 2059792](https://bugzil.la/2059792))
-- Multiple [`<script type="importmap">`](/en-US/docs/Web/HTML/Reference/Elements/script/type/importmap) elements are now supported by default on all channels. Import maps are merged in document order, with later entries overriding earlier ones for the same specifier. ([Firefox bug 2093267](https://bugzil.la/2093267))
 
 ### HTTP
 
