@@ -3,12 +3,12 @@ name: PR Reviewdog
 on:
   workflow_run:
     workflows:
-      - "Lint content"
+      - "PR checks"
     types:
       - completed
 
 permissions:
-  # Download artifact from lint workflow.
+  # Download lint artifact from `PR checks` run.
   actions: read
   # Post inline review comments via reviewdog.
   pull-requests: write
@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   reviewdog:
-    if: github.repository_owner == 'mdn'
+    if: github.repository_owner == 'mdn' && github.event.workflow_run.conclusion != 'cancelled'
     runs-on: ubuntu-latest
     env:
       STATUS_PATH: repos/${{ github.repository }}/statuses/${{ github.event.workflow_run.head_sha }}
@@ -62,7 +62,7 @@ jobs:
         run: echo "HAS_ARTIFACT=true" >> "$GITHUB_OUTPUT"
 
       - name: Checkout
-        if: steps.identify-pr.outputs.number
+        if: steps.check.outputs.HAS_ARTIFACT == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: mdn-content
