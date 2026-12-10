@@ -71,7 +71,7 @@ Pages served with `Cache-Control: no-store` are ineligible for bfcache in most b
 > [!NOTE]
 > Chrome [allows `no-store` pages to use bfcache in limited cases](https://developer.chrome.com/docs/web-platform/bfcache-ccns), but many sites do not meet those criteria and other browsers do not behave in the same way. Therefore, it is still recommended to limit usage of `no-store` where possible.
 >
-> In Chrome, a `no-store` page is also evicted from bfcache if it makes a `fetch()` or `XMLHttpRequest` request whose response is served with `Cache-Control: no-store`, because Chrome [treats such responses as potentially sensitive](https://github.com/fergald/explainer-bfcache-ccns/blob/main/README.md). Such requests often come from third-party scripts, so review whether they need `no-store`.
+> In Chrome, a `no-store` page is also evicted from bfcache if it makes a `fetch()` or `XMLHttpRequest` request whose response is served with `Cache-Control: no-store`, because Chrome [treats such responses as potentially sensitive](https://developer.chrome.com/docs/web-platform/bfcache-ccns#sensitive_data). Such requests often come from third-party scripts, so review whether they need `no-store`.
 
 ### `unload` event listeners
 
