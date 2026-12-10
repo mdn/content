@@ -84,7 +84,7 @@ There are three distinct usage contexts in which `<install>` is useful:
 
 Installing an app requires a manifest ID, which represents the app's identity. In the examples we've already seen in this page, we've assumed that the app manifests specify an [`id`](/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/id) field. This is best practice: see [Always include an `id`](/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/id#always_include_an_id). The browser can find the ID in the manifest, therefore `manifestId` attributes are not required in your `<install>` elements.
 
-If your manifest doesn't include an `id` field, the browser will use the manifest's [`start_url`](/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/start_url) as the ID, but you must also include it in the `<install>` element's `manifestId` attribute so that the app to install has a stable, explicit identity rather than one that is implied (and which could change if the `start_url` were to change). If this does not match the ID of the app, installation will fail ({{domxref("InstallResultEvent.result")}} will equal `invalid-data`).
+If your manifest doesn't include an `id` field, the browser will use the manifest's [`start_url`](/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/start_url) as the ID, but you must also include it in the `<install>` element's `manifestId` attribute. If this does not match the ID of the app, installation will fail ({{domxref("InstallResultEvent.result")}} will equal `invalid-data`).
 
 For example:
 
