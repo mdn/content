@@ -14,11 +14,13 @@ The **`manifestId`** property of the {{domxref("HTMLInstallElement")}} interface
 
 It reflects the value of the `<install>` [`manifestId`](/en-US/docs/Web/HTML/Reference/Elements/install#manifestId) attribute.
 
-`manifestId` values can be absolute or relative URLs, but the `manifestId` is always an absolute URL: if the attribute value is relative, it is resolved against the current document's base URL.
-
 ## Value
 
-A string representing the ID of the PWA to be installed, or `null` if no `manifestId` attribute was set on the `<install>` element.
+A string representing the ID of the PWA to be installed.
+
+If the `manifestId` attribute is set on the element, this property is a string representing the URL of the web app manifest. The property value is always an absolute URL: if the attribute value is given as a relative URL, it is resolved relative to the base URL of the current document.
+
+If the `manifestId` attribute is not set on this element, then this value is `null`.
 
 ## Examples
 
