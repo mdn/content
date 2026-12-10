@@ -22,11 +22,11 @@ text-autospace-size: 0.25;
 text-autospace-size: 0;
 
 /* Global values */
-text-autospace: inherit;
-text-autospace: initial;
-text-autospace: revert;
-text-autospace: revert-layer;
-text-autospace: unset;
+text-autospace-size: inherit;
+text-autospace-size: initial;
+text-autospace-size: revert;
+text-autospace-size: revert-layer;
+text-autospace-size: unset;
 ```
 
 ## Values
