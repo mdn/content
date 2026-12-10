@@ -450,7 +450,23 @@ or:
 /usr/lib64/mozilla/pkcs11-modules/<name>.json
 ```
 
-For per-user visibility, store the manifest in:
+For per-user visibility, from Firefox 164, store the manifest in:
+
+```plain
+$XDG_CONFIG_HOME/mozilla/native-messaging-hosts/<name>.json
+```
+
+```plain
+$XDG_CONFIG_HOME/mozilla/managed-storage/<name>.json
+```
+
+```plain
+$XDG_CONFIG_HOME/mozilla/pkcs11-modules/<name>.json
+```
+
+If `XDG_CONFIG_HOME` isn't set, is empty, or isn't an absolute path, `~/.config` is used in its place, for example, `~/.config/mozilla/native-messaging-hosts/<name>.json`. This location follows the [XDG Base Directory Specification](https://specifications.freedesktop.org/basedir/latest/).
+
+or, in any version of Firefox:
 
 ```plain
 ~/.mozilla/native-messaging-hosts/<name>.json
@@ -463,3 +479,5 @@ For per-user visibility, store the manifest in:
 ```plain
 ~/.mozilla/pkcs11-modules/<name>.json
 ```
+
+Firefox looks for a manifest in the `$XDG_CONFIG_HOME/mozilla` directory first (from Firefox 164), then in the `~/.mozilla` directory, and finally in the global locations. It uses the first manifest it finds. To support Firefox 163 and earlier, store per-user manifests in `~/.mozilla`.
