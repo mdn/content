@@ -1,0 +1,6 @@
+{{- range .Files -}}
+{{- $path := .Path -}}
+{{- range .Alerts -}}
+::{{ if eq .Severity "error" }}error{{ else }}warning{{ end }} file={{ $path }},line={{ .Line }},col={{ index .Span 0 }},title={{ .Check }}::{{ .Message }}
+{{ end -}}
+{{- end -}}

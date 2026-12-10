@@ -1,0 +1,11 @@
+extends: existence
+message: "Avoid '%s' in running text; use the English equivalent (e.g. 'and so on'). Allowed in parentheses and notes."
+level: suggestion
+nonword: true
+scope: sentence
+tokens:
+  - '\betc\.'
+  - '\bcf\.'
+  - '\bet al\.'
+  - '\bN\.B\.'
+  - '\bP\.S\.'

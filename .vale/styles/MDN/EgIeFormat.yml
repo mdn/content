@@ -1,0 +1,9 @@
+extends: existence
+message: "Write 'e.g.,' / 'i.e.,' with periods (found '%s')."
+level: warning
+nonword: true
+tokens:
+  - '\beg[:,]'
+  - '\bie[:,]'
+  - '\be\.g\.:'
+  - '\bi\.e\.:'

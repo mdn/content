@@ -1,0 +1,48 @@
+name: Lint prose (Vale)
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  VALE_VERSION: 3.30.0
+  VALE_SHA256: 7405d6da97dc2484650a96fefad003f844ff968def2d7a816e6953f001ab4819
+
+jobs:
+  vale:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Get changed files
+        id: check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          gh api --paginate "repos/{owner}/{repo}/compare/${BASE_SHA}...${HEAD_SHA}" \
+            --jq '.files[] | select(.status|IN("added", "modified", "renamed", "copied", "changed")) | .filename' |
+            grep -E '^files/en-us/.*\.md$' > changed-files.txt || true
+
+          if [ -s changed-files.txt ]; then
+            echo "HAS_FILES=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install Vale
+        if: steps.check.outputs.HAS_FILES == 'true'
+        run: |
+          curl -fsSL -o vale.tar.gz "https://github.com/vale-cli/vale/releases/download/v${VALE_VERSION}/vale_${VALE_VERSION}_Linux_64-bit.tar.gz"
+          echo "${VALE_SHA256}  vale.tar.gz" | sha256sum -c -
+          tar -xzf vale.tar.gz vale
+
+      # Errors fail the check, warnings are annotations only, suggestions are hidden.
+      - name: Run Vale
+        if: steps.check.outputs.HAS_FILES == 'true'
+        run: xargs -d '\n' ./vale --minAlertLevel=warning --output=.vale/github-annotations.tmpl < changed-files.txt

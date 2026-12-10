@@ -1,0 +1,6 @@
+extends: existence
+message: "Use 'placeholder' instead of '%s'."
+level: suggestion
+ignorecase: true
+tokens:
+  - dummy

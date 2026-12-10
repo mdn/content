@@ -1,0 +1,7 @@
+extends: existence
+message: "Use 'versus' in running text ('vs.' is for headings), not '%s'."
+level: suggestion
+scope: sentence
+tokens:
+  - '\bv\. '
+  - '\bvs\.? '

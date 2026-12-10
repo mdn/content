@@ -1,0 +1,6 @@
+extends: existence
+message: "Name the UI element type too (e.g. 'Click the Edit button'), not just '%s'."
+level: suggestion
+scope: raw
+raw:
+  - '\b[Cc]lick \*\*[^*]+\*\*[ ,.]'

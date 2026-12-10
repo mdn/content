@@ -1,0 +1,24 @@
+extends: substitution
+message: "Use the branded capitalization '%s' instead of '%s'."
+level: warning
+scope: [paragraph, list, table, blockquote]
+ignorecase: false
+swap:
+  Javascript: JavaScript
+  javascript: JavaScript
+  Typescript: TypeScript
+  Github: GitHub
+  Node\.JS: Node.js
+  NodeJS: Node.js
+  Nodejs: Node.js
+  Webpack: webpack
+  NPM: npm
+  Macos: macOS
+  MacOS: macOS
+  Jquery: jQuery
+  JQuery: jQuery
+  Web[Aa]ssembly: WebAssembly
+  Webassembly: WebAssembly
+  Wi-fi: Wi-Fi
+  Wifi: Wi-Fi
+  WiFi: Wi-Fi

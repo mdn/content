@@ -1,0 +1,12 @@
+extends: existence
+message: "Use gender-neutral language instead of '%s' unless referring to a specific person."
+level: warning
+ignorecase: true
+tokens:
+  - "he/she"
+  - "s/he"
+  - "his/her"
+  - "him/her"
+  - "he or she"
+  - "his or her"
+  - "him or her"

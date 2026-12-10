@@ -23,6 +23,7 @@ jobs:
       redirects: ${{ steps.filter.outputs.redirects }}
       scripts: ${{ steps.filter.outputs.scripts }}
       urls: ${{ steps.filter.outputs.urls }}
+      vale: ${{ steps.filter.outputs.vale }}
       yaml: ${{ steps.filter.outputs.yaml }}
     steps:
       - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
@@ -74,6 +75,12 @@ jobs:
               - package-lock.json
               - files/**/*.md
               - scripts/log-url-issues.js
+            vale:
+              - *shared
+              - .github/workflows/pr-check_vale.yml
+              - .vale.ini
+              - .vale/**
+              - files/**/*.md
             yaml:
               - *shared
               - .github/workflows/pr-check_yml.yml
@@ -119,6 +126,11 @@ jobs:
     if: needs.changes.outputs.urls == 'true'
     uses: ./.github/workflows/pr-check_url-issues.yml
 
+  vale:
+    needs: changes
+    if: needs.changes.outputs.vale == 'true'
+    uses: ./.github/workflows/pr-check_vale.yml
+
   yaml:
     needs: changes
     if: needs.changes.outputs.yaml == 'true'
@@ -136,6 +148,7 @@ jobs:
       - redirects
       - scripts
       - urls
+      - vale
       - yaml
     runs-on: ubuntu-latest
     steps:

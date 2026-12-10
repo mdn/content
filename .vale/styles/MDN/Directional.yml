@@ -1,0 +1,9 @@
+extends: existence
+message: "Avoid '%s'; refer to the section or example by its title or content instead."
+level: warning
+ignorecase: true
+scope: sentence
+tokens:
+  - "(?:section|example|code|table|list|figure|diagram|snippet|text|paragraph|note|page) (?:above|below)"
+  - "as (?:shown|seen|described|explained|mentioned|noted|discussed) (?:above|below)"
+  - "(?:above|below)[- ](?:mentioned|listed|described)"

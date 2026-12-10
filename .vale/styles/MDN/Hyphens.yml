@@ -1,0 +1,7 @@
+extends: substitution
+message: "Write '%s' instead of '%s'."
+level: warning
+ignorecase: true
+swap:
+  on-line: online
+  re-use: reuse

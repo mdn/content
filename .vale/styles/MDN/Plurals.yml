@@ -1,0 +1,5 @@
+extends: existence
+message: "Don't use an apostrophe for plurals of numerals or decades ('%s')."
+level: warning
+tokens:
+  - '\b\d+0\x27s\b'

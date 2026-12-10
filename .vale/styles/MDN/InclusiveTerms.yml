@@ -1,0 +1,16 @@
+extends: substitution
+message: "Use '%s' instead of '%s' (inclusive language)."
+level: error
+ignorecase: true
+swap:
+  whitelist: allowlist
+  whitelisted: allowlisted
+  blacklist: denylist
+  blacklisted: denylisted
+  slave: replica
+  master/slave: main/replica
+  master branch: main branch
+  sanity check: coherence check
+  sanity: coherence
+  crazy: unexpected
+  insane: unexpected
