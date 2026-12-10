@@ -3,10 +3,12 @@ title: "Sanitizer: allowProcessingInstruction() method"
 short-title: allowProcessingInstruction()
 slug: Web/API/Sanitizer/allowProcessingInstruction
 page-type: web-api-instance-method
+status:
+  - experimental
 browser-compat: api.Sanitizer.allowProcessingInstruction
 ---
 
-{{APIRef("HTML Sanitizer API")}}
+{{APIRef("HTML Sanitizer API")}}{{SeeCompatTable}}
 
 The **`allowProcessingInstruction()`** method of the {{domxref("Sanitizer")}} interface sets that the specified {{glossary("processing instruction")}} is allowed in the output when the sanitizer is used.
 

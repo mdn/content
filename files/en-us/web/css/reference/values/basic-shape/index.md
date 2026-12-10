@@ -93,7 +93,7 @@ The `<basic-shape>` data type is defined using a data type or function chosen fr
   - : A polygon specified by a set of comma-separated coordinate pairs, optionally preceded by a {{SVGAttr("fill-rule")}}, a corner-rounding parameter, or both.
 
 - {{cssxref("basic-shape/path","path()")}}
-  - : A custom shape specified by a quoted SVG path defintion, optionally preceded by a {{SVGAttr("fill-rule")}}.
+  - : A custom shape specified by a quoted SVG path definition, optionally preceded by a {{SVGAttr("fill-rule")}}.
 
 - {{cssxref("basic-shape/shape","shape()")}}
   - : A custom shape starting `from` a coordinate pair, followed by a series of shape commands, optionally preceded by a {{SVGAttr("fill-rule")}}.

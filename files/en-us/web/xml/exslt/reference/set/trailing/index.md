@@ -2,6 +2,8 @@
 title: set:trailing()
 slug: Web/XML/EXSLT/Reference/set/trailing
 page-type: exslt-function
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 
