@@ -14,7 +14,6 @@ The **`manifest`** property of the {{domxref("HTMLInstallElement")}} interface g
 
 It reflects the value of the `<install>` [`manifest`](/en-US/docs/Web/HTML/Reference/Elements/install#manifest) attribute.
 
-
 ## Value
 
 A string representing the URL of the web app manifest.
