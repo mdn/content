@@ -8,50 +8,45 @@ browser-compat: api.HTMLAreaElement.type
 
 {{ApiRef("HTML DOM")}}
 
-The **`type`** property of the {{domxref("HTMLAreaElement")}} interface reflects the [`type`](/en-US/docs/Web/HTML/Reference/Elements/area#type) attribute of the {{htmlelement("area")}} element. Its value must be a valid MIME type, such as `text/html`.
+The **`type`** property of the {{domxref("HTMLAreaElement")}} interface is a string that indicates the MIME type of the linked resource.
 
-This value is only a hint about the linked resource's type. Browsers do not have to rely on it when determining the actual type of the fetched resource.
+It reflects the [`type`](/en-US/docs/Web/HTML/Reference/Elements/area#type) attribute of the {{HTMLElement("area")}} element.
 
-Do not include this attribute unless the `<area>` element also has an [`href`](/en-US/docs/Web/HTML/Reference/Elements/area#href) attribute.
+This information is a hint for scripts and other tools. Browsers do not use it to determine the actual type of the linked resource.
 
-Value
------
+Only set the `type` attribute if the `<area>` element also has an [`href`](/en-US/docs/Web/HTML/Reference/Elements/area#href) attribute.
+
+## Value
 
 A string containing the MIME type, or the empty string (`""`) if the attribute is not specified.
 
-Examples
---------
-
-**Reading the `type` property**
+## Example
 
 ```html
 <map name="example-map">
   <area
     id="example-area"
     href="https://example.com"
-    type="text/html"
-    alt="Example link" />
+    type="application/pdf"
+    alt="Example PDF link" />
 </map>
 ```
 
 ```js
 const area = document.getElementById("example-area");
 
-console.log(area.type); // "text/html"
+console.log(area.type); // "application/pdf"
 ```
 
-Specifications
---------------
+## Specifications
 
 {{Specifications}}
 
-Browser compatibility
----------------------
+## Browser compatibility
 
 {{Compat}}
 
-See also
---------
+## See also
 
 - {{domxref("HTMLAnchorElement.type")}}
 - {{HTMLElement("area")}}

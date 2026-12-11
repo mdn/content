@@ -8,21 +8,19 @@ browser-compat: api.HTMLAreaElement.hreflang
 
 {{ApiRef("HTML DOM")}}
 
-The **`hreflang`** property of the {{domxref("HTMLAreaElement")}} interface reflects the [`hreflang`](/en-US/docs/Web/HTML/Reference/Elements/area#hreflang) attribute of the {{htmlelement("area")}} element. Its value must be a valid {{glossary("BCP 47 language tag")}}, such as `en` or `en-IN`.
+The **`hreflang`** property of the {{domxref("HTMLAreaElement")}} interface is a string that indicates the natural language of the linked resource, expressed as a {{glossary("BCP 47 language tag")}}.
 
-This value is only a hint about the language of the linked resource. Browsers do not have to rely on it and can use information associated with the resource itself, such as HTTP headers, to determine its language.
+It reflects the [`hreflang`](/en-US/docs/Web/HTML/Reference/Elements/area#hreflang) attribute of the {{HTMLElement("area")}} element.
 
-Do not include this attribute unless the `<area>` element also has an [`href`](/en-US/docs/Web/HTML/Reference/Elements/area#href) attribute.
+This information is a hint for scripts and other tools that provide language information to readers. Browsers do not use it to determine the language of the linked resource.
 
-Value
------
+Only set the `hreflang` attribute if the `<area>` element also has an [`href`](/en-US/docs/Web/HTML/Reference/Elements/area#href) attribute.
+
+## Value
 
 A string containing a language tag, or the empty string (`""`) if the attribute is not specified.
 
-Examples
---------
-
-**Reading the `hreflang` property**
+## Example
 
 ```html
 <map name="example-map">
@@ -40,18 +38,15 @@ const area = document.getElementById("example-area");
 console.log(area.hreflang); // "en-IN"
 ```
 
-Specifications
---------------
+## Specifications
 
 {{Specifications}}
 
-Browser compatibility
----------------------
+## Browser compatibility
 
 {{Compat}}
 
-See also
---------
+## See also
 
 - {{domxref("HTMLAnchorElement.hreflang")}}
 - {{HTMLElement("area")}}
