@@ -7,17 +7,17 @@ browser-compat: api.WorkletPerformance
 
 {{APIRef("Performance API")}}
 
-The **`WorkletPerformance`** interface provides high resolution timestamps to code that runs in an audio worklet.
+The **`WorkletPerformance`** interface of the [Performance API](/en-US/docs/Web/API/Performance_API) provides high resolution timestamps to code that runs in an audio worklet.
 
 ## Instance methods
 
-- {{domxref("WorkletPerformance.now()")}}
+- {{domxref("WorkletPerformance.now()")}} {{Experimental_Inline}}
   - : Returns a {{domxref("DOMHighResTimeStamp")}} that represents the number of milliseconds since the time origin of the window that created the worklet.
 
 ## Description
 
-Audio worklet code gets its `WorkletPerformance` object from the {{domxref("AudioWorkletGlobalScope.performance")}} property, usually by writing `performance`.
-The object's only member is the {{domxref("WorkletPerformance.now()", "now()")}} method, which returns the time in milliseconds since the time origin of the window that created the worklet.
+Audio worklet code gets its `WorkletPerformance` object from the {{domxref("AudioWorkletGlobalScope.performance")}} property.
+Because this property belongs to the worklet's global scope, code can call the method as `performance.now()`.
 
 ## Examples
 
@@ -36,4 +36,4 @@ For examples, see {{domxref("AudioWorkletGlobalScope.performance")}} and {{domxr
 - {{domxref("AudioWorkletGlobalScope.performance")}}
 - {{domxref("Performance")}}
 - [High precision timing](/en-US/docs/Web/API/Performance_API/High_precision_timing)
-- [Using AudioWorklet](/en-US/docs/Web/API/Web_Audio_API/Using_AudioWorklet)
+- [Background audio processing using AudioWorklet](/en-US/docs/Web/API/Web_Audio_API/Using_AudioWorklet)

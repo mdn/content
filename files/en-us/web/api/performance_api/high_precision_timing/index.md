@@ -45,7 +45,7 @@ To summarize:
 
 The Performance API uses the {{domxref("Performance.timeOrigin")}} property to determine the baseline for performance-related timestamps. All `DOMHighResTimeStamp` times are relative to the `timeOrigin` property.
 
-In Window contexts, this time origin is the time when navigation has started. In {{domxref("Worker")}} and {{domxref("ServiceWorker")}} contexts, the time origin is the time when the worker is run. In audio worklets, the time origin is the same as the time origin of the window that created the worklet, so {{domxref("WorkletPerformance.now()")}} returns times measured from the same starting point as `performance.now()` in the window.
+In Window contexts, this time origin is the time when navigation has started. In {{domxref("Worker")}} and {{domxref("ServiceWorker")}} contexts, the time origin is the time when the worker is run. In audio worklets, the time origin is that of the window that created the worklet, so {{domxref("WorkletPerformance.now()")}} returns times measured from the same starting point as `performance.now()` in the window.
 
 In the previous version of the specification (Level 1), the `performance.now()` method used to be relative to [`performance.timing.navigationStart`](/en-US/docs/Web/API/PerformanceTiming/navigationStart) property from the Navigation Timing specification. However, this changed in a later version of the specification (Level 2) and `performance.now()` is now relative to {{domxref("Performance.timeOrigin")}} which avoids clock change risks when comparing timestamps across webpages.
 

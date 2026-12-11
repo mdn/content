@@ -26,7 +26,7 @@ _This interface also inherits properties defined on its parent interface, {{domx
 - {{domxref("AudioWorkletGlobalScope.sampleRate", "sampleRate")}} {{ReadOnlyInline}}
   - : Returns a float that represents the sample rate of the associated {{domxref("BaseAudioContext")}}.
 - {{domxref("AudioWorkletGlobalScope.performance", "performance")}} {{ReadOnlyInline}} {{experimental_inline}}
-  - : Returns a {{domxref("WorkletPerformance")}} object, whose {{domxref("WorkletPerformance.now()", "now()")}} method returns a high resolution timestamp.
+  - : Returns a {{domxref("WorkletPerformance")}} object, which provides high resolution timestamps through its {{domxref("WorkletPerformance.now()", "now()")}} method.
 - {{domxref("AudioWorkletGlobalScope.port", "port")}} {{ReadOnlyInline}} {{experimental_inline}}
   - : Returns a {{domxref("MessagePort")}} for custom, asynchronous communication between code in the main thread and the global scope of an audio worklet.
     This allows for custom messages, such as sending and receiving control data or global settings.

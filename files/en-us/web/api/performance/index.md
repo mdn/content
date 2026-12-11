@@ -9,7 +9,7 @@ browser-compat: api.Performance
 
 The **`Performance`** interface provides access to performance-related information for the current page.
 
-Performance entries are specific to each execution context. You can access performance information for code running in a window via {{domxref("Window.performance")}}, and for code running in a worker via {{domxref("WorkerGlobalScope.performance")}}. Code running in an audio worklet uses {{domxref("AudioWorkletGlobalScope.performance")}} instead, which returns a {{domxref("WorkletPerformance")}} object that provides only the {{domxref("WorkletPerformance.now()", "now()")}} method.
+Performance entries are specific to each execution context. You can access performance information for code running in a window via {{domxref("Window.performance")}}, and for code running in a worker via {{domxref("WorkerGlobalScope.performance")}}. Code running in an audio worklet uses {{domxref("AudioWorkletGlobalScope.performance")}} instead. This returns a {{domxref("WorkletPerformance")}} object, which provides only the {{domxref("WorkletPerformance.now()", "now()")}} method.
 
 {{InheritanceDiagram}}
 

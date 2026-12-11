@@ -17,25 +17,26 @@ A {{domxref("WorkletPerformance")}} object.
 ## Description
 
 Code in an audio worklet runs on the audio rendering thread, separately from the window's main thread.
-The `performance` property gives this code a {{domxref("WorkletPerformance")}} object, with a single method {{domxref("WorkletPerformance.now()", "now()")}} that returns the current high resolution time in milliseconds.
+The `performance` property gives this code a {{domxref("WorkletPerformance")}} object, with a single method {{domxref("WorkletPerformance.now()", "now()")}} that returns a high resolution timestamp in milliseconds.
 
 The timestamps are measured from the same starting point as {{domxref("Performance.now()", "performance.now()")}} in the window that created the worklet.
-This means that you can compare timestamps from the worklet with each other and with those from the window.
+This means that you can compare timestamps from the worklet directly with those from the window.
 
 This property can be used to measure how long an {{domxref("AudioWorkletProcessor")}} takes to process audio.
 If the listener hears clicks or gaps, you can use it to check whether processing is taking longer than expected.
 
 To protect users' privacy and security, the browser rounds the timestamps.
-In a page that isn't cross-origin isolated, they're too coarse to measure very short operations.
-For details, including how to get more precise timestamps, see [Reduced precision](/en-US/docs/Web/API/WorkletPerformance/now#reduced_precision).
+In a page that isn't [cross-origin isolated](/en-US/docs/Web/API/Window/crossOriginIsolated), they're too coarse to measure very short operations.
+For details, including how to get more precise timestamps, see the [Reduced precision](/en-US/docs/Web/API/WorkletPerformance/now#reduced_precision) section of the {{domxref("WorkletPerformance.now()")}} page.
 
 ## Examples
 
 ### Measuring how long `process()` takes
 
-This example measures each call to the {{domxref("AudioWorkletProcessor.process", "process()")}} method of an audio processor, and reports the longest call to the main thread every second.
+This example measures how long each call to the {{domxref("AudioWorkletProcessor.process", "process()")}} method of an audio processor takes.
+Once per second of audio, it sends the longest time to the main thread.
 
-The processor copies its input to its output, and uses `performance.now()` to time the copy.
+The processor copies its input to its output and uses `performance.now()` to time the copy.
 It uses the {{domxref("AudioWorkletGlobalScope.currentFrame", "currentFrame")}} and {{domxref("AudioWorkletGlobalScope.sampleRate", "sampleRate")}} properties of the global scope to work out when a second of audio has passed.
 It then sends the result to the main thread using its {{domxref("AudioWorkletProcessor.port", "port")}}.
 
@@ -45,7 +46,7 @@ class TimingProcessor extends AudioWorkletProcessor {
   constructor() {
     super();
     this.longest = 0;
-    this.nextReportFrame = sampleRate;
+    this.nextReportFrame = currentFrame + sampleRate;
   }
 
   process(inputs, outputs, parameters) {
@@ -67,7 +68,9 @@ class TimingProcessor extends AudioWorkletProcessor {
       this.longest = 0;
       this.nextReportFrame = currentFrame + sampleRate;
     }
-    return true;
+
+    // Keep running only while the input is active
+    return false;
   }
 }
 
@@ -75,7 +78,7 @@ registerProcessor("timing-processor", TimingProcessor);
 ```
 
 The main script loads the processor and creates an {{domxref("AudioWorkletNode")}} that uses it.
-It logs each message that it receives on the node's {{domxref("AudioWorkletNode.port", "port")}}, and then plays a tone from an {{domxref("OscillatorNode")}} through the node for five seconds.
+It logs each message that it receives on the node's {{domxref("AudioWorkletNode.port", "port")}} and then plays a tone from an {{domxref("OscillatorNode")}} through the node for five seconds.
 
 ```js
 const audioContext = new AudioContext();
@@ -95,7 +98,7 @@ oscillator.stop(audioContext.currentTime + 5);
 Browsers usually don't let an {{domxref("AudioContext")}} start until the user interacts with the page (see the [Autoplay guide](/en-US/docs/Web/Media/Guides/Autoplay)).
 So in practice, you'd run this code from an event handler, such as a handler for a button's {{domxref("Element/click_event", "click")}} event.
 
-In a page that isn't cross-origin isolated, a copy this small usually measures as `0`, because it takes less time than the resolution of the timestamps.
+A copy this small takes less time than the resolution of the timestamps, so the longest time is usually reported as `0`, or as the smallest time step that the timestamps can show.
 
 ## Specifications
 
@@ -110,4 +113,4 @@ In a page that isn't cross-origin isolated, a copy this small usually measures a
 - {{domxref("WorkletPerformance")}}
 - {{domxref("Window.performance")}}
 - {{domxref("WorkerGlobalScope.performance")}}
-- [Using AudioWorklet](/en-US/docs/Web/API/Web_Audio_API/Using_AudioWorklet)
+- [Background audio processing using AudioWorklet](/en-US/docs/Web/API/Web_Audio_API/Using_AudioWorklet)
