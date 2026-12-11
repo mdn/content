@@ -18,7 +18,7 @@ When an `IntersectionObserver` is created, it's configured to watch for given ra
 
 ## Instance properties
 
-- {{domxref("IntersectionObserver.delay")}} {{ReadOnlyInline}} {{experimental_inline}}
+- {{domxref("IntersectionObserver.delay")}} {{ReadOnlyInline}}
   - : An integer indicating the minimum delay between notifications from this observer.
 - {{domxref("IntersectionObserver.root")}} {{ReadOnlyInline}}
   - : The {{domxref("Element")}} or {{domxref("Document")}} whose bounds are used as the bounding box when testing for intersection. If no `root` value was passed to the constructor or its value is `null`, the top-level document's viewport is used.

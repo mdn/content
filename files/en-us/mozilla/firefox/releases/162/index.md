@@ -22,6 +22,7 @@ Firefox 162 was released on [December 8, 2026](https://whattrainisitnow.com/rele
   This lets you {{Glossary("Render blocking", "block rendering")}} of the page until the marked stylesheet has loaded or script has run, so the page doesn't first appear unstyled or incomplete.
   You can also use [`<link rel="expect">`](/en-US/docs/Web/HTML/Reference/Attributes/rel#expect) with `blocking="render"` to block rendering until a particular element in the document has been parsed.
   ([Firefox bug 2088945](https://bugzil.la/2088945)).
+- A document can now contain more than one [`<script type="importmap">`](/en-US/docs/Web/HTML/Reference/Elements/script/type/importmap) element. Firefox [merges multiple import maps](/en-US/docs/Web/HTML/Reference/Elements/script/type/importmap#merging_multiple_import_maps) into a single map as it registers them. As a result, you no longer need to declare all module mappings up front in one import map. ([Firefox bug 2093267](https://bugzil.la/2093267)).
 
 ### CSS
 
@@ -32,7 +33,6 @@ Firefox 162 was released on [December 8, 2026](https://whattrainisitnow.com/rele
 ### JavaScript
 
 - The [`\A`, `\z`, and `\Z` buffer boundary assertions](/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Buffer_boundary_assertion) are now supported in regular expressions with the `u` or `v` flag. `\A` matches the start of the whole string and `\z` matches its end, even when the [`m`](/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/multiline) flag makes `^` and `$` match at line boundaries. `\Z` also matches before a line break at the end of the string. ([Firefox bug 2059792](https://bugzil.la/2059792)).
-- Multiple [`<script type="importmap">`](/en-US/docs/Web/HTML/Reference/Elements/script/type/importmap) elements are now supported by default on all channels. Import maps are merged in document order, with later entries overriding earlier ones for the same specifier. ([Firefox bug 2093267](https://bugzil.la/2093267))
 
 ### HTTP
 

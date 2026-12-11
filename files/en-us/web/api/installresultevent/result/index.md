@@ -3,10 +3,12 @@ title: "InstallResultEvent: result property"
 short-title: result
 slug: Web/API/InstallResultEvent/result
 page-type: web-api-instance-property
+status:
+  - experimental
 browser-compat: api.InstallResultEvent.result
 ---
 
-{{APIRef("HTML DOM")}}
+{{APIRef("HTML DOM")}}{{SeeCompatTable}}
 
 The **`result`** read-only property of the {{domxref("InstallResultEvent")}} interface represents the result of a [progressive web app (PWA)](/en-US/docs/Glossary/Progressive_web_apps) installation.
 
