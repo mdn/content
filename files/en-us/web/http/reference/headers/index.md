@@ -56,6 +56,18 @@ Headers can also be grouped according to how {{Glossary("Proxy_server", "proxies
 - {{HTTPHeader("No-Vary-Search")}} {{experimental_inline}}
   - : Specifies a set of rules that define how a URL's query parameters will affect cache matching. These rules dictate whether the same URL with different URL parameters should be saved as separate browser cache entries.
 
+## Compression Dictionary Transport
+
+[Compression Dictionary Transport](/en-US/docs/Web/HTTP/Guides/Compression_dictionary_transport) is a way of using a shared compression dictionary to reduce the transport size of HTTP responses rather than using the standard static dictionary in {{glossary("Brotli compression")}} or {{glossary("Zstandard compression")}}.
+
+- {{HTTPHeader("Available-Dictionary")}}
+  - : A browser can use this request header to indicate the best dictionary it has available for the server to use for compression.
+- {{HTTPHeader("Dictionary-ID")}}
+  - : Used when a browser already has a dictionary available for a resource and the server provided an `id` for the dictionary in the `Use-As-Dictionary` header.
+    Requests for resources that can use the dictionary have an `Available-Dictionary` header and the server-provided dictionary `id` in the `Dictionary-ID` header.
+- {{HTTPHeader("Use-As-Dictionary")}}
+  - : Lists the matching criteria that the dictionary can be used for in future requests.
+
 ## Conditionals
 
 - {{HTTPHeader("Last-Modified")}}
@@ -469,18 +481,6 @@ Network client hints allow a server to choose what information is sent based on 
   - : Application layer round trip time (RTT) in milliseconds, which includes the server processing time. This is part of the [Network Information API](/en-US/docs/Web/API/Network_Information_API).
 - {{HTTPHeader("Save-Data")}} {{experimental_inline}}
   - : A string `on` that indicates the user agent's preference for reduced data usage.
-
-### Compression Dictionary Transport
-
-[Compression Dictionary Transport](/en-US/docs/Web/HTTP/Guides/Compression_dictionary_transport) is a way of using a shared compression dictionary to reduce the transport size of HTTP responses rather than using the standard static dictionary in {{glossary("Brotli compression")}} or {{glossary("Zstandard compression")}}.
-
-- {{HTTPHeader("Available-Dictionary")}} {{experimental_inline}}
-  - : A browser can use this request header to indicate the best dictionary it has available for the server to use for compression.
-- {{HTTPHeader("Dictionary-ID")}} {{experimental_inline}}
-  - : Used when a browser already has a dictionary available for a resource and the server provided an `id` for the dictionary in the `Use-As-Dictionary` header.
-    Requests for resources that can use the dictionary have an `Available-Dictionary` header and the server-provided dictionary `id` in the `Dictionary-ID` header.
-- {{HTTPHeader("Use-As-Dictionary")}} {{experimental_inline}}
-  - : Lists the matching criteria that the dictionary can be used for in future requests.
 
 ### Privacy
 
