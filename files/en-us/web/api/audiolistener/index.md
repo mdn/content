@@ -16,7 +16,7 @@ It is important to note that there is only one listener per context and that it 
 ## Instance properties
 
 > [!NOTE]
-> The position, forward, and up value are set and retrieved using different syntaxes. Retrieval is done by accessing, for example, `AudioListener.positionX`, while setting the same property is done with `AudioListener.positionX.value`.
+> In browsers that support these properties, each position, forward, and up property returns a read-only reference to an {{domxref("AudioParam")}}. To read or change the numeric value, use the parameter's {{domxref("AudioParam.value", "value")}} property.
 
 - {{domxref("AudioListener.positionX")}} {{ReadOnlyInline}}
   - : Represents the horizontal position of the listener in a right-hand cartesian coordinate system. The default is 0.
@@ -51,9 +51,23 @@ It is important to note that there is only one listener per context and that it 
 
 The `setOrientation()` and `setPosition()` methods have been replaced by setting their property value equivalents. For example `setPosition(x, y, z)` can be achieved by setting `positionX.value`, `positionY.value`, and `positionZ.value` respectively.
 
-## Example
+## Examples
 
-See [`BaseAudioContext.createPanner()`](/en-US/docs/Web/API/BaseAudioContext/createPanner#examples) for example code.
+### Changing the listener's position and direction
+
+This example moves the listener to `(2, 1, 0)` and turns it to face the positive x-axis. It leaves the up direction at its default, the positive y-axis.
+
+```js
+const context = new AudioContext();
+const { listener } = context;
+
+listener.positionX.value = 2;
+listener.positionY.value = 1;
+
+// Face the positive x-axis instead of the default negative z-axis.
+listener.forwardX.value = 1;
+listener.forwardZ.value = 0;
+```
 
 ## Specifications
 
@@ -65,4 +79,5 @@ See [`BaseAudioContext.createPanner()`](/en-US/docs/Web/API/BaseAudioContext/cre
 
 ## See also
 
+- [`BaseAudioContext.createPanner()` example](/en-US/docs/Web/API/BaseAudioContext/createPanner#examples)
 - [Using the Web Audio API](/en-US/docs/Web/API/Web_Audio_API/Using_Web_Audio_API)
