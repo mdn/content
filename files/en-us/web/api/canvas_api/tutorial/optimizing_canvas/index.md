@@ -14,11 +14,39 @@ The following is a collection of tips to improve canvas performance.
 
 ### Pre-render similar primitives or repeating objects on an offscreen canvas
 
-If you find yourself repeating some of the same drawing operations on each animation frame, consider offloading them to an offscreen canvas. You can then render the offscreen image to your primary canvas as often as needed, without unnecessarily repeating the steps needed to generate it in the first place.
+Many animations draw the same shapes in every frame, such as a background that doesn't move, or a character built from several paths and fills that only changes position. Repeating all of those drawing operations in each frame wastes time, because they produce the same result every time.
 
-If the pre-rendered image won't change, convert it to an {{domxref("ImageBitmap")}} once, and draw the bitmap instead of the canvas. An `ImageBitmap` represents a bitmap image that can be drawn to a canvas without undue latency. Unlike a canvas, its content can't be changed after it's created, so the browser can prepare it for drawing once, rather than each time it's drawn.
+Instead, you can draw these parts once on an _offscreen canvas_, which is a canvas that isn't displayed on the page. Then, in each frame, copy the result to your visible canvas with a single call to {{domxref("CanvasRenderingContext2D.drawImage", "drawImage()")}}, and draw only the parts that change on top of it. One `drawImage()` call is usually much faster than repeating the drawing operations it replaces.
 
-When you pre-render into an {{domxref("OffscreenCanvas")}}, call its {{domxref("OffscreenCanvas.transferToImageBitmap()", "transferToImageBitmap()")}} method when you've finished drawing. This returns the rendered image as an `ImageBitmap` and leaves the offscreen canvas blank, so you can reuse it to pre-render the next object:
+One way to create an offscreen canvas is to create a `<canvas>` element and not add it to the document:
+
+```js
+// Pre-render the object once, on a canvas that isn't added to the page
+const spriteCanvas = document.createElement("canvas");
+spriteCanvas.width = 64;
+spriteCanvas.height = 64;
+const spriteCtx = spriteCanvas.getContext("2d");
+spriteCtx.fillStyle = "orange";
+spriteCtx.beginPath();
+spriteCtx.arc(32, 32, 32, 0, 2 * Math.PI);
+spriteCtx.fill();
+
+// In each animation frame, copy it to the visible canvas
+ctx.drawImage(spriteCanvas, x, y);
+```
+
+If the pre-rendered image won't change, convert the offscreen canvas's content to an {{domxref("ImageBitmap")}} when you've finished drawing it, and draw that bitmap in each frame instead of the offscreen canvas. An `ImageBitmap` holds a finished image that's ready to be drawn to a canvas quickly, and its content can't change after it's created. Because the browser knows the image will never change, it can keep it in whatever form is fastest to draw, without checking for updates. A canvas can be drawn into at any time, so the browser can't make that assumption about its content.
+
+To convert a `<canvas>` element, pass it to {{domxref("Window.createImageBitmap()", "createImageBitmap()")}}, which returns a {{jsxref("Promise")}} that resolves to an `ImageBitmap`:
+
+```js
+const sprite = await createImageBitmap(spriteCanvas);
+
+// In each animation frame, draw the bitmap instead of the canvas
+ctx.drawImage(sprite, x, y);
+```
+
+You can also pre-render into an {{domxref("OffscreenCanvas")}} object, which is a canvas that's never displayed and doesn't need a `<canvas>` element. When you've finished drawing, call its {{domxref("OffscreenCanvas.transferToImageBitmap()", "transferToImageBitmap()")}} method. This returns the rendered image as an `ImageBitmap` right away, without a promise, and leaves the offscreen canvas blank, so you can reuse it to pre-render the next object. The canvas's context keeps its drawing settings, such as `fillStyle` and any transforms, so reset any that the next object doesn't need:
 
 ```js
 // Pre-render the object once
@@ -34,16 +62,19 @@ const sprite = offscreen.transferToImageBitmap();
 ctx.drawImage(sprite, x, y);
 ```
 
-When you no longer need a bitmap, call {{domxref("ImageBitmap.close()")}} to release its graphics resources straight away, rather than waiting for the garbage collector to free them. A closed bitmap can't be drawn again.
+When you no longer need a bitmap, call {{domxref("ImageBitmap.close()")}} to free its graphics resources immediately. Otherwise, they stay in use until the {{Glossary("Garbage collection", "garbage collector")}} frees them. A closed bitmap can't be drawn again.
 
 ### Prepare images in advance with `createImageBitmap()`
 
-You can also turn image files into `ImageBitmap` objects. The {{domxref("Window.createImageBitmap()", "createImageBitmap()")}} method takes an image source, such as an {{domxref("HTMLImageElement")}} or a {{domxref("Blob")}}, and returns a {{jsxref("Promise")}} that resolves to an `ImageBitmap`. When the source is a `Blob`, such as an image file fetched with {{domxref("Window.fetch()", "fetch()")}}, the image is read and decoded without blocking the main thread. Create your bitmaps before your animation starts, so they're ready to draw in each frame:
+You can also turn image files into `ImageBitmap` objects, because `createImageBitmap()` accepts other image sources too, such as an {{domxref("HTMLImageElement")}} or a {{domxref("Blob")}}. When the source is a `Blob`, such as an image file fetched with {{domxref("Window.fetch()", "fetch()")}}, the image is read and decoded without blocking the {{Glossary("Main thread", "main thread")}}, so your page stays responsive while images load. Create your bitmaps before your animation starts, so they're ready to draw in each frame:
 
 ```js
 async function startAnimation() {
   // Fetch and decode the sprite before the animation starts
   const response = await fetch("sprite.png");
+  if (!response.ok) {
+    throw new Error(`HTTP error: ${response.status}`);
+  }
   const sprite = await createImageBitmap(await response.blob());
 
   function draw() {
@@ -56,7 +87,7 @@ async function startAnimation() {
 startAnimation();
 ```
 
-`createImageBitmap()` is also available in workers, as {{domxref("WorkerGlobalScope.createImageBitmap()")}}, and `ImageBitmap` objects are [transferable](/en-US/docs/Web/API/Web_Workers_API/Transferable_objects). This means you can decode images in a worker and transfer the bitmaps to the main thread, or draw them in the worker using an `OffscreenCanvas`.
+`createImageBitmap()` is also available in [web workers](/en-US/docs/Web/API/Web_Workers_API), as {{domxref("WorkerGlobalScope.createImageBitmap()")}}, and `ImageBitmap` objects are [transferable](/en-US/docs/Web/API/Web_Workers_API/Transferable_objects). This means you can do all of the fetching and decoding in a worker, then transfer the finished bitmaps to the main thread to draw. You can also draw them in the worker using an `OffscreenCanvas`.
 
 ### Avoid floating-point coordinates and use integers instead
 
