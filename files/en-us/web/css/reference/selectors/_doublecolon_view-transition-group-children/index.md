@@ -78,17 +78,17 @@ The resulting pseudo-element tree looks like this (the `heading` and `details` n
 ```plain
 ::view-transition
 └─ ::view-transition-group(card)
-   ├─ ::view-transition-image-pair(card)
-   │  ├─ ::view-transition-old(card)
-   │  └─ ::view-transition-new(card)
-   └─ ::view-transition-group-children(card)
-      ├─ ::view-transition-group(heading)
-      │  └─ ::view-transition-image-pair(heading)
-      │     ├─ ::view-transition-old(heading)
-      │     └─ ::view-transition-new(heading)
-      └─ ::view-transition-group(details)
-         └─ ::view-transition-image-pair(details)
-            └─ ::view-transition-new(details)
+   ├─ ::view-transition-group-children(card)
+   │  ├─ ::view-transition-group(heading)
+   │  │  └─ ::view-transition-image-pair(heading)
+   │  │     ├─ ::view-transition-old(heading)
+   │  │     └─ ::view-transition-new(heading)
+   │  └─ ::view-transition-group(details)
+   │     └─ ::view-transition-image-pair(details)
+   │        └─ ::view-transition-new(details)
+   └─ ::view-transition-image-pair(card)
+      ├─ ::view-transition-old(card)
+      └─ ::view-transition-new(card)
 ```
 
 ## Specifications

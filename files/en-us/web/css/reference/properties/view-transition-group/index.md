@@ -50,13 +50,56 @@ This property is specified as one of the following keyword values, or a `<custom
 
 ## Description
 
-By default, when a view transition runs, the user agent generates a {{cssxref("::view-transition-group()")}} pseudo-element for every element with a {{cssxref("view-transition-name")}}, and all of these groups are direct children of {{cssxref("::view-transition")}}. This is a "flat" pseudo-element tree, which has the same structure whatever the nesting of the original elements in the DOM.
+By default, when a view transition runs, the user agent generates a {{cssxref("::view-transition-group()")}} pseudo-element for every visible element with a non-`none` {{cssxref("view-transition-name")}}, and all of these groups are direct children of {{cssxref("::view-transition")}}. This is a "flat" pseudo-element tree, which has the same structure whatever the nesting of the original elements in the DOM.
 
-A flat tree means effects that rely on an element's descendants being children of it don't carry over into the transition. For example, if a `<dialog>` element has a `view-transition-name` and {{cssxref("overflow", "overflow: clip")}} set and contains a paragraph with its own `view-transition-name`, the dialog clips the paragraph in the live page. During the transition however, the paragraph's group is a sibling of the dialog's group. The dialog therefore can't clip it, so the paragraph animates separately from the dialog, which is probably not what you want.
+A flat tree means effects that rely on an element's descendants being children of it don't carry over into the transition. For example, say a `<section>` element has a `view-transition-name` and {{cssxref("overflow", "overflow: clip")}} set and contains descendants with their own `view-transition-name`s. The generated view transition tree would look something like this:
+
+```plain
+::view-transition
+├─ ::view-transition-group(root)
+│  ...
+├─ ::view-transition-group(section-group)
+│  └─ ::view-transition-image-pair(section-group)
+│     ├─ ::view-transition-old(section-group)
+│     └─ ::view-transition-new(section-group)
+├─ ::view-transition-group(descendant-group-1)
+│  └─ ::view-transition-image-pair(descendant-group-1)
+│     ├─ ::view-transition-old(descendant-group-1)
+│     └─ ::view-transition-new(descendant-group-1)
+├─ ::view-transition-group(descendant-group-2)
+   ...
+```
+
+The section will clip its descendants in the live page. During view transitions however, the descendant's groups are siblings of the section's group. The section group therefore can't clip the descendant groups, so they all animate separately, which is probably not what you want.
 
 The same problem applies to other effects that operate on a tree of content, such as other clipping effects like {{cssxref("clip-path")}}, {{cssxref("opacity")}}, {{cssxref("mask-image")}}, {{cssxref("filter")}}, and 3D [transforms](/en-US/docs/Web/CSS/Guides/Transforms).
 
-The `view-transition-group` property solves this problem by letting you nest view transition groups. Setting `view-transition-group: contain` on an element makes its group a parent group, and the groups of its descendants that have a `view-transition-name` are nested inside it instead of being direct children of `::view-transition`. The nested groups are placed inside a {{cssxref("::view-transition-group-children()")}} pseudo-element, which you can style to apply an effect to the entire group. For example, applying `overflow: clip` to it clips the nested groups to the parent group.
+The `view-transition-group` property solves this problem by letting you nest view transition groups. Setting `view-transition-group: contain` on an element makes its group a parent group, and the groups of its descendants that have a `view-transition-name` are nested inside it instead of being direct children of `::view-transition`. The nested groups are placed inside a {{cssxref("::view-transition-group-children()")}} pseudo-element that is a sibling of the parent group's `:view-transition-image-pair()`.
+
+For example, applying `view-transition-group: contain` to the `<section>` element would cause the generated view transition tree to update to this:
+
+```plain
+::view-transition
+├─ ::view-transition-group(root)
+│  ...
+└─ ::view-transition-group(section-group)
+   ├─ ::view-transition-group-children(section-group)
+   │  ├─ ::view-transition-group(descendant-group-1)
+   │  │  └─ ::view-transition-image-pair(descendant-group-1)
+   │  │     ├─ ::view-transition-old(descendant-group-1)
+   │  │     └─ ::view-transition-new(descendant-group-1)
+   │  └─ ::view-transition-group(descendant-group-2)
+   │     ...
+   │
+   └─ ::view-transition-image-pair(section-group)
+      ├─ ::view-transition-old(section-group)
+      └─ ::view-transition-new(section-group)
+```
+
+You can then style `::view-transition-group-children()` to apply effects to all of the nested groups at once, for example, applying `overflow: clip` to it clips the nested groups to the parent group.
+
+> [!NOTE]
+> When using view transition groups, if the parent group element has an `overflow` value other than `none` set on it, you must also set the `overflow` value explicitly on the corresponding `::view-transition-group-children()` pseudo-element for it to take effect during view transitions. This happens automatically when using [element-scoped view transitions](/en-US/docs/Web/API/View_Transition_API/Using_element-scoped), but not plain view transition groups.
 
 You can also control nesting from the descendants:
 
