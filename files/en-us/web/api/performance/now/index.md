@@ -103,3 +103,4 @@ console.log(`Call to doSomething took ${t1 - t0} milliseconds.`);
 ## See also
 
 - {{domxref("Performance.timeOrigin")}}
+- {{domxref("WorkletPerformance.now()")}}

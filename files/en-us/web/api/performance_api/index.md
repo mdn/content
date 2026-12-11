@@ -35,7 +35,7 @@ Each performance metric is represented by a single {{domxref("PerformanceEntry")
 
 Most of the performance entries are recorded for you without you having to do anything, and are then accessible either through {{domxref("Performance.getEntries()")}} or (preferably) through {{domxref("PerformanceObserver")}}. For example, {{domxref("PerformanceEventTiming")}} entries are recorded for events that take longer than a set threshold. But the Performance API also enables you to define and record your own custom events, using the {{domxref("PerformanceMark")}} and {{domxref("PerformanceMeasure")}} interfaces.
 
-The main {{domxref("Performance")}} interface is available in both {{domxref("Window.performance", "Window")}} and {{domxref("WorkerGlobalScope.performance", "Worker")}} global scopes, and enables you to add custom performance entries, to clear performance entries, and to retrieve performance entries.
+The main {{domxref("Performance")}} interface is available in both {{domxref("Window.performance", "Window")}} and {{domxref("WorkerGlobalScope.performance", "Worker")}} global scopes, and enables you to add custom performance entries, to clear performance entries, and to retrieve performance entries. Audio worklets use the {{domxref("WorkletPerformance")}} interface instead, through {{domxref("AudioWorkletGlobalScope.performance")}}, which provides only high resolution timestamps.
 
 The {{domxref("PerformanceObserver")}} interface enables you to listen for various types of performance entry as they are recorded.
 
@@ -99,6 +99,8 @@ The following interfaces are present in the Performance API:
   - : Identifies the type of task and the container that is responsible for a {{glossary("long task")}}. This is available through {{domxref("PerformanceLongTaskTiming")}} entries.
 - {{domxref("VisibilityStateEntry")}}
   - : Measures the timing of page visibility state changes, i.e., when a tab changes from the foreground to the background or vice versa.
+- {{domxref("WorkletPerformance")}} {{Experimental_Inline}}
+  - : Provides high resolution timestamps to code running in an audio worklet, through {{domxref("AudioWorkletGlobalScope.performance")}}.
 
 ## Guides
 
