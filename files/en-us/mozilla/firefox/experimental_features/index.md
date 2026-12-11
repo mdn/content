@@ -510,7 +510,7 @@ The {{cssxref("ident_function", "ident()")}} CSS function joins one or more stri
 
 ### `inherit()` CSS function
 
-The [`inherit()`](/en-US/docs/Web/CSS/Reference/Values/inherit_function) CSS function returns the parent element's computed value for a [custom property](/en-US/docs/Web/CSS/Reference/Properties/--*) and accepts an optional fallback. This makes it possible to to derive a new value from the parent's value or the fallback, for example when nesting `inherit()` inside `calc()`.
+The [`inherit()`](/en-US/docs/Web/CSS/Reference/Values/inherit_function) CSS function returns the parent element's computed value for a [custom property](/en-US/docs/Web/CSS/Reference/Properties/--*) and accepts an optional fallback. This makes it possible to derive a new value from the parent's value or the fallback, for example when nesting `inherit()` inside `calc()`.
 ([Firefox bug 2091710](https://bugzil.la/2091710)).
 
 | Release channel   | Version added | Enabled by default? |
