@@ -82,7 +82,7 @@ The most interesting parts of the tree structure are as follows:
 > It is possible to target different DOM elements with different custom view transition animations by setting a different {{cssxref("view-transition-name")}} on each one. In such cases, a `::view-transition-group()` is created for each one. See [Different animations for different elements](#different_animations_for_different_elements) for an example.
 
 > [!NOTE]
-> As you'll see later, to customize the outbound and inbound animations you need to target the {{cssxref("::view-transition-old()")}} and {{cssxref("::view-transition-new()")}} pseudo-elements with your animations, respectively.
+> As you'll see later, to [customize](#customizing_your_animations) the outbound and inbound animations you need to target the {{cssxref("::view-transition-old()")}} and {{cssxref("::view-transition-new()")}} pseudo-elements with your animations, respectively. You can also set `animation-*` properties on a `::view-transition-group()` to have them apply to the `::view-transition-old()` and `::view-transition-new()` pseudo-elements, because those properties are inherited by default.
 
 ## Creating a basic view transition
 
@@ -146,16 +146,19 @@ Most appearance transitions are given a default smooth cross-fade animation, as 
 
 You can modify the default animations in any way you want using regular CSS — target the "from" animation with {{cssxref("::view-transition-old()")}}, and the "to" animation with {{cssxref("::view-transition-new()")}}.
 
-For example, to change the speed of both:
+For example, to change the speed of the "from" animation and give the "to" animation a delay, you could do this:
 
 ```css
-::view-transition-old(root),
-::view-transition-new(root) {
+::view-transition-old(root) {
   animation-duration: 0.5s;
+}
+
+::view-transition-new(root) {
+  animation-delay: 1s;
 }
 ```
 
-It is recommended that you target the `::view-transition-group()` with such styles in cases where you want to apply them to `::view-transition-old()` and `::view-transition-new()`. Because of the pseudo-element hierarchy and default user-agent styling, the styles will be inherited by both. For example:
+If you want to set the same value on both the "from" and "to" animations, you can target their ancestor `::view-transition-group()`; for example:
 
 ```css
 ::view-transition-group(root) {
@@ -163,12 +166,20 @@ It is recommended that you target the `::view-transition-group()` with such styl
 }
 ```
 
+This works because the tree descendants of `::view-transition-group()` — `::view-transition-image-pair()`, `::view-transition-new()`, and `::view-transition-old()` — are all set to inherit the following animation properties in the UA stylesheet:
+
+- {{cssxref("animation-duration")}}
+- {{cssxref("animation-fill-mode")}}
+- {{cssxref("animation-delay")}}
+- {{cssxref("animation-timing-function")}}
+- {{cssxref("animation-iteration-count")}}
+- {{cssxref("animation-direction")}}
+- {{cssxref("animation-play-state")}}
+
 > [!NOTE]
-> This is also a good option for safeguarding your code — `::view-transition-group()` also animates and you could end up with different durations for the `group`/`image-pair` pseudo-elements versus the `old` and `new` pseudo-elements.
+> In the case of cross-document (MPA) transitions, such styles need to be included in the destination document if you want to apply them only to the forward navigation transition. If you want to set them on navigations in both directions, you'll need to include them in the source and destination documents.
 
-In the case of cross-document (MPA) transitions, the pseudo-elements need to be included in the destination document only for the view transition to work. If you want to use the view transition in both directions, you'll need to include it in both.
-
-Our [View Transitions MPA demo](https://mdn.github.io/dom-examples/view-transitions/mpa/) includes the above CSS, but takes the customization a step further, defining custom animations and applying them to the `::view-transition-old(root)` and `::view-transition-new(root)` pseudo-elements. The result is that the default cross-fade transition is swapped out for a "swipe up" transition when navigation occurs:
+You can take the customization a step further, defining custom animations and applying them to the `::view-transition-old(root)` and `::view-transition-new(root)` pseudo-elements. The following code results in the default cross-fade transition being swapped out for a "swipe up" transition when navigation occurs:
 
 ```css
 /* Create a custom animation */
@@ -203,6 +214,8 @@ Our [View Transitions MPA demo](https://mdn.github.io/dom-examples/view-transiti
   animation: 0.4s ease-in both move-in;
 }
 ```
+
+You can see this code in action in our [View Transitions MPA demo](https://mdn.github.io/dom-examples/view-transitions/mpa/).
 
 ## Different animations for different elements
 

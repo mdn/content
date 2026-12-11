@@ -9,6 +9,29 @@ sidebar: cssref
 
 The **`::view-transition-group()`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-elements) represents a single view transition snapshot group.
 
+## Syntax
+
+```css-nolint
+::view-transition-group([ <pt-name-selector> <pt-class-selector>? ] | <pt-class-selector>) {
+  /* ... */
+}
+```
+
+### Parameters
+
+- `*`
+  - : The [universal selector (`*`)](/en-US/docs/Web/CSS/Reference/Selectors/Universal_selectors); selects all view transition groups on a page.
+- `root`
+  - : The {{cssxref("view-transition-name")}} applied to {{cssxref(":root")}} causes the pseudo-element to match the default `root` view transition group. This is the snapshot group created by the user agent to contain the view transition for the overall page. This group includes any element not assigned to its own specific view transition snapshot group via the `view-transition-name` property.
+- `<pt-name-selector>`
+  - : The {{cssxref("custom-ident")}} set as the value of the {{cssxref("view-transition-name")}} property.
+- `<pt-class-selector>`
+  - : The {{cssxref("custom-ident")}} set as the value of the {{cssxref("view-transition-class")}} property, preceded by a period (`.`).
+
+The [specificity](/en-US/docs/Web/CSS/Guides/Cascade/Specificity) of the named view transition pseudo-element is equal to the [specificity of the type selector](/en-US/docs/Web/CSS/Guides/Cascade/Specificity#type_column), unless the parameter used is the universal selector is used, in which case the specificity is zero.
+
+## Description
+
 During a view transition, `::view-transition-group()` is included in the associated pseudo-element tree as explained in [The view transition pseudo-element tree](/en-US/docs/Web/API/View_Transition_API/Using#the_view_transition_pseudo-element_tree). It is only ever a child of {{cssxref("::view-transition")}}, and has a {{cssxref("::view-transition-image-pair()")}} as a child.
 
 `::view-transition-group()` is given the following default styling in the UA stylesheet:
@@ -33,28 +56,23 @@ If there's both an "old" and "new" view state, styles in the view transition sty
 
 In addition, the element's transform is animated from the "old" view state's screen space transform to the new view state's screen space transform. This style is generated dynamically since the values of animated properties are determined at the time that the transition begins.
 
-## Syntax
+### Inheritance of animation styles
 
-```css-nolint
-::view-transition-group([ <pt-name-selector> <pt-class-selector>? ] | <pt-class-selector>) {
-  /* ... */
-}
-```
+The tree descendants of `::view-transition-group()` — {{cssxref("::view-transition-image-pair()")}}, {{cssxref("::view-transition-new()")}}, and {{cssxref("::view-transition-old()")}} — all inherit the following animation properties:
 
-### Parameters
+- {{cssxref("animation-duration")}}
+- {{cssxref("animation-fill-mode")}}
+- {{cssxref("animation-delay")}}
+- {{cssxref("animation-timing-function")}}
+- {{cssxref("animation-iteration-count")}}
+- {{cssxref("animation-direction")}}
+- {{cssxref("animation-play-state")}}
 
-- `*`
-  - : The [universal selector (`*`)](/en-US/docs/Web/CSS/Reference/Selectors/Universal_selectors); selects all view transition groups on a page.
-- `root`
-  - : The {{cssxref("view-transition-name")}} applied to {{cssxref(":root")}} causes the pseudo-element to match the default `root` view transition group. This is the snapshot group created by the user agent to contain the view transition for the overall page. This group includes any element not assigned to its own specific view transition snapshot group via the `view-transition-name` property.
-- `<pt-name-selector>`
-  - : The {{cssxref("custom-ident")}} set as the value of the {{cssxref("view-transition-name")}} property.
-- `<pt-class-selector>`
-  - : The {{cssxref("custom-ident")}} set as the value of the {{cssxref("view-transition-class")}} property, preceded by a period (`.`).
-
-The [specificity](/en-US/docs/Web/CSS/Guides/Cascade/Specificity) of the named view transition pseudo-element is equal to the [specificity of the type selector](/en-US/docs/Web/CSS/Guides/Cascade/Specificity#type_column), unless the parameter used is the universal selector is used, in which case the specificity is zero.
+This means that you can control animations for the entire group by setting these properties once on the `::view-transition-group()` pseudo-element.
 
 ## Examples
+
+### Basic usage
 
 ```css
 ::view-transition-group(embed-container) {
