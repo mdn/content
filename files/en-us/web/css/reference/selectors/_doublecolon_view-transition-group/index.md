@@ -21,8 +21,6 @@ The **`::view-transition-group()`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](
 
 - `*`
   - : The [universal selector (`*`)](/en-US/docs/Web/CSS/Reference/Selectors/Universal_selectors); selects all view transition groups on a page.
-- `root`
-  - : The {{cssxref("view-transition-name")}} applied to {{cssxref(":root")}} causes the pseudo-element to match the default `root` view transition group. This is the snapshot group created by the user agent to contain the view transition for the overall page. This group includes any element not assigned to its own specific view transition snapshot group via the `view-transition-name` property.
 - `<pt-name-selector>`
   - : The {{cssxref("custom-ident")}} set as the value of the {{cssxref("view-transition-name")}} property.
 - `<pt-class-selector>`
@@ -33,6 +31,16 @@ The [specificity](/en-US/docs/Web/CSS/Guides/Cascade/Specificity) of the named v
 ## Description
 
 During a view transition, `::view-transition-group()` is included in the associated pseudo-element tree as explained in [The view transition pseudo-element tree](/en-US/docs/Web/API/View_Transition_API/Using#the_view_transition_pseudo-element_tree). It is only ever a child of {{cssxref("::view-transition")}}, and has a {{cssxref("::view-transition-image-pair()")}} as a child.
+
+By default, a {{cssxref("view-transition-name")}} of `root` is applied to {{cssxref(":root")}} element in the UA stylesheet, which causes the pseudo-element to match the default `root` view transition group:
+
+```css
+:root {
+  view-transition-name: root;
+}
+```
+
+This is the snapshot group created by the user agent to contain the view transition for the overall page. This group includes any element not assigned to its own specific view transition snapshot group via the `view-transition-name` property.
 
 `::view-transition-group()` is given the following default styling in the UA stylesheet:
 

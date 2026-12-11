@@ -176,9 +176,6 @@ This works because the tree descendants of `::view-transition-group()` — `::vi
 - {{cssxref("animation-direction")}}
 - {{cssxref("animation-play-state")}}
 
-> [!NOTE]
-> In the case of cross-document (MPA) transitions, such styles need to be included in the destination document if you want to apply them only to the forward navigation transition. If you want to set them on navigations in both directions, you'll need to include them in the source and destination documents.
-
 You can take the customization a step further, defining custom animations and applying them to the `::view-transition-old(root)` and `::view-transition-new(root)` pseudo-elements. The following code results in the default cross-fade transition being swapped out for a "swipe up" transition when navigation occurs:
 
 ```css
@@ -294,6 +291,9 @@ Here we've created a custom CSS animation and applied it to the `::view-transiti
 >   animation-duration: 2s;
 > }
 > ```
+
+> [!NOTE]
+> In the case of cross-document (MPA) view transitions, the old state is captured on the starting page and passed to the destination page, where the new state is captured. Elements need a `view-transition-name` on both pages to be captured in both states: an element is paired with its counterpart on the other page when both have the same `view-transition-name`. The view transition pseudo-element tree is built and animated on the destination page, so any custom animations applied to the `::view-transition-*` pseudo-elements need to be set in the destination page's CSS.
 
 ### Valid `view-transition-name` values
 

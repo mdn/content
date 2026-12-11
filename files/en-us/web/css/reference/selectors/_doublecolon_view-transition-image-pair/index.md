@@ -21,8 +21,6 @@ The **`::view-transition-image-pair()`** [CSS](/en-US/docs/Web/CSS) [pseudo-elem
 
 - `*`
   - : The [universal selector (`*`)](/en-US/docs/Web/CSS/Reference/Selectors/Universal_selectors); selects all view transition groups on a page.
-- `root`
-  - : Causes the pseudo-element to match the default `root` view transition snapshot group created by the user agent to contain the view transition for the overall page. This group includes any element not assigned to its own specific view transition snapshot group via the {{cssxref("view-transition-name")}} property.
 - `<pt-name-selector>`
   - : The {{cssxref("custom-ident")}} set as the value of the {{cssxref("view-transition-name")}} property.
 - `<pt-class-selector>`
