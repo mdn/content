@@ -3,10 +3,12 @@ title: "Navigator: install() method"
 short-title: install()
 slug: Web/API/Navigator/install
 page-type: web-api-instance-method
+status:
+  - experimental
 browser-compat: api.Navigator.install
 ---
 
-{{APIRef("HTML DOM")}}
+{{APIRef("HTML DOM")}}{{SeeCompatTable}}
 
 The **`navigator.install()`** method instructs the browser to install a [progressive web app (PWA)](/en-US/docs/Glossary/Progressive_web_apps), provided it is eligible to be installed. This can be an app from which the method is called, or an app located in a different location on the same origin or another origin.
 
