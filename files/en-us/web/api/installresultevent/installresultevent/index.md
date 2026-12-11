@@ -3,10 +3,12 @@ title: "InstallResultEvent: InstallResultEvent() constructor"
 short-title: InstallResultEvent()
 slug: Web/API/InstallResultEvent/InstallResultEvent
 page-type: web-api-constructor
+status:
+  - experimental
 browser-compat: api.InstallResultEvent.InstallResultEvent
 ---
 
-{{APIRef("HTML DOM")}}
+{{APIRef("HTML DOM")}}{{SeeCompatTable}}
 
 The **`InstallResultEvent()`** constructor creates a new {{domxref("InstallResultEvent")}} object instance.
 
