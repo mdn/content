@@ -31,7 +31,7 @@ Firefox 162 was released on [December 8, 2026](https://whattrainisitnow.com/rele
 
 ### JavaScript
 
-- Regular expression buffer boundary assertions (`\A` and `\z`) are now supported. `\A` matches only at the start of the input string and `\z` only at the end, regardless of the `m` (multiline) flag — unlike `^` and `$`, which are affected by `m`. ([Firefox bug 2059792](https://bugzil.la/2059792))
+- The [`\A`, `\z`, and `\Z` buffer boundary assertions](/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Buffer_boundary_assertion) are now supported in regular expressions with the `u` or `v` flag. `\A` matches the start of the whole string and `\z` matches its end, even when the [`m`](/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/multiline) flag makes `^` and `$` match at line boundaries. `\Z` also matches before a line break at the end of the string. ([Firefox bug 2059792](https://bugzil.la/2059792)).
 - Multiple [`<script type="importmap">`](/en-US/docs/Web/HTML/Reference/Elements/script/type/importmap) elements are now supported by default on all channels. Import maps are merged in document order, with later entries overriding earlier ones for the same specifier. ([Firefox bug 2093267](https://bugzil.la/2093267))
 
 ### HTTP
