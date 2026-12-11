@@ -70,7 +70,7 @@ Note that, while there can be an indicator that text has been truncated (by defa
 In essence, `auto` line clamping in conjunction with a block size restriction on the element functions as an extra `max-block-size`/`max-height`, in that it will constrain the content to be a maximum of some number of lines of text that will fit inside the constrained block size. Thus, declaring `line-clamp: auto; max-block-size: 100px;` will yield a content block size at or below the specified 100 pixels. In an unmodified browser setup, this would likely be the last multiple of `16px` that is less than `100px` (96 pixels, the height of six lines of text at a 16-pixel font size) but could be some other number if any of the clamped lines include inline images, superscripts, or other content that pushes the block size of line boxes higher.
 
 > [!NOTE]
-> As of December 2026, this property is planned to be a shorthand for longhand properties that individually deal with the maximum number of lines, ellipsis handling, and possibly continuation behavior, but it is currently treated as a longhand of its own.
+> As of December 2026, `line-clamp` is planned to be a shorthand for longhand properties that individually deal with the maximum number of lines, ellipsis handling, and possibly continuation behavior, but it is currently treated as a longhand of its own.
 
 ## Formal definition
 
