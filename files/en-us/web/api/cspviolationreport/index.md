@@ -22,7 +22,7 @@ Reports of this type can be observed from within a page using a {{domxref("Repor
       - : The character position in the line of the script at which the violation occurred.
     - {{domxref("CSPViolationReport.disposition","disposition")}}
       - : A string indicating whether the violation was enforced or only reported.
-        This can have the value `"enforce"` for violations of policies set with {{httpheader("Content-Security-Policy")}}, or `"reporting"` for policies set with {{httpheader("Content-Security-Policy-Report-Only")}}.
+        This can have the value `"enforce"` for violations of policies set with {{httpheader("Content-Security-Policy")}}, or `"report"` for policies set with {{httpheader("Content-Security-Policy-Report-Only")}}.
     - {{domxref("CSPViolationReport.documentURL","documentURL")}}
       - : A string representing the URL of the document or worker in which the violation was found.
     - {{domxref("CSPViolationReport.effectiveDirective","effectiveDirective")}}
@@ -80,7 +80,7 @@ We can also see that the violation was caused by the page attempting to load a s
 }
 ```
 
-Violation reports may also be sent as a JSON object in a {{httpmethod("POST")}} request to one or more configured [reporting server endpoints](/en-US/docs/Web/API/Reporting_API#reporting_server_endpoints).
+Violation reports may also be sent as a JSON array of report objects in a {{httpmethod("POST")}} request to one or more configured [reporting server endpoints](/en-US/docs/Web/API/Reporting_API#reporting_server_endpoints).
 Reporting server endpoint names are specified in the [`report-to`](/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/report-to) policy directive of the {{HTTPHeader("Content-Security-Policy")}} or {{HTTPHeader("Content-Security-Policy-Report-Only")}} header.
 Valid endpoint names and their mapping to a particular URL are defined using the {{httpheader("Reporting-Endpoints")}} header.
 
@@ -88,28 +88,30 @@ Valid endpoint names and their mapping to a particular URL are defined using the
 > CSP violation reports sent by the Reporting API, when an endpoint is specified using the CSP [`report-to`](/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/report-to) directive, are similar (but not identical) to the "CSP report" [JSON objects](/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/report-uri#violation_report_syntax) sent when endpoints are specified using the [`report-uri`](/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/report-uri) directive.
 > The Reporting API and `report-to` directive are intended to replace the older report format and the `report-uri` directive.
 
-The structure of the server report is almost exactly the same as `CSPViolationReport`, except that it additionally includes `age` and `user_agent` fields.
+The structure of each server report object is almost exactly the same as `CSPViolationReport`, except that it additionally includes `age` and `user_agent` fields.
 
 ```json
-{
-  "age": "176279",
-  "type": "csp-violation",
-  "url": "https://url-of-page-enforcing-policy",
-  "body": {
-    "sourceFile": null,
-    "lineNumber": null,
-    "columnNumber": null,
-    "documentURL": "https://url-of-document-attempting-to-load-resource-in-violation",
-    "referrer": "",
-    "blockedURL": "https://url-of-blocked-resource.js",
-    "effectiveDirective": "script-src-elem",
-    "originalPolicy": "default-src 'self';",
-    "sample": "",
-    "disposition": "enforce",
-    "statusCode": 200
-  },
-  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36"
-}
+[
+  {
+    "age": 176279,
+    "type": "csp-violation",
+    "url": "https://url-of-page-enforcing-policy",
+    "body": {
+      "sourceFile": null,
+      "lineNumber": null,
+      "columnNumber": null,
+      "documentURL": "https://url-of-document-attempting-to-load-resource-in-violation",
+      "referrer": "",
+      "blockedURL": "https://url-of-blocked-resource.js",
+      "effectiveDirective": "script-src-elem",
+      "originalPolicy": "default-src 'self';",
+      "sample": "",
+      "disposition": "enforce",
+      "statusCode": 200
+    },
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36"
+  }
+]
 ```
 
 ## Examples
