@@ -17,12 +17,12 @@ The **`param()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Refe
 
 ```css
 /* a single value */
-param(--color, red);
+param(--color: red);
 
 /* multiple values */
-param(--color1, red),
-param(--color2, blue),
-param(--color3, green);
+param(--color1: red),
+param(--color2: blue),
+param(--color3: green);
 ```
 
 ## Values
@@ -90,22 +90,22 @@ img {
 ```css-nolint
 .greyscale {
   link-parameters:
-    param(--color1, slategrey),
-    param(--color2, lightgrey);
+    param(--color1: slategrey),
+    param(--color2: lightgrey);
   &:hover {
     link-parameters:
-      param(--color1, lightgrey),
-      param(--color2, slategrey);
+      param(--color1: lightgrey),
+      param(--color2: slategrey);
   }
 }
 .high-contrast {
   link-parameters:
-    param(--color1, fuchsia),
-    param(--color2, yellow);
+    param(--color1: fuchsia),
+    param(--color2: yellow);
   &:hover {
     link-parameters:
-      param(--color1, yellow),
-      param(--color2, fuchsia);
+      param(--color1: yellow),
+      param(--color2: fuchsia);
   }
 }
 ```
@@ -118,7 +118,7 @@ In this example the SVG attributes are updated by passing the `param()` function
 
 ```html-nolint
 <img
-  src="square.svg#param(--color1, slategrey)&param(--color2, lightgrey)"
+  src="square.svg#param(--color1: slategrey)&param(--color2: lightgrey)"
   alt="A square with a slate grey border and a light grey fill."
 />
 ```
@@ -131,8 +131,8 @@ In this example the SVG attributes are updated by passing the `param()` function
 .foo {
   background-image: url(
     "square.svg"
-    param(--color1, slategrey)
-    param(--color2, lightgrey)
+    param(--color1: slategrey)
+    param(--color2: lightgrey)
   );
 }
 ```
