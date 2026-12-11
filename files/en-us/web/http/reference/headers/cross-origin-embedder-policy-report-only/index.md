@@ -3,7 +3,7 @@ title: Cross-Origin-Embedder-Policy-Report-Only (COEP) header
 short-title: Cross-Origin-Embedder-Policy-Report-Only
 slug: Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy-Report-Only
 page-type: http-header
-browser-compat: http.headers.Cross-Origin-Embedder-Policy
+browser-compat: http.headers.Cross-Origin-Embedder-Policy-Report-Only
 sidebar: http
 ---
 
