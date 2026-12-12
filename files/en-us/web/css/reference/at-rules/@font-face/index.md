@@ -32,17 +32,17 @@ The **`@font-face`** [CSS](/en-US/docs/Web/CSS) [at-rule](/en-US/docs/Web/CSS/Gu
 - {{cssxref("@font-face/font-family", "font-family")}}
   - : Specifies a name that will be used as the font face value for font properties. A `font-family` name is required for the `@font-face` rule to be valid.
 - {{cssxref("@font-face/font-stretch", "font-stretch")}}
-  - : A {{cssxref("font-stretch")}} value. Accepts two values to specify a range that is supported by a font face, for example `font-stretch: 50% 200%;`
+  - : A {{cssxref("font-stretch")}} value. Allows authors to specify a normal, condensed, or expanded face for the specified fonts. A legacy alias for the `font-width` descriptor.
 - {{cssxref("@font-face/font-style", "font-style")}}
   - : A {{cssxref("font-style")}} value. Accepts two values to specify a range that is supported by a font face, for example `font-style: oblique 20deg 50deg;`
 - {{cssxref("@font-face/font-weight", "font-weight")}}
   - : A {{cssxref("font-weight")}} value. Accepts two values to specify a range that is supported by a font face, for example `font-weight: 100 400;`
 - {{cssxref("@font-face/font-feature-settings", "font-feature-settings")}}
-  - : Allows control over advanced typographic features in OpenType fonts.
+  - : A {{cssxref("font-feature-settings")}} value. Allows control over advanced typographic features in OpenType fonts.
 - {{cssxref("@font-face/font-variation-settings", "font-variation-settings")}}
-  - : Allows low-level control over OpenType or TrueType font variations, by specifying the four-letter axis names of the features to vary, along with their variation values.
+  - : A {{cssxref("font-variation-settings")}} value. Allows low-level control over OpenType or TrueType font variations, by specifying the four-letter axis names of the features to vary, along with their variation values.
 - {{cssxref("@font-face/font-width", "font-width")}}
-  - : Allows authors to specify a normal, condensed, or expanded face for the specified fonts.
+  - : A {{cssxref("font-width")}} value. Allows authors to specify a normal, condensed, or expanded face for the specified fonts. The modern replacement for the `font-stretch` descriptor.
 - {{cssxref("@font-face/line-gap-override", "line-gap-override")}}
   - : Defines the line gap metric for the font.
 - {{cssxref("@font-face/size-adjust", "size-adjust")}}
