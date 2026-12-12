@@ -666,7 +666,7 @@ When animating a `<dialog>` with CSS keyframe animations, there are some differe
 - You don't provide a `@starting-style`.
 - You include the `display` value in a keyframe; this will be the `display` value for the entirety of the animation, or until another non-`none` display value is encountered.
 - You don't need to explicitly enable discrete animations; there is no equivalent to `allow-discrete` inside keyframes.
-- You don't need to set `overlay` inside keyframes either; the `display` animation handles the animation of the `<dialog>` from shown to hidden.
+- You don't need to set `overlay` inside keyframes either, as it has no effect. When a modal dialog closes, the user-agent style `overlay: auto` is removed, leaving the user-agent style `overlay: none !important`. Animations have lower cascade precedence than important user-agent declarations. The `display` animation keeps the dialog visible for the duration of the animation, but not rendered in the top layer.
 
 Let's have a look at an example so you can see what this looks like.
 
@@ -685,7 +685,7 @@ First, the HTML contains a `<dialog>` element, plus a button to show the dialog.
 
 ##### CSS
 
-The CSS defines keyframes to animate between the closed and shown states of the `<dialog>`, plus the fade-in animation for the `<dialog>`'s backdrop. The `<dialog>` animations include animating `display` to make sure the actual visible animation effects remain visible for the whole duration. Note that it wasn't possible to animate the backdrop fade out — the backdrop is immediately removed from the DOM when the `<dialog>` is closed, so there is nothing to animate.
+The CSS defines keyframes to animate between the closed and shown states of the `<dialog>`, plus the fade-in animation for the `<dialog>`'s backdrop. The `<dialog>` animations include animating `display` to make sure the actual visible animation effects remain visible for the whole duration. Note that the backdrop fade out isn't animated. The `::backdrop` pseudo-element is only rendered while its element is rendered in the top layer. Because the keyframe animation can't override the user agent `overlay` value, the dialog stops being rendered in the top layer as soon as it closes, and its backdrop disappears with it. This also means that during the fade-out, the dialog loses its modal positioning and stacking.
 
 ```css
 dialog {
