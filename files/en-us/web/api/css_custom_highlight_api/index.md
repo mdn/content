@@ -44,6 +44,19 @@ range2.setStart(parentNode, 40);
 range2.setEnd(parentNode, 60);
 ```
 
+These are live {{domxref("Range")}} objects, so the browser keeps them updated as the DOM changes. That update has a cost: every DOM mutation has to be applied to every registered range, which becomes noticeable when you hold thousands of ranges, for example while highlighting search results in a long document.
+
+If the ranges are numerous, or if the content they point at changes after they are created, you can create {{domxref("StaticRange")}} objects instead. A static range is not updated when the DOM changes, so it stays cheap to hold, but its offsets are no longer meaningful once the content it refers to is modified. You have to recreate the range yourself after each change.
+
+```js
+const staticRange = new StaticRange({
+  startContainer: parentNode,
+  startOffset: 10,
+  endContainer: parentNode,
+  endOffset: 20,
+});
+```
+
 ### Create highlights
 
 The second step is to instantiate {{domxref("Highlight")}} objects for your text ranges.
