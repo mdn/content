@@ -26,13 +26,14 @@ The **`:heading()`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/C
 
 ### Parameters
 
-The `:heading()` pseudo-class function takes a comma-separated list of {{cssxref("&lt;integer&gt;")}}s that represent the heading levels to be styled.
+- `<integer>#`
+  - : One or more comma-separated {{cssxref("&lt;integer&gt;")}} values representing the heading levels to match, from `1` to `9`.
 
-## Usage notes
+## Description
 
-The `:heading()` functional pseudo-class matches only elements that are semantically recognized as headings. It does not match elements that use [`role="heading"`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/heading_role) or ['aria-level'](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-level) attributes.
+The `:heading()` functional pseudo-class matches only the heading elements, `<h1>` through `<h6>`. It matches each heading by its computed heading level. This level is the number in the element's name plus any [`headingoffset`](/en-US/docs/Web/HTML/Reference/Global_attributes/headingoffset) values on the element and its ancestors, up to the nearest element with the [`headingreset`](/en-US/docs/Web/HTML/Reference/Global_attributes/headingreset) attribute. So the `h1` [type selector](/en-US/docs/Web/CSS/Reference/Selectors/Type_selectors) and `:heading(1)` don't always match the same elements. For example, `h1:heading(3)` matches an `<h1>` element inside an element with `headingoffset="2"`. Levels 7 to 9 can only come from offsets, because HTML has no heading element above `<h6>`.
 
-The heading level used by `:heading()` may be different from an element's [type selector](/en-US/docs/Web/CSS/Reference/Selectors/Type_selectors) in cases where the browser computes a different exposed heading level. For example, `h1:heading(3)` will match any `<h1>` element that is exposed as a level 3 heading.
+Elements that use [`role="heading"`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/heading_role) are not matched, and the [`aria-level`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-level) attribute doesn't change the level that `:heading()` matches.
 
 ## Examples
 
@@ -58,6 +59,28 @@ In this example, a comma-separated list of values is used to target headings at 
 
 {{EmbedLiveSample("selecting_specific_heading_levels", "", "215")}}
 
+### Matching headings whose level is offset
+
+In this example, the same `<h1>` markup appears twice. The second `<h1>` is inside a {{htmlelement("section")}} element with `headingoffset="1"`, so its computed heading level is 2 and it matches `:heading(2)` instead of `:heading(1)`.
+
+```html
+<h1>Page title</h1>
+<section headingoffset="1">
+  <h1>Section title</h1>
+</section>
+```
+
+```css
+:heading(1) {
+  color: tomato;
+}
+:heading(2) {
+  color: slateblue;
+}
+```
+
+{{EmbedLiveSample("matching_headings_whose_level_is_offset", "", "170")}}
+
 ## Specifications
 
 {{Specifications}}
@@ -69,3 +92,5 @@ In this example, a comma-separated list of values is used to target headings at 
 ## See also
 
 - {{cssxref(":heading")}}
+- [`headingoffset`](/en-US/docs/Web/HTML/Reference/Global_attributes/headingoffset) HTML global attribute
+- [`headingreset`](/en-US/docs/Web/HTML/Reference/Global_attributes/headingreset) HTML global attribute

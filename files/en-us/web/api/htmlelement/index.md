@@ -48,6 +48,10 @@ _Also inherits properties from its parent, {{DOMxRef("Element")}}._
   - : Returns the {{DOMxRef("EditContext")}} associated with the element, or `null` if there isn't one.
 - {{DOMxRef("HTMLElement.enterKeyHint")}}
   - : A string defining what action label (or icon) to present for the enter key on virtual keyboards.
+- {{DOMxRef("HTMLElement.headingOffset")}}
+  - : A number reflecting the value of the element's [`headingoffset`](/en-US/docs/Web/HTML/Reference/Global_attributes/headingoffset) attribute, which increases the computed heading level of the heading elements inside the element.
+- {{DOMxRef("HTMLElement.headingReset")}}
+  - : A boolean value reflecting the value of the element's [`headingreset`](/en-US/docs/Web/HTML/Reference/Global_attributes/headingreset) attribute, which stops the heading offsets of ancestor elements from applying to the heading elements inside the element.
 - {{DOMxRef("HTMLElement.hidden")}}
   - : A string or boolean value reflecting the value of the element's [`hidden`](/en-US/docs/Web/HTML/Reference/Global_attributes/hidden) attribute.
 - {{DOMxRef("HTMLElement.inert")}}
