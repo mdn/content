@@ -60,9 +60,18 @@ navigator.geolocation.clearWatch(watchID);
 
 Both {{domxref("Geolocation.getCurrentPosition","getCurrentPosition()")}} and {{domxref("Geolocation.watchPosition","watchPosition()")}} accept a success callback, an optional error callback, and an optional options object.
 
-This object allows you to specify whether to enable high accuracy, a maximum age for the returned position value (up until this age it will be cached and reused if the same position is requested again; after this the browser will request fresh position data), and a timeout value that dictates how long the browser should attempt to get the position data for, before it times out.
+The options object allows you to specify several pieces of information:
 
-A call to {{domxref("Geolocation.watchPosition","watchPosition")}} could look like:
+- `accuracyMode`
+  - : Whether the browser should try to retrieve approximate or precise geolocation data.
+- `enableHighAccuracy`
+  - : A hint that indicates whether slower, high accuracy geolocation information is preferred (e.g., GPS) over faster, lower accuracy information (e.g., WiFi or cell-tower positioning).
+- `maximumAge`
+  - : A maximum age for the returned position value. Up until this age the same position data will be cached and reused for subsequent requests; after this the browser will request fresh position data.
+- `timeout`
+  - : How long the browser should attempt to get the position data for before it times out.
+
+A call to {{domxref("Geolocation.watchPosition","watchPosition()")}} could look like:
 
 ```js
 function success(position) {
@@ -74,6 +83,7 @@ function error() {
 }
 
 const options = {
+  accuracyMode: "approximate",
   enableHighAccuracy: true,
   maximumAge: 30000,
   timeout: 27000,
