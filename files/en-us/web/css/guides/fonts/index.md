@@ -160,6 +160,9 @@ The CSS fonts module defines the `generic()` function. Currently, no browsers su
 - [Improving font performance](/en-US/docs/Learn_web_development/Extensions/Performance/CSS#improving_font_performance)
   - : This article, part of the CSS performance guide, discusses font loading, loading only the required glyphs, and defining font display behavior with the `font-display` descriptor.
 
+- [Using multiple font faces](/en-US/docs/Web/CSS/Guides/Fonts/Using_multiple_font_faces)
+  - : This guide explains how to use multiple font files with different weights and styles under a single font family name.
+
 ## Related concepts
 
 - {{cssxref("letter-spacing")}} CSS property
