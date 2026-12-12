@@ -22,10 +22,12 @@ _Also inherits methods from its parent interface, {{DOMxRef("CSSStyleValue")}}._
 
 ## Description
 
-`CSSImageValue` can contain every kind of value the {{cssxref("image")}} data type accepts, including URL-based images specified using {{cssxref("url_function", "url()")}},
+The specification defines `CSSImageValue` for every kind of value the {{cssxref("image")}} data type accepts, including URL-based images specified using {{cssxref("url_function", "url()")}},
 {{cssxref("gradient")}}s such as {{cssxref("gradient/linear-gradient", "linear-gradient()")}}, {{cssxref("image/image", "image()")}}, {{cssxref("image/image-set", "image-set()")}}, {{cssxref("cross-fade", "cross-fade()")}}, and {{cssxref("element()")}}.
 
-For image values that involve a URL, such as `url()` or `image()`, relative and fragment URLs are resolved the same way as in CSS.
+In current browsers, only `url()` images are exposed as `CSSImageValue`. Other image values, such as gradients and `image-set()`, are returned as a plain {{DOMxRef("CSSStyleValue")}}.
+
+For image values that involve a URL, such as `url()`, relative and fragment URLs are resolved the same way as in CSS.
 That is, relative to the style sheet's URL, or the document's URL for inline styles.
 
 This resolution happens during value computation rather than at parse time, which means that the value of a `CSSImageValue` depends on whether you're working with the specified value or the computed value:
