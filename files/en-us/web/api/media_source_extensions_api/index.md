@@ -27,13 +27,13 @@ If you do not require explicit control of video quality over time, the rate at w
 
 The MSE specification itself does not mandate support for specific media containers or codecs. Instead, the [Media Source Extensions Byte Stream Format Registry](https://w3c.github.io/mse-byte-stream-format-registry/) maps MIME types to byte stream format specifications:
 
-| MIME type(s)               | Byte stream format                                                                                                | `codecs` parameter                                                                         |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| MIME type(s)               | Byte stream format                                                                                                | `codecs` parameter                                                                          |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | `video/mp4`, `audio/mp4`   | [ISO BMFF (fragmented MP4)](https://w3c.github.io/mse-byte-stream-format-isobmff/)                                | Optional; typically specified (for example, `'video/mp4; codecs="avc1.42E01E, mp4a.40.2"'`) |
 | `video/webm`, `audio/webm` | [WebM](https://w3c.github.io/mse-byte-stream-format-webm/)                                                        | Optional; typically specified (for example, `'video/webm; codecs="vp9, opus"'`)             |
-| `audio/aac`                | [MPEG Audio (ADTS AAC frames)](https://w3c.github.io/mse-byte-stream-format-mpeg-audio/)                          | **Must not** be specified                                                                  |
-| `audio/mpeg`               | [MPEG Audio (MPEG-1/2/2.5 Layer I/II/III, such as MP3)](https://w3c.github.io/mse-byte-stream-format-mpeg-audio/) | **Must not** be specified                                                                  |
-| `video/mp2t`               | [MPEG-2 Transport Streams](https://w3c.github.io/mse-byte-stream-format-mp2t/)                                    | Optional (limited browser support)                                                         |
+| `audio/aac`                | [MPEG Audio (ADTS AAC frames)](https://w3c.github.io/mse-byte-stream-format-mpeg-audio/)                          | **Must not** be specified                                                                   |
+| `audio/mpeg`               | [MPEG Audio (MPEG-1/2/2.5 Layer I/II/III, such as MP3)](https://w3c.github.io/mse-byte-stream-format-mpeg-audio/) | **Must not** be specified                                                                   |
+| `video/mp2t`               | [MPEG-2 Transport Streams](https://w3c.github.io/mse-byte-stream-format-mp2t/)                                    | Optional (limited browser support)                                                          |
 
 Because browser support varies across byte stream formats and codecs, test support at runtime using {{domxref("MediaSource.isTypeSupported_static", "MediaSource.isTypeSupported()")}} or {{domxref("MediaCapabilities.decodingInfo()")}} (with `type: "media-source"`) before calling {{domxref("MediaSource.addSourceBuffer()")}}.
 
