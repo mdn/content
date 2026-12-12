@@ -56,7 +56,7 @@ decodingInfo(configuration)
       - : Configuration object for an audio media source.
         This has the following properties: <!-- AudioConfiguration in the spec -->
         - `contentType`
-          - : String containing a valid audio MIME type, and (optionally) a [`codecs` parameter](/en-US/docs/Web/Media/Guides/Formats/codecs_parameter).
+          - : String containing a valid audio MIME type, and (when applicable) a [`codecs` parameter](/en-US/docs/Web/Media/Guides/Formats/codecs_parameter). When `type` is `"media-source"` and `contentType` is `audio/aac` or `audio/mpeg`, do not include a `codecs` parameter.
         - `channels`
           - : The number of channels used by the audio track.
         - `bitrate`
