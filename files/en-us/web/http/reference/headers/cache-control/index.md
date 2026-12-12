@@ -186,7 +186,7 @@ You should add the `private` directive for user-personalized content, especially
 
 If you forget to add `private` to a response with personalized content, then that response can be stored in a shared cache and end up being reused for multiple users, which can cause personal information to leak.
 
-You should also set `private` on responses that include a [Content Security Policy (CSP) nonce](/en-US/docs/Web/HTTP/Guides/CSP#nonces). Because shared caches do not automatically avoid caching responses with nonces, omitting `private` can cause the same nonce to be served to multiple users, weakening XSS protection.
+You should also set `private` on responses that include a [Content Security Policy (CSP) nonce](/en-US/docs/Web/HTTP/Guides/CSP#nonces). Because shared caches do not automatically avoid caching responses with nonces, omitting `private` can cause the same nonce to be served to multiple users, bypassing XSS protection.
 
 #### `public`
 
