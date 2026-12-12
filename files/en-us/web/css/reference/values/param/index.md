@@ -17,12 +17,12 @@ The **`param()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Refe
 
 ```css
 /* a single value */
-param(--color, red);
+param(--color: red);
 
 /* multiple values */
-param(--color1, red),
-param(--color2, blue),
-param(--color3, green);
+param(--color1: red),
+param(--color2: blue),
+param(--color3: green);
 ```
 
 ## Values
@@ -30,8 +30,8 @@ param(--color3, green);
 - [`<dashed-ident>`](/en-US/docs/Web/CSS/Reference/Values/dashed-ident)
   - : A `<dashed-ident>` is a user-defined variable that is used as an identifier in the {{cssxref("env")}} CSS function to update the value.
 
-- `<declaration_value>` {{optional_inline}}
-  - : A `<declaration_value>` is the value of the attribute being updated. If the `<declaration-value>` is omitted, it represents an empty value.
+- `<declaration-value>` {{optional_inline}}
+  - : The value to pass to the linked resource, separated from the parameter name by a colon. For a `<dashed-ident>` parameter, `param(--color)` uses the value of the `--color` custom property on the element. Use `param(--color:)` to pass an explicitly empty value.
 
 ## Formal syntax
 
@@ -90,35 +90,35 @@ img {
 ```css-nolint
 .greyscale {
   link-parameters:
-    param(--color1, slategrey),
-    param(--color2, lightgrey);
+    param(--color1: slategrey),
+    param(--color2: lightgrey);
   &:hover {
     link-parameters:
-      param(--color1, lightgrey),
-      param(--color2, slategrey);
+      param(--color1: lightgrey),
+      param(--color2: slategrey);
   }
 }
 .high-contrast {
   link-parameters:
-    param(--color1, fuchsia),
-    param(--color2, yellow);
+    param(--color1: fuchsia),
+    param(--color2: yellow);
   &:hover {
     link-parameters:
-      param(--color1, yellow),
-      param(--color2, fuchsia);
+      param(--color1: yellow),
+      param(--color2: fuchsia);
   }
 }
 ```
 
 {{EmbedLiveSample('using_link-parameters_property', '100%', '210px')}}
 
-### Passing `param()` into URL modifier
+### Using `param()` in a URL fragment
 
 In this example the SVG attributes are updated by passing the `param()` function into the URL fragment of the [`src`](/en-US/docs/Web/HTML/Reference/Elements/img#src) attribute of the {{htmlelement("img")}} HTML element.
 
 ```html-nolint
 <img
-  src="square.svg#param(--color1, slategrey)&param(--color2, lightgrey)"
+  src="square.svg#:~:param(--color1:slategrey)&param(--color2:lightgrey)"
   alt="A square with a slate grey border and a light grey fill."
 />
 ```
@@ -131,8 +131,8 @@ In this example the SVG attributes are updated by passing the `param()` function
 .foo {
   background-image: url(
     "square.svg"
-    param(--color1, slategrey)
-    param(--color2, lightgrey)
+    param(--color1: slategrey)
+    param(--color2: lightgrey)
   );
 }
 ```
