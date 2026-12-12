@@ -83,13 +83,17 @@ Based on the provided parameters, the function returns {{CSSxRef("&lt;length&gt;
 
 ## Accessibility
 
-When `clamp()` is used for controlling text size, make sure that the maximum allowed value is a [relative length unit](/en-US/docs/Web/CSS/Reference/Values/length#relative_length_units) that is no less than twice the minimum allowed value, for example:
+When using `clamp()` to set text size, test browser zoom at different viewport widths. Even when the upper bound is twice the lower bound in [relative length units](/en-US/docs/Web/CSS/Reference/Values/length#relative_length_units), the preferred value can prevent the text from doubling in size.
+
+For example, consider this declaration with a root font size of `16px`:
 
 ```css
 font-size: clamp(1rem, 2.5vw, 2rem);
 ```
 
-This helps to ensure that text size can scale to at least 200% if the page is zoomed.
+At a viewport width of `1280px`, the computed font size is `32px`. If 200% page zoom reduces the CSS viewport width to `640px`, the computed font size drops to `16px`. The zoom factor doubles those `16px` back to the original displayed size.
+
+For comparison, `font-size: 2rem` keeps the computed size at `32px` at both viewport widths. In this example, 200% page zoom therefore doubles the displayed size. Check that users can enlarge the text to 200% without losing content or functionality.
 
 - [MDN Understanding WCAG, Guideline 1.4 explanations](/en-US/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable#guideline_1.4_make_it_easier_for_users_to_see_and_hear_content_including_separating_foreground_from_background)
 - [Understanding Success Criterion 1.4.4: Resize Text | WAI | W3C](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html)
