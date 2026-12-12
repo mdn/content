@@ -8,7 +8,9 @@ browser-compat: api.ElementInternals.role
 
 {{APIRef("Web Components")}}
 
-The **`role`** property of the {{domxref("ElementInternals")}} interface returns the [WAI-ARIA role](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles) for the element. For example, a checkbox might have [`role="checkbox"`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/checkbox_role). It reflects the `role` attribute; it does not return the element's implicit ARIA role, if any, unless explicitly set.
+The **`role`** property of the {{domxref("ElementInternals")}} interface holds the default [WAI-ARIA role](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles) for the custom element. For example, a checkbox might have [`role="checkbox"`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/checkbox_role).
+
+Unlike {{domxref("Element.role")}}, this property does not reflect the element's [`role`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles) attribute, and setting it does not change that attribute. The default role is used unless the page author sets the `role` attribute on the element.
 
 ## Value
 
