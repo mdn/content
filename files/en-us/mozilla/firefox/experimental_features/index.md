@@ -771,6 +771,20 @@ This adds the promise-based methods {{domxref("SourceBuffer.appendBufferAsync", 
 - `media.mediasource.experimental.enabled`
   - : Set to `true` to enable.
 
+#### AAC audio in Media Source Extensions
+
+[Media Source Extensions](/en-US/docs/Web/API/Media_Source_Extensions_API) support ADTS AAC audio (the `audio/aac` MIME type), so raw AAC streams can be passed to {{domxref("MediaSource.isTypeSupported_static", "MediaSource.isTypeSupported()")}} and {{domxref("MediaSource.addSourceBuffer()")}} and appended to a {{domxref("SourceBuffer")}} without first being repackaged as fragmented MP4. {{domxref("MediaCapabilities.decodingInfo()")}} also accepts `audio/aac` for `media-source` configurations. ([Firefox bug 1698881](https://bugzil.la/1698881)).
+
+| Release channel   | Version added | Enabled by default? |
+| ----------------- | ------------- | ------------------- |
+| Nightly           | 163           | Yes                 |
+| Developer Edition | 163           | No                  |
+| Beta              | 163           | No                  |
+| Release           | 163           | No                  |
+
+- `media.mediasource.aac.enabled`
+  - : Set to `true` to enable.
+
 #### AVIF compliance strictness
 
 The `image.avif.compliance_strictness` preference can be used to control the _strictness_ applied when processing [AVIF](/en-US/docs/Web/Media/Guides/Formats/Image_types#avif_image) images.

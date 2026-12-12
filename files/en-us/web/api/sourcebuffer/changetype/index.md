@@ -27,8 +27,8 @@ changeType(type)
 ### Parameters
 
 - `type`
-  - : A string specifying the MIME type that future buffers will conform
-    to.
+  - : A string specifying a [supported MSE MIME type](/en-US/docs/Web/API/Media_Source_Extensions_API#byte_stream_formats_and_mime_types) that future buffers will conform
+    to. For raw MPEG audio formats (`audio/aac` and `audio/mpeg`), do not include a [`codecs` parameter](/en-US/docs/Web/Media/Guides/Formats/codecs_parameter).
 
 ### Return value
 

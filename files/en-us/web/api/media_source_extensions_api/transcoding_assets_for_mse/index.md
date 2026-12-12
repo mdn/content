@@ -39,15 +39,17 @@ Sample media should be placed in the Bento4 `utils` directory and worked here.
 
 As specified in [section 1.1 of the MSE spec: Goals](https://w3c.github.io/media-source/#goals), MSE is designed not to require support for any particular media format or codec. While this is true on paper, browser support varies for specific container/codec combinations.
 
-To check if the browser supports a particular container, you can pass a string of the MIME type to the {{domxref("MediaSource.isTypeSupported_static", "MediaSource.isTypeSupported()")}} method:
+To check if the browser supports a particular [MSE byte stream MIME type](/en-US/docs/Web/API/Media_Source_Extensions_API#byte_stream_formats_and_mime_types), pass the MIME type string to the {{domxref("MediaSource.isTypeSupported_static", "MediaSource.isTypeSupported()")}} method:
 
 ```js
-MediaSource.isTypeSupported("audio/mp3"); // false
+MediaSource.isTypeSupported("audio/mp3"); // false (use "audio/mpeg" for MP3 streams)
+MediaSource.isTypeSupported("audio/mpeg"); // true if MP3 streams are supported
+MediaSource.isTypeSupported("audio/aac"); // true if ADTS AAC streams are supported
 MediaSource.isTypeSupported("video/mp4"); // true
 MediaSource.isTypeSupported('video/mp4; codecs="avc1.4D4028, mp4a.40.2"'); // true
 ```
 
-The string is the MIME type of the container, optionally followed by a list of codecs. While the MIME type is fairly simple to figure out, we can get the codec string using the [mp4info](https://nickdesaulniers.github.io/mp4info/) utility.
+For container formats such as MP4 and WebM, the string is the MIME type of the container, optionally followed by a list of codecs. While the MIME type is fairly simple to figure out, we can get the codec string using the [mp4info](https://nickdesaulniers.github.io/mp4info/) utility. For raw MPEG audio streams (`audio/aac` for ADTS AAC frames and `audio/mpeg` for MP3/MPEG audio), the `codecs` parameter must not be used.
 
 Currently, MP4 containers with H.264 video and AAC audio codecs have support across all modern browsers, while others don't.
 

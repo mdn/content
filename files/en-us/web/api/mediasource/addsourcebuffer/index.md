@@ -23,8 +23,8 @@ addSourceBuffer(mimeType)
 ### Parameters
 
 - `mimeType`
-  - : A string specifying the MIME type of the
-    {{domxref("SourceBuffer")}} to create and add to the {{domxref("MediaSource")}}.
+  - : A string specifying a [supported MSE MIME type](/en-US/docs/Web/API/Media_Source_Extensions_API#byte_stream_formats_and_mime_types) for the
+    {{domxref("SourceBuffer")}} to create and add to the {{domxref("MediaSource")}}. For container formats such as `video/mp4` or `video/webm`, include a [`codecs` parameter](/en-US/docs/Web/Media/Guides/Formats/codecs_parameter) when needed; for raw MPEG audio streams (`audio/aac` and `audio/mpeg`), do not include a `codecs` parameter, or `NotSupportedError` will be thrown.
 
 ### Return value
 

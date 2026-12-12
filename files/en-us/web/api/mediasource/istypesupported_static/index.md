@@ -22,7 +22,7 @@ MediaSource.isTypeSupported(type)
 ### Parameters
 
 - `type`
-  - : A string specifying the MIME type of the media and (optionally) a [`codecs` parameter](/en-US/docs/Web/Media/Guides/Formats/codecs_parameter) containing a comma-separated list of the supported codecs.
+  - : A string specifying a [supported MSE MIME type](/en-US/docs/Web/API/Media_Source_Extensions_API#byte_stream_formats_and_mime_types) and, when applicable, a [`codecs` parameter](/en-US/docs/Web/Media/Guides/Formats/codecs_parameter) containing a comma-separated list of the supported codecs.
 
 ### Return value
 
@@ -33,6 +33,13 @@ This is _not_ a guarantee, and your code must be prepared for the possibility th
 
 All web APIs that work with media files use a "no/maybe/probably" approach (or, in this case, "no or probably") when determining if a media type can be used.
 This is because media files are complex, intricate constructs with far too many subtle variations to be absolutely certain of anything until you actually use the contents of the media.
+
+## Usage notes
+
+Common MIME types registered in the [MSE Byte Stream Format Registry](https://w3c.github.io/mse-byte-stream-format-registry/) include `video/mp4`, `audio/mp4`, `video/webm`, `audio/webm`, `audio/aac`, and `audio/mpeg`:
+
+- Container formats such as `video/mp4`, `audio/mp4`, `video/webm`, and `audio/webm` normally include a `codecs` parameter to specify the exact video and audio codecs (for example, `'video/mp4; codecs="avc1.42E01E, mp4a.40.2"'`).
+- Raw elementary audio formats defined by the [MPEG Audio Byte Stream Format](https://w3c.github.io/mse-byte-stream-format-mpeg-audio/) (`audio/aac` for ADTS AAC frames and `audio/mpeg` for MP3/MPEG audio) **must not** include a `codecs` parameter. Passing a `codecs` parameter with `audio/aac` or `audio/mpeg` causes `isTypeSupported()` to return `false`.
 
 ## Examples
 

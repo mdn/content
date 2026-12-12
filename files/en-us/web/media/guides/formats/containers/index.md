@@ -239,6 +239,7 @@ It is, essentially, an almost bare stream of AAC audio data, comprised of ADTS f
 The MIME type used for ADTS depends on what kind of audio frames are contained within.
 If ADTS frames are used, the `audio/aac` MIME type should be used.
 If the audio frames are in MPEG-1/MPEG-2 Audio Layer I, II, or III format, the MIME type should be `audio/mpeg`.
+When using `audio/aac` or `audio/mpeg` with [Media Source Extensions](/en-US/docs/Web/API/Media_Source_Extensions_API#byte_stream_formats_and_mime_types), the `codecs` parameter must not be included, as specified in the [MPEG Audio Byte Stream Format](https://w3c.github.io/mse-byte-stream-format-mpeg-audio/).
 
 <table class="standard-table">
   <caption>
@@ -1193,6 +1194,8 @@ If neither of those can be played, the text "This browser does not support the H
 | [WebM Container Guidelines](https://www.webmproject.org/docs/container/)                                                                                     | Guide for adapting Matroska for WebM                                                                            |
 | [Matroska Specifications](https://www.matroska.org/index.html)                                                                                               | The specification for the Matroska container format upon which WebM is based                                    |
 | [WebM Byte Stream Format](https://w3c.github.io/media-source/webm-byte-stream-format.html)                                                                   | WebM byte stream format for use with [Media Source Extensions](/en-US/docs/Web/API/Media_Source_Extensions_API) |
+| [ISO BMFF Byte Stream Format](https://w3c.github.io/mse-byte-stream-format-isobmff/)                                                                         | ISO BMFF byte stream format for [Media Source Extensions](/en-US/docs/Web/API/Media_Source_Extensions_API)      |
+| [MPEG Audio Byte Stream Format](https://w3c.github.io/mse-byte-stream-format-mpeg-audio/)                                                                    | MPEG Audio byte stream for [Media Source Extensions](/en-US/docs/Web/API/Media_Source_Extensions_API)           |
 
 ## Browser compatibility
 
