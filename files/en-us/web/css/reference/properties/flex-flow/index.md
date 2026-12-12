@@ -92,7 +92,7 @@ flex-flow: balance wrap-reverse;
 flex-flow: row nowrap;
 flex-flow: column wrap;
 flex-flow: column-reverse wrap-reverse;
-flex-flow: row-reverse balance wrap
+flex-flow: row-reverse balance wrap;
 
 /* Global values */
 flex-flow: inherit;

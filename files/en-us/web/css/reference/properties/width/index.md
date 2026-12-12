@@ -379,7 +379,7 @@ We declare the `anchor` `<div>` as an anchor element by giving it an {{cssxref("
   position-area: right;
   width: anchor-size(width);
 
-  left: calc( anchor-size(height) / 4 )
+  left: calc(anchor-size(height) / 4);
 
   align-content: center;
   color: darkblue;

@@ -15,7 +15,7 @@ The **`anchor()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Ref
 /* side or percentage */
 top: anchor(bottom);
 top: anchor(50%);
-top: calc(anchor(bottom) + 10px)
+top: calc(anchor(bottom) + 10px);
 inset-block-end: anchor(start);
 
 /* side of named anchor */
