@@ -19,15 +19,43 @@ The **Push API** gives web applications the ability to receive messages pushed t
 > - [Cross-Site Request Forgery (CSRF) Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
 > - [Preventing CSRF and XSRF Attacks](https://blog.codinghorror.com/preventing-csrf-and-xsrf-attacks/)
 
-For an app to receive push messages, it has to have an active [service worker](/en-US/docs/Web/API/Service_Worker_API). When the service worker is active, it can subscribe to push notifications, using {{domxref("PushManager.subscribe()")}}.
+An app subscribes to push messages using {{domxref("PushManager.subscribe()")}}. The {{domxref("PushManager")}} is available from an active [service worker](/en-US/docs/Web/API/Service_Worker_API) registration, through {{domxref("ServiceWorkerRegistration.pushManager")}}. A page can also subscribe without a service worker, through {{domxref("Window.pushManager")}}, and receive [declarative push messages](#declarative_push_messages).
 
 The resulting {{domxref("PushSubscription")}} includes all the information that the application needs to send a push message: an endpoint and the encryption key needed for sending data.
 
 The service worker will be started as necessary to handle incoming push messages, which are delivered to the {{domxref("ServiceWorkerGlobalScope.push_event", "onpush")}} event handler. This allows apps to react to push messages being received, for example, by displaying a notification (using {{domxref("ServiceWorkerRegistration.showNotification()")}}.)
 
-Each subscription is unique to a service worker. The endpoint for the subscription is a unique [capability URL](https://w3ctag.github.io/capability-urls/): knowledge of the endpoint is all that is necessary to send a message to your application. The endpoint URL therefore needs to be kept secret, or other applications might be able to send push messages to your application.
+Each subscription is unique to a service worker registration. A subscription created through `Window.pushManager` is unique to the page's origin. The endpoint for the subscription is a unique [capability URL](https://w3ctag.github.io/capability-urls/): knowledge of the endpoint is all that is necessary to send a message to your application. The endpoint URL therefore needs to be kept secret, or other applications might be able to send push messages to your application.
 
 Activating a service worker to deliver a push message can result in increased resource usage, particularly of the battery. Different browsers have different schemes for handling this, there is currently no standard mechanism. Firefox allows a limited number (quota) of push messages to be sent to an application, although Push messages that generate notifications are exempt from this limit. The limit is refreshed each time the site is visited. In Chrome there are no limits.
+
+### Declarative push messages
+
+A declarative push message is a push message whose payload is a JSON object in a format the browser understands. The browser shows the notification that the message describes, so no service worker is needed to display it. The browser checks every incoming push message for this format. A message that doesn't match it, for example because `navigate` is missing, is handled as a regular push message.
+
+```json
+{
+  "web_push": 8030,
+  "notification": {
+    "title": "Ada emailed ‘London’",
+    "lang": "en-US",
+    "dir": "ltr",
+    "body": "Did you hear about the tube strikes?",
+    "navigate": "https://email.example/message/12"
+  }
+}
+```
+
+The JSON object has the following members:
+
+- `web_push`
+  - : The number `8030`, which identifies the payload as a declarative push message.
+- `notification`
+  - : An object describing the notification. Its `title` member is the notification's title, and its `navigate` member is the URL opened when the user clicks the notification. Both are required. The other members are optional, and match the options of the {{domxref("Notification.Notification", "Notification()")}} constructor: `dir`, `lang`, `body`, `tag`, `image`, `icon`, `badge`, `timestamp`, `renotify`, `silent`, `requireInteraction`, `data` and `actions`. Each object in `actions` requires `action`, `title` and `navigate` members, and can have an `icon`. Members of the wrong type are ignored. So are actions that miss a required member. Relative URLs are resolved against the subscription's scope.
+- `mutable` {{optional_inline}}
+  - : A boolean. When `true`, the browser fires a {{domxref("ServiceWorkerGlobalScope/push_event", "push")}} event at the service worker, if there is one, with the notification in {{domxref("PushEvent.notification")}}. The service worker can then show a different notification. Defaults to `false`.
+
+When a service worker is registered, a declarative push message only fires a `push` event if `mutable` is `true`. A service worker can still handle regular push messages sent to the same subscription.
 
 ## Interfaces
 
@@ -52,6 +80,11 @@ The following additions to the [Service Worker API](/en-US/docs/Web/API/Service_
   - : An event handler fired whenever a {{domxref("ServiceWorkerGlobalScope/push_event", "push")}} event occurs; that is, whenever a server push message is received.
 - {{domxref("ServiceWorkerGlobalScope.pushsubscriptionchange_event", "onpushsubscriptionchange")}}
   - : An event handler fired whenever a {{domxref("ServiceWorkerGlobalScope/pushsubscriptionchange_event", "pushsubscriptionchange")}} event occurs; for example, when a push subscription has been invalidated, or is about to be invalidated (e.g., when a push service sets an expiration time.)
+
+## Extensions to other interfaces
+
+- {{domxref("Window.pushManager")}} {{ReadOnlyInline}}
+  - : Returns a reference to the {{domxref("PushManager")}} interface for managing push subscriptions without a service worker. Push messages sent to these subscriptions are shown as notifications when they're [declarative push messages](#declarative_push_messages).
 
 ## Examples
 
