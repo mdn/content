@@ -1266,10 +1266,15 @@
         "PerformanceSoftNavigation",
         "PerformanceTiming",
         "TaskAttributionTiming",
-        "VisibilityStateEntry"
+        "VisibilityStateEntry",
+        "WorkletPerformance"
       ],
       "methods": [],
-      "properties": ["Window.performance", "WorkerGlobalScope.performance"],
+      "properties": [
+        "AudioWorkletGlobalScope.performance",
+        "Window.performance",
+        "WorkerGlobalScope.performance"
+      ],
       "events": []
     },
     "Periodic Background Sync": {
