@@ -4,9 +4,8 @@ short-title: reduce()
 slug: Web/JavaScript/Reference/Global_Objects/TypedArray/reduce
 page-type: javascript-instance-method
 browser-compat: javascript.builtins.TypedArray.reduce
+sidebar: jsref
 ---
-
-{{JSRef}}
 
 The **`reduce()`** method of {{jsxref("TypedArray")}} instances executes a user-supplied "reducer" callback function on each element of the typed array, in order, passing in the return value from the calculation on the preceding element. The final result of running the reducer across all elements of the typed array is a single value. This method has the same algorithm as {{jsxref("Array.prototype.reduce()")}}.
 
@@ -79,7 +78,7 @@ const total = new Uint8Array([0, 1, 2, 3]).reduce((a, b) => a + b);
 
 ## See also
 
-- [Polyfill of `TypedArray.prototype.reduce` in `core-js`](https://github.com/zloirock/core-js#ecmascript-typed-arrays)
+- [Polyfill of `TypedArray.prototype.reduce` in `core-js`](https://core-js.io/docs/features/ecmascript/typed-arrays)
 - [JavaScript typed arrays](/en-US/docs/Web/JavaScript/Guide/Typed_arrays) guide
 - {{jsxref("TypedArray")}}
 - {{jsxref("TypedArray.prototype.map()")}}

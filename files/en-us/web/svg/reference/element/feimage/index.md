@@ -14,20 +14,19 @@ The **`<feImage>`** [SVG](/en-US/docs/Web/SVG) filter primitive fetches image da
 
 ## Attributes
 
+### Global attributes
+
+- [Core attributes](/en-US/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Event attributes](/en-US/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### Specific attributes
+
 - {{SVGAttr("crossorigin")}}
-- {{SVGAttr("fetchpriority")}} {{experimental_inline}}
-  - : Provides a hint of the relative priority to use when fetching an external image.
-    Allowed values:
-    - `high`
-      - : Fetches the external image at a high priority relative to other external resources.
-    - `low`
-      - : Fetches the external image at a low priority relative to other external resources.
-    - `auto`
-      - : Doesn't set a preference for the fetch priority.
-        It is used if no value or an invalid value is set.
-        This is the default.
+- {{SVGAttr("fetchpriority")}} {{experimental_inline}} {{non-standard_inline}}
 - {{SVGAttr("preserveAspectRatio")}}
+- {{SVGAttr("href")}}
 - {{SVGAttr("xlink:href")}} {{deprecated_inline}}
+- [Filter primitive attributes](/en-US/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes): {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}}, {{SVGAttr("result")}}
 
 ## DOM Interface
 
@@ -50,7 +49,7 @@ This element implements the {{domxref("SVGFEImageElement")}} interface.
     </filter>
   </defs>
 
-  <rect x="10%" y="10%" width="80%" height="80%" style="filter:url(#image);" />
+  <rect x="10%" y="10%" width="80%" height="80%" filter="url(#image)" />
 </svg>
 ```
 

@@ -2,6 +2,8 @@
 title: <xsl:sort>
 slug: Web/XML/XSLT/Reference/Element/sort
 page-type: xslt-element
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

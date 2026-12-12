@@ -4,9 +4,8 @@ short-title: trunc()
 slug: Web/JavaScript/Reference/Global_Objects/Math/trunc
 page-type: javascript-static-method
 browser-compat: javascript.builtins.Math.trunc
+sidebar: jsref
 ---
-
-{{JSRef}}
 
 The **`Math.trunc()`** static method returns the integer part of a number by removing any fractional digits.
 
@@ -99,7 +98,7 @@ Only use `~~` as a substitution for `Math.trunc()` when you are confident that t
 
 ## See also
 
-- [Polyfill of `Math.trunc` in `core-js`](https://github.com/zloirock/core-js#ecmascript-math)
+- [Polyfill of `Math.trunc` in `core-js`](https://core-js.io/docs/features/ecmascript/math)
 - {{jsxref("Math.abs()")}}
 - {{jsxref("Math.ceil()")}}
 - {{jsxref("Math.floor()")}}

@@ -4,9 +4,8 @@ short-title: tanh()
 slug: Web/JavaScript/Reference/Global_Objects/Math/tanh
 page-type: javascript-static-method
 browser-compat: javascript.builtins.Math.tanh
+sidebar: jsref
 ---
-
-{{JSRef}}
 
 The **`Math.tanh()`** static method returns the hyperbolic tangent of a number. That is,
 
@@ -73,7 +72,7 @@ Math.tanh(Infinity); // 1
 
 ## See also
 
-- [Polyfill of `Math.tanh` in `core-js`](https://github.com/zloirock/core-js#ecmascript-math)
+- [Polyfill of `Math.tanh` in `core-js`](https://core-js.io/docs/features/ecmascript/math)
 - {{jsxref("Math.acosh()")}}
 - {{jsxref("Math.asinh()")}}
 - {{jsxref("Math.atanh()")}}

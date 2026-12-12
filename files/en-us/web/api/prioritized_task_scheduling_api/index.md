@@ -98,12 +98,10 @@ Scheduled tasks are run in priority order, followed by the order that they were 
 There are just three priorities, which are listed below (ordered from highest to lowest):
 
 - `user-blocking`
-
   - : Tasks that stop users from interacting with the page.
     This includes rendering the page to the point where it can be used, or responding to user input.
 
 - `user-visible`
-
   - : Tasks that are visible to the user but not necessarily blocking user actions.
     This might include rendering non-essential parts of the page, such as non-essential images or animations.
 
@@ -111,7 +109,7 @@ There are just three priorities, which are listed below (ordered from highest to
 
 - `background`
   - : Tasks that are not time-critical.
-    This might include log processing or initializing third party libraries that aren't required for rendering.
+    This might include log processing or initializing third-party libraries that aren't required for rendering.
 
 ### Mutable and immutable task priority
 
@@ -358,7 +356,7 @@ Priorities that are set in this way are [immutable](#mutable_and_immutable_task_
 
 Below we post two groups of three tasks, each member in reverse order of priority.
 The final task has the default priority.
-When run, each task simply logs it's expected order (we're not waiting on the result because we don't need to in order to show execution order).
+When run, each task simply logs its expected order (we're not waiting on the result because we don't need to in order to show execution order).
 
 ```js hidden
 let log = document.getElementById("log");

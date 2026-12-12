@@ -17,7 +17,7 @@ The [`aria-owns`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-o
 
 An array of subclasses of {{domxref("HTMLElement")}}.
 
-When read, the returned array is a static and read-only.
+When read, the returned array is static and read-only.
 When written, the assigned array is copied: subsequent changes to the array do not affect the value of the property.
 
 ## Description
@@ -78,7 +78,7 @@ The CSS styles the menu and submenu, and displays the submenu when the menu is h
   position: absolute;
   background-color: #f9f9f9;
   min-width: 160px;
-  box-shadow: 0px 6px 14px 0px rgba(0, 0, 0, 0.2);
+  box-shadow: 0px 6px 14px 0px rgb(0 0 0 / 0.2);
   z-index: 1;
   top: 20px;
   left: 0;
@@ -146,7 +146,7 @@ if ("ariaOwnsElements" in Element.prototype) {
 The result of running the code is shown below.
 The log shows that the relationship defined using the `aria-owns` attribute is reflected in the `ariaOwnsElements` property (elements in the array match the attribute element references).
 
-{{EmbedLiveSample("Get the flow-to element","100%","200px")}}
+{{EmbedLiveSample("get_the_owned_element","100%","200px")}}
 
 ## Specifications
 

@@ -2,9 +2,8 @@
 title: Cross-site scripting (XSS)
 slug: Glossary/Cross-site_scripting
 page-type: glossary-definition
+sidebar: glossarysidebar
 ---
-
-{{GlossarySidebar}}
 
 A **cross-site scripting** (XSS) attack is one in which an attacker is able to get a target site to execute malicious code as though it was part of the website. The code can then do anything that the site's own code can do. For example, the attacker could:
 
@@ -19,4 +18,4 @@ All XSS attacks depend on a website doing two things:
 ## See also
 
 - [Cross-site scripting (XSS)](/en-US/docs/Web/Security/Attacks/XSS)
-- [Cross-site scripting on OWASP](https://owasp.org/www-community/attacks/xss/)
+- [Cross-site scripting on OWASP](https://community.owasp.org/attacks/xss/)

@@ -4,9 +4,8 @@ short-title: of()
 slug: Web/JavaScript/Reference/Global_Objects/Array/of
 page-type: javascript-static-method
 browser-compat: javascript.builtins.Array.of
+sidebar: jsref
 ---
-
-{{JSRef}}
 
 The **`Array.of()`** static method creates a new `Array`
 instance from a variable number of arguments, regardless of number or type of the
@@ -96,7 +95,7 @@ console.log(Array.of.call({}, 1)); // [ 1 ]
 
 ## See also
 
-- [Polyfill of `Array.of` in `core-js`](https://github.com/zloirock/core-js#ecmascript-array)
+- [Polyfill of `Array.of` in `core-js`](https://core-js.io/docs/features/ecmascript/array)
 - [es-shims polyfill of `Array.of`](https://www.npmjs.com/package/array.of)
 - [Indexed collections](/en-US/docs/Web/JavaScript/Guide/Indexed_collections) guide
 - {{jsxref("Array")}}

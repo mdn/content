@@ -1,11 +1,11 @@
 ---
-title: "<rt>: The Ruby Text element"
+title: "`<rt>` HTML ruby text element"
+short-title: <rt>
 slug: Web/HTML/Reference/Elements/rt
 page-type: html-element
 browser-compat: html.elements.rt
+sidebar: htmlsidebar
 ---
-
-{{HTMLSidebar}}
 
 The **`<rt>`** [HTML](/en-US/docs/Web/HTML) element specifies the ruby text component of a ruby annotation, which is used to provide pronunciation, translation, or transliteration information for East Asian typography. The `<rt>` element must always be contained within a {{HTMLElement("ruby")}} element.
 
@@ -22,8 +22,6 @@ ruby {
   font-size: 2em;
 }
 ```
-
-See the article about the {{HTMLElement("ruby")}} element for more examples.
 
 ## Attributes
 
@@ -48,6 +46,8 @@ body {
 #### Result
 
 {{EmbedLiveSample("Using_ruby_annotations", 600, 60)}}
+
+See the {{HTMLElement("ruby")}} element for more examples.
 
 ## Technical summary
 
@@ -116,3 +116,4 @@ body {
 - {{HTMLElement("rb")}}
 - {{HTMLElement("rtc")}}
 - {{CSSXRef("text-transform", "text-transform: full-size-kana")}}
+- [CSS ruby layout](/en-US/docs/Web/CSS/Guides/Ruby_layout) module

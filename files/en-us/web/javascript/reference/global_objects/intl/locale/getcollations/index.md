@@ -4,9 +4,8 @@ short-title: getCollations()
 slug: Web/JavaScript/Reference/Global_Objects/Intl/Locale/getCollations
 page-type: javascript-instance-method
 browser-compat: javascript.builtins.Intl.Locale.getCollations
+sidebar: jsref
 ---
-
-{{JSRef}}
 
 The **`getCollations()`** method of {{jsxref("Intl.Locale")}} instances returns a list of one or more [collation types](https://www.unicode.org/reports/tr35/tr35-collation.html#CLDR_collation) for this locale.
 
@@ -25,7 +24,7 @@ None.
 
 ### Return value
 
-An array of strings representing all collation types commonly used for the `Locale`, sorted in alphabetical order, with the `standard` and `search` values always excluded. If the `Locale` already has a [`collation`](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale/collation), then the returned array contains that single value.
+An array of strings representing all collation types commonly used for the `Locale`, sorted in alphabetical order, with the `standard` and `search` values always excluded. If the `Locale` already has a [`collation`](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale/collation) value set, then the returned array contains that single value.
 
 For a list of supported collation types, see [`Intl.supportedValuesOf()`](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/supportedValuesOf#supported_collation_types).
 
@@ -37,7 +36,7 @@ If the `Locale` object doesn't have a `collation` already, `getCollations()` lis
 
 ```js
 const locale = new Intl.Locale("zh");
-console.log(locale.getCollations()); // ["pinyin", "stroke", "zhuyin", "emoji", "eor"]
+console.log(locale.getCollations()); // ["emoji", "eor", "pinyin", "stroke", "zhuyin"]
 ```
 
 ## Specifications

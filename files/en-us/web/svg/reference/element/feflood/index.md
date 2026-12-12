@@ -14,8 +14,16 @@ The **`<feFlood>`** [SVG](/en-US/docs/Web/SVG) filter primitive fills the filter
 
 ## Attributes
 
+### Global attributes
+
+- [Core attributes](/en-US/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Event attributes](/en-US/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### Specific attributes
+
 - {{SVGAttr("flood-color")}}
 - {{SVGAttr("flood-opacity")}}
+- [Filter primitive attributes](/en-US/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes): {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}}, {{SVGAttr("result")}}
 
 ## DOM Interface
 
@@ -39,7 +47,7 @@ This element implements the {{domxref("SVGFEFloodElement")}} interface.
     </filter>
   </defs>
 
-  <use style="filter: url(#floodFilter);" />
+  <use filter="url(#floodFilter)" />
 </svg>
 ```
 

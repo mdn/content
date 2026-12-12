@@ -3,9 +3,8 @@ title: Logical NOT (!)
 slug: Web/JavaScript/Reference/Operators/Logical_NOT
 page-type: javascript-operator
 browser-compat: javascript.operators.logical_not
+sidebar: jssidebar
 ---
-
-{{jsSidebar("Operators")}}
 
 The **logical NOT (`!`)** (logical complement, negation) operator takes truth to
 falsity and vice versa. It is typically used with boolean (logical)
@@ -27,6 +26,15 @@ console.log(!(a > 0 || b > 0));
 ```js-nolint
 !x
 ```
+
+### Parameters
+
+- `x`
+  - : An expression with [precedence](/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence#table) 14 (prefix operators) or above.
+
+### Return value
+
+`true` if `x` is {{Glossary("falsy")}}, or `false` if `x` is {{Glossary("truthy")}}.
 
 ## Description
 

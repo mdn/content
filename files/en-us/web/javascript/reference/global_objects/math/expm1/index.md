@@ -4,9 +4,8 @@ short-title: expm1()
 slug: Web/JavaScript/Reference/Global_Objects/Math/expm1
 page-type: javascript-static-method
 browser-compat: javascript.builtins.Math.expm1
+sidebar: jsref
 ---
-
-{{JSRef}}
 
 The **`Math.expm1()`** static method returns [e](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/E) raised to the power of a number, subtracted by 1. That is
 
@@ -80,7 +79,7 @@ Math.expm1(Infinity); // Infinity
 
 ## See also
 
-- [Polyfill of `Math.expm1` in `core-js`](https://github.com/zloirock/core-js#ecmascript-math)
+- [Polyfill of `Math.expm1` in `core-js`](https://core-js.io/docs/features/ecmascript/math)
 - {{jsxref("Math.E")}}
 - {{jsxref("Math.exp()")}}
 - {{jsxref("Math.log()")}}

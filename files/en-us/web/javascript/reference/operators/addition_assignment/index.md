@@ -3,9 +3,8 @@ title: Addition assignment (+=)
 slug: Web/JavaScript/Reference/Operators/Addition_assignment
 page-type: javascript-operator
 browser-compat: javascript.operators.addition_assignment
+sidebar: jssidebar
 ---
-
-{{jsSidebar("Operators")}}
 
 The **addition assignment (`+=`)** operator performs [addition](/en-US/docs/Web/JavaScript/Reference/Operators/Addition) (which is either numeric addition or string concatenation) on the two operands and assigns the result to the left operand.
 
@@ -27,6 +26,17 @@ console.log((b += " world")); // Concatenation
 ```js-nolint
 x += y
 ```
+
+### Parameters
+
+- `x`
+  - : A valid assignment target, such as an [identifier](/en-US/docs/Web/JavaScript/Reference/Lexical_grammar#identifiers) or a [property accessor](/en-US/docs/Web/JavaScript/Reference/Operators/Property_accessors). Its current value is coerced to a string, a BigInt, or a number.
+- `y`
+  - : An expression with [precedence](/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence#table) 2 (assignment) or above. Its value is coerced to a string, a BigInt, or a number.
+
+### Return value
+
+The string, BigInt, or number produced by [`x + y`](/en-US/docs/Web/JavaScript/Reference/Operators/Addition) using the original value of `x`.
 
 ## Description
 

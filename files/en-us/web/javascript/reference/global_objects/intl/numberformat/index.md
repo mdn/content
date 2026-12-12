@@ -3,9 +3,8 @@ title: Intl.NumberFormat
 slug: Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat
 page-type: javascript-class
 browser-compat: javascript.builtins.Intl.NumberFormat
+sidebar: jsref
 ---
-
-{{JSRef}}
 
 The **`Intl.NumberFormat`** object enables language-sensitive number formatting.
 
@@ -62,13 +61,13 @@ These properties are defined on `Intl.NumberFormat.prototype` and shared by all 
 - {{jsxref("Intl/NumberFormat/format", "Intl.NumberFormat.prototype.format()")}}
   - : Getter function that formats a number according to the locale and formatting options of this `Intl.NumberFormat` object.
 - {{jsxref("Intl/NumberFormat/formatRange", "Intl.NumberFormat.prototype.formatRange()")}}
-  - : Getter function that formats a range of numbers according to the locale and formatting options of the `Intl.NumberFormat` object from which the method is called.
+  - : Formats a range of numbers according to the locale and formatting options of the `Intl.NumberFormat` object from which the method is called.
 - {{jsxref("Intl/NumberFormat/formatRangeToParts", "Intl.NumberFormat.prototype.formatRangeToParts()")}}
   - : Returns an {{jsxref("Array")}} of objects representing the range of number strings in parts that can be used for custom locale-aware formatting.
 - {{jsxref("Intl/NumberFormat/formatToParts", "Intl.NumberFormat.prototype.formatToParts()")}}
   - : Returns an {{jsxref("Array")}} of objects representing the number string in parts that can be used for custom locale-aware formatting.
 - {{jsxref("Intl/NumberFormat/resolvedOptions", "Intl.NumberFormat.prototype.resolvedOptions()")}}
-  - : Returns a new object with properties reflecting the locale and collation options computed during initialization of the object.
+  - : Returns a new object with properties reflecting the locale and formatting options computed during initialization of the object.
 
 ## Examples
 

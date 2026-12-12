@@ -2,6 +2,8 @@
 title: <xsl:preserve-space>
 slug: Web/XML/XSLT/Reference/Element/preserve-space
 page-type: xslt-element
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

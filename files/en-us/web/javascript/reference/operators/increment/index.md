@@ -3,9 +3,8 @@ title: Increment (++)
 slug: Web/JavaScript/Reference/Operators/Increment
 page-type: javascript-operator
 browser-compat: javascript.operators.increment
+sidebar: jssidebar
 ---
-
-{{jsSidebar("Operators")}}
 
 The **increment (`++`)** operator increments (adds one to) its operand and returns the value before or after the increment, depending on where the operator is placed.
 
@@ -31,6 +30,15 @@ console.log(`a:${a}, b:${b}`);
 x++
 ++x
 ```
+
+### Parameters
+
+- `x`
+  - : A valid assignment target, such as an [identifier](/en-US/docs/Web/JavaScript/Reference/Lexical_grammar#identifiers) or a [property accessor](/en-US/docs/Web/JavaScript/Reference/Operators/Property_accessors). Its current value is coerced to [a number or a BigInt](/en-US/docs/Web/JavaScript/Guide/Data_structures#numeric_coercion).
+
+### Return value
+
+A number or a BigInt. The postfix form (`x++`) returns the numeric value before the increment. The prefix form (`++x`) returns the value after the increment.
 
 ## Description
 

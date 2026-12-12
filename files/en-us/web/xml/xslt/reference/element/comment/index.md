@@ -2,6 +2,8 @@
 title: <xsl:comment>
 slug: Web/XML/XSLT/Reference/Element/comment
 page-type: xslt-element
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

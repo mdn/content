@@ -8,6 +8,8 @@ sidebar: svgref
 
 The **`<svg>`** [SVG](/en-US/docs/Web/SVG) element is a container that defines a new coordinate system and [viewport](/en-US/docs/Web/SVG/Reference/Attribute/viewBox). It is used as the outermost element of SVG documents, but it can also be used to embed an SVG fragment inside an SVG or HTML document.
 
+This element is for creating _new_ SVG documents. If you have an existing SVG document to embed in another document via URL, use {{HTMLElement("img")}}, {{HTMLElement("object")}}, or {{SVGElement("image")}}.
+
 > [!NOTE]
 > The `xmlns` attribute is only required on the outermost `svg` element of _SVG documents_, or inside HTML documents with XML serialization. It is unnecessary for inner `svg` elements or inside HTML documents with HTML serialization.
 
@@ -16,6 +18,17 @@ The **`<svg>`** [SVG](/en-US/docs/Web/SVG) element is a container that defines a
 {{svginfo}}
 
 ## Attributes
+
+### Global attributes
+
+- [Core attributes](/en-US/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Event attributes](/en-US/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### ARIA attributes
+
+- [ARIA attributes](/en-US/docs/Web/SVG/Reference/Attribute#aria_attributes)
+
+### Specific attributes
 
 - {{SVGAttr("baseProfile")}} {{deprecated_inline}}
   - : The minimum SVG language profile that the document requires.
@@ -78,7 +91,7 @@ svg {
 </svg>
 ```
 
-{{EmbedLiveSample('nested_svg-elements', 300, 100)}}
+{{EmbedLiveSample('nested_svg_element', 300, 100)}}
 
 ### Using dynamic viewport units
 
@@ -140,7 +153,7 @@ In this example, the `height` and `width` attributes on the `svg` element are se
 }
 ```
 
-{{EmbedLiveSample('using_dynamic_viewport_lengths', '100%', 500)}}
+{{EmbedLiveSample('using_dynamic_viewport_units', '100%', 500)}}
 
 To change the iframe's dimensions try resizing the dotted red border from bottom right corner.
 

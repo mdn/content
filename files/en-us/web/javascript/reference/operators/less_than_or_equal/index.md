@@ -3,9 +3,8 @@ title: Less than or equal (<=)
 slug: Web/JavaScript/Reference/Operators/Less_than_or_equal
 page-type: javascript-operator
 browser-compat: javascript.operators.less_than_or_equal
+sidebar: jssidebar
 ---
-
-{{jsSidebar("Operators")}}
 
 The **less than or equal (`<=`)** operator returns `true` if the left operand is less than or equal to the right operand, and `false` otherwise.
 
@@ -31,6 +30,17 @@ console.log("aa" <= "ab");
 ```js-nolint
 x <= y
 ```
+
+### Parameters
+
+- `x`
+  - : An expression with [precedence](/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence#table) 9 (relational operators) or above. Its value is coerced to either a string, a BigInt, or a number.
+- `y`
+  - : An expression with [precedence](/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence#table) 10 (bitwise shift) or above. Its value is coerced to either a string, a BigInt, or a number.
+
+### Return value
+
+`true` if `x` is less than or equal to `y`, and `false` otherwise.
 
 ## Description
 

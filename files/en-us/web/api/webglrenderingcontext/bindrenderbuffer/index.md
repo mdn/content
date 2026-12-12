@@ -22,15 +22,13 @@ bindRenderbuffer(target, renderbuffer)
 ### Parameters
 
 - `target`
-
   - : A {{domxref("WebGL_API/Types", "GLenum")}} specifying the binding point (target). Possible values:
-
     - `gl.RENDERBUFFER`
       - : Buffer data storage for single images in a
         renderable internal format.
 
 - `renderbuffer`
-  - : A {{domxref("WebGLRenderbuffer")}} object to bind.
+  - : A {{domxref("WebGLRenderbuffer")}} object to bind, or `null` to unbind the object currently bound to the specified target.
 
 ### Return value
 

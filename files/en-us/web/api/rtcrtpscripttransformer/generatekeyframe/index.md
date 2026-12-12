@@ -20,7 +20,6 @@ generateKeyFrame(rid)
 ### Parameters
 
 - `rid` {{optional_inline}}
-
   - : A string containing the "restriction identifier" ("RID") of the stream/encoder that must generate the new key frame.
 
     The value must have between 1 and 255 characters (inclusive), and contain only the alphanumeric characters, underscore, and hyphen (`A-Z`, `a-z`, `0-9`, `-`, `_`).
@@ -36,11 +35,11 @@ A {{jsxref("Promise")}} that fulfills with the timestamp of the frame, or reject
 
 ### Exceptions
 
-- `InvalidStateError`
+- `InvalidStateError` {{domxref("DOMException")}}
   - : The encoder is not processing video frames, or is `undefined`.
-- `TypeError`
+- {{jsxref("TypeError")}}
   - : The provided `rid` but does not conform to the grammar requirements.
-- `NotFoundError`
+- `NotFoundError` {{domxref("DOMException")}}
   - : There are no video encoders. This might be raised if the corresponding `RTCRtpSender` is not active or its track is ended.
 
 ## Description

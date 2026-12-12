@@ -3,9 +3,8 @@ title: function* expression
 slug: Web/JavaScript/Reference/Operators/function*
 page-type: javascript-operator
 browser-compat: javascript.operators.generator_function
+sidebar: jssidebar
 ---
-
-{{jsSidebar("Operators")}}
 
 The **`function*`** keyword can be used to define a generator function inside an expression.
 
@@ -64,6 +63,10 @@ function* name(param0, param1, /* …, */ paramN) {
   - : The name of a formal parameter for the function. For the parameters' syntax, see the [Functions reference](/en-US/docs/Web/JavaScript/Guide/Functions#function_parameters).
 - `statements` {{optional_inline}}
   - : The statements which comprise the body of the function.
+
+### Return value
+
+A {{jsxref("GeneratorFunction")}} object.
 
 ## Description
 

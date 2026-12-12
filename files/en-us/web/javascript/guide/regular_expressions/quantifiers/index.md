@@ -2,9 +2,8 @@
 title: Quantifiers
 slug: Web/JavaScript/Guide/Regular_expressions/Quantifiers
 page-type: guide
+sidebar: jssidebar
 ---
-
-{{jsSidebar("JavaScript Guide")}}
 
 Quantifiers indicate numbers of characters or expressions to match.
 
@@ -137,10 +136,9 @@ console.log(modifiedQuote.match(regexpTooGreedy));
       <td>
         <p>
           By default quantifiers like <code>*</code> and <code>+</code> are
-          "greedy", meaning that they try to match as much of the string as
+          "greedy", meaning that they try to match as many times as
           possible. The <code>?</code> character after the quantifier makes the
-          quantifier "non-greedy": meaning that it will stop as soon as it finds
-          a match. For example, given a string like "some &#x3C;foo> &#x3C;bar>
+          quantifier "non-greedy": meaning that it will stop as soon as it finds the minimum number of matches. For example, given a string like "some &#x3C;foo> &#x3C;bar>
           new &#x3C;/bar> &#x3C;/foo> thing":
         </p>
         <ul>
@@ -150,6 +148,12 @@ console.log(modifiedQuote.match(regexpTooGreedy));
           </li>
           <li><code>/&#x3C;.*?>/</code> will match "&#x3C;foo>"</li>
         </ul>
+        <div class="notecard note">
+          <p>
+            <strong>Note:</strong> Adding <code>?</code> after <code>{n}</code> is syntactically valid but practically useless.
+            Since <code>{n}</code> always matches exactly n times, <code>x{n}?</code> behaves the same as <code>x{n}</code>.
+          </p>
+        </div>
       </td>
     </tr>
   </tbody>
@@ -194,11 +198,13 @@ In this example, we match words that either end with "our" or "or".
 const britishText = "He asked his neighbour a favour.";
 const americanText = "He asked his neighbor a favor.";
 
-const regexpEnding = /\w+ou?r/g;
-// \w+ One or several letters
+const regexpEnding = /\b\w*ou?r\b/g;
+// \b  Start at a word boundary
+// \w* match zero or more word characters,
 // o   followed by an "o",
 // u?  optionally followed by a "u"
 // r   followed by an "r"
+// \b  at the end of the word
 
 console.table(britishText.match(regexpEnding));
 // ["neighbour", "favour"]
@@ -220,7 +226,7 @@ console.log(text.match(greedyRegexp)[0]);
 // almost all of the text matches (leaves out the dot character)
 
 const nonGreedyRegexp = /[\w ]+?/; // Notice the question mark
-console.log(text.match(nonGreedyRegexp));
+console.log(text.match(nonGreedyRegexp)[0]);
 // "I"
 // The match is the smallest one possible
 ```
@@ -232,5 +238,5 @@ console.log(text.match(nonGreedyRegexp));
 - [Assertions](/en-US/docs/Web/JavaScript/Guide/Regular_expressions/Assertions) guide
 - [Groups and backreferences](/en-US/docs/Web/JavaScript/Guide/Regular_expressions/Groups_and_backreferences) guide
 - [`RegExp`](/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp)
-- [Regular expressions](/en-US/docs/Web/JavaScript/Guide/Regular_expressions) reference
+- [Regular expressions](/en-US/docs/Web/JavaScript/Reference/Regular_expressions) reference
 - [Quantifier: `*`, `+`, `?`, `{n}`, `{n,}`, `{n,m}`](/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Quantifier)

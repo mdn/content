@@ -4,9 +4,8 @@ short-title: global
 slug: Web/JavaScript/Reference/Global_Objects/RegExp/global
 page-type: javascript-instance-accessor-property
 browser-compat: javascript.builtins.RegExp.global
+sidebar: jsref
 ---
-
-{{JSRef}}
 
 The **`global`** accessor property of {{jsxref("RegExp")}} instances returns whether or not the `g` flag is used with this regular expression.
 
@@ -32,21 +31,20 @@ Some methods, such as [`String.prototype.matchAll()`](/en-US/docs/Web/JavaScript
 
 The set accessor of `global` is `undefined`. You cannot change this property directly.
 
+For legacy reasons, `RegExp.prototype.global === undefined` although `RegExp.prototype` is not a `RegExp` instance. (You'd expect the getter to throw a `TypeError` if the `this` value is not a `RegExp` instance.)
+
 ## Examples
 
 ### Using global
 
 ```js
-const regex = /foo/g;
-console.log(regex.global); // true
+const globalRegex = /foo/g;
 
 const str = "fooexamplefoo";
-const str1 = str.replace(regex, "");
-console.log(str1); // example
+console.log(str.replace(globalRegex, "")); // example
 
-const regex1 = /foo/;
-const str2 = str.replace(regex1, "");
-console.log(str2); // examplefoo
+const nonGlobalRegex = /foo/;
+console.log(str.replace(nonGlobalRegex, "")); // examplefoo
 ```
 
 ## Specifications

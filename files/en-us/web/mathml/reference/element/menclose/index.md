@@ -17,7 +17,6 @@ The **`<menclose>`** [MathML](/en-US/docs/Web/MathML) element renders its conten
 This element's attributes include the [global MathML attributes](/en-US/docs/Web/MathML/Reference/Global_attributes).
 
 - `notation` {{Non-standard_Inline}}
-
   - : A list of notations, separated by white space, to apply to the child elements. The symbols are each drawn as if the others are not present, and therefore may overlap. Possible values are:
 
     | Value                | Sample Rendering                                                | Rendering in your browser                                                                                                                    | Description                                                                                                         |
@@ -36,7 +35,7 @@ This element's attributes include the [global MathML attributes](/en-US/docs/Web
     | `verticalstrike`     | ![Verticalstrike sample rendering.](verticalstrike.svg)         | <math><menclose notation="verticalstrike"><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></menclose></math>     | vertical strikeout line through contents                                                                            |
     | `horizontalstrike`   | ![Horizontalstrike sample rendering.](horizontalstrike.svg)     | <math><menclose notation="horizontalstrike"><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></menclose></math>   | horizontal strikeout line through contents                                                                          |
     | `madruwb`            | ![Madruwb sample rendering.](madruwb.svg)                       | <math><menclose notation="madruwb"><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></menclose></math>            | [Arabic factorial symbol](https://en.wikipedia.org/wiki/Modern_Arabic_mathematical_notation#Arithmetic_and_algebra) |
-    | `updiagonalarrow`    | ![Madruwb sample rendering.](updiagonalarrow.svg)               | <math><menclose notation="updiagonalarrow"><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></menclose></math>    | diagonal arrow                                                                                                      |
+    | `updiagonalarrow`    | ![Updiagonalarrow sample rendering.](updiagonalarrow.svg)       | <math><menclose notation="updiagonalarrow"><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></menclose></math>    | diagonal arrow                                                                                                      |
     | `phasorangle`        | ![Phasorangle sample rendering.](phasorangle.svg)               | <math><menclose notation="phasorangle"><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></menclose></math>        | phasor angle                                                                                                        |
 
 ## Examples
@@ -70,7 +69,7 @@ Sample rendering:
 
 Rendering in your browser:
 
-{{ EmbedLiveSample('menclose_example', 700, 200, "", "") }}
+{{ EmbedLiveSample('examples', 700, 200, "", "") }}
 
 ## Technical summary
 

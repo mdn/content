@@ -3,9 +3,8 @@ title: async function*
 slug: Web/JavaScript/Reference/Statements/async_function*
 page-type: javascript-statement
 browser-compat: javascript.statements.async_generator_function
+sidebar: jssidebar
 ---
-
-{{jsSidebar("Statements")}}
 
 The **`async function*`** declaration creates a {{Glossary("binding")}} of a new async generator function to a given name.
 
@@ -50,7 +49,8 @@ async function* name(param0, param1, /* …, */ paramN) {
 > [!NOTE]
 > Async generator functions do not have arrow function counterparts.
 
-> **Note:** `function` and `*` are separate tokens, so they can be separated by [whitespace or line terminators](/en-US/docs/Web/JavaScript/Reference/Lexical_grammar#white_space). However, there cannot be a line terminator between `async` and `function`, otherwise a semicolon is [automatically inserted](/en-US/docs/Web/JavaScript/Reference/Lexical_grammar#automatic_semicolon_insertion), causing `async` to become an identifier and the rest to become a `function*` declaration.
+> [!NOTE]
+> `function` and `*` are separate tokens, so they can be separated by [whitespace or line terminators](/en-US/docs/Web/JavaScript/Reference/Lexical_grammar#white_space). However, there cannot be a line terminator between `async` and `function`, otherwise a semicolon is [automatically inserted](/en-US/docs/Web/JavaScript/Reference/Lexical_grammar#automatic_semicolon_insertion), causing `async` to become an identifier and the rest to become a `function*` declaration.
 
 ### Parameters
 
@@ -81,7 +81,7 @@ foo()
 
 `Error: failed` will be logged, because if the yielded promise rejects, the iterator result will reject as well. The `value` property of an async generator's resolved result will not be another promise.
 
-`async function*` declarations behave similar to {{jsxref("Statements/function", "function")}} declarations — they are [hoisted](/en-US/docs/Glossary/Hoisting) to the top of their scope and can be called anywhere in their scope, and they can be redeclared only in certain contexts.
+`async function*` declarations behave similarly to {{jsxref("Statements/function", "function")}} declarations — they are [hoisted](/en-US/docs/Glossary/Hoisting) to the top of their scope and can be called anywhere in their scope, and they can be redeclared only in certain contexts.
 
 ## Examples
 
@@ -120,17 +120,21 @@ gen
 
 ### Using an async generator function to read a series of files
 
-In this example, we read a series of files and only access its content when requested, using Node's [`fs/promises`](https://nodejs.org/dist/latest-v18.x/docs/api/fs.html) module.
+In this example, we read a series of files and only access their content when requested, using Node's [`fs/promises`](https://nodejs.org/dist/latest-v18.x/docs/api/fs.html) module.
 
 ```js
+import fs from "node:fs/promises";
+import path from "node:path";
+
 async function* readFiles(directory) {
   const files = await fs.readdir(directory);
   for (const file of files) {
-    const stats = await fs.stat(file);
+    const fullPath = path.join(directory, file);
+    const stats = await fs.stat(fullPath);
     if (stats.isFile()) {
       yield {
         name: file,
-        content: await fs.readFile(file, "utf8"),
+        content: await fs.readFile(fullPath, "utf8"),
       };
     }
   }

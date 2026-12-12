@@ -4,9 +4,8 @@ short-title: codePointAt()
 slug: Web/JavaScript/Reference/Global_Objects/String/codePointAt
 page-type: javascript-instance-method
 browser-compat: javascript.builtins.String.codePointAt
+sidebar: jsref
 ---
-
-{{JSRef}}
 
 The **`codePointAt()`** method of {{jsxref("String")}} values returns a non-negative integer that is the Unicode code point value of the character starting at the given index. Note that the index is still based on UTF-16 code units, not Unicode code points.
 
@@ -98,7 +97,7 @@ for (const codePoint of str) {
 
 ## See also
 
-- [Polyfill of `String.prototype.codePointAt` in `core-js`](https://github.com/zloirock/core-js#ecmascript-string-and-regexp)
+- [Polyfill of `String.prototype.codePointAt` in `core-js`](https://core-js.io/docs/features/ecmascript/string-regexp)
 - [es-shims polyfill of `String.prototype.codePointAt`](https://www.npmjs.com/package/string.prototype.codepointat)
 - {{jsxref("String.fromCodePoint()")}}
 - {{jsxref("String.fromCharCode()")}}

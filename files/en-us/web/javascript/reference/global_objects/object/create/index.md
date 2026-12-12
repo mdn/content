@@ -4,9 +4,8 @@ short-title: create()
 slug: Web/JavaScript/Reference/Global_Objects/Object/create
 page-type: javascript-static-method
 browser-compat: javascript.builtins.Object.create
+sidebar: jsref
 ---
-
-{{JSRef}}
 
 The **`Object.create()`** static method creates a new object, using an existing object as the prototype of the newly created object.
 
@@ -196,7 +195,7 @@ Of course, if there is actual initialization code in the `Constructor` function,
 
 ## See also
 
-- [Polyfill of `Object.create` in `core-js`](https://github.com/zloirock/core-js#ecmascript-object)
+- [Polyfill of `Object.create` in `core-js`](https://core-js.io/docs/features/ecmascript/object)
 - {{jsxref("Object.defineProperty()")}}
 - {{jsxref("Object.defineProperties()")}}
 - {{jsxref("Object.prototype.isPrototypeOf()")}}

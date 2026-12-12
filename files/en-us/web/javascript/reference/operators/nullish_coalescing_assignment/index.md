@@ -3,9 +3,8 @@ title: Nullish coalescing assignment (??=)
 slug: Web/JavaScript/Reference/Operators/Nullish_coalescing_assignment
 page-type: javascript-operator
 browser-compat: javascript.operators.nullish_coalescing_assignment
+sidebar: jssidebar
 ---
-
-{{jsSidebar("Operators")}}
 
 The **nullish coalescing assignment (`??=`)** operator, also known as the **logical nullish assignment** operator, only evaluates the right operand and assigns to the left if the left operand is {{Glossary("nullish")}} (`null` or `undefined`).
 
@@ -28,6 +27,17 @@ console.log(a.duration);
 ```js-nolint
 x ??= y
 ```
+
+### Parameters
+
+- `x`
+  - : A valid assignment target, such as an [identifier](/en-US/docs/Web/JavaScript/Reference/Lexical_grammar#identifiers) or a [property accessor](/en-US/docs/Web/JavaScript/Reference/Operators/Property_accessors).
+- `y`
+  - : An expression with [precedence](/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence#table) 2 (assignment) or above. Evaluated and assigned to `x` only if the original value of `x` is `null` or `undefined`.
+
+### Return value
+
+The value of `y` if the original value of `x` is `null` or `undefined`, or the original value of `x` otherwise.
 
 ## Description
 

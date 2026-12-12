@@ -4,9 +4,8 @@ short-title: Accept-Ranges
 slug: Web/HTTP/Reference/Headers/Accept-Ranges
 page-type: http-header
 browser-compat: http.headers.Accept-Ranges
+sidebar: http
 ---
-
-{{HTTPSidebar}}
 
 The HTTP **`Accept-Ranges`** {{Glossary("response header")}} is used by the server to advertise its support for [range requests](/en-US/docs/Web/HTTP/Guides/Range_requests), allowing clients to request part or several parts of a resource.
 The value of this header indicates the unit that can be used to define a range.
@@ -18,10 +17,6 @@ For example, a response with an `Accept-Ranges` header indicates that the server
     <tr>
       <th scope="row">Header type</th>
       <td>{{Glossary("Response header")}}</td>
-    </tr>
-    <tr>
-      <th scope="row">{{Glossary("Forbidden request header")}}</th>
-      <td>No</td>
     </tr>
   </tbody>
 </table>
@@ -37,7 +32,7 @@ Accept-Ranges: none
 
 - `<range-unit>`
   - : The range unit that the server supports, although `bytes` is the only range unit formally defined by {{RFC("7233")}}.
-    Range units are registered in the [HTTP Range Unit Registry](https://www.iana.org/assignments/http-parameters/http-parameters.xhtml#range-units).
+    Range units are registered in the [HTTP Range Unit Registry](https://www.iana.org/assignments/http-parameters#range-units).
 - `none`
   - : No range unit is supported.
     This is equivalent to omitting the header and is, therefore, rarely used.
@@ -62,4 +57,4 @@ Accept-Ranges: bytes
 - [HTTP range requests](/en-US/docs/Web/HTTP/Guides/Range_requests) guide
 - [HTTP conditional requests](/en-US/docs/Web/HTTP/Guides/Conditional_requests) guide
 - {{HTTPHeader("Range")}}, {{HTTPHeader("If-Range")}} request headers
-- [IANA HTTP Range Unit Registry](https://www.iana.org/assignments/http-parameters/http-parameters.xhtml#range-units)
+- [IANA HTTP Range Unit Registry](https://www.iana.org/assignments/http-parameters#range-units)

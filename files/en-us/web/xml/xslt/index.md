@@ -3,6 +3,8 @@ title: "XSLT: Extensible Stylesheet Language Transformations"
 short-title: XSLT
 slug: Web/XML/XSLT
 page-type: landing-page
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 
@@ -13,6 +15,8 @@ Although the process is referred to as "transformation", the original document i
 XSLT is most often used to convert data between different XML schemas or to convert XML data into web pages or PDF documents.
 
 ## Reference
+
+The [XSLT reference](/en-US/docs/Web/XML/XSLT/Reference) provides detailed information about XSLT, including the available elements.
 
 - [XSLT elements reference](/en-US/docs/Web/XML/XSLT/Reference/Element)
   - : This page describes XSLT elements, focusing on top-level elements used in `<xsl:stylesheet>` or `<xsl:transform>` and instructions for templates.

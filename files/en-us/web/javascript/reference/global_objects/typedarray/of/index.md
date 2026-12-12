@@ -4,9 +4,8 @@ short-title: of()
 slug: Web/JavaScript/Reference/Global_Objects/TypedArray/of
 page-type: javascript-static-method
 browser-compat: javascript.builtins.TypedArray.of
+sidebar: jsref
 ---
-
-{{JSRef}}
 
 The **`TypedArray.of()`** static method creates a new
 [typed array](/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypedArray#typedarray_objects) from a variable number of arguments. This method is nearly the same as
@@ -83,7 +82,7 @@ Int16Array.of(undefined); // Int16Array [ 0 ]
 
 ## See also
 
-- [Polyfill of `TypedArray.of` in `core-js`](https://github.com/zloirock/core-js#ecmascript-typed-arrays)
+- [Polyfill of `TypedArray.of` in `core-js`](https://core-js.io/docs/features/ecmascript/typed-arrays)
 - [JavaScript typed arrays](/en-US/docs/Web/JavaScript/Guide/Typed_arrays) guide
 - {{jsxref("TypedArray")}}
 - {{jsxref("TypedArray.from()")}}

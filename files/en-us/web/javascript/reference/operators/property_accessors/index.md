@@ -3,9 +3,8 @@ title: Property accessors
 slug: Web/JavaScript/Reference/Operators/Property_accessors
 page-type: javascript-operator
 browser-compat: javascript.operators.property_accessors
+sidebar: jssidebar
 ---
-
-{{jsSidebar("Operators")}}
 
 **Property accessors** provide access to an object's properties by using the dot notation or the bracket notation.
 
@@ -35,6 +34,21 @@ object.propertyName
 object[expression]
 object.#privateProperty
 ```
+
+### Parameters
+
+- `object`
+  - : An expression with [precedence](/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence#table) 17 (access and call) or above whose property is accessed.
+- `propertyName`
+  - : The [identifier name](/en-US/docs/Web/JavaScript/Reference/Lexical_grammar#identifiers) of the property to access.
+- `expression`
+  - : An expression of any [precedence](/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence#table). Its value is coerced to a property key (a [string](/en-US/docs/Web/JavaScript/Reference/Global_Objects/String#string_coercion) or symbol).
+- `#privateProperty`
+  - : A [private element identifier](/en-US/docs/Web/JavaScript/Reference/Classes/Private_elements) declared in an enclosing class.
+
+### Return value
+
+A reference to the specified property or private element. Reading the reference gives its value.
 
 ## Description
 
@@ -85,7 +99,7 @@ If you use a method for a numeric literal, and the numeric literal has no expone
 // because 77. === 77.0, no ambiguity
 ```
 
-In addition, [private properties](/en-US/docs/Web/JavaScript/Reference/Classes/Private_properties) can only be accessed using dot notation within the class that defines them.
+In addition, [private elements](/en-US/docs/Web/JavaScript/Reference/Classes/Private_elements) can only be accessed using dot notation within the class that defines them.
 
 ### Bracket notation
 
@@ -108,7 +122,7 @@ A space before bracket notation is allowed.
 document ["createElement"]("pre");
 ```
 
-Passing expressions that evaluate to property name will do the same thing as directly passing the property name.
+Passing expressions that evaluate to a property name will do the same thing as directly passing the property name.
 
 ```js
 const key = "name";

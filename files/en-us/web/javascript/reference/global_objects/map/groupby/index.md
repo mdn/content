@@ -4,9 +4,8 @@ short-title: groupBy()
 slug: Web/JavaScript/Reference/Global_Objects/Map/groupBy
 page-type: javascript-static-method
 browser-compat: javascript.builtins.Map.groupBy
+sidebar: jsref
 ---
-
-{{JSRef}}
 
 > [!NOTE]
 > In some versions of some browsers, this method was implemented as the method `Array.prototype.groupToMap()`. Due to web compatibility issues, it is now implemented as a static method. Check the [browser compatibility table](#browser_compatibility) for details.
@@ -122,7 +121,7 @@ console.log(result.get(restock2)); // undefined
 
 ## See also
 
-- [Polyfill of `Map.groupBy` in `core-js`](https://github.com/zloirock/core-js#array-grouping)
+- [Polyfill of `Map.groupBy` in `core-js`](https://core-js.io/docs/features/ecmascript/collections#h-map)
 - [es-shims polyfill of `Map.groupBy`](https://www.npmjs.com/package/map.groupby)
 - [Indexed collections](/en-US/docs/Web/JavaScript/Guide/Indexed_collections) guide
 - {{jsxref("Array.prototype.reduce()")}}

@@ -24,19 +24,15 @@ framebufferTextureLayer(target, attachment, texture, level, layer)
 ### Parameters
 
 - `target`
-
   - : A {{domxref("WebGL_API/Types", "GLenum")}} specifying the binding point (target). Possible values:
-
     - `gl.FRAMEBUFFER`: Collection buffer data storage of color, alpha,
       depth and stencil buffers used to render an image.
     - `gl.DRAW_FRAMEBUFFER`: Equivalent to `gl.FRAMEBUFFER`.
     - `gl.READ_FRAMEBUFFER`: Used as a source for reading operations.
 
 - `attachment`
-
   - : A {{domxref("WebGL_API/Types", "GLenum")}} specifying the attachment point for the
     `texture`. Possible values:
-
     - `gl.COLOR_ATTACHMENT{0-15}`: Attaches the texture to one of the
       framebuffer's color buffers.
     - `gl.DEPTH_ATTACHMENT`: Attaches the texture to the framebuffer's
@@ -46,7 +42,7 @@ framebufferTextureLayer(target, attachment, texture, level, layer)
     - `gl.DEPTH_STENCIL_ATTACHMENT`: depth and stencil buffer.
 
 - `texture`
-  - : A {{domxref("WebGLTexture")}} object whose image to attach.
+  - : A {{domxref("WebGLTexture")}} object whose image to attach, or `null` to detach the image currently attached to the specified attachment point.
 - `level`
   - : A {{domxref("WebGL_API/Types", "GLint")}} specifying the mipmap level of the texture image to attach.
 - `layer`

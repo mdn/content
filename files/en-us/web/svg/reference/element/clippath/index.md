@@ -16,6 +16,13 @@ A clipping path restricts the region to which paint can be applied. Conceptually
 
 ## Attributes
 
+### Global attributes
+
+- [Core attributes](/en-US/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Event attributes](/en-US/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### Specific attributes
+
 - {{SVGAttr("clipPathUnits")}}
   - : Defines the coordinate system for the contents of the `<clipPath>` element.
     _Value type_: `userSpaceOnUse` | `objectBoundingBox`; _Default value_: `userSpaceOnUse`; _Animatable_: **yes**
@@ -89,9 +96,9 @@ By default, {{cssxref("pointer-events")}} are not dispatched on clipped regions.
 
 {{Compat}}
 
-## Related
+## See also
 
 - {{SVGElement("mask")}}
 - CSS {{cssxref("clip-path")}} property
-- [Introduction to CSS clipping](/en-US/docs/Web/CSS/CSS_masking/Clipping)
-- [CSS masking](/en-US/docs/Web/CSS/CSS_masking/Clipping) module
+- [Introduction to CSS clipping](/en-US/docs/Web/CSS/Guides/Masking/Clipping)
+- [CSS masking](/en-US/docs/Web/CSS/Guides/Masking/Clipping) module

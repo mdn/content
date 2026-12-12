@@ -3,9 +3,8 @@ title: Unsigned right shift (>>>)
 slug: Web/JavaScript/Reference/Operators/Unsigned_right_shift
 page-type: javascript-operator
 browser-compat: javascript.operators.unsigned_right_shift
+sidebar: jssidebar
 ---
-
-{{jsSidebar("Operators")}}
 
 The **unsigned right shift (`>>>`)** operator returns a number whose binary representation is the first operand shifted by the specified number of bits to the right. Excess bits shifted off to the right are discarded, and zero bits are shifted in from the left. This operation is also called "zero-filling right shift", because the sign bit becomes `0`, so the resulting number is always positive. Unsigned right shift does not accept [BigInt](/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt) values.
 
@@ -28,6 +27,17 @@ console.log(c >>> b); //  00111111111111111111111111111110
 ```js-nolint
 x >>> y
 ```
+
+### Parameters
+
+- `x`
+  - : An expression with [precedence](/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence#table) 10 (bitwise shift) or above. Its value is coerced to an [unsigned 32-bit integer](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number#fixed-width_number_conversion).
+- `y`
+  - : An expression with [precedence](/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence#table) 11 (addition) or above. Its value is coerced to an [unsigned 32-bit integer](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number#fixed-width_number_conversion). The lowest five bits give the shift count.
+
+### Return value
+
+An unsigned 32-bit integer representing `x` shifted right by the shift count, with zeros shifted in from the left.
 
 ## Description
 

@@ -4,9 +4,8 @@ short-title: subarray()
 slug: Web/JavaScript/Reference/Global_Objects/TypedArray/subarray
 page-type: javascript-instance-method
 browser-compat: javascript.builtins.TypedArray.subarray
+sidebar: jsref
 ---
-
-{{JSRef}}
 
 The **`subarray()`** method of {{jsxref("TypedArray")}} instances returns a new typed array
 on the same {{jsxref("ArrayBuffer")}} store and with the same element types as for this
@@ -84,7 +83,7 @@ console.log(sub); // Uint8Array [ 1, 2, 3, 0 ]
 
 ## See also
 
-- [Polyfill of `TypedArray.prototype.subarray` in `core-js`](https://github.com/zloirock/core-js#ecmascript-typed-arrays)
+- [Polyfill of `TypedArray.prototype.subarray` in `core-js`](https://core-js.io/docs/features/ecmascript/typed-arrays)
 - [JavaScript typed arrays](/en-US/docs/Web/JavaScript/Guide/Typed_arrays) guide
 - {{jsxref("TypedArray")}}
 - {{jsxref("ArrayBuffer")}}

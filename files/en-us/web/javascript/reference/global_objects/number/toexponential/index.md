@@ -4,9 +4,8 @@ short-title: toExponential()
 slug: Web/JavaScript/Reference/Global_Objects/Number/toExponential
 page-type: javascript-instance-method
 browser-compat: javascript.builtins.Number.toExponential
+sidebar: jsref
 ---
-
-{{JSRef}}
 
 The **`toExponential()`** method of {{jsxref("Number")}} values returns a string representing
 this number in exponential notation.
@@ -94,7 +93,7 @@ console.log((77).toExponential()); // 7.7e+1
 
 ## See also
 
-- [Polyfill of `Number.prototype.toExponential` with many bug fixes in `core-js`](https://github.com/zloirock/core-js#ecmascript-number)
+- [Polyfill of `Number.prototype.toExponential` with many bug fixes in `core-js`](https://core-js.io/docs/features/ecmascript/number)
 - [es-shims polyfill of `Number.prototype.toExponential`](https://www.npmjs.com/package/number.prototype.toexponential)
 - {{jsxref("Number.prototype.toFixed()")}}
 - {{jsxref("Number.prototype.toPrecision()")}}

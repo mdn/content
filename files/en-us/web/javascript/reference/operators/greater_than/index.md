@@ -3,9 +3,8 @@ title: Greater than (>)
 slug: Web/JavaScript/Reference/Operators/Greater_than
 page-type: javascript-operator
 browser-compat: javascript.operators.greater_than
+sidebar: jssidebar
 ---
-
-{{jsSidebar("Operators")}}
 
 The **greater than (`>`)** operator returns `true` if the left
 operand is greater than the right operand, and `false` otherwise.
@@ -32,6 +31,17 @@ console.log("ab" > "aa");
 ```js-nolint
 x > y
 ```
+
+### Parameters
+
+- `x`
+  - : An expression with [precedence](/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence#table) 9 (relational operators) or above. Its value is coerced to either a string, a BigInt, or a number.
+- `y`
+  - : An expression with [precedence](/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence#table) 10 (bitwise shift) or above. Its value is coerced to either a string, a BigInt, or a number.
+
+### Return value
+
+`true` if `x` is greater than `y`, and `false` otherwise.
 
 ## Description
 

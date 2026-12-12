@@ -3,9 +3,8 @@ title: Logical OR assignment (||=)
 slug: Web/JavaScript/Reference/Operators/Logical_OR_assignment
 page-type: javascript-operator
 browser-compat: javascript.operators.logical_or_assignment
+sidebar: jssidebar
 ---
-
-{{jsSidebar("Operators")}}
 
 The **logical OR assignment (`||=`)** operator only evaluates the right operand and assigns to the left if the left operand is {{Glossary("falsy")}}.
 
@@ -28,6 +27,17 @@ console.log(a.title);
 ```js-nolint
 x ||= y
 ```
+
+### Parameters
+
+- `x`
+  - : A valid assignment target, such as an [identifier](/en-US/docs/Web/JavaScript/Reference/Lexical_grammar#identifiers) or a [property accessor](/en-US/docs/Web/JavaScript/Reference/Operators/Property_accessors).
+- `y`
+  - : An expression with [precedence](/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence#table) 2 (assignment) or above. Evaluated and assigned to `x` only if the original value of `x` is {{Glossary("falsy")}}.
+
+### Return value
+
+The value of `y` if the original value of `x` is falsy, or the original value of `x` otherwise.
 
 ## Description
 

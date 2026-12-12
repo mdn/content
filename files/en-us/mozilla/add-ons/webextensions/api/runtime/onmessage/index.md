@@ -3,9 +3,8 @@ title: runtime.onMessage
 slug: Mozilla/Add-ons/WebExtensions/API/runtime/onMessage
 page-type: webextension-api-event
 browser-compat: webextensions.api.runtime.onMessage
+sidebar: addonsidebar
 ---
-
-{{AddonSidebar}}
 
 Use this event to listen for messages from another part of your extension.
 
@@ -15,6 +14,7 @@ Some example use cases are:
 - **in a background script** to listen for messages from a content script.
 - **in an [options page or popup](/en-US/docs/Mozilla/Add-ons/WebExtensions/Anatomy_of_a_WebExtension#sidebars_popups_and_options_pages) script** to listen for messages from a background script.
 - **in a background script** to listen for messages from an options page or popup script.
+- **in a script in an [extension page](/en-US/docs/Mozilla/Add-ons/WebExtensions/user_interface/Extension_pages)** to listen for messages requesting the execution of code in the page's scripts.
 
 To send a message that is received by the `onMessage()` listener, use {{WebExtAPIRef("runtime.sendMessage()")}} or (to send a message to a content script) {{WebExtAPIRef("tabs.sendMessage()")}}.
 
@@ -62,28 +62,24 @@ Events have three functions:
 ### Parameters
 
 - `listener`
-
   - : The function called when this event occurs. The function is passed these arguments:
-
     - `message`
-      - : `object`. The message. This is a serializable object (see [Data cloning algorithm](/en-US/docs/Mozilla/Add-ons/WebExtensions/Chrome_incompatibilities#data_cloning_algorithm)).
+      - : `object`. The message. This is a serializable object (see [Data cloning algorithm](/en-US/docs/Mozilla/Add-ons/WebExtensions/Chrome_incompatibilities#data_cloning_algorithm) and the [`message_serialization`](/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/message_serialization) manifest key).
     - `sender`
       - : A {{WebExtAPIRef('runtime.MessageSender')}} object representing the sender of the message.
     - `sendResponse`
-
-      - : A function to call, at most once, to send a response to the `message`. The function takes one argument: any serializable object (see [Data cloning algorithm](/en-US/docs/Mozilla/Add-ons/WebExtensions/Chrome_incompatibilities#data_cloning_algorithm)). This argument is passed back to the message sender.
+      - : A function to call, at most once, to send a response to the `message`. The function takes one argument: any serializable object (see [Data cloning algorithm](/en-US/docs/Mozilla/Add-ons/WebExtensions/Chrome_incompatibilities#data_cloning_algorithm) and the [`message_serialization`](/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/message_serialization) manifest key). This argument is passed back to the message sender.
 
         If you have more than one `onMessage()` listener in the same document, then only one can send a response.
 
         To send a response synchronously, call `sendResponse()` before the listener function returns.
 
         To send a response asynchronously, use one of these options:
-
         - Return a {{jsxref("Promise")}} from the listener function and resolve the promise when the response is ready. This is the preferred approach.
         - Keep a reference to the `sendResponse()` argument and return `true` from the listener function. You then call `sendResponse()` after the listener function returns.
 
           > [!NOTE]
-          > Promise as a return value is not supported in Chrome until [Chrome bug 1185241](https://crbug.com/1185241) is resolved. As an alternative, [return true and use sendResponse](#sending_an_asynchronous_response_using_sendresponse).
+          > Chrome supports Promise as a return value starting with Chrome 148, or Chrome 152 for extensions that include a DevTools page. For earlier versions of Chrome, [return true and use sendResponse](#sending_an_asynchronous_response_using_sendresponse).
 
     The `listener` function can return either a Boolean or a {{jsxref("Promise")}}.
 
@@ -139,7 +135,7 @@ browser.runtime.onMessage.addListener(notify);
 function notify(message) {
   browser.notifications.create({
     type: "basic",
-    iconUrl: browser.extension.getURL("link.png"),
+    iconUrl: browser.runtime.getURL("link.png"),
     title: "You clicked a link!",
     message: message.url,
   });
@@ -221,7 +217,7 @@ browser.runtime.onMessage.addListener(handleMessage);
 ### Sending an asynchronous response using a Promise
 
 > [!NOTE]
-> Promise as a return value is not supported in Chrome until [Chrome bug 1185241](https://crbug.com/1185241) is resolved. As an alternative, [return true and use `sendResponse`](#sending_an_asynchronous_response_using_sendresponse).
+> Chrome supports Promise as a return value starting with Chrome 148, or Chrome 152 for extensions that include a DevTools page. For earlier versions of Chrome, [return true and use `sendResponse`](#sending_an_asynchronous_response_using_sendresponse).
 
 This content script gets the first `<a>` link on the page and sends a message asking if the link's location is bookmarked. It expects to get a Boolean response (`true` if the location is bookmarked, `false` otherwise):
 

@@ -4,9 +4,8 @@ short-title: concat()
 slug: Web/JavaScript/Reference/Global_Objects/Array/concat
 page-type: javascript-instance-method
 browser-compat: javascript.builtins.Array.concat
+sidebar: jsref
 ---
-
-{{JSRef}}
 
 The **`concat()`** method of {{jsxref("Array")}} instances is used to merge two or more arrays.
 This method does not change the existing arrays, but instead returns a new array.
@@ -163,7 +162,7 @@ console.log(Array.prototype.concat.call(arrayLike, 3, 4)); // [1, 2, 3, 4]
 
 ## See also
 
-- [Polyfill of `Array.prototype.concat` in `core-js` with fixes and implementation of modern behavior like `Symbol.isConcatSpreadable` support](https://github.com/zloirock/core-js#ecmascript-array)
+- [Polyfill of `Array.prototype.concat` in `core-js` with fixes and implementation of modern behavior like `Symbol.isConcatSpreadable` support](https://core-js.io/docs/features/ecmascript/array)
 - [es-shims polyfill of `Array.prototype.concat`](https://www.npmjs.com/package/array.prototype.concat)
 - [Indexed collections](/en-US/docs/Web/JavaScript/Guide/Indexed_collections) guide
 - {{jsxref("Array")}}

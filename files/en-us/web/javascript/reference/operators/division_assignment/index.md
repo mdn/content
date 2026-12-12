@@ -3,9 +3,8 @@ title: Division assignment (/=)
 slug: Web/JavaScript/Reference/Operators/Division_assignment
 page-type: javascript-operator
 browser-compat: javascript.operators.division_assignment
+sidebar: jssidebar
 ---
-
-{{jsSidebar("Operators")}}
 
 The **division assignment (`/=`)** operator performs [division](/en-US/docs/Web/JavaScript/Reference/Operators/Division) on the two operands and assigns the result to the left operand.
 
@@ -32,6 +31,17 @@ console.log(a);
 ```js-nolint
 x /= y
 ```
+
+### Parameters
+
+- `x`
+  - : A valid assignment target, such as an [identifier](/en-US/docs/Web/JavaScript/Reference/Lexical_grammar#identifiers) or a [property accessor](/en-US/docs/Web/JavaScript/Reference/Operators/Property_accessors). Its current value is coerced to [a number or a BigInt](/en-US/docs/Web/JavaScript/Guide/Data_structures#numeric_coercion).
+- `y`
+  - : An expression with [precedence](/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence#table) 2 (assignment) or above. Its value is coerced to [a number or a BigInt](/en-US/docs/Web/JavaScript/Guide/Data_structures#numeric_coercion).
+
+### Return value
+
+The number or BigInt produced by [`x / y`](/en-US/docs/Web/JavaScript/Reference/Operators/Division) using the original value of `x`.
 
 ## Description
 

@@ -4,9 +4,8 @@ short-title: groupBy()
 slug: Web/JavaScript/Reference/Global_Objects/Object/groupBy
 page-type: javascript-static-method
 browser-compat: javascript.builtins.Object.groupBy
+sidebar: jsref
 ---
-
-{{JSRef}}
 
 > [!NOTE]
 > In some versions of some browsers, this method was implemented as the method `Array.prototype.group()`. Due to web compatibility issues, it is now implemented as a static method. Check the [browser compatibility table](#browser_compatibility) for details.
@@ -135,7 +134,7 @@ const result2 = Object.groupBy(inventory, myCallback);
 
 ## See also
 
-- [Polyfill of `Object.groupBy` in `core-js`](https://github.com/zloirock/core-js#array-grouping)
+- [Polyfill of `Object.groupBy` in `core-js`](https://core-js.io/docs/features/ecmascript/object)
 - [es-shims polyfill of `Object.groupBy`](https://www.npmjs.com/package/object.groupby)
 - [Indexed collections](/en-US/docs/Web/JavaScript/Guide/Indexed_collections) guide
 - {{jsxref("Array.prototype.reduce()")}}

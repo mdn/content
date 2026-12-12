@@ -10,6 +10,9 @@ browser-compat: api.Window.beforeinstallprompt_event
 
 The **`beforeinstallprompt`** event fires when the browser has detected that a website can be [installed as a Progressive Web App](/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable).
 
+> [!NOTE]
+> You are advised to use the {{htmlelement("install")}} element or {{domxref("Navigator.install()")}} method to create an in-app install UI, instead of `beforeinstallprompt`. Both are more intuitive and easier to use. The `beforeinstallprompt` event should only be used as a fallback for non-supporting browsers. See [Trigger installation from your app UI](/en-US/docs/Web/Progressive_web_apps/How_to/Trigger_install_prompt) for more guidance.
+
 There's no guaranteed time this event is fired, but it usually happens on page load.
 
 The typical use for this event is when a web app wants to provide its own in-app UI inviting the user to install the app, rather than the generic one provided by the browser. This enables the app to provide more context about the app, explaining to the user why they might want to install it.
@@ -23,11 +26,15 @@ When the user uses the in-app installation UI to install the app, the in-app ins
 
 ## Syntax
 
-Use the event name in methods like {{domxref("EventTarget.addEventListener", "addEventListener()")}}, or set an event handler property.
+Use the event name in {{domxref("EventTarget/addEventListener", "addEventListener()")}}:
 
 ```js-nolint
 addEventListener("beforeinstallprompt", (event) => { })
+```
 
+Alternatively, assign to the [event handler property](/en-US/docs/Web/API/Document_Object_Model/Events#using_onevent_properties) of the interface:
+
+```js-nolint
 onbeforeinstallprompt = (event) => { }
 ```
 
@@ -36,15 +43,6 @@ onbeforeinstallprompt = (event) => { }
 A {{domxref("BeforeInstallPromptEvent")}}. Inherits from {{domxref("Event")}}.
 
 {{InheritanceDiagram("BeforeInstallPromptEvent")}}
-
-## Event properties
-
-_Inherits properties from its parent, {{domxref("Event")}}._
-
-- {{domxref("BeforeInstallPromptEvent.platforms")}} {{ReadOnlyInline}}{{Non-standard_Inline}} {{Experimental_Inline}}
-  - : Returns an array of string items containing the platforms on which the event was dispatched. This is provided for user agents that want to present a choice of versions to the user such as, for example, "web" or "play" which would allow the user to choose between a web version or an Android version.
-- {{domxref("BeforeInstallPromptEvent.userChoice")}} {{ReadOnlyInline}}{{Non-standard_Inline}} {{Experimental_Inline}}
-  - : Returns a {{jsxref("Promise")}} that resolves to an object describing the user's choice when they were prompted to install the app.
 
 ## Event methods
 
@@ -105,3 +103,5 @@ installButton.addEventListener("click", async () => {
 
 - {{domxref("BeforeInstallPromptEvent.prompt")}}
 - {{domxref("BeforeInstallPromptEvent")}}
+- {{domxref("Navigator.install()")}}
+- {{htmlelement("install")}} element

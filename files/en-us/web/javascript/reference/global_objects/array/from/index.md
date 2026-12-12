@@ -4,9 +4,8 @@ short-title: from()
 slug: Web/JavaScript/Reference/Global_Objects/Array/from
 page-type: javascript-static-method
 browser-compat: javascript.builtins.Array.from
+sidebar: jsref
 ---
-
-{{JSRef}}
 
 The **`Array.from()`** static method creates a new, shallow-copied `Array` instance from an [iterable](/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#the_iterable_protocol) or [array-like](/en-US/docs/Web/JavaScript/Guide/Indexed_collections#working_with_array-like_objects) object.
 
@@ -199,7 +198,7 @@ console.log(Array.from.call({}, { length: 1, 0: "foo" })); // [ 'foo' ]
 
 ## See also
 
-- [Polyfill of `Array.from` in `core-js`](https://github.com/zloirock/core-js#ecmascript-array)
+- [Polyfill of `Array.from` in `core-js`](https://core-js.io/docs/features/ecmascript/array)
 - [es-shims polyfill of `Array.from`](https://www.npmjs.com/package/array.from)
 - [Indexed collections](/en-US/docs/Web/JavaScript/Guide/Indexed_collections) guide
 - {{jsxref("Array")}}

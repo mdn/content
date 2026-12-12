@@ -8,9 +8,17 @@ browser-compat: api.Element.setHTMLUnsafe
 
 {{APIRef("DOM")}}
 
-The **`setHTMLUnsafe()`** method of the {{domxref("Element")}} interface is used to parse a string of HTML into a {{domxref("DocumentFragment")}}, optionally filtering out unwanted elements and attributes, and those that don't belong in the context, and then using it to replace the element's subtree in the DOM.
+> [!WARNING]
+> This method parses its input as HTML, writing the result into the DOM.
+> APIs like this are known as [injection sinks](/en-US/docs/Web/API/Trusted_Types_API#concepts_and_usage), and are potentially a vector for [cross-site scripting (XSS)](/en-US/docs/Web/Security/Attacks/XSS) attacks, if the input originally came from an attacker.
+>
+> You can mitigate this risk by always passing `TrustedHTML` objects instead of strings and [enforcing trusted types](/en-US/docs/Web/API/Trusted_Types_API#using_a_csp_to_enforce_trusted_types).
+> See [Security considerations of the unsafe methods](/en-US/docs/Web/API/HTML_Sanitizer_API#security_considerations_of_the_unsafe_methods) for more information.
 
-Unlike with {{domxref("Element.setHTML()")}}, XSS-unsafe HTML entities are not guaranteed to be removed.
+> [!NOTE]
+> {{domxref("Element.setHTML()")}} should almost always be used (where supported) instead of this method as it is always [XSS-safe](/en-US/docs/Web/API/HTML_Sanitizer_API#safe_methods).
+
+The **`setHTMLUnsafe()`** method of the {{domxref("Element")}} interface is used to parse HTML input into a {{domxref("DocumentFragment")}} and insert it into the DOM as a subtree of the element. The method may optionally [sanitize](/en-US/docs/Web/API/HTML_Sanitizer_API) the input while parsing it.
 
 ## Syntax
 
@@ -22,15 +30,17 @@ setHTMLUnsafe(input, options)
 ### Parameters
 
 - `input`
-  - : A string or {{domxref("TrustedHTML")}} instance defining HTML to be parsed.
+  - : A {{domxref("TrustedHTML")}} instance or string defining HTML to be parsed.
 - `options` {{optional_inline}}
-
   - : An options object with the following optional parameters:
-
     - `sanitizer` {{optional_inline}}
-      - : A {{domxref("Sanitizer")}} or {{domxref("SanitizerConfig")}} object which defines what elements of the input will be allowed or removed.
-        Note that generally a `"Sanitizer` is expected than the to be more efficient than a `SanitizerConfig` if the configuration is to reused.
+      - : A {{domxref("Sanitizer")}} or {{domxref("SanitizerConfig")}} object that defines which elements, attributes, comments, and processing instructions of the input will be allowed or removed.
+        This can also be a string with the value `"default"`, which applies a `Sanitizer` with the (XSS-safe) [default sanitizer configuration](/en-US/docs/Web/API/HTML_Sanitizer_API/Default_sanitizer_configuration).
         If not specified, no sanitizer is used.
+
+        Note that if you're using the same configuration multiple times, it's expected to be more efficient to use a `Sanitizer` and modify it when you need to.
+    - `runScripts` {{optional_inline}} {{experimental_inline}}
+      - : A boolean value indicating whether any scripts included in the newly inserted HTML should run after inserting. The default is `false`.
 
 ### Return value
 
@@ -38,58 +48,98 @@ None (`undefined`).
 
 ### Exceptions
 
-- `TypeError`
-
+- {{jsxref("TypeError")}}
   - : This is thrown if:
-
     - `input` is passed a string when [Trusted Types](/en-US/docs/Web/API/Trusted_Types_API) are [enforced by a CSP](/en-US/docs/Web/API/Trusted_Types_API#using_a_csp_to_enforce_trusted_types) and no default policy is defined.
     - `options.sanitizer` is passed a:
-      - value that is not a {{domxref("Sanitizer")}}, {{domxref("SanitizerConfig")}}, or string.
-      - non-normalized {{domxref("SanitizerConfig")}} (one that includes both "allowed" and "removed" configuration settings).
+      - {{domxref("SanitizerConfig")}} that isn't [valid](/en-US/docs/Web/API/SanitizerConfig#valid_configuration).
+        For example, a configuration that includes both `elements` and `removeElements` configuration settings.
       - string that does not have the value `"default"`.
+      - value that is not a {{domxref("Sanitizer")}}, {{domxref("SanitizerConfig")}}, or string.
+    - `options.runScripts` is `true` or `options.sanitizer` is specified when Trusted Types are enforced and no default policy defines `createParserOptions` — even if input is a `TrustedHTML`. (Passing a `TrustedHTMLParserOptions` as options avoids this.)
 
 ## Description
 
-The **`setHTMLUnsafe()`** method is used to parse a string of HTML into a {{domxref("DocumentFragment")}}, optionally filtering out unwanted elements and attributes, and those that don't belong in the context, and then using it to replace the element's subtree in the DOM.
+The **`setHTMLUnsafe()`** method is used to parse HTML input into a {{domxref("DocumentFragment")}} and insert it into the DOM as a subtree of the element. The method may optionally [sanitize](/en-US/docs/Web/API/HTML_Sanitizer_API) the input while parsing it.
 
-The suffix "Unsafe" in the method name indicates that while the method does allow the input string to be filtered of unwanted HTML entities, it does not enforce the sanitization or removal of potentially unsafe XSS-relevant input, such as {{htmlelement("script")}} elements, and script or event handler content attributes.
-If no sanitizer configuration is specified in the `options.sanitizer` parameter, `setHTMLUnsafe()` is used without any sanitization.
+For {{HTMLElement("template")}} elements, the HTML is inserted into the template contents (the template `DocumentFragment`), rather than as direct children.
 
-The input HTML may include [declarative shadow roots](/en-US/docs/Web/HTML/Reference/Elements/template#declarative_shadow_dom).
+The method uses context-aware HTML parsing, which may discard or rearrange elements depending on the parsing context (for example, a {{htmlelement("col")}} element outside of a {{htmlelement("table")}}).
+
+Like all [_unsafe_ HTML setters](/en-US/docs/Web/API/HTML_Sanitizer_API#unsafe_methods), it will not remove additional items from its input, unless it is passed a sanitizer that removes them. However, it does not run scripts by default unless `runScripts: true` is provided as an option.
+
+Unlike with {{domxref("Element.innerHTML")}}, [declarative shadow roots](/en-US/docs/Web/HTML/Reference/Elements/template#declarative_shadow_dom) in the input will be parsed into the DOM.
 If the string of HTML defines more than one [declarative shadow root](/en-US/docs/Web/HTML/Reference/Elements/template#declarative_shadow_dom) in a particular shadow host then only the first {{domxref("ShadowRoot")}} is created — subsequent declarations are parsed as `<template>` elements within that shadow root.
 
-Like `setHTML()`, `setHTMLUnsafe()` may be used instead of {{domxref("Element.innerHTML")}} in order to parse strings of HTML that may contain declarative shadow roots.
-`setHTMLUnsafe()` should be instead of {{domxref("Element.setHTML()")}} when parsing potentially unsafe strings of HTML that for whatever reason need to contain XSS-unsafe elements or attributes.
-If strings to be injected don't need to contain unsafe HTML entities, then you should always use {{domxref("Element.setHTML()")}}.
+### Security considerations
 
-Note that since this method does not necessarily sanitize input strings of XSS-unsafe entities, input strings should also be validated using the [Trusted Types API](/en-US/docs/Web/API/Trusted_Types_API).
-If the method is used with both a trusted types and a sanitizer, the input string will be passed through the trusted transformation function before it is sanitized.
+The suffix "Unsafe" in the method name indicates that it does not enforce removal of all XSS-unsafe HTML elements and attributes. This has extra security considerations as detailed in the sanitizer API ["Security considerations of the unsafe methods" section](/en-US/docs/Web/API/HTML_Sanitizer_API#security_considerations_of_the_unsafe_methods) and ["When should the unsafe methods be used?" section](/en-US/docs/Web/API/HTML_Sanitizer_API#when_should_the_unsafe_methods_be_used).
 
 ## Examples
 
-### Basic usage
+### `setHTMLUnsafe()` with Trusted Types
 
-This example shows some of the ways you can use `setHTMLUnsafe()` to inject a string of HTML.
+To mitigate the risk of XSS, we'll first create a `TrustedHTML` object from the string containing the HTML, and then pass that object to `setHTMLUnsafe()`.
+Since trusted types are not yet supported on all browsers, we define the [trusted types tinyfill](/en-US/docs/Web/API/Trusted_Types_API#trusted_types_tinyfill).
+This acts as a transparent replacement for the Trusted Types JavaScript API:
 
 ```js
-// Define unsanitized string of HTML
-const unsanitizedString = "abc <script>alert(1)<" + "/script> def";
+if (typeof trustedTypes === "undefined")
+  trustedTypes = { createPolicy: (n, rules) => rules };
+```
+
+Next we create a {{domxref("TrustedTypePolicy")}} that defines a {{domxref("TrustedTypePolicy/createHTML", "createHTML()")}} for transforming an input string into {{domxref("TrustedHTML")}} instances.
+Commonly implementations of `createHTML()` use a library such as [DOMPurify](https://github.com/cure53/DOMPurify) to sanitize the input as shown below:
+
+```js
+const policy = trustedTypes.createPolicy("my-policy", {
+  createHTML: (input) => DOMPurify.sanitize(input),
+});
+```
+
+Then we use this `policy` object to create a `TrustedHTML` object from the potentially unsafe input string:
+
+```js
+// The potentially malicious string
+const untrustedString = "abc <script>alert(1)<" + "/script> def";
+// Create a TrustedHTML instance using the policy
+const trustedHTML = policy.createHTML(untrustedString);
+```
+
+Now that we have `trustedHTML`, the code below shows how you can use it with `setHTMLUnsafe()`.
+The input has been through the transformation function, so we don't pass a sanitizer to the method.
+
+```js
 // Get the target Element with id "target"
 const target = document.getElementById("target");
 
-// setHTML() with no sanitizer
-target.setHTMLUnsafe(unsanitizedString);
+// setHTMLUnsafe() with no sanitizer
+target.setHTMLUnsafe(trustedHTML);
+```
+
+### Using `setHTMLUnsafe()` without Trusted Types
+
+This example demonstrates the case where we aren't using trusted types, so we'll be passing sanitizer arguments.
+
+The code creates an untrusted string and shows a number of ways a sanitizer can be passed to the method.
+
+```js
+// The potentially malicious string
+const untrustedString = "abc <script>alert(1)<" + "/script> def";
+
+// Get the target Element with id "target"
+const target = document.getElementById("target");
 
 // Define custom Sanitizer and use in setHTMLUnsafe()
 // This allows only elements: div, p, button, script
 const sanitizer1 = new Sanitizer({
   elements: ["div", "p", "button", "script"],
 });
-target.setHTML(unsanitizedString, { sanitizer: sanitizer1 });
+target.setHTMLUnsafe(untrustedString, { sanitizer: sanitizer1 });
 
 // Define custom SanitizerConfig within setHTMLUnsafe()
-// Removes the <script> element but allows other potentially unsafe entities.
-target.setHTMLUnsafe(unsanitizedString, {
+// Removes the <script> element but allows other potentially unsafe elements and attributes.
+target.setHTMLUnsafe(untrustedString, {
   sanitizer: { removeElements: ["script"] },
 });
 ```
@@ -97,8 +147,13 @@ target.setHTMLUnsafe(unsanitizedString, {
 ### `setHTMLUnsafe()` live example
 
 This example provides a "live" demonstration of the method when called with different sanitizers.
-The code defines buttons that you can click to inject a string of HTML that is not sanitized, and that uses and a custom sanitizer, respectively.
+The code defines buttons that you can click to inject a string of HTML.
+One button injects the HTML without sanitizing it at all, and the second uses a custom sanitizer that allows `<script>` elements but not other unsafe items.
 The original string and injected HTML are logged so you can inspect the results in each case.
+
+> [!NOTE]
+> Because we want to show how the sanitizer argument is used, the following code injects a string rather than a trusted type.
+> You should not do this in production code.
 
 #### HTML
 
@@ -118,7 +173,7 @@ The HTML defines two {{htmlelement("button")}} elements for calling the method w
 
 ```css hidden
 #log {
-  height: 240px;
+  height: 320px;
   overflow: scroll;
   padding: 0.5rem;
   border: 1px solid black;
@@ -147,8 +202,11 @@ We also define the handler for the reload button.
 // Define unsafe string of HTML
 const unsanitizedString = `
   <div>
-    <p>This is a paragraph. <button onclick="alert('You clicked the button!')">Click me</button></p>
-    <script src="path/to/a/module.js" type="module"><script>
+    <p>Paragraph to inject into shadow DOM.
+      <button onclick="alert('You clicked the button!')">Click me</button>
+    </p>
+    <script src="path/to/a/module.js" type="module"><\/script>
+    <p data-id="123">Para with <code>data-</code> attribute</p>
   </div>
 `;
 
@@ -170,7 +228,7 @@ buttonNoSanitizer.addEventListener("click", () => {
   logElement.textContent =
     "No sanitizer: string should be injected without filtering\n\n";
   log(`\nunsanitized: ${unsanitizedString}`);
-  log(`\nsanitized: ${target.innerHTML}`);
+  log(`\n\nsanitized: ${target.innerHTML}`);
 });
 ```
 
@@ -189,7 +247,7 @@ allowScriptButton.addEventListener("click", () => {
   // Log HTML before sanitization and after being injected
   logElement.textContent = "Sanitizer: {elements: ['div', 'p', 'script']}\n";
   log(`\nunsanitized: ${unsanitizedString}`);
-  log(`\nsanitized: ${target.innerHTML}`);
+  log(`\n\nsanitized: ${target.innerHTML}`);
 });
 ```
 
@@ -208,7 +266,25 @@ When you click the "None" button, you should see that the input and output match
 When you click the "allowScript" button the `<script>` element is still present, but the `<button>` element is removed.
 With this approach you can create safe HTML, but you aren't forced to.
 
-{{EmbedLiveSample("setHTMLUnsafe() live example","100","380px")}}
+{{EmbedLiveSample("setHTMLUnsafe() live example","100","450px")}}
+
+### Using `setHTMLUnsafe()` with `runScripts`
+
+This example demonstrates the case when we allow scripts to run using the `runScripts` option. This should be used with care.
+
+```js
+// HTML from a trusted source
+const htmlString = "<script src='example.js'></script><p>Other content</p>";
+
+// Get the target Element with id "target"
+const target = document.getElementById("target");
+
+// No sanitizer is passed, so the <script> element is kept
+// and also executes the script after insertion.
+target.setHTMLUnsafe(htmlString, {
+  runScripts: true,
+});
+```
 
 ## Specifications
 

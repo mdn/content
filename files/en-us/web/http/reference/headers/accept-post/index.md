@@ -4,9 +4,8 @@ short-title: Accept-Post
 slug: Web/HTTP/Reference/Headers/Accept-Post
 page-type: http-header
 spec-urls: https://www.w3.org/TR/ldp/#header-accept-post
+sidebar: http
 ---
-
-{{HTTPSidebar}}
 
 The HTTP **`Accept-Post`** {{Glossary("response header")}} advertises which [media types](/en-US/docs/Web/HTTP/Guides/MIME_types) are accepted by the server in a {{HTTPMethod("POST")}} request.
 For example, a server receiving a `POST` request with an unsupported media type could reply with {{HTTPStatus("415", "415 Unsupported Media Type")}} and an `Accept-Post` header referencing one or more supported media types.
@@ -15,7 +14,7 @@ The header should appear in {{HTTPMethod("OPTIONS")}} requests to a resource tha
 An `Accept-Post` header in a response to any request method implicitly means that a `POST` is allowed on the target resource in the request.
 
 > [!NOTE]
-> IANA maintains [a list of official content encodings](https://www.iana.org/assignments/http-parameters/http-parameters.xhtml#content-coding).
+> IANA maintains [a list of official content encodings](https://www.iana.org/assignments/http-parameters#content-coding).
 > The `bzip` and `bzip2` encodings are non-standard but may be used in some cases, particularly for legacy support.
 
 <table class="properties">
@@ -23,10 +22,6 @@ An `Accept-Post` header in a response to any request method implicitly means tha
     <tr>
       <th scope="row">Header type</th>
       <td>{{Glossary("Response header")}}</td>
-    </tr>
-    <tr>
-      <th scope="row">{{Glossary("Forbidden request header")}}</th>
-      <td>Yes</td>
     </tr>
   </tbody>
 </table>

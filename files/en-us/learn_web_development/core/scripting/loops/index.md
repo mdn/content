@@ -6,7 +6,7 @@ page-type: learn-module-chapter
 sidebar: learnsidebar
 ---
 
-{{PreviousMenuNext("Learn_web_development/Core/Scripting/Conditionals","Learn_web_development/Core/Scripting/Functions", "Learn_web_development/Core/Scripting")}}
+{{PreviousMenuNext("Learn_web_development/Core/Scripting/Test_your_skills/Conditionals","Learn_web_development/Core/Scripting/Test_your_skills/Loops", "Learn_web_development/Core/Scripting")}}
 
 Programming languages are very useful for rapidly completing repetitive tasks, from multiple basic calculations to just about any other situation where you've got a lot of similar items of work to complete. Here we'll look at the loop structures available in JavaScript that handle such needs.
 
@@ -46,7 +46,7 @@ Suppose we wanted to draw 100 random circles on a {{htmlelement("canvas")}} elem
 html {
   width: 100%;
   height: inherit;
-  background: #ddd;
+  background: #dddddd;
 }
 
 canvas {
@@ -73,10 +73,8 @@ const btn = document.querySelector("button");
 const canvas = document.querySelector("canvas");
 const ctx = canvas.getContext("2d");
 
-document.addEventListener("DOMContentLoaded", () => {
-  canvas.width = document.documentElement.clientWidth;
-  canvas.height = document.documentElement.clientHeight;
-});
+canvas.width = document.documentElement.clientWidth;
+canvas.height = document.documentElement.clientHeight;
 
 function random(number) {
   return Math.floor(Math.random() * number);
@@ -150,7 +148,7 @@ But there are other collections in JavaScript as well, including {{jsxref("Set")
 
 ### The for...of loop
 
-The basic tool for looping through a collection is the {{jsxref("statements/for...of","for...of")}} loop:
+The basic tool for looping through a collection is the {{jsxref("Statements/for...of","for...of")}} loop:
 
 ```js
 const cats = ["Leopard", "Serval", "Jaguar", "Tiger", "Caracal", "Lion"];
@@ -164,7 +162,7 @@ In this example, `for (const cat of cats)` says:
 
 1. Given the collection `cats`, get the first item in the collection.
 2. Assign it to the variable `cat` and then run the code between the curly braces `{}`.
-3. Get the next item, and repeat (2) until you've reached the end of the collection.
+3. Get the next item, and repeat Step 2 until you've reached the end of the collection.
 
 ### map() and filter()
 
@@ -227,7 +225,7 @@ console.log(filtered);
 ## The standard for loop
 
 In the "drawing circles" example above, you don't have a collection of items to loop through: you really just want to run the same code 100 times.
-In a case like that, you can use the {{jsxref("statements/for","for")}} loop.
+In a case like that, you can use the {{jsxref("Statements/for","for")}} loop.
 This has the following syntax:
 
 ```js-nolint
@@ -240,7 +238,6 @@ Here we have:
 
 1. The keyword `for`, followed by some parentheses.
 2. Inside the parentheses we have three items, separated by semicolons:
-
    1. An **initializer** — this is usually a variable set to a number, which is incremented to count the number of times the loop has run.
       It is also sometimes referred to as a **counter variable**.
    2. A **condition** — this defines when the loop should stop looping.
@@ -249,6 +246,9 @@ Here we have:
       It usually serves to increment (or in some cases decrement) the counter variable, to bring it closer to the point where the condition is no longer `true`.
 
 3. Some curly braces that contain a block of code — this code will be run each time the loop iterates.
+
+> [!NOTE]
+> [Aside: Loops](https://scrimba.com/learn-javascript-c0v/~02a?via=mdn) from Scrimba<sup>[_MDN learning partner_](/en-US/docs/MDN/Writing_guidelines/Learning_content#partner_links_and_embeds)</sup> provides a useful interactive breakdown of the `for` loop syntax.
 
 ### Calculating squares
 
@@ -286,7 +286,7 @@ This code calculates squares for the numbers from 1 to 9, and writes out the res
 
 Let's break down the `for (let i = 1; i < 10; i++)` line into its three pieces:
 
-1. `let i = 1`: the counter variable, `i`, starts at `1`. Note that we have to use `let` for the counter, because we're reassigning it each time we go round the loop.
+1. `let i = 1`: the counter variable, `i`, starts at `1`. Note that we have to use `let` for the counter, because we're incrementing it with `i++` (which is a reassignment) each time we go round the loop.
 2. `i < 10`: keep going round the loop for as long as `i` is smaller than `10`.
 3. `i++`: add one to `i` each time round the loop.
 
@@ -333,38 +333,42 @@ However, it offers more chances to introduce bugs into your code. For example:
 For reasons like this, it's usually best to use `for...of` if you can.
 
 Sometimes you still need to use a `for` loop to iterate through an array.
-For example, in the code below we want to log a message listing our cats:
+For example, in the code below we want to print a message listing our cats to a {{htmlelement("p")}} element:
 
-```js
-const cats = ["Pete", "Biggles", "Jasmine"];
+```html hidden live-sample___for-of-loop-cats live-sample___for-loop-cats live-sample___while-loop-cats live-sample___do-while-loop-cats
+<p></p>
+```
 
-let myFavoriteCats = "My cats are called ";
+```js live-sample___for-of-loop-cats
+const cats = ["Leopard", "Serval", "Jaguar", "Tiger", "Caracal", "Lion"];
+const pElem = document.querySelector("p");
+
+let myFavoriteCats = "My favorite big cats are ";
 
 for (const cat of cats) {
   myFavoriteCats += `${cat}, `;
 }
 
-console.log(myFavoriteCats); // "My cats are called Pete, Biggles, Jasmine, "
+pElem.textContent = myFavoriteCats;
 ```
 
 The final output sentence isn't very well-formed:
 
-```plain
-My cats are called Pete, Biggles, Jasmine,
-```
+{{embedlivesample("for-of-loop-cats", "100%", "60")}}
 
-We'd prefer it to handle the last cat differently, like this:
+We'd prefer a grammatically correct sentence, which means handling the last cat differently:
 
 ```plain
-My cats are called Pete, Biggles, and Jasmine.
+My favorite big cats are Leopard, Serval, Jaguar, Tiger, Caracal, and Lion.
 ```
 
-But to do this we need to know when we are on the final loop iteration, and to do that we can use a `for` loop and examine the value of `i`:
+To do this we need to know when we are on the final loop iteration, and to do that we can use a `for` loop and examine the value of `i`:
 
-```js
-const cats = ["Pete", "Biggles", "Jasmine"];
+```js live-sample___for-loop-cats
+const cats = ["Leopard", "Serval", "Jaguar", "Tiger", "Caracal", "Lion"];
+const pElem = document.querySelector("p");
 
-let myFavoriteCats = "My cats are called ";
+let myFavoriteCats = "My favorite big cats are ";
 
 for (let i = 0; i < cats.length; i++) {
   if (i === cats.length - 1) {
@@ -375,8 +379,12 @@ for (let i = 0; i < cats.length; i++) {
   }
 }
 
-console.log(myFavoriteCats); // "My cats are called Pete, Biggles, and Jasmine."
+pElem.textContent = myFavoriteCats;
 ```
+
+This gives us the output we want:
+
+{{embedlivesample("for-loop-cats", "100%", "60")}}
 
 ## Exiting loops with break
 
@@ -435,15 +443,11 @@ btn.addEventListener("click", () => {
 3. We store the value entered into the text input in a variable called `searchName`, before then emptying the text input and focusing it again, ready for the next search.
    Note that we also run the [`toLowerCase()`](/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/toLowerCase) method on the string, so that searches will be case-insensitive.
 4. Now on to the interesting part, the `for...of` loop:
-
    1. Inside the loop, we first split the current contact at the colon character, and store the resulting two values in an array called `splitContact`.
    2. We then use a conditional statement to test whether `splitContact[0]` (the contact's name, again lower-cased with [`toLowerCase()`](/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/toLowerCase)) is equal to the inputted `searchName`.
       If it is, we enter a string into the paragraph to report what the contact's number is, and use `break` to end the loop.
 
 5. After the loop, we check whether we set a contact, and if not we set the paragraph text to "Contact not found.".
-
-> [!NOTE]
-> You can view the [full source code on GitHub](https://github.com/mdn/learning-area/blob/main/javascript/building-blocks/loops/contact-search.html) too (also [see it running live](https://mdn.github.io/learning-area/javascript/building-blocks/loops/contact-search.html)).
 
 ## Skipping iterations with continue
 
@@ -491,9 +495,6 @@ Here's the output:
 3. If the square root and the rounded down square root do not equal one another (`!==`), it means that the square root is not an integer, so we are not interested in it. In such a case, we use the `continue` statement to skip on to the next loop iteration without recording the number anywhere.
 4. If the square root is an integer, we skip past the `if` block entirely, so the `continue` statement is not executed; instead, we concatenate the current `i` value plus a space at the end of the paragraph content.
 
-> [!NOTE]
-> You can view the [full source code on GitHub](https://github.com/mdn/learning-area/blob/main/javascript/building-blocks/loops/integer-squares.html) too (also [see it running live](https://mdn.github.io/learning-area/javascript/building-blocks/loops/integer-squares.html)).
-
 ## while and do...while
 
 `for` is not the only type of general loop available in JavaScript. There are actually many others and, while you don't need to understand all of these now, it is worth having a look at the structure of a couple of others so that you can recognize the same features at work in a slightly different way.
@@ -518,10 +519,11 @@ The final-expression is then run after the code inside the loop has run (an iter
 
 Let's have a look again at our cats list example, but rewritten to use a while loop:
 
-```js
-const cats = ["Pete", "Biggles", "Jasmine"];
+```js live-sample___while-loop-cats
+const cats = ["Leopard", "Serval", "Jaguar", "Tiger", "Caracal", "Lion"];
+const pElem = document.querySelector("p");
 
-let myFavoriteCats = "My cats are called ";
+let myFavoriteCats = "My favorite big cats are ";
 
 let i = 0;
 
@@ -535,11 +537,12 @@ while (i < cats.length) {
   i++;
 }
 
-console.log(myFavoriteCats); // "My cats are called Pete, Biggles, and Jasmine."
+pElem.textContent = myFavoriteCats;
 ```
 
-> [!NOTE]
-> This still works just the same as expected — have a look at it [running live on GitHub](https://mdn.github.io/learning-area/javascript/building-blocks/loops/while.html) (also view the [full source code](https://github.com/mdn/learning-area/blob/main/javascript/building-blocks/loops/while.html)).
+This still works just the same as expected:
+
+{{embedlivesample("while-loop-cats", "100%", "60")}}
 
 The [`do...while`](/en-US/docs/Web/JavaScript/Reference/Statements/do...while) loop is very similar, but provides a variation on the while structure:
 
@@ -558,10 +561,11 @@ The main difference between a `do...while` loop and a `while` loop is that _the 
 
 Let's rewrite our cat listing example again to use a `do...while` loop:
 
-```js
-const cats = ["Pete", "Biggles", "Jasmine"];
+```js live-sample___do-while-loop-cats
+const cats = ["Leopard", "Serval", "Jaguar", "Tiger", "Caracal", "Lion"];
+const pElem = document.querySelector("p");
 
-let myFavoriteCats = "My cats are called ";
+let myFavoriteCats = "My favorite big cats are ";
 
 let i = 0;
 
@@ -575,53 +579,73 @@ do {
   i++;
 } while (i < cats.length);
 
-console.log(myFavoriteCats); // "My cats are called Pete, Biggles, and Jasmine."
+pElem.textContent = myFavoriteCats;
 ```
 
-> [!NOTE]
-> Again, this works just the same as expected — have a look at it [running live on GitHub](https://mdn.github.io/learning-area/javascript/building-blocks/loops/do-while.html) (also view the [full source code](https://github.com/mdn/learning-area/blob/main/javascript/building-blocks/loops/do-while.html)).
+Again, this works just the same as expected:
+
+{{embedlivesample("do-while-loop-cats", "100%", "60")}}
 
 > [!WARNING]
 > With any kind of loop, you must make sure that the initializer is incremented or, depending on the case, decremented, so the condition eventually becomes false.
 > If not, the loop will go on forever, and either the browser will force it to stop, or it will crash. This is called an **infinite loop**.
 
-## Active learning: Launch countdown
+## Implementing a launch countdown
 
 In this exercise, we want you to print out a simple launch countdown to the output box, from 10 down to Blastoff.
-Specifically, we want you to:
 
-- Loop from 10 down to 0. We've provided you with an initializer — `let i = 10;`.
-- For each iteration, create a new paragraph and append it to the output `<div>`, which we've selected using `const output = document.querySelector('.output');`.
-  In comments, we've provided you with three code lines that need to be used somewhere inside the loop:
+To complete the exercise:
 
-  - `const para = document.createElement('p');` — creates a new paragraph.
-  - `output.appendChild(para);` — appends the paragraph to the output `<div>`.
-  - `para.textContent =` — makes the text inside the paragraph equal to whatever you put on the right-hand side, after the equals sign.
-
-- Different iteration numbers require different text to be put in the paragraph for that iteration (you'll need a conditional statement and multiple `para.textContent =` lines):
-
-  - If the number is 10, print "Countdown 10" to the paragraph.
-  - If the number is 0, print "Blast off!" to the paragraph.
-  - For any other number, print just the number to the paragraph.
-
-- Remember to include an iterator! However, in this example we are counting down after each iteration, not up, so you **don't** want `i++` — how do you iterate downwards?
+1. Click **"Play"** in the code block below to edit the example in the MDN Playground.
+2. Add code to loop from 10 down to 0. We've provided you with an initializer — `let i = 10;`.
+3. For each iteration, create a new paragraph and append it to the output `<div>`, which we've selected using `const output = document.querySelector('.output');`. We've provided you with three code lines inside comments that need to be used somewhere inside the loop:
+   1. `const para = document.createElement('p');` — creates a new paragraph.
+   2. `output.appendChild(para);` — appends the paragraph to the output `<div>`.
+   3. `para.textContent =` — makes the text inside the paragraph equal to whatever you put on the right-hand side, after the equals sign.
+4. For the different iteration numbers listed below, write code to insert the required text inside the paragraph (you'll need a conditional statement and multiple `para.textContent =` lines):
+   1. If the number is 10, print "Countdown 10" to the paragraph.
+   2. If the number is 0, print "Blast off!" to the paragraph.
+   3. For any other number, print just the number to the paragraph.
+5. Remember to include an iterator! However, in this example we are counting down after each iteration, not up, so you **don't** want `i++` — how do you iterate downwards?
 
 > [!NOTE]
-> If you start typing the loop (for example (while(i>=0)), the browser might get stuck because you have not yet entered the end condition. So be careful with this. You can start writing your code in a comment to deal with this issue and remove the comment after you finish.
+> If you start typing the loop (for example `(while(i>=0)`), the browser might get stuck in an infinite loop because you have not yet entered the end condition. So be careful with this. You can start writing your code in a comment to deal with this issue and remove the comment after you finish.
 
-If you make a mistake, you can always reset the example with the "Reset" button.
-If you get really stuck, press "Show solution" to see a solution.
+If you make a mistake, you can clear your work using the _Reset_ button in the MDN Playground. If you get really stuck, you can view the solution below the live output.
 
-```html hidden
-<h2>Live output</h2>
-<div class="output" style="height: 410px;overflow: auto;"></div>
+```html hidden live-sample___loops-1
+<div class="output"></div>
+```
 
-<h2>Editable code</h2>
-<p class="a11y-label">
-  Press Esc to move focus away from the code area (Tab inserts a tab character).
-</p>
-<textarea id="code" class="playable-code" style="height: 300px;width: 95%">
-const output = document.querySelector('.output');
+```css hidden live-sample___loops-1
+html {
+  font-family: sans-serif;
+}
+
+h2 {
+  font-size: 16px;
+}
+
+.a11y-label {
+  margin: 0;
+  text-align: right;
+  font-size: 0.7rem;
+  width: 98%;
+}
+
+body {
+  margin: 10px;
+  background: #f5f9fa;
+}
+
+.output {
+  height: 410px;
+  overflow: auto;
+}
+```
+
+```js live-sample___loops-1
+const output = document.querySelector(".output");
 output.textContent = "";
 
 // let i = 10;
@@ -629,77 +653,27 @@ output.textContent = "";
 // const para = document.createElement('p');
 // para.textContent = ;
 // output.appendChild(para);
-</textarea>
-
-<div class="playable-buttons">
-  <input id="reset" type="button" value="Reset" />
-  <input id="solution" type="button" value="Show solution" />
-</div>
 ```
 
-```css
-html {
-  font-family: sans-serif;
-}
+{{ EmbedLiveSample("loops-1", "100%", 200) }}
 
-h2 {
-  font-size: 16px;
-}
+<details>
+<summary>Click here to show the solution</summary>
 
-.a11y-label {
-  margin: 0;
-  text-align: right;
-  font-size: 0.7rem;
-  width: 98%;
-}
+Your finished JavaScript should look something like this:
 
-body {
-  margin: 10px;
-  background: #f5f9fa;
-}
-```
-
-```js hidden
-const textarea = document.getElementById("code");
-const reset = document.getElementById("reset");
-const solution = document.getElementById("solution");
-let code = textarea.value;
-let userEntry = textarea.value;
-
-function updateCode() {
-  eval(textarea.value);
-}
-
-reset.addEventListener("click", () => {
-  textarea.value = code;
-  userEntry = textarea.value;
-  solutionEntry = jsSolution;
-  solution.value = "Show solution";
-  updateCode();
-});
-
-solution.addEventListener("click", () => {
-  if (solution.value === "Show solution") {
-    textarea.value = solutionEntry;
-    solution.value = "Hide solution";
-  } else {
-    textarea.value = userEntry;
-    solution.value = "Show solution";
-  }
-  updateCode();
-});
-
-let jsSolution = `const output = document.querySelector('.output');
+```js
+const output = document.querySelector(".output");
 output.textContent = "";
 
 let i = 10;
 
 while (i >= 0) {
-  const para = document.createElement('p');
+  const para = document.createElement("p");
   if (i === 10) {
-    para.textContent = \`Countdown \${i}\`;
+    para.textContent = `Countdown ${i}`;
   } else if (i === 0) {
-    para.textContent = 'Blast off!';
+    para.textContent = "Blast off!";
   } else {
     para.textContent = i;
   }
@@ -707,118 +681,41 @@ while (i >= 0) {
   output.appendChild(para);
 
   i--;
-}`;
-
-let solutionEntry = jsSolution;
-
-textarea.addEventListener("input", updateCode);
-window.addEventListener("load", updateCode);
-
-// stop tab key tabbing out of textarea and
-// make it write a tab at the caret position instead
-
-textarea.onkeydown = function (e) {
-  if (e.code === "Tab") {
-    e.preventDefault();
-    insertAtCaret("\t");
-  }
-
-  if (e.code === "Escape") {
-    textarea.blur();
-  }
-};
-
-function insertAtCaret(text) {
-  const scrollPos = textarea.scrollTop;
-  let caretPos = textarea.selectionStart;
-  const front = textarea.value.substring(0, caretPos);
-  const back = textarea.value.substring(
-    textarea.selectionEnd,
-    textarea.value.length,
-  );
-
-  textarea.value = front + text + back;
-  caretPos += text.length;
-  textarea.selectionStart = caretPos;
-  textarea.selectionEnd = caretPos;
-  textarea.focus();
-  textarea.scrollTop = scrollPos;
 }
-
-// Update the saved userCode every time the user updates the text area code
-
-textarea.onkeyup = () => {
-  // We only want to save the state when the user code is being shown,
-  // not the solution, so that solution is not saved over the user code
-  if (solution.value === "Show solution") {
-    userEntry = textarea.value;
-  } else {
-    solutionEntry = textarea.value;
-  }
-
-  updateCode();
-};
 ```
 
-{{ EmbedLiveSample('Active_learning_Launch_countdown', '100%', 900) }}
+</details>
 
-## Active learning: Filling in a guest list
+## Filling in a guest list
 
 In this exercise, we want you to take a list of names stored in an array and put them into a guest list. But it's not quite that easy — we don't want to let Phil and Lola in because they are greedy and rude, and always eat all the food! We have two lists, one for guests to admit, and one for guests to refuse.
 
-Specifically, we want you to:
+To complete the exercise:
 
-- Write a loop that will iterate through the `people` array.
-- During each loop iteration, check if the current array item is equal to "Phil" or "Lola" using a conditional statement:
-
-  - If it is, concatenate the array item to the end of the `refused` paragraph's `textContent`, followed by a comma and a space.
-  - If it isn't, concatenate the array item to the end of the `admitted` paragraph's `textContent`, followed by a comma and a space.
+1. Click **"Play"** in the code block below to edit the example in the MDN Playground.
+2. Write a loop that will iterate through the `people` array.
+3. During each loop iteration, check if the current array item is equal to "Phil" or "Lola" using a conditional statement:
+   1. If it is, concatenate the array item to the end of the `refused` paragraph's `textContent`, followed by a comma and a space.
+   2. If it isn't, concatenate the array item to the end of the `admitted` paragraph's `textContent`, followed by a comma and a space.
 
 We've already provided you with:
 
-- `refused.textContent +=` — the beginnings of a line that will concatenate something at the end of `refused.textContent`.
-- `admitted.textContent +=` — the beginnings of a line that will concatenate something at the end of `admitted.textContent`.
+- `refused.textContent +=` — the beginnings of a line that will concatenate something to the end of `refused.textContent`.
+- `admitted.textContent +=` — the beginnings of a line that will concatenate something to the end of `admitted.textContent`.
 
-Extra bonus question — after completing the above tasks successfully, you will be left with two lists of names, separated by commas, but they will be untidy — there will be a comma at the end of each one.
-Can you work out how to write lines that slice the last comma off in each case, and add a full stop to the end?
+Extra bonus question — after completing the above tasks successfully, you will be left with two lists of names, separated by commas, but they will be untidy — there will be a comma at the end of each one. Can you work out how to write lines that slice the last comma off in each case, and add a full stop to the end?
 Have a look at the [Useful string methods](/en-US/docs/Learn_web_development/Core/Scripting/Useful_string_methods) article for help.
 
-If you make a mistake, you can always reset the example with the "Reset" button.
-If you get really stuck, press "Show solution" to see a solution.
+If you make a mistake, you can clear your work using the _Reset_ button in the MDN Playground. If you get really stuck, you can view the solution below the live output.
 
-```html hidden
-<h2>Live output</h2>
-<div class="output" style="height: 100px;overflow: auto;">
+```html hidden live-sample___loops-2
+<div class="output">
   <p class="admitted">Admit:</p>
   <p class="refused">Refuse:</p>
 </div>
-
-<h2>Editable code</h2>
-<p class="a11y-label">
-  Press Esc to move focus away from the code area (Tab inserts a tab character).
-</p>
-<textarea id="code" class="playable-code" style="height: 400px;width: 95%">
-const people = ['Chris', 'Anne', 'Colin', 'Terri', 'Phil', 'Lola', 'Sam', 'Kay', 'Bruce'];
-
-const admitted = document.querySelector('.admitted');
-const refused = document.querySelector('.refused');
-admitted.textContent = 'Admit: ';
-refused.textContent = 'Refuse: ';
-
-// loop starts here
-
-// refused.textContent += ;
-// admitted.textContent += ;
-
-</textarea>
-
-<div class="playable-buttons">
-  <input id="reset" type="button" value="Reset" />
-  <input id="solution" type="button" value="Show solution" />
-</div>
 ```
 
-```css hidden
+```css hidden live-sample___loops-2
 html {
   font-family: sans-serif;
 }
@@ -838,110 +735,76 @@ body {
   margin: 10px;
   background: #f5f9fa;
 }
+
+.output {
+  height: 100px;
+  overflow: auto;
+}
 ```
 
-```js hidden
-const textarea = document.getElementById("code");
-const reset = document.getElementById("reset");
-const solution = document.getElementById("solution");
-let code = textarea.value;
-let userEntry = textarea.value;
+```js live-sample___loops-2
+const people = [
+  "Chris",
+  "Anne",
+  "Colin",
+  "Terri",
+  "Phil",
+  "Lola",
+  "Sam",
+  "Kay",
+  "Bruce",
+];
 
-function updateCode() {
-  eval(textarea.value);
-}
+const admitted = document.querySelector(".admitted");
+const refused = document.querySelector(".refused");
+admitted.textContent = "Admit: ";
+refused.textContent = "Refuse: ";
 
-reset.addEventListener("click", () => {
-  textarea.value = code;
-  userEntry = textarea.value;
-  solutionEntry = jsSolution;
-  solution.value = "Show solution";
-  updateCode();
-});
+// loop starts here
 
-solution.addEventListener("click", () => {
-  if (solution.value === "Show solution") {
-    textarea.value = solutionEntry;
-    solution.value = "Hide solution";
-  } else {
-    textarea.value = userEntry;
-    solution.value = "Show solution";
-  }
-  updateCode();
-});
+// refused.textContent += ...;
+// admitted.textContent += ...;
+```
 
-const jsSolution = `
-const people = ['Chris', 'Anne', 'Colin', 'Terri', 'Phil', 'Lola', 'Sam', 'Kay', 'Bruce'];
+{{ EmbedLiveSample("loops-2", "100%", 200) }}
 
-const admitted = document.querySelector('.admitted');
-const refused = document.querySelector('.refused');
+<details>
+<summary>Click here to show the solution</summary>
 
-admitted.textContent = 'Admit: ';
-refused.textContent = 'Refuse: ';
+Your finished JavaScript should look something like this:
+
+```js
+const people = [
+  "Chris",
+  "Anne",
+  "Colin",
+  "Terri",
+  "Phil",
+  "Lola",
+  "Sam",
+  "Kay",
+  "Bruce",
+];
+
+const admitted = document.querySelector(".admitted");
+const refused = document.querySelector(".refused");
+
+admitted.textContent = "Admit: ";
+refused.textContent = "Refuse: ";
 
 for (const person of people) {
-  if (person === 'Phil' || person === 'Lola') {
-    refused.textContent += \`\${person}, \`;
+  if (person === "Phil" || person === "Lola") {
+    refused.textContent += `${person}, `;
   } else {
-    admitted.textContent += \`\${person}, \`;
+    admitted.textContent += `${person}, `;
   }
 }
 
-refused.textContent = refused.textContent.slice(0,refused.textContent.length-2) + '.';
-admitted.textContent = admitted.textContent.slice(0,admitted.textContent.length-2) + '.';`;
-
-let solutionEntry = jsSolution;
-
-textarea.addEventListener("input", updateCode);
-window.addEventListener("load", updateCode);
-
-// stop tab key tabbing out of textarea and
-// make it write a tab at the caret position instead
-
-textarea.onkeydown = function (e) {
-  if (e.code === "Tab") {
-    e.preventDefault();
-    insertAtCaret("\t");
-  }
-
-  if (e.code === "Escape") {
-    textarea.blur();
-  }
-};
-
-function insertAtCaret(text) {
-  const scrollPos = textarea.scrollTop;
-  let caretPos = textarea.selectionStart;
-  const front = textarea.value.substring(0, caretPos);
-  const back = textarea.value.substring(
-    textarea.selectionEnd,
-    textarea.value.length,
-  );
-
-  textarea.value = front + text + back;
-  caretPos += text.length;
-  textarea.selectionStart = caretPos;
-  textarea.selectionEnd = caretPos;
-  textarea.focus();
-  textarea.scrollTop = scrollPos;
-}
-
-// Update the saved userCode every time the user updates the text area code
-
-textarea.onkeyup = () => {
-  // We only want to save the state when the user code is being shown,
-  // not the solution, so that solution is not saved over the user code
-  if (solution.value === "Show solution") {
-    userEntry = textarea.value;
-  } else {
-    solutionEntry = textarea.value;
-  }
-
-  updateCode();
-};
+refused.textContent = `${refused.textContent.slice(0, -2)}.`;
+admitted.textContent = `${admitted.textContent.slice(0, -2)}.`;
 ```
 
-{{ EmbedLiveSample('Active_learning_Filling_in_a_guest_list', '100%', 680) }}
+</details>
 
 ## Which loop type should you use?
 
@@ -994,16 +857,12 @@ do {
 > [!NOTE]
 > There are other loop types/features too, which are useful in advanced/specialized situations and beyond the scope of this article. If you want to go further with your loop learning, read our advanced [Loops and iteration guide](/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration).
 
-## Test your skills!
-
-You've reached the end of this article, but can you remember the most important information? You can find some further tests to verify that you've retained this information before you move on — see [Test your skills: Loops](/en-US/docs/Learn_web_development/Core/Scripting/Test_your_skills/Loops).
-
 ## Summary
 
 This article has revealed to you the basic concepts behind, and different options available when looping code in JavaScript.
 You should now be clear on why loops are a good mechanism for dealing with repetitive code and raring to use them in your own examples!
 
-Next up, we'll look at functions.
+In the next article, we'll give you some tests that you can use to check how well you've understood and retained this information.
 
 ## See also
 
@@ -1013,4 +872,4 @@ Next up, we'll look at functions.
 - [while](/en-US/docs/Web/JavaScript/Reference/Statements/while) and [do...while](/en-US/docs/Web/JavaScript/Reference/Statements/do...while) references
 - [break](/en-US/docs/Web/JavaScript/Reference/Statements/break) and [continue](/en-US/docs/Web/JavaScript/Reference/Statements/continue) references
 
-{{PreviousMenuNext("Learn_web_development/Core/Scripting/Conditionals","Learn_web_development/Core/Scripting/Functions", "Learn_web_development/Core/Scripting")}}
+{{PreviousMenuNext("Learn_web_development/Core/Scripting/Test_your_skills/Conditionals","Learn_web_development/Core/Scripting/Test_your_skills/Loops", "Learn_web_development/Core/Scripting")}}

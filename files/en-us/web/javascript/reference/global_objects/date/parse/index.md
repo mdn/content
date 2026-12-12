@@ -4,9 +4,8 @@ short-title: parse()
 slug: Web/JavaScript/Reference/Global_Objects/Date/parse
 page-type: javascript-static-method
 browser-compat: javascript.builtins.Date.parse
+sidebar: jsref
 ---
-
-{{JSRef}}
 
 The **`Date.parse()`** static method parses a string representation of a date, and returns the date's [timestamp](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date#the_epoch_timestamps_and_invalid_date).
 
@@ -44,7 +43,7 @@ A number representing the [timestamp](/en-US/docs/Web/JavaScript/Reference/Globa
 
 This function is useful for setting date values based on string values, for example in conjunction with the {{jsxref("Date/setTime", "setTime()")}} method.
 
-The formats that `parse()` can handle are not explicitly specified, but there are a few invariants:
+The formats that `parse()` can handle are not explicitly specified, but there are a few {{Glossary("invariant", "invariants")}}:
 
 - The [date time string format](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date#date_time_string_format) (produced by {{jsxref("Date/toISOString", "toISOString()")}}) must be supported.
 - If `x` is any Date whose milliseconds amount is zero, then `x.valueOf()` should be equal to any of the following: `Date.parse(x.toString())`, `Date.parse(x.toUTCString())`, `Date.parse(x.toISOString())`. This means the formats produced by {{jsxref("Date/toString", "toString()")}} and {{jsxref("Date/toUTCString", "toUTCString()")}} should be supported too.
@@ -66,7 +65,7 @@ Date.parse("2019-01-01T00:00:00.000Z");
 Date.parse("2019-01-01T00:00:00.000+00:00");
 ```
 
-The following call, which does not specify a time zone will be set to 2019-01-01 at 00:00:00 in the local timezone of the system, because it has both date and time.
+The following call, which does not specify a time zone, will be set to 2019-01-01 at 00:00:00 in the local timezone of the system, because it has both date and time.
 
 ```js
 Date.parse("2019-01-01T00:00:00");
@@ -119,7 +118,7 @@ Here are some more examples of non-standard date strings. Browsers are very leni
 </tr>
 <tr>
 <td><code>999</code> (three-/four-digit)</td>
-<td colspan="3">-30641733102000 (Jan 01 0999)</td>
+<td colspan="3">-30641760000000 (Jan 01 0999)</td>
 </tr>
 <tr>
 <td rowspan="4">Date strings that use different separators</td>
@@ -186,13 +185,13 @@ Here are some more examples of non-standard date strings. Browsers are very leni
 <td colspan="3">1393718400000</td>
 </tr>
 <tr>
-<td rowspan="5">Extraneous characters after the month name</td>
+<td rowspan="3">Extraneous characters after the month name</td>
 <td><code>04 Dec 1995</code><br><code>04 Decem 1995</code><br><code>04 December 1995</code></td>
-<td colspan="3">818031600000</td>
+<td colspan="3">818035200000</td>
 </tr>
 <tr>
 <td><code>04 DecFoo 1995</code></td>
-<td colspan="3">818031600000<br>Only the first three characters are read.<br>Firefox ≤121 reads up to the valid month name, thus returning NaN when it sees "F".</td>
+<td colspan="3">818035200000<br>Only the first three characters are read.<br>Firefox ≤121 reads up to the valid month name, thus returning NaN when it sees "F".</td>
 </tr>
 <tr>
 <td><code>04 De 1995</code></td>

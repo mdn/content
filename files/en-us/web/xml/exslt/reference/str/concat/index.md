@@ -2,6 +2,8 @@
 title: str:concat()
 slug: Web/XML/EXSLT/Reference/str/concat
 page-type: exslt-function
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

@@ -23,7 +23,7 @@ The Element Capture API captures the element itself (and its descendants), where
 There are legitimate use cases for both:
 
 - If you need to keep the capture specific to one DOM tree, and exclude anything outside it, then the Element Capture API is a better choice. For example, you don't want private content such as a set of message notifications or a speaker notes UI showing up in the capture.
-- However, if you really do want to capture a region of the browser tab, regardless of what is shown in it, the Region Capture API will serve you well. The [Region Capture Demo](https://region-capture-demo.glitch.me/) (see the [source code](https://glitch.com/edit/#!/region-capture-demo)) shows a useful possibility â€” zooming in on a particular area of the tab as you show multiple users an interactive walkthrough of some kind.
+- However, if you really do want to capture a region of the browser tab, regardless of what is shown in it, the Region Capture API will serve you well.
 
 In the next section we'll start with a basic Screen Capture API demo to illustrate the issues that the Element Capture and Region Capture APIs were created to solve.
 
@@ -78,7 +78,7 @@ body {
 
 video,
 #demo > p {
-  border: 1px solid #ccc;
+  border: 1px solid #cccccc;
   margin: 0;
 }
 
@@ -206,7 +206,7 @@ Try running the [Element Capture API example](https://mdn.github.io/dom-examples
 
 ### Restrictions on the Element Capture API
 
-To ensure that the element is **eligible for restriction**, that is, it will be captured when chosen as the restriction target element, it must form a [stacking context](/en-US/docs/Web/CSS/CSS_positioned_layout/Stacking_context) and be flattened in 3D space.
+To ensure that the element is **eligible for restriction**, that is, it will be captured when chosen as the restriction target element, it must form a [stacking context](/en-US/docs/Web/CSS/Guides/Positioned_layout/Stacking_context) and be flattened in 3D space.
 
 To handle these restrictions, we've set the following additional CSS rule that targets the demo container element:
 
@@ -287,9 +287,83 @@ Region Capture doesn't have the same level of restrictions as Element Capture â€
 
 However, there are still restrictions on the elements that can be used as crop targets. For the full list, see the [`CropTarget.fromElement()`](/en-US/docs/Web/API/CropTarget/fromElement_static#element) reference page.
 
+## Taking a screenshot
+
+To save a still screenshot without displaying a video, use {{domxref("ImageCapture.grabFrame()")}} to obtain an {{domxref("ImageBitmap")}} directly from the captured track. You can draw this bitmap to a canvas and encode it as a PNG using {{domxref("HTMLCanvasElement.toBlob()")}}.
+
+The following variation uses Element Capture to take a screenshot of the `demo` element when the user clicks a button. It requires support for both Element Capture and `ImageCapture.grabFrame()`. It uses the same `#demo` CSS from [Restrictions on the Element Capture API](#restrictions_on_the_element_capture_api).
+
+```html
+<button id="screenshot">Save screenshot</button>
+<a id="download" download="screenshot.png" hidden>Download screenshot</a>
+<div id="demo">
+  <h2>Some kind of demo</h2>
+  <p>This is the content to capture.</p>
+</div>
+```
+
+The click handler requests screen-sharing permission, restricts the track to the target element, and grabs one frame. The `finally` block stops sharing and releases the bitmap even if an error occurs.
+
+```js
+const screenshotElem = document.getElementById("screenshot");
+const downloadElem = document.getElementById("download");
+const demoElem = document.getElementById("demo");
+let screenshotURL;
+
+screenshotElem.addEventListener("click", async () => {
+  screenshotElem.disabled = true;
+  let stream;
+  let bitmap;
+
+  try {
+    stream = await navigator.mediaDevices.getDisplayMedia({
+      video: true,
+      audio: false,
+      preferCurrentTab: true,
+    });
+    const [track] = stream.getVideoTracks();
+    const restrictionTarget = await RestrictionTarget.fromElement(demoElem);
+    await track.restrictTo(restrictionTarget);
+    bitmap = await new ImageCapture(track).grabFrame();
+
+    const canvas = document.createElement("canvas");
+    canvas.width = bitmap.width;
+    canvas.height = bitmap.height;
+    canvas.getContext("2d").drawImage(bitmap, 0, 0);
+    const blob = await new Promise((resolve) => {
+      canvas.toBlob(resolve, "image/png");
+    });
+    if (!blob) {
+      throw new Error("Could not create the screenshot.");
+    }
+
+    if (screenshotURL) {
+      URL.revokeObjectURL(screenshotURL);
+    }
+    screenshotURL = URL.createObjectURL(blob);
+    downloadElem.href = screenshotURL;
+    downloadElem.hidden = false;
+    downloadElem.click();
+  } catch (err) {
+    console.error(err);
+  } finally {
+    stream?.getTracks().forEach((track) => track.stop());
+    bitmap?.close();
+    screenshotElem.disabled = false;
+  }
+});
+```
+
+See the demo at [Element Capture screenshot example](https://mdn.github.io/dom-examples/screen-capture-api/element-screenshot/) (also see the [source code](https://github.com/mdn/dom-examples/tree/main/screen-capture-api/element-screenshot)). Click **Save screenshot** and select the tab containing the example in the browser's sharing dialog. Once the PNG is ready, the code initiates its download. The download link also remains available to save the image again. Its [blob URL](/en-US/docs/Web/URI/Reference/Schemes/blob) is retained until another screenshot replaces it.
+
+To use Region Capture instead, replace the `RestrictionTarget.fromElement()` and `restrictTo()` calls with:
+
+```js
+const cropTarget = await CropTarget.fromElement(demoElem);
+await track.cropTo(cropTarget);
+```
+
 ## See also
 
 - [Capture a video stream from any element](https://developer.chrome.com/docs/web-platform/element-capture) on developer.chrome.com (2025)
 - [Better tab sharing with Region Capture](https://developer.chrome.com/docs/web-platform/region-capture) on developer.chrome.com (2023)
-- [Element Capture Demo](https://element-capture-demo.glitch.me/)
-- [Region Capture Demo](https://region-capture-demo.glitch.me/)

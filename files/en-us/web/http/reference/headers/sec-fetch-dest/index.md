@@ -4,14 +4,15 @@ short-title: Sec-Fetch-Dest
 slug: Web/HTTP/Reference/Headers/Sec-Fetch-Dest
 page-type: http-header
 browser-compat: http.headers.Sec-Fetch-Dest
+sidebar: http
 ---
 
-{{HTTPSidebar}}
-
-The HTTP **`Sec-Fetch-Dest`** {{Glossary("fetch metadata request header")}} indicates the request's _destination_.
+The HTTP **`Sec-Fetch-Dest`** [fetch metadata request header](/en-US/docs/Web/HTTP/Guides/Fetch_metadata) indicates the request's _destination_.
 That is the initiator of the original fetch request, which is where (and how) the fetched data will be used.
 
 This allows servers to determine whether to service a request based on whether it is appropriate for how it is _expected_ to be used. For example, a request with an `audio` destination should request audio data, not some other type of resource (for example, a document that includes sensitive user information).
+
+The header is only included in requests to [potentially trustworthy URLs](/en-US/docs/Web/Security/Defenses/Secure_Contexts#potentially_trustworthy_urls).
 
 <table class="properties">
   <tbody>
@@ -45,6 +46,7 @@ Sec-Fetch-Dest: font
 Sec-Fetch-Dest: frame
 Sec-Fetch-Dest: iframe
 Sec-Fetch-Dest: image
+Sec-Fetch-Dest: json
 Sec-Fetch-Dest: manifest
 Sec-Fetch-Dest: object
 Sec-Fetch-Dest: paintworklet
@@ -53,6 +55,7 @@ Sec-Fetch-Dest: script
 Sec-Fetch-Dest: serviceworker
 Sec-Fetch-Dest: sharedworker
 Sec-Fetch-Dest: style
+Sec-Fetch-Dest: text
 Sec-Fetch-Dest: track
 Sec-Fetch-Dest: video
 Sec-Fetch-Dest: webidentity
@@ -87,6 +90,8 @@ Servers should ignore this header if it contains any other value.
   - : The destination is an iframe. This might originate from an HTML {{HTMLElement("iframe")}} tag.
 - `image`
   - : The destination is an image. This might originate from an HTML {{HTMLElement("img")}}, SVG {{SVGElement("image")}}, CSS {{cssxref("background-image")}}, CSS {{cssxref("cursor")}}, CSS {{cssxref("list-style-image")}}, etc.
+- `json`
+  - : The destination is JSON. This might originate from a JavaScript [`import with { type: "json" }`](/en-US/docs/Web/JavaScript/Reference/Statements/import/with#json_modules_type_json).
 - `manifest`
   - : The destination is a manifest. This might originate from an HTML [\<link rel=manifest>](/en-US/docs/Web/HTML/Reference/Attributes/rel/manifest).
 - `object`
@@ -102,7 +107,9 @@ Servers should ignore this header if it contains any other value.
 - `sharedworker`
   - : The destination is a shared worker. This might originate from a {{domxref("SharedWorker")}}.
 - `style`
-  - : The destination is a style. This might originate from an HTML {{HTMLElement("link","&lt;link rel=stylesheet&gt;")}} or a CSS {{cssxref("@import")}}.
+  - : The destination is a style. This might originate from an HTML {{HTMLElement("link","&lt;link rel=stylesheet&gt;")}}, a CSS {{cssxref("@import")}}, or a JavaScript [`import with { type: "css" }`](/en-US/docs/Web/JavaScript/Reference/Statements/import/with#css_modules_type_css).
+- `text`
+  - : The destination is plain text. This might originate from a JavaScript [`import with { type: "text" }`](/en-US/docs/Web/JavaScript/Reference/Statements/import/with#text_modules_type_text).
 - `track`
   - : The destination is an HTML text track. This might originate from an HTML {{HTMLElement("track")}} tag.
 - `video`

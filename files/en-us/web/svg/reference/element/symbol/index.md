@@ -19,6 +19,17 @@ The use of `<symbol>` elements for graphics that are used multiple times in the 
 
 ## Attributes
 
+### Global attributes
+
+- [Core attributes](/en-US/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Event attributes](/en-US/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### ARIA attributes
+
+- [ARIA attributes](/en-US/docs/Web/SVG/Reference/Attribute#aria_attributes)
+
+### Specific attributes
+
 - {{SVGAttr("height")}}
   - : This attribute determines the height of the symbol.
     _Value type_: [**\<length>**](/en-US/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/en-US/docs/Web/SVG/Guides/Content_type#percentage); _Default value_: `auto`; _Animatable_: **yes**
@@ -72,11 +83,11 @@ svg {
     stroke="pink" />
 
   <!-- All instances of our symbol -->
-  <use href="#myDot" x="5" y="5" style="opacity:1.0" />
-  <use href="#myDot" x="20" y="5" style="opacity:0.8" />
-  <use href="#myDot" x="35" y="5" style="opacity:0.6" />
-  <use href="#myDot" x="50" y="5" style="opacity:0.4" />
-  <use href="#myDot" x="65" y="5" style="opacity:0.2" />
+  <use href="#myDot" x="5" y="5" opacity="1.0" />
+  <use href="#myDot" x="20" y="5" opacity="0.8" />
+  <use href="#myDot" x="35" y="5" opacity="0.6" />
+  <use href="#myDot" x="50" y="5" opacity="0.4" />
+  <use href="#myDot" x="65" y="5" opacity="0.2" />
 </svg>
 ```
 

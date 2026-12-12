@@ -4,9 +4,8 @@ short-title: isSafeInteger()
 slug: Web/JavaScript/Reference/Global_Objects/Number/isSafeInteger
 page-type: javascript-static-method
 browser-compat: javascript.builtins.Number.isSafeInteger
+sidebar: jsref
 ---
-
-{{JSRef}}
 
 The **`Number.isSafeInteger()`** static method determines whether the provided value is a number that is a _safe integer_.
 
@@ -80,7 +79,7 @@ Number.isSafeInteger(3.0); // true
 
 ## See also
 
-- [Polyfill of `Number.isSafeInteger` in `core-js`](https://github.com/zloirock/core-js#ecmascript-number)
+- [Polyfill of `Number.isSafeInteger` in `core-js`](https://core-js.io/docs/features/ecmascript/number)
 - [es-shims polyfill of `Number.isSafeInteger`](https://www.npmjs.com/package/number.issafeinteger)
 - {{jsxref("Number")}}
 - {{jsxref("Number.MIN_SAFE_INTEGER")}}

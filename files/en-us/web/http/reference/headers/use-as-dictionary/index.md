@@ -3,14 +3,13 @@ title: Use-As-Dictionary header
 short-title: Use-As-Dictionary
 slug: Web/HTTP/Reference/Headers/Use-As-Dictionary
 page-type: http-header
-status:
-  - experimental
 browser-compat: http.headers.Use-As-Dictionary
+sidebar: http
 ---
 
-{{HTTPSidebar}}{{SeeCompatTable}}
-
 The HTTP **`Use-As-Dictionary`** response header lists the matching criteria that the {{glossary("Compression Dictionary Transport")}} dictionary can be used for, for future requests.
+
+The browser uses the dictionary only while the response that carries this header is [fresh](/en-US/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age), or while `stale-while-revalidate` still allows that response to be served stale. A response sent with `no-cache` or `no-store` is never used as a dictionary, and one sent with `must-revalidate` is used only until its `max-age` runs out. See [Dictionary freshness](/en-US/docs/Web/HTTP/Guides/Compression_dictionary_transport#dictionary_freshness) for more details.
 
 See the [Compression Dictionary Transport guide](/en-US/docs/Web/HTTP/Guides/Compression_dictionary_transport) for more information.
 
@@ -29,7 +28,7 @@ Content-Encoding: match="<url-pattern>", match-dest=("<destination1>")
 ## Directives
 
 - `match`
-  - : A string value containing a [URL Pattern](/en-US/docs/Web/API/URL_Pattern_API): only resources whose URLs match this pattern may use this resource as a dictionary.
+  - : A string value containing a [URL Pattern](/en-US/docs/Web/API/URL_Pattern_API): only resources whose URLs match this pattern may use this resource as a dictionary. Regular expression capturing groups are not allowed, so {{domxref("URLPattern.hasRegExpGroups")}} must be `false`.
 - `match-dest`
   - : A space-separated list of strings, with each string in quotes and the whole value enclosed in parentheses, that provides a list of [Fetch request destinations](/en-US/docs/Web/API/Request/destination) that requests must match if they are to use this dictionary.
 - `id`

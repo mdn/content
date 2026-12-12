@@ -3,9 +3,8 @@ title: Logical AND (&&)
 slug: Web/JavaScript/Reference/Operators/Logical_AND
 page-type: javascript-operator
 browser-compat: javascript.operators.logical_and
+sidebar: jssidebar
 ---
-
-{{jsSidebar("Operators")}}
 
 The **logical AND (`&&`)** (logical conjunction) operator for a set of boolean operands will be `true` if and only if all the operands are `true`. Otherwise it will be `false`.
 
@@ -26,6 +25,17 @@ console.log(a > 0 && b > 0);
 ```js-nolint
 x && y
 ```
+
+### Parameters
+
+- `x`
+  - : An expression with [precedence](/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence#table) 4 (logical AND) or above.
+- `y`
+  - : An expression with [precedence](/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence#table) 5 (bitwise OR) or above. Evaluated only if `x` is {{Glossary("truthy")}}.
+
+### Return value
+
+The value of `x` if `x` is {{Glossary("falsy")}}, or the value of `y` otherwise.
 
 ## Description
 
@@ -87,7 +97,7 @@ console.log(A() && B());
 
 ### Operator precedence
 
-The AND operator has a higher precedence than the OR operator, meaning the `&&` operator is executed before the `||` operator (see [operator precedence](/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence)).
+The AND operator has a higher precedence than the OR operator, meaning the `&&` operator groups more tightly than the `||` operator (see [operator precedence](/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence)).
 
 ```js-nolint
 true || false && false; // true

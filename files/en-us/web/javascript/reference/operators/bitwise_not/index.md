@@ -3,9 +3,8 @@ title: Bitwise NOT (~)
 slug: Web/JavaScript/Reference/Operators/Bitwise_NOT
 page-type: javascript-operator
 browser-compat: javascript.operators.bitwise_not
+sidebar: jssidebar
 ---
-
-{{jsSidebar("Operators")}}
 
 The **bitwise NOT (`~`)** operator returns a number or BigInt whose binary representation has a `1` in each bit position for which the corresponding bit of the operand is `0`, and a `0` otherwise.
 
@@ -27,6 +26,15 @@ console.log(~b); // 00000000000000000000000000000010
 ```js-nolint
 ~x
 ```
+
+### Parameters
+
+- `x`
+  - : An expression with [precedence](/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence#table) 14 (prefix operators) or above. Its value is coerced to a [signed 32-bit integer](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number#fixed-width_number_conversion) or a [BigInt](/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt#bigint_coercion).
+
+### Return value
+
+A signed 32-bit integer or a BigInt with each bit of `x` inverted.
 
 ## Description
 

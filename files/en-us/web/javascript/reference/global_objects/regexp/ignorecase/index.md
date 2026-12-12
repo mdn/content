@@ -4,9 +4,8 @@ short-title: ignoreCase
 slug: Web/JavaScript/Reference/Global_Objects/RegExp/ignoreCase
 page-type: javascript-instance-accessor-property
 browser-compat: javascript.builtins.RegExp.ignoreCase
+sidebar: jsref
 ---
-
-{{JSRef}}
 
 The **`ignoreCase`** accessor property of {{jsxref("RegExp")}} instances returns whether or not the `i` flag is used with this regular expression.
 
@@ -37,6 +36,8 @@ If the regex is Unicode-unaware, case mapping uses the [Unicode Default Case Con
 Unicode-aware case folding generally folds to lower case, while Unicode-unaware case folding folds to upper case. These two are not perfect reverse operations, so there are some subtle behavior differences. For example, `Ω` (U+2126 OHM SIGN) and `Ω` (U+03A9 GREEK CAPITAL LETTER OMEGA) are both mapped by simple case folding to `ω` (U+03C9 GREEK SMALL LETTER OMEGA), so `"\u2126"` is matched by `/[\u03c9]/ui` and `/[\u03a9]/ui`; on the other hand, U+2126 is mapped by Default Case Conversion to itself, while the other two both map to U+03A9, so `"\u2126"` is matched by neither `/[\u03c9]/i` nor `/[\u03a9]/i`.
 
 The set accessor of `ignoreCase` is `undefined`. You cannot change this property directly.
+
+For legacy reasons, `RegExp.prototype.ignoreCase === undefined` although `RegExp.prototype` is not a `RegExp` instance. (You'd expect the getter to throw a `TypeError` if the `this` value is not a `RegExp` instance.)
 
 ## Examples
 

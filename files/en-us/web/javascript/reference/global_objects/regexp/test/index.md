@@ -4,9 +4,8 @@ short-title: test()
 slug: Web/JavaScript/Reference/Global_Objects/RegExp/test
 page-type: javascript-instance-method
 browser-compat: javascript.builtins.RegExp.test
+sidebar: jsref
 ---
-
-{{JSRef}}
 
 The **`test()`** method of {{jsxref("RegExp")}} instances executes a search with this regular expression for a match between a regular expression and a specified string. Returns `true` if there is a match; `false` otherwise.
 
@@ -153,5 +152,6 @@ regex.test("foobarfoo"); // false
 
 ## See also
 
+- [Polyfill of `RegExp.prototype.test` with support for named capturing groups, `dotAll`, and `sticky` in `core-js`](https://core-js.io/docs/features/ecmascript/string-regexp)
 - [Regular expressions](/en-US/docs/Web/JavaScript/Guide/Regular_expressions) guide
 - {{jsxref("RegExp")}}

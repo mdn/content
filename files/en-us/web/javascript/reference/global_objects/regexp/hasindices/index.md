@@ -4,9 +4,8 @@ short-title: hasIndices
 slug: Web/JavaScript/Reference/Global_Objects/RegExp/hasIndices
 page-type: javascript-instance-accessor-property
 browser-compat: javascript.builtins.RegExp.hasIndices
+sidebar: jsref
 ---
-
-{{JSRef}}
 
 The **`hasIndices`** accessor property of {{jsxref("RegExp")}} instances returns whether or not the `d` flag is used with this regular expression.
 
@@ -31,6 +30,8 @@ console.log(regex2.hasIndices);
 This flag primarily affects the return value of [`exec()`](/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/exec). If the `d` flag is present, the array returned by `exec()` has an additional `indices` property as described in the `exec()` method's [return value](/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/exec#return_value). Because all other regex-related methods (such as {{jsxref("String.prototype.match()")}}) call `exec()` internally, they will also return the indices if the regex has the `d` flag.
 
 The set accessor of `hasIndices` is `undefined`. You cannot change this property directly.
+
+For legacy reasons, `RegExp.prototype.hasIndices === undefined` although `RegExp.prototype` is not a `RegExp` instance. (You'd expect the getter to throw a `TypeError` if the `this` value is not a `RegExp` instance.)
 
 ## Examples
 

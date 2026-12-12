@@ -14,11 +14,14 @@ sidebar: urlsidebar
 
 ## Syntax
 
-JavaScript URLs start with the `javascript:` scheme and are followed by JavaScript code. The code will be parsed as a script.
-
 ```url
 javascript:<script>
 ```
+
+- `javascript:`
+  - : The scheme of the URL.
+- `<script>`
+  - : The JavaScript code to execute. The code will be parsed as a script.
 
 ## Description
 
@@ -139,4 +142,4 @@ document.body.textContent = "Hello, world!";
 
 - [URIs](/en-US/docs/Web/URI)
 - [Content Security Policy (CSP)](/en-US/docs/Web/HTTP/Guides/CSP)
-- [IANA list of URI schemes](https://www.iana.org/assignments/uri-schemes/uri-schemes.xhtml)
+- [IANA list of URI schemes](https://www.iana.org/assignments/uri-schemes)

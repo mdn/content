@@ -4,9 +4,8 @@ short-title: fromCodePoint()
 slug: Web/JavaScript/Reference/Global_Objects/String/fromCodePoint
 page-type: javascript-static-method
 browser-compat: javascript.builtins.String.fromCodePoint
+sidebar: jsref
 ---
-
-{{JSRef}}
 
 The **`String.fromCodePoint()`** static method returns a string created from the specified sequence of code points.
 
@@ -97,7 +96,7 @@ String.fromCodePoint(0x1f303); // or 127747 in decimal
 
 ## See also
 
-- [Polyfill of `String.fromCodePoint` in `core-js`](https://github.com/zloirock/core-js#ecmascript-string-and-regexp)
+- [Polyfill of `String.fromCodePoint` in `core-js`](https://core-js.io/docs/features/ecmascript/string-regexp)
 - [es-shims polyfill of `String.fromCodePoint`](https://www.npmjs.com/package/string.fromcodepoint)
 - {{jsxref("String.fromCharCode()")}}
 - {{jsxref("String.prototype.charAt()")}}

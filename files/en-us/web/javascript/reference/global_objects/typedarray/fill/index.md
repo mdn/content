@@ -4,9 +4,8 @@ short-title: fill()
 slug: Web/JavaScript/Reference/Global_Objects/TypedArray/fill
 page-type: javascript-instance-method
 browser-compat: javascript.builtins.TypedArray.fill
+sidebar: jsref
 ---
-
-{{JSRef}}
 
 The **`fill()`** method of {{jsxref("TypedArray")}} instances changes all elements within a range of indices in a typed array to a static value. It returns the modified typed array. This method has the same algorithm as {{jsxref("Array.prototype.fill()")}}.
 
@@ -68,7 +67,7 @@ new Uint8Array([1, 2, 3]).fill(4, -3, -2); // Uint8Array [4, 2, 3]
 
 ## See also
 
-- [Polyfill of `TypedArray.prototype.fill` in `core-js`](https://github.com/zloirock/core-js#ecmascript-typed-arrays)
+- [Polyfill of `TypedArray.prototype.fill` in `core-js`](https://core-js.io/docs/features/ecmascript/typed-arrays)
 - [JavaScript typed arrays](/en-US/docs/Web/JavaScript/Guide/Typed_arrays) guide
 - {{jsxref("TypedArray")}}
 - {{jsxref("Array.prototype.fill()")}}

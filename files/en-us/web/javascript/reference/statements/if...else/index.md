@@ -3,9 +3,8 @@ title: if...else
 slug: Web/JavaScript/Reference/Statements/if...else
 page-type: javascript-statement
 browser-compat: javascript.statements.if_else
+sidebar: jssidebar
 ---
-
-{{jsSidebar("Statements")}}
 
 The **`if...else`** statement executes a statement if a specified condition is {{Glossary("truthy")}}. If the condition is {{Glossary("falsy")}}, another statement in the optional `else` clause will be executed.
 
@@ -76,6 +75,8 @@ else
 // …
 ```
 
+The conditions are evaluated in order until one evaluates to `true`. At that point, the associated statement is executed and the rest of the `else if` clauses are skipped.
+
 To execute multiple statements within a clause, use a block statement (`{ /* ... */ }`) to group those statements.
 
 ```js-nolint
@@ -124,7 +125,9 @@ function checkValue(a, b) {
 }
 ```
 
-Do not confuse the primitive Boolean values `true` and `false` with truthiness or falsiness of the {{jsxref("Boolean")}} object. Any value that is not `false`, `undefined`, `null`, `0`, `-0`, `NaN`, or the empty string (`""`), and any object, including a Boolean object whose value is `false`, is considered {{Glossary("truthy")}} when used as the condition. For example:
+Do not confuse the primitive Boolean values `true` and `false` with the truthiness or falsiness of the {{jsxref("Boolean")}} object. Any value that is not `false`, `undefined`, `null`, `0`, `-0`, `0n`, `NaN`, or the empty string (`""`) is considered {{Glossary("truthy")}} when used as the condition. This includes any object, including a Boolean object whose value is `false`.
+
+For example:
 
 ```js
 const b = new Boolean(false);

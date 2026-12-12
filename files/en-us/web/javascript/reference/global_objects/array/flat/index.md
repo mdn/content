@@ -4,9 +4,8 @@ short-title: flat()
 slug: Web/JavaScript/Reference/Global_Objects/Array/flat
 page-type: javascript-instance-method
 browser-compat: javascript.builtins.Array.flat
+sidebar: jsref
 ---
-
-{{JSRef}}
 
 The **`flat()`** method of {{jsxref("Array")}} instances creates a new array with all sub-array
 elements concatenated into it recursively up to the specified depth.
@@ -121,7 +120,7 @@ console.log(Array.prototype.flat.call(arrayLike));
 
 ## See also
 
-- [Polyfill of `Array.prototype.flat` in `core-js`](https://github.com/zloirock/core-js#ecmascript-array)
+- [Polyfill of `Array.prototype.flat` in `core-js`](https://core-js.io/docs/features/ecmascript/array)
 - [es-shims polyfill of `Array.prototype.flat`](https://www.npmjs.com/package/array.prototype.flat)
 - [Indexed collections](/en-US/docs/Web/JavaScript/Guide/Indexed_collections) guide
 - {{jsxref("Array")}}

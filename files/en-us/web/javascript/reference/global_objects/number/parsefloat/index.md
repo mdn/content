@@ -4,9 +4,8 @@ short-title: parseFloat()
 slug: Web/JavaScript/Reference/Global_Objects/Number/parseFloat
 page-type: javascript-static-method
 browser-compat: javascript.builtins.Number.parseFloat
+sidebar: jsref
 ---
-
-{{JSRef}}
 
 The **`Number.parseFloat()`** static method parses an argument and returns a floating point number. If a number cannot be parsed from the argument, it returns {{jsxref("NaN")}}.
 
@@ -68,7 +67,7 @@ See {{jsxref("parseFloat()")}} for more detail and examples.
 
 ## See also
 
-- [Polyfill of `Number.parseFloat` in `core-js`](https://github.com/zloirock/core-js#ecmascript-number)
+- [Polyfill of `Number.parseFloat` in `core-js`](https://core-js.io/docs/features/ecmascript/number)
 - [es-shims polyfill of `Number.parseFloat`](https://www.npmjs.com/package/number.parsefloat)
 - {{jsxref("Number")}}
 - {{jsxref("parseFloat()")}}

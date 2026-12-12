@@ -4,16 +4,15 @@ short-title: unicodeSets
 slug: Web/JavaScript/Reference/Global_Objects/RegExp/unicodeSets
 page-type: javascript-instance-accessor-property
 browser-compat: javascript.builtins.RegExp.unicodeSets
+sidebar: jsref
 ---
-
-{{JSRef}}
 
 The **`unicodeSets`** accessor property of {{jsxref("RegExp")}} instances returns whether or not the `v` flag is used with this regular expression.
 
 {{InteractiveExample("JavaScript Demo: RegExp.prototype.unicodeSets")}}
 
 ```js interactive-example
-const regex1 = /[\p{Lowercase}&&\p{Script=Greek}]/;
+const regex1 = /[α-ω]/u;
 const regex2 = /[\p{Lowercase}&&\p{Script=Greek}]/v;
 
 console.log(regex1.unicodeSets);
@@ -37,6 +36,8 @@ Some valid `u`-mode regexes become invalid in `v`-mode. Specifically, the charac
 > The `v` mode does not interpret grapheme clusters as single characters; they are still multiple code points. For example, `/[🇺🇳]/v` is still able to match `"🇺"`.
 
 The set accessor of `unicodeSets` is `undefined`. You cannot change this property directly.
+
+For legacy reasons, `RegExp.prototype.unicodeSets === undefined` although `RegExp.prototype` is not a `RegExp` instance. (You'd expect the getter to throw a `TypeError` if the `this` value is not a `RegExp` instance.)
 
 ## Examples
 

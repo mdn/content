@@ -4,9 +4,8 @@ short-title: Accept
 slug: Web/HTTP/Reference/Headers/Accept
 page-type: http-header
 browser-compat: http.headers.Accept
+sidebar: http
 ---
-
-{{HTTPSidebar}}
 
 The HTTP **`Accept`** {{Glossary("request header", "request")}} and {{Glossary("response header")}} indicates which content types, expressed as [MIME types](/en-US/docs/Web/HTTP/Guides/MIME_types), the sender is able to understand.
 In requests, the server uses [content negotiation](/en-US/docs/Web/HTTP/Guides/Content_negotiation) to select one of the proposals and informs the client of the choice with the {{HTTPHeader("Content-Type")}} response header.
@@ -66,7 +65,7 @@ Accept: text/html, application/xhtml+xml, application/xml;q=0.9, image/webp, */*
 
 ### Using default Accept request headers
 
-HTTP requests made using command line tools such as [curl](https://curl.se/) and [wget](https://www.gnu.org/software/wget/) use `*/*` as the default `Accept` value:
+HTTP requests made using command-line tools such as [curl](https://curl.se/) and [wget](https://www.gnu.org/software/wget/) use `*/*` as the default `Accept` value:
 
 ```http
 GET / HTTP/1.1

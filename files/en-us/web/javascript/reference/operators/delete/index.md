@@ -3,9 +3,8 @@ title: delete
 slug: Web/JavaScript/Reference/Operators/delete
 page-type: javascript-operator
 browser-compat: javascript.operators.delete
+sidebar: jssidebar
 ---
-
-{{jsSidebar("Operators")}}
 
 The **`delete`** operator removes a property from an object. If the property's value is an object and there are no more references to the object, the object held by that property is eventually released automatically.
 
@@ -29,19 +28,13 @@ console.log(employee.firstName);
 ## Syntax
 
 ```js-nolint
-delete object.property
-delete object[property]
+delete expression
 ```
-
-> [!NOTE]
-> The syntax allows a wider range of expressions following the `delete` operator, but only the above forms lead to meaningful behaviors.
 
 ### Parameters
 
-- `object`
-  - : The name of an object, or an expression evaluating to an object.
-- `property`
-  - : The property to delete.
+- `expression`
+  - : An expression with [precedence](/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence#table) 14 (prefix operators) or above, subject to the [restrictions below](#description). Generally, only [property accessors](/en-US/docs/Web/JavaScript/Reference/Operators/Property_accessors) lead to meaningful behaviors.
 
 ### Return value
 
@@ -63,7 +56,7 @@ delete identifier;
 delete object.#privateProperty;
 ```
 
-Because [classes](/en-US/docs/Web/JavaScript/Reference/Classes) are automatically in strict mode, and [private properties](/en-US/docs/Web/JavaScript/Reference/Classes/Private_properties) can only be legally referenced in class bodies, this means private properties can never be deleted. While `delete identifier` [may work](#deleting_global_properties) if `identifier` refers to a configurable property of the global object, you should avoid this form and prefix it with [`globalThis`](/en-US/docs/Web/JavaScript/Reference/Global_Objects/globalThis) instead.
+Because [classes](/en-US/docs/Web/JavaScript/Reference/Classes) are automatically in strict mode, and [private elements](/en-US/docs/Web/JavaScript/Reference/Classes/Private_elements) can only be legally referenced in class bodies, this means private elements can never be deleted. While `delete identifier` [may work](#deleting_global_properties) if `identifier` refers to a configurable property of the global object, you should avoid this form and prefix it with [`globalThis`](/en-US/docs/Web/JavaScript/Reference/Global_Objects/globalThis) instead.
 
 While other expressions are accepted, they don't lead to meaningful behaviors:
 
@@ -204,7 +197,7 @@ console.log(delete Employee.name); // returns false
 {{jsxref("Statements/var", "var")}} creates non-configurable properties that cannot be deleted with the `delete` operator:
 
 ```js
-// Since "nameOther" is added using with the
+// Since "nameOther" is added using the
 // var keyword, it is marked as non-configurable
 var nameOther = "XYZ";
 
@@ -244,6 +237,5 @@ console.log(globalVar); // ReferenceError: globalVar is not defined
 
 ## See also
 
-- [In depth analysis on delete](http://perfectionkills.com/understanding-delete/)
 - {{jsxref("Reflect.deleteProperty()")}}
 - {{jsxref("Map.prototype.delete()")}}

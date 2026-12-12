@@ -4,9 +4,8 @@ short-title: sinh()
 slug: Web/JavaScript/Reference/Global_Objects/Math/sinh
 page-type: javascript-static-method
 browser-compat: javascript.builtins.Math.sinh
+sidebar: jsref
 ---
-
-{{JSRef}}
 
 The **`Math.sinh()`** static method returns the hyperbolic sine of a number. That is,
 
@@ -73,7 +72,7 @@ Math.sinh(Infinity); // Infinity
 
 ## See also
 
-- [Polyfill of `Math.sinh` in `core-js`](https://github.com/zloirock/core-js#ecmascript-math)
+- [Polyfill of `Math.sinh` in `core-js`](https://core-js.io/docs/features/ecmascript/math)
 - {{jsxref("Math.acosh()")}}
 - {{jsxref("Math.asinh()")}}
 - {{jsxref("Math.atanh()")}}

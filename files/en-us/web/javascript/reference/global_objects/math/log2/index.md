@@ -4,9 +4,8 @@ short-title: log2()
 slug: Web/JavaScript/Reference/Global_Objects/Math/log2
 page-type: javascript-static-method
 browser-compat: javascript.builtins.Math.log2
+sidebar: jsref
 ---
-
-{{JSRef}}
 
 The **`Math.log2()`** static method returns the base 2 logarithm of a number. That is
 
@@ -78,7 +77,7 @@ Math.log2(Infinity); // Infinity
 
 ## See also
 
-- [Polyfill of `Math.log2` in `core-js`](https://github.com/zloirock/core-js#ecmascript-math)
+- [Polyfill of `Math.log2` in `core-js`](https://core-js.io/docs/features/ecmascript/math)
 - {{jsxref("Math.exp()")}}
 - {{jsxref("Math.log()")}}
 - {{jsxref("Math.log10()")}}

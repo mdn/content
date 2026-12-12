@@ -4,9 +4,8 @@ short-title: hypot()
 slug: Web/JavaScript/Reference/Global_Objects/Math/hypot
 page-type: javascript-static-method
 browser-compat: javascript.builtins.Math.hypot
+sidebar: jsref
 ---
-
-{{JSRef}}
 
 The **`Math.hypot()`** static method returns the square root of the sum of squares of its arguments. That is,
 
@@ -87,7 +86,7 @@ Math.hypot(-3); // 3, the same as Math.abs(-3)
 
 ## See also
 
-- [Polyfill of `Math.hypot` in `core-js`](https://github.com/zloirock/core-js#ecmascript-math)
+- [Polyfill of `Math.hypot` in `core-js`](https://core-js.io/docs/features/ecmascript/math)
 - {{jsxref("Math.abs()")}}
 - {{jsxref("Math.pow()")}}
 - {{jsxref("Math.sqrt()")}}

@@ -3,9 +3,8 @@ title: void operator
 slug: Web/JavaScript/Reference/Operators/void
 page-type: javascript-operator
 browser-compat: javascript.operators.void
+sidebar: jssidebar
 ---
-
-{{jsSidebar("Operators")}}
 
 The **`void`** operator evaluates the given
 `expression` and then returns {{jsxref("undefined")}}.
@@ -42,6 +41,15 @@ try {
 void expression
 ```
 
+### Parameters
+
+- `expression`
+  - : An expression with [precedence](/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence#table) 14 (prefix operators) or above.
+
+### Return value
+
+{{jsxref("undefined")}}.
+
 ## Description
 
 This operator allows evaluating expressions that produce a value into places where an
@@ -66,7 +74,7 @@ void (2 === "2"); // void (2 === '2'), returns undefined
 
 ### Immediately Invoked Function Expressions
 
-When using an [immediately-invoked function expression](/en-US/docs/Glossary/IIFE), the `function` keyword cannot be at the immediate start of the [statement](/en-US/docs/Web/JavaScript/Reference/Statements/Expression_statement), because that would be parsed as a [function declaration](/en-US/docs/Web/JavaScript/Reference/Statements/function), and would generate a syntax error when the parentheses representing invocation is reached — if the function is unnamed, it would immediately be a syntax error if the function is parsed as a declaration.
+When using an [immediately-invoked function expression](/en-US/docs/Glossary/IIFE), the `function` keyword cannot be at the immediate start of the [statement](/en-US/docs/Web/JavaScript/Reference/Statements/Expression_statement), because that would be parsed as a [function declaration](/en-US/docs/Web/JavaScript/Reference/Statements/function) and would generate a syntax error when the parentheses representing invocation are reached. If the function is unnamed, parsing it as a declaration will immediately generate a syntax error.
 
 ```js-nolint example-bad
 function iife() {
@@ -106,10 +114,7 @@ void () => { console.log("iife!"); }(); // SyntaxError: Malformed arrow function
 
 ### JavaScript URIs
 
-When a browser follows a [`javascript:` URI](/en-US/docs/Web/URI/Reference/Schemes/javascript), it evaluates the code in the URI
-and then replaces the contents of the page with the returned value, unless the returned
-value is {{jsxref("undefined")}}. The `void` operator can be used to return
-`undefined`. For example:
+When a browser follows a [`javascript:` URI](/en-US/docs/Web/URI/Reference/Schemes/javascript), it evaluates the code in the URI and then replaces the contents of the page with the returned value if the returned value is a string. The `void` operator can be used to return {{jsxref("undefined")}}. For example:
 
 ```html
 <a href="javascript:void(0);">Click here to do nothing</a>
@@ -119,7 +124,8 @@ value is {{jsxref("undefined")}}. The `void` operator can be used to return
 </a>
 ```
 
-> **Note:** `javascript:` pseudo protocol is discouraged over
+> [!NOTE]
+> `javascript:` pseudo protocol is discouraged over
 > other alternatives, such as unobtrusive event handlers.
 
 ### Non-leaking Arrow Functions

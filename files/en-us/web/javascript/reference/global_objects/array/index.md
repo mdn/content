@@ -3,9 +3,8 @@ title: Array
 slug: Web/JavaScript/Reference/Global_Objects/Array
 page-type: javascript-class
 browser-compat: javascript.builtins.Array
+sidebar: jsref
 ---
-
-{{JSRef}}
 
 The **`Array`** object, as with arrays in other programming languages, enables [storing a collection of multiple items under a single variable name](/en-US/docs/Learn_web_development/Core/Scripting/Arrays), and has members for [performing common array operations](#examples).
 
@@ -257,6 +256,20 @@ function f() {
 f("a", "b"); // 'a+b'
 ```
 
+### The Array.prototype object
+
+For legacy reasons, `Array.prototype` is an `Array` object that's initially empty. You can pass it to {{jsxref("Array.isArray()")}}, assign to its indices, read its {{jsxref("Array/length", "length")}}, and call methods like `Array.prototype.push(1)`.
+
+```js
+console.log(Array.prototype.length); // 0
+console.log(Array.isArray(Array.prototype)); // true
+Array.prototype.push(67);
+console.log(Array.prototype.length); // 1
+console.log(Array.prototype[0]); // 67
+Array.prototype[1] = 69;
+console.log(Array.prototype.map((x) => x * 10)); // [670, 690]
+```
+
 ## Constructor
 
 - {{jsxref("Array/Array", "Array()")}}
@@ -303,7 +316,7 @@ These properties are own properties of each `Array` instance.
 - {{jsxref("Array.prototype.entries()")}}
   - : Returns a new [_array iterator_](/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators) object that contains the key/value pairs for each index in an array.
 - {{jsxref("Array.prototype.every()")}}
-  - : Returns `true` if every element in the calling array satisfies the testing function.
+  - : Returns `false` if it finds an element in the array that does not satisfy the provided testing function. Otherwise, it returns `true`.
 - {{jsxref("Array.prototype.fill()")}}
   - : Fills all the elements of an array from a start index to an end index with a static value.
 - {{jsxref("Array.prototype.filter()")}}
@@ -327,7 +340,7 @@ These properties are own properties of each `Array` instance.
 - {{jsxref("Array.prototype.indexOf()")}}
   - : Returns the first (least) index at which a given element can be found in the calling array.
 - {{jsxref("Array.prototype.join()")}}
-  - : Joins all elements of an array into a string.
+  - : Returns a new string that is the concatenation of all elements in this array, separated by commas or a specified separator string.
 - {{jsxref("Array.prototype.keys()")}}
   - : Returns a new [_array iterator_](/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators) that contains the keys for each index in the calling array.
 - {{jsxref("Array.prototype.lastIndexOf()")}}
@@ -349,7 +362,7 @@ These properties are own properties of each `Array` instance.
 - {{jsxref("Array.prototype.slice()")}}
   - : Extracts a section of the calling array and returns a new array.
 - {{jsxref("Array.prototype.some()")}}
-  - : Returns `true` if at least one element in the calling array satisfies the provided testing function.
+  - : Returns `true` if it finds an element in the array that satisfies the provided testing function. Otherwise, it returns `false`.
 - {{jsxref("Array.prototype.sort()")}}
   - : Sorts the elements of an array in place and returns the array.
 - {{jsxref("Array.prototype.splice()")}}
@@ -485,7 +498,8 @@ console.log(removedItem);
 // Orange
 ```
 
-> **Note:** `pop()` can only be used to remove the last item from an array. To remove multiple items from the end of an array, see the next example.
+> [!NOTE]
+> `pop()` can only be used to remove the last item from an array. To remove multiple items from the end of an array, see the next example.
 
 ### Remove multiple items from the end of an array
 
@@ -528,7 +542,8 @@ console.log(removedItem);
 // Apple
 ```
 
-> **Note:** `shift()` can only be used to remove the first item from an array. To remove multiple items from the beginning of an array, see the next example.
+> [!NOTE]
+> `shift()` can only be used to remove the first item from an array. To remove multiple items from the beginning of an array, see the next example.
 
 ### Remove multiple items from the beginning of an array
 

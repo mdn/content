@@ -4,9 +4,8 @@ short-title: Accept-Encoding
 slug: Web/HTTP/Reference/Headers/Accept-Encoding
 page-type: http-header
 browser-compat: http.headers.Accept-Encoding
+sidebar: http
 ---
-
-{{HTTPSidebar}}
 
 The HTTP **`Accept-Encoding`** {{glossary("request header", "request")}} and {{glossary("response header")}} indicates the content encoding (usually a compression algorithm) that the sender can understand.
 In requests, the server uses [content negotiation](/en-US/docs/Web/HTTP/Guides/Content_negotiation) to select one of the encoding proposals from the client and informs the client of that choice with the {{HTTPHeader("Content-Encoding")}} response header.
@@ -23,7 +22,7 @@ This happens in two common cases:
 As long as the `identity;q=0` or `*;q=0` directives do not explicitly forbid the `identity` value that means no encoding, the server must never return a {{HTTPStatus("406", "406 Not Acceptable")}} error.
 
 > [!NOTE]
-> IANA maintains [a list of official content encodings](https://www.iana.org/assignments/http-parameters/http-parameters.xhtml#content-coding).
+> IANA maintains [a list of official content encodings](https://www.iana.org/assignments/http-parameters#content-coding).
 > The `bzip` and `bzip2` encodings are non-standard, but may be used in some cases, particularly for legacy support.
 
 <table class="properties">
@@ -68,10 +67,10 @@ Accept-Encoding: deflate, gzip;q=1.0, *;q=0.5
   - : A compression format that uses the [Brotli](https://en.wikipedia.org/wiki/Brotli) algorithm.
 - `zstd`
   - : A compression format that uses the [Zstandard](https://en.wikipedia.org/wiki/Zstd) algorithm.
-- `dcb` {{experimental_inline}}
-  - : A format that uses the [Dictionary-Compressed Brotli](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-compression-dictionary#name-dictionary-compressed-brotl) algorithm. See [Compression Dictionary Transport](/en-US/docs/Web/HTTP/Guides/Compression_dictionary_transport).
-- `dcz` {{experimental_inline}}
-  - : A format that uses the [Dictionary-Compressed Zstandard](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-compression-dictionary#name-dictionary-compressed-zstan) algorithm. See [Compression Dictionary Transport](/en-US/docs/Web/HTTP/Guides/Compression_dictionary_transport).
+- `dcb`
+  - : A format that uses the [Dictionary-Compressed Brotli](https://httpwg.org/specs/rfc9842.html#dictionary-compressed-brotli) algorithm. See [Compression Dictionary Transport](/en-US/docs/Web/HTTP/Guides/Compression_dictionary_transport).
+- `dcz`
+  - : A format that uses the [Dictionary-Compressed Zstandard](https://httpwg.org/specs/rfc9842.html#dictionary-compressed-zstandard) algorithm. See [Compression Dictionary Transport](/en-US/docs/Web/HTTP/Guides/Compression_dictionary_transport).
 - `identity`
   - : Indicates the identity function (that is, without modification or compression). This value is always considered as acceptable, even if omitted.
 - `*` (wildcard)

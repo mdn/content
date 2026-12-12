@@ -41,21 +41,6 @@ None.
 
 None.
 
-## Examples
-
-```html
-<div role="navigation" aria-label="Customer service">
-  <ul>
-    <li><a href="#">Help</a></li>
-    <li><a href="#">Order tracking</a></li>
-    <li><a href="#">Shipping &amp; Delivery</a></li>
-    <li><a href="#">Returns</a></li>
-    <li><a href="#">Contact us</a></li>
-    <li><a href="#">Find a store</a></li>
-  </ul>
-</div>
-```
-
 ## Accessibility concerns
 
 [Landmark roles](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles#3._landmark_roles) are intended to be used sparingly, to identify larger overall sections of the document. Using too many landmark roles can create "noise" in screen readers, making it difficult to understand the overall layout of the page.
@@ -64,7 +49,7 @@ None.
 
 ### Prefer HTML
 
-Using the {{HTMLElement('nav')}} element will automatically communicate a section has a role of `navigation`. If at all possible, prefer using it instead.
+Using the {{HTMLElement('nav')}} element will automatically communicate that the element has a role of `navigation`. If possible, prefer using the semantic `<nav>` element instead of the `navigation` role.
 
 ### Labeling landmarks
 
@@ -106,7 +91,22 @@ If a `navigation` landmark role or {{HTMLElement('nav')}} element in a document 
 
 #### Redundant descriptions
 
-Screen readers will announce the type of role the landmark is. Because of this, you do not need to describe what the landmark is in its label. For example, a declaration of `role="navigation"` with an of `aria-label="Primary navigation"` may be announced redundantly as, "primary navigation navigation".
+Screen readers will announce the type of role the landmark is. Because of this, you do not need to describe what the landmark is in its label. For example, a declaration of `role="navigation"` with an `aria-label="Primary navigation"` may be announced redundantly as, "primary navigation navigation".
+
+## Examples
+
+```html
+<div role="navigation" aria-label="Customer service">
+  <ul>
+    <li><a href="#">Help</a></li>
+    <li><a href="#">Order tracking</a></li>
+    <li><a href="#">Shipping &amp; Delivery</a></li>
+    <li><a href="#">Returns</a></li>
+    <li><a href="#">Contact us</a></li>
+    <li><a href="#">Find a store</a></li>
+  </ul>
+</div>
+```
 
 ## Specifications
 
@@ -116,6 +116,5 @@ Screen readers will announce the type of role the landmark is. Because of this, 
 
 - The {{HTMLElement('nav')}} element
 - [Using HTML sections and outlines](/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements)
-- [Using WAI-ARIA Landmarks – 2013 | The Paciello Group](https://www.tpgi.com/using-wai-aria-landmarks-2013/)
 - [Accessible Landmarks | scottohara.me](https://www.scottohara.me/blog/2018/03/03/landmarks.html)
 - [Semantic navigation with the nav element | HTML5 Doctor](https://html5doctor.com/nav-element/)

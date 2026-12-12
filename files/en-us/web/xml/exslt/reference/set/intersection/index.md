@@ -2,6 +2,8 @@
 title: set:intersection()
 slug: Web/XML/EXSLT/Reference/set/intersection
 page-type: exslt-function
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

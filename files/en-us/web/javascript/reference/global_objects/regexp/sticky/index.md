@@ -4,27 +4,26 @@ short-title: sticky
 slug: Web/JavaScript/Reference/Global_Objects/RegExp/sticky
 page-type: javascript-instance-accessor-property
 browser-compat: javascript.builtins.RegExp.sticky
+sidebar: jsref
 ---
-
-{{JSRef}}
 
 The **`sticky`** accessor property of {{jsxref("RegExp")}} instances returns whether or not the `y` flag is used with this regular expression.
 
 {{InteractiveExample("JavaScript Demo: RegExp.prototype.sticky", "taller")}}
 
 ```js interactive-example
-const str1 = "table football";
-const regex1 = /foo/y;
+const str = "table football";
+const regex = /foo/y;
 
-regex1.lastIndex = 6;
+regex.lastIndex = 6;
 
-console.log(regex1.sticky);
+console.log(regex.sticky);
 // Expected output: true
 
-console.log(regex1.test(str1));
+console.log(regex.test(str));
 // Expected output: true
 
-console.log(regex1.test(str1));
+console.log(regex.test(str));
 // Expected output: false
 ```
 
@@ -33,6 +32,8 @@ console.log(regex1.test(str1));
 `RegExp.prototype.sticky` has the value `true` if the `y` flag was used; otherwise, `false`. The `y` flag indicates that the regex attempts to match the target string only from the index indicated by the {{jsxref("RegExp/lastIndex", "lastIndex")}} property (and unlike a global regex, does not attempt to match from any later indexes).
 
 The set accessor of `sticky` is `undefined`. You cannot change this property directly.
+
+For legacy reasons, `RegExp.prototype.sticky === undefined` although `RegExp.prototype` is not a `RegExp` instance. (You'd expect the getter to throw a `TypeError` if the `this` value is not a `RegExp` instance.)
 
 For both sticky regexes and [global](/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/global) regexes:
 
@@ -88,9 +89,9 @@ For several versions, Firefox's SpiderMonkey engine had [a bug](https://bugzil.l
 Examples of correct behavior:
 
 ```js
-const regex = /^foo/y;
-regex.lastIndex = 2;
-regex.test("..foo"); // false - index 2 is not the beginning of the string
+const regex1 = /^foo/y;
+regex1.lastIndex = 2;
+regex1.test("..foo"); // false - index 2 is not the beginning of the string
 
 const regex2 = /^foo/my;
 regex2.lastIndex = 2;
@@ -109,7 +110,7 @@ regex2.test(".\nfoo"); // true - index 2 is the beginning of a line
 
 ## See also
 
-- [Polyfill of the `sticky` flag in `core-js`](https://github.com/zloirock/core-js#ecmascript-string-and-regexp)
+- [Polyfill of the `sticky` flag in `core-js`](https://core-js.io/docs/features/ecmascript/string-regexp)
 - {{jsxref("RegExp.prototype.lastIndex")}}
 - {{jsxref("RegExp.prototype.dotAll")}}
 - {{jsxref("RegExp.prototype.global")}}

@@ -3,14 +3,14 @@ title: "Element: setHTML() method"
 short-title: setHTML()
 slug: Web/API/Element/setHTML
 page-type: web-api-instance-method
-status:
-  - experimental
 browser-compat: api.Element.setHTML
 ---
 
-{{APIRef("HTML Sanitizer API")}}{{SeeCompatTable}}
+{{APIRef("HTML Sanitizer API")}}
 
-The **`setHTML()`** method of the {{domxref("Element")}} interface provides an XSS-safe method to parse and sanitize a string of HTML into a {{domxref("DocumentFragment")}}, and then insert it into the DOM as a subtree of the element.
+The **`setHTML()`** method of the {{domxref("Element")}} interface is an [XSS-safe method](/en-US/docs/Web/API/HTML_Sanitizer_API#safe_methods) to parse and sanitize a string of HTML into a {{domxref("DocumentFragment")}} using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API) and insert it into the DOM as a subtree of the element.
+
+It is recommended (if supported) as a drop-in replacement for {{domxref("Element.innerHTML")}} when setting a user-provided string of HTML.
 
 ## Syntax
 
@@ -24,13 +24,12 @@ setHTML(input, options)
 - `input`
   - : A string defining HTML to be sanitized and injected into the element.
 - `options` {{optional_inline}}
-
   - : An options object with the following optional parameters:
-
     - `sanitizer`
-      - : A {{domxref("Sanitizer")}} or {{domxref("SanitizerConfig")}} object which defines what elements of the input will be allowed or removed, or the string `"default"` for the default configuration.
-        Note that generally a `"Sanitizer` is expected to be more efficient than a `SanitizerConfig` if the configuration is to reused.
-        If not specified, the default sanitizer configuration is used.
+      - : A {{domxref("Sanitizer")}} or {{domxref("SanitizerConfig")}} object which defines which items in the input will be removed, or the string `"default"` for the [default sanitizer configuration](/en-US/docs/Web/API/HTML_Sanitizer_API/Default_sanitizer_configuration).
+
+        If this option is omitted, the default sanitizer configuration is used.
+        Note that if you're using the same configuration multiple times, it's likely to be more efficient to use a `Sanitizer` than a `SanitizerConfig`.
 
 ### Return value
 
@@ -38,58 +37,70 @@ None (`undefined`).
 
 ### Exceptions
 
-- `TypeError`
-
+- {{jsxref("TypeError")}}
   - : This is thrown if `options.sanitizer` is passed a:
-
-    - non-normalized {{domxref("SanitizerConfig")}} (one that includes both "allowed" and "removed" configuration settings).
+    - {{domxref("SanitizerConfig")}} that isn't [valid](/en-US/docs/Web/API/SanitizerConfig#valid_configuration).
+      For example, a configuration that includes both `elements` and `removeElements` configuration settings.
     - string that does not have the value `"default"`.
     - value that is not a {{domxref("Sanitizer")}}, {{domxref("SanitizerConfig")}}, or string.
 
 ## Description
 
-The **`setHTML()`** method provides an XSS-safe method to parse and sanitize a string of HTML into a {{domxref("DocumentFragment")}}, and then insert it into the DOM as a subtree of the element.
+**`setHTML()`** is an [XSS-safe method](/en-US/docs/Web/API/HTML_Sanitizer_API#safe_methods) to parse and sanitize a string of HTML into a {{domxref("DocumentFragment")}} using the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API) and insert it into the DOM as a subtree of the element.
 
-`setHTML()` drops any elements in the HTML input string that are invalid in the context of the current element, such as a {{htmlelement("col")}} element outside of a {{htmlelement("table")}}.
-It then removes any HTML entities that aren't allowed by the sanitizer configuration, and further removes any XSS-unsafe elements or attributes — whether or not they are allowed by the sanitizer configuration.
+It implements the same sanitization logic as all the other [XSS-safe HTML setters](/en-US/docs/Web/API/HTML_Sanitizer_API#safe_methods).
 
-If no sanitizer configuration is specified in the `options.sanitizer` parameter, `setHTML()` is used with the default {{domxref("Sanitizer")}} configuration.
-This configuration allows all elements and attributes that are considered XSS-safe, thereby disallowing entities that are considered unsafe.
-A custom sanitizer or sanitizer configuration can be specified to choose which elements, attributes, and comments are allowed or removed.
-Note that even if unsafe options are allowed by the sanitizer configuration, they will still be removed when using this method (which implicitly calls {{domxref('Sanitizer.removeUnsafe()')}}).
+For {{HTMLElement("template")}} elements, the HTML is inserted into the template contents (the template `DocumentFragment`), rather than as direct children.
 
 `setHTML()` should be used instead of {{domxref("Element.innerHTML")}} for inserting untrusted strings of HTML into an element.
 It should also be used instead of {{domxref("Element.setHTMLUnsafe()")}}, unless there is a specific need to allow unsafe elements and attributes.
 
-Note that since this method always sanitizes input strings of XSS-unsafe entities, it is not secured or validated using the [Trusted Types API](/en-US/docs/Web/API/Trusted_Types_API).
-
 ## Examples
 
-### Basic usage
+These examples show some of the ways you can use `setHTML()` to sanitize and inject a string of HTML.
 
-This example shows some of the ways you can use `setHTML()` to sanitize and inject a string of HTML.
+### Basic usage with default sanitizer
+
+Using the default sanitizer:
 
 ```js
-// Define unsanitized string of HTML
-const unsanitizedString = "abc <script>alert(1)<" + "/script> def";
-// Get the target Element with id "target"
+const unsanitizedString = "<p><i>abc</i><script>alert(1)<" + "/script> def</p>";
 const target = document.getElementById("target");
 
-// setHTML() with default sanitizer
 target.setHTML(unsanitizedString);
+// Result is that the element is set to the sanitized string:
+// <p><i>abc</i> def</p>
+```
 
-// Define custom Sanitizer and use in setHTML()
-// This allows only elements: div, p, button (script is unsafe and will be removed)
-const sanitizer1 = new Sanitizer({
+### Using a custom sanitizer
+
+Using a custom `Sanitizer`, that allows only the {{htmlelement("div")}}, {{htmlelement("p")}}, {{htmlelement("button")}}, and {{htmlelement("script")}} elements. Note that {{htmlelement("script")}} is XSS-unsafe, so it will be removed anyway:
+
+```js
+const unsanitizedString = "<p><i>abc</i><script>alert(1)<" + "/script> def</p>";
+const target = document.getElementById("target");
+
+const mySanitizer = new Sanitizer({
   elements: ["div", "p", "button", "script"],
 });
-target.setHTML(unsanitizedString, { sanitizer: sanitizer1 });
+target.setHTML(unsanitizedString, { sanitizer: mySanitizer });
+// Result is that the element is set to the sanitized string:
+// <p> def</p>
+```
 
-// Define custom SanitizerConfig within setHTML()
-// This removes elements div, p, button, script, and any other unsafe elements/attributes
+### Using a custom sanitizer with `removeElements`
+
+Using a custom `SanitizerConfig`, that removes only the {{htmlelement("i")}} element, as well as other XSS-unsafe elements and attributes that are always removed by this method.
+
+```js
+const unsanitizedString = "<p><i>abc</i><script>alert(1)<" + "/script> def</p>";
+const target = document.getElementById("target");
+
 target.setHTML(unsanitizedString, {
-  sanitizer: { removeElements: ["div", "p", "button", "script"] },
+  sanitizer: { removeElements: ["i"] },
 });
+// Result is that the element is set to sanitized string:
+// <p> def</p>
 ```
 
 ### `setHTML()` live example
@@ -116,7 +127,7 @@ The HTML defines two {{htmlelement("button")}} elements for applying different s
 
 ```css hidden
 #log {
-  height: 220px;
+  height: 320px;
   overflow: scroll;
   padding: 0.5rem;
   border: 1px solid black;
@@ -145,8 +156,11 @@ We also define the handler for the reload button.
 // Define unsafe string of HTML
 const unsanitizedString = `
   <div>
-    <p>This is a paragraph. <button onclick="alert('You clicked the button!')">Click me</button></p>
-    <script src="path/to/a/module.js" type="module"><script>
+    <p>Paragraph to inject into shadow DOM.
+      <button onclick="alert('You clicked the button!')">Click me</button>
+    </p>
+    <script src="path/to/a/module.js" type="module"><\/script>
+    <p data-id="123">Para with <code>data-</code> attribute</p>
   </div>
 `;
 
@@ -166,9 +180,9 @@ defaultSanitizerButton.addEventListener("click", () => {
 
   // Log HTML before sanitization and after being injected
   logElement.textContent =
-    "Default sanitizer: remove script element and onclick attribute\n\n";
+    "Default sanitizer: remove script element, onclick attribute, data- attribute\n\n";
   log(`\nunsanitized: ${unsanitizedString}`);
-  log(`\nsanitized: ${target.innerHTML}`);
+  log(`\n\nsanitized: ${target.innerHTML}`);
 });
 ```
 
@@ -188,7 +202,7 @@ allowScriptButton.addEventListener("click", () => {
   logElement.textContent =
     "Sanitizer: {elements: ['div', 'p', 'script']}\n Script removed even though allowed\n";
   log(`\nunsanitized: ${unsanitizedString}`);
-  log(`\nsanitized: ${target.innerHTML}`);
+  log(`\n\nsanitized: ${target.innerHTML}`);
 });
 ```
 
@@ -202,9 +216,11 @@ allowScriptButton.addEventListener("click", () => {
 #### Results
 
 Click the "Default" and "allowScript" buttons to see the effects of the default and custom sanitizer, respectively.
-Note that in both cases the `<script>` element and `onclick` handler are removed, even if explicitly allowed by the sanitizer.
 
-{{EmbedLiveSample("setHTML() live example","100","350px")}}
+Note that because we are using a safe sanitization method, in both cases the `<script>` element and `onclick` handler are removed, even if explicitly allowed by the sanitizer.
+However while the `data-` attribute is removed with the default sanitizer, it is allowed when we pass a sanitizer.
+
+{{EmbedLiveSample("setHTML() live example","100","450px")}}
 
 ## Specifications
 

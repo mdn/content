@@ -3,9 +3,8 @@ title: Boolean
 slug: Web/JavaScript/Reference/Global_Objects/Boolean
 page-type: javascript-class
 browser-compat: javascript.builtins.Boolean
+sidebar: jsref
 ---
-
-{{JSRef}}
 
 **`Boolean`** values can be one of two values: `true` or `false`, representing the truth value of a logical proposition.
 
@@ -112,6 +111,15 @@ if ([] == false) {
 - Objects are always truthy, but their primitive representation may be loosely equal to `false`.
 
 Truthy values are even more unlikely to be loosely equal to `true`. All values are either truthy or falsy, but most values are loosely equal to neither `true` nor `false`.
+
+### The Boolean.prototype object
+
+For legacy reasons, `Boolean.prototype` is a `Boolean` object that wraps the value `false`.
+
+```js
+console.log(Boolean.prototype.valueOf()); // false (expected to throw error)
+console.log(Boolean(Boolean.prototype)); // true (still a truthy object)
+```
 
 ## Constructor
 

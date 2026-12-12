@@ -14,12 +14,14 @@ information is available to sites the browser connects to as well.
 
 ## Syntax
 
-Resource URLs are composed of two parts: a prefix (`resource:`), and a path
-pointing to the resource you want to load:
-
 ```url
 resource://<path>
 ```
+
+- `resource:`
+  - : The scheme of the URL.
+- `<path>`
+  - : A path pointing to the resource you want to load.
 
 An example:
 
@@ -98,4 +100,4 @@ resource: is Firefox only.
 
 - [URIs](/en-US/docs/Web/URI)
 - [What is a URL?](/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL)
-- [IANA list of URI schemes](https://www.iana.org/assignments/uri-schemes/uri-schemes.xhtml) (`resource:` is [covered here](https://www.iana.org/assignments/uri-schemes/prov/resource))
+- [IANA list of URI schemes](https://www.iana.org/assignments/uri-schemes) (`resource:` is [covered here](https://www.iana.org/assignments/uri-schemes/prov/resource))

@@ -4,9 +4,8 @@ short-title: padEnd()
 slug: Web/JavaScript/Reference/Global_Objects/String/padEnd
 page-type: javascript-instance-method
 browser-compat: javascript.builtins.String.padEnd
+sidebar: jsref
 ---
-
-{{JSRef}}
 
 The **`padEnd()`** method of {{jsxref("String")}} values pads this string with a given string (repeated and/or truncated, if needed) so that the resulting string has a given length. The padding is applied from the end of this string.
 
@@ -63,6 +62,6 @@ A {{jsxref("String")}} of the specified `targetLength` with `padString` applied 
 
 ## See also
 
-- [Polyfill of `String.prototype.padEnd` in `core-js`](https://github.com/zloirock/core-js#ecmascript-string-and-regexp)
+- [Polyfill of `String.prototype.padEnd` in `core-js`](https://core-js.io/docs/features/ecmascript/string-regexp)
 - [es-shims polyfill of `String.prototype.padEnd`](https://www.npmjs.com/package/string.prototype.padend)
 - {{jsxref("String.prototype.padStart()")}}

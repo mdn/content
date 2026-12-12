@@ -4,9 +4,8 @@ short-title: filter()
 slug: Web/JavaScript/Reference/Global_Objects/TypedArray/filter
 page-type: javascript-instance-method
 browser-compat: javascript.builtins.TypedArray.filter
+sidebar: jsref
 ---
-
-{{JSRef}}
 
 The **`filter()`** method of {{jsxref("TypedArray")}} instances creates a copy of a portion of a given typed array, filtered down to just the elements from the given typed array that pass the test implemented by the provided function. This method has the same algorithm as {{jsxref("Array.prototype.filter()")}}.
 
@@ -76,7 +75,7 @@ new Uint8Array([12, 5, 8, 130, 44]).filter(isBigEnough);
 
 ## See also
 
-- [Polyfill of `TypedArray.prototype.filter` in `core-js`](https://github.com/zloirock/core-js#ecmascript-typed-arrays)
+- [Polyfill of `TypedArray.prototype.filter` in `core-js`](https://core-js.io/docs/features/ecmascript/typed-arrays)
 - [JavaScript typed arrays](/en-US/docs/Web/JavaScript/Guide/Typed_arrays) guide
 - {{jsxref("TypedArray")}}
 - {{jsxref("TypedArray.prototype.forEach()")}}

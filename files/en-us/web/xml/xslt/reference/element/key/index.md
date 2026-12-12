@@ -2,6 +2,8 @@
 title: <xsl:key>
 slug: Web/XML/XSLT/Reference/Element/key
 page-type: xslt-element
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

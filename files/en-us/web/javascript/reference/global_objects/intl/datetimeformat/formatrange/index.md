@@ -4,9 +4,8 @@ short-title: formatRange()
 slug: Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/formatRange
 page-type: javascript-instance-method
 browser-compat: javascript.builtins.Intl.DateTimeFormat.formatRange
+sidebar: jsref
 ---
-
-{{JSRef}}
 
 The **`formatRange()`** method of {{jsxref("Intl.DateTimeFormat")}} instances formats a
 date range in the most concise way based on the locales and
@@ -53,7 +52,7 @@ formatRange(startDate, endDate)
 
 ### Return value
 
-A string representing the given date range formatted according to the locale and formatting options of this {{jsxref("Intl.DateTimeFormat")}} object.
+A string representing the given date range formatted according to the locale and formatting options of this {{jsxref("Intl.DateTimeFormat")}} object. If the start and end dates are equivalent at the precision of the output, the output will only contain a single date.
 
 ## Examples
 
@@ -77,7 +76,7 @@ const fmt1 = new Intl.DateTimeFormat("en", {
 });
 console.log(fmt1.format(date1)); // '1/10/06, 10:00 AM'
 console.log(fmt1.formatRange(date1, date2)); // '1/10/06, 10:00 – 11:00 AM'
-console.log(fmt1.formatRange(date1, date3)); // '1/10/06, 10:00 AM – 1/20/07, 10:00 AM'
+console.log(fmt1.formatRange(date1, date3)); // '1/10/06, 10:00 AM – 1/20/06, 10:00 AM'
 
 const fmt2 = new Intl.DateTimeFormat("en", {
   year: "numeric",

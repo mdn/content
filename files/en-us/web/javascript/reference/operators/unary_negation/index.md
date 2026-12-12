@@ -3,9 +3,8 @@ title: Unary negation (-)
 slug: Web/JavaScript/Reference/Operators/Unary_negation
 page-type: javascript-operator
 browser-compat: javascript.operators.unary_negation
+sidebar: jssidebar
 ---
-
-{{jsSidebar("Operators")}}
 
 The **unary negation (`-`)** operator precedes its operand and negates it.
 
@@ -30,6 +29,15 @@ console.log(b);
 ```js-nolint
 -x
 ```
+
+### Parameters
+
+- `x`
+  - : An expression with [precedence](/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence#table) 14 (prefix operators) or above. Its value is coerced to [a number or a BigInt](/en-US/docs/Web/JavaScript/Guide/Data_structures#numeric_coercion).
+
+### Return value
+
+A number or a BigInt representing the negated numeric value of `x`.
 
 ## Description
 
