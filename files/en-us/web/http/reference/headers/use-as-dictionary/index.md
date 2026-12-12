@@ -22,7 +22,7 @@ Use-As-Dictionary: id="<string-identifier>"
 Use-As-Dictionary: type="raw"
 
 // Multiple, in any order
-Content-Encoding: match="<url-pattern>", match-dest=("<destination1>")
+Use-As-Dictionary: match="<url-pattern>", match-dest=("<destination1>")
 ```
 
 ## Directives
