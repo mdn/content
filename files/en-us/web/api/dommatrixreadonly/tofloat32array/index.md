@@ -33,8 +33,8 @@ A {{jsxref("Float32Array")}}; an array of the matrix's 16 element values.
 ```js
 const matrix = new DOMMatrixReadOnly();
 const float32 = matrix.translate(20, 30, 50).toFloat32Array();
-console.log(float32); // Float64Array(16) [ 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 20, 30, 0, 1 ] ]
-console.log(`m41: ${float32[12]}, m42: ${float32[13]}, m43: ${float32[14]}`); // m41: 20, m42: 30, M44: 40
+console.log(float32); // Float32Array(16) [ 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 20, 30, 50, 1 ]
+console.log(`m41: ${float32[12]}, m42: ${float32[13]}, m43: ${float32[14]}`); // m41: 20, m42: 30, m43: 50
 ```
 
 ### Single precision
