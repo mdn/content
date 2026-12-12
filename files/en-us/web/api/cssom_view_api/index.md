@@ -114,7 +114,7 @@ This module adds properties, methods, and events to interfaces defined in other 
 - {{domxref("MouseEvent.x", "x")}}
 - {{domxref("MouseEvent.y", "y")}}
 
-This module defines geometric utility methods that apply to the {{domxref("Text")}}, {{domxref("Element")}}, {{domxref("CSSPseudoElement")}}, and {{domxref("Document")}} interfaces. These `GeometryUtils` features are not yet implemented in any browser.
+This module defines geometric utility methods that apply to the {{domxref("Text")}}, {{domxref("Element")}}, {{domxref("CSSPseudoElement")}}, and {{domxref("Document")}} interfaces. These `GeometryUtils` features are implemented behind experimental preference flags in Firefox and Chromium, and are not yet enabled by default in any browser.
 
 ## Specifications
 
