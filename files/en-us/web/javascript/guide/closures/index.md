@@ -512,7 +512,7 @@ helpText.forEach((item) => {
 
 As mentioned previously, each function instance manages its own scope and closure. Therefore, it is unwise to unnecessarily create functions within other functions if closures are not needed for a particular task, as it will negatively affect script performance both in terms of processing speed and memory consumption.
 
-For instance, when creating a new object/class, methods should normally be associated to the object's prototype rather than defined into the object constructor. The reason is that whenever the constructor is called, the methods would get reassigned (that is, for every object creation).
+For instance, when creating a new object/class, methods should normally be associated with the object's prototype rather than defined in the object constructor. The reason is that whenever the constructor is called, the methods would get reassigned (that is, for every object creation).
 
 Consider the following case:
 
