@@ -731,59 +731,56 @@ You can use the Sauce Labs API to annotate your test with more details, such as 
 
 To do this, you need to:
 
-1. Install the Node Sauce Labs wrapper using the following command (if you've not already done it for this project):
+1. With Node.js 22.19.0 or later, install the Node Sauce Labs wrapper:
 
    ```bash
    npm install saucelabs --save-dev
    ```
 
-2. Require saucelabs — put this at the top of your `sauce_google_test.js` file, just below the previous variable declarations:
+2. Add the Sauce Labs import alongside the Selenium import in `sauce_google_test.js`:
 
    ```js
-   const SauceLabs = require("saucelabs");
+   const SauceLabs = require("saucelabs").default;
    ```
 
-3. Create a new instance of SauceLabs, by adding the following just below that:
+3. Create a Sauce Labs client below the existing `username` and `accessKey` declarations:
 
    ```js
    const saucelabs = new SauceLabs({
-     username: "YOUR-USER-NAME",
-     password: "YOUR-ACCESS-KEY",
+     user: username,
+     key: accessKey,
    });
    ```
 
-   Again, replace the `YOUR-USER-NAME` and `YOUR-ACCESS-KEY` placeholders in the code with your actual user name and access key values (note that the saucelabs npm package rather confusingly uses `password`, not `accessKey`). Since you are using these twice now, you may want to create a couple of helper variables to store them in.
-
-4. Below the block where you define the `driver` variable (just below the `build()` line), add the following block — this gets the correct driver `sessionID` that we need to write data to the job (you can see it action in the next code block):
+4. Replace everything after the `driver` declaration, including the original `driver.quit()` call, with the following code. The Selenium session ID is also the Sauce Labs job ID, and `getId()` retrieves it from the session:
 
    ```js
-   driver.getSession().then((sessionid) => {
-     driver.sessionID = sessionid.id_;
-   });
-   ```
+   async function runTest() {
+     try {
+       const session = await driver.getSession();
+       await driver.get("https://www.google.com");
+       await driver.findElement(By.name("q")).sendKeys("webdriver", Key.ENTER);
+       await driver.sleep(2000);
+       const title = await driver.getTitle();
+       const testPassed = title === "webdriver - Google Search";
+       console.log(testPassed ? "Test passed" : "Test failed");
 
-5. Finally, replace the `driver.sleep(2000)` block near the bottom of the code with the following:
-
-   ```js
-   driver.sleep(2000).then(() => {
-     driver.getTitle().then((title) => {
-       let testPassed = false;
-       if (title === "webdriver - Google Search") {
-         console.log("Test passed");
-         testPassed = true;
-       } else {
-         console.error("Test failed");
-       }
-
-       saucelabs.updateJob(driver.sessionID, {
+       await saucelabs.updateJob(username, session.getId(), {
          name: "Google search results page title test",
          passed: testPassed,
        });
-     });
+     } finally {
+       await driver.quit();
+     }
+   }
+
+   runTest().catch((error) => {
+     console.error(error);
+     process.exitCode = 1;
    });
    ```
 
-Here we've set a `testPassed` variable to `true` or `false` depending on whether the test passed or fails, then we've used the `saucelabs.updateJob()` method to update the details.
+The `saucelabs.updateJob()` call records the result before the browser session closes. The `finally` block also closes the session if the test or the update fails.
 
 If you now go back to your [Sauce Labs Automated Test dashboard](https://app.saucelabs.com/dashboard/tests) page, you should see your new job now has the updated data attached to it:
 
