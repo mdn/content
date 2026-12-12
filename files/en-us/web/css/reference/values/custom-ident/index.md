@@ -158,3 +158,4 @@ _As this type is not a real type but a convenience type used to simplify the des
 
 - [&lt;ident&gt;](/en-US/docs/Web/CSS/Reference/Values/ident)
 - [&lt;dashed-ident&gt;](/en-US/docs/Web/CSS/Reference/Values/dashed-ident)
+- {{cssxref("ident_function", "ident()")}}
