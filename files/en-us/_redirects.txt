@@ -2198,8 +2198,8 @@
 /en-US/docs/DOM/window.screen.height	/en-US/docs/Web/API/Screen/height
 /en-US/docs/DOM/window.screen.left	/en-US/docs/Web/API/ScreenDetailed/left
 /en-US/docs/DOM/window.screen.lockOrientation	/en-US/docs/Web/API/Screen/lockOrientation
-/en-US/docs/DOM/window.screen.mozBrightness	/en-US/docs/Web/API/Screen/mozBrightness
-/en-US/docs/DOM/window.screen.mozEnabled	/en-US/docs/Web/API/Screen/mozEnabled
+/en-US/docs/DOM/window.screen.mozBrightness	/en-US/docs/Web/API/Screen
+/en-US/docs/DOM/window.screen.mozEnabled	/en-US/docs/Web/API/Screen
 /en-US/docs/DOM/window.screen.pixelDepth	/en-US/docs/Web/API/Screen/pixelDepth
 /en-US/docs/DOM/window.screen.top	/en-US/docs/Web/API/ScreenDetailed/top
 /en-US/docs/DOM/window.screen.width	/en-US/docs/Web/API/Screen/width
@@ -10358,8 +10358,8 @@
 /en-US/docs/Web/API/Screen.height	/en-US/docs/Web/API/Screen/height
 /en-US/docs/Web/API/Screen.left	/en-US/docs/Web/API/ScreenDetailed/left
 /en-US/docs/Web/API/Screen.lockOrientation	/en-US/docs/Web/API/Screen/lockOrientation
-/en-US/docs/Web/API/Screen.mozBrightness	/en-US/docs/Web/API/Screen/mozBrightness
-/en-US/docs/Web/API/Screen.mozEnabled	/en-US/docs/Web/API/Screen/mozEnabled
+/en-US/docs/Web/API/Screen.mozBrightness	/en-US/docs/Web/API/Screen
+/en-US/docs/Web/API/Screen.mozEnabled	/en-US/docs/Web/API/Screen
 /en-US/docs/Web/API/Screen.onorientationchange	/en-US/docs/Web/API/Screen/orientationchange_event
 /en-US/docs/Web/API/Screen.orientation	/en-US/docs/Web/API/Screen/orientation
 /en-US/docs/Web/API/Screen.pixelDepth	/en-US/docs/Web/API/Screen/pixelDepth
@@ -10369,6 +10369,8 @@
 /en-US/docs/Web/API/Screen/availLeft	/en-US/docs/Web/API/ScreenDetailed/availLeft
 /en-US/docs/Web/API/Screen/availTop	/en-US/docs/Web/API/ScreenDetailed/availTop
 /en-US/docs/Web/API/Screen/left	/en-US/docs/Web/API/ScreenDetailed/left
+/en-US/docs/Web/API/Screen/mozBrightness	/en-US/docs/Web/API/Screen
+/en-US/docs/Web/API/Screen/mozEnabled	/en-US/docs/Web/API/Screen
 /en-US/docs/Web/API/Screen/onorientationchange	/en-US/docs/Web/API/Screen/orientationchange_event
 /en-US/docs/Web/API/Screen/top	/en-US/docs/Web/API/ScreenDetailed/top
 /en-US/docs/Web/API/ScreenOrientation/onchange	/en-US/docs/Web/API/ScreenOrientation/change_event
@@ -11660,8 +11662,8 @@
 /en-US/docs/Web/API/window.screen.height	/en-US/docs/Web/API/Screen/height
 /en-US/docs/Web/API/window.screen.left	/en-US/docs/Web/API/ScreenDetailed/left
 /en-US/docs/Web/API/window.screen.lockOrientation	/en-US/docs/Web/API/Screen/lockOrientation
-/en-US/docs/Web/API/window.screen.mozBrightness	/en-US/docs/Web/API/Screen/mozBrightness
-/en-US/docs/Web/API/window.screen.mozEnabled	/en-US/docs/Web/API/Screen/mozEnabled
+/en-US/docs/Web/API/window.screen.mozBrightness	/en-US/docs/Web/API/Screen
+/en-US/docs/Web/API/window.screen.mozEnabled	/en-US/docs/Web/API/Screen
 /en-US/docs/Web/API/window.screen.onorientationchange	/en-US/docs/Web/API/Screen/orientationchange_event
 /en-US/docs/Web/API/window.screen.orientation	/en-US/docs/Web/API/Screen/orientation
 /en-US/docs/Web/API/window.screen.pixelDepth	/en-US/docs/Web/API/Screen/pixelDepth
