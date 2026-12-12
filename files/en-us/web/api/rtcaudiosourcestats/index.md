@@ -17,11 +17,11 @@ These statistics can be obtained by iterating the {{domxref("RTCStatsReport")}} 
 
 ## Instance properties
 
-- {{domxref("RTCAudioSourceStats.audioLevel", "audioLevel")}} {{Experimental_Inline}}{{optional_inline}}
+- {{domxref("RTCAudioSourceStats.audioLevel", "audioLevel")}}{{optional_inline}}
   - : A number that represents the audio level of the media source.
-- {{domxref("RTCAudioSourceStats.totalAudioEnergy", "totalAudioEnergy")}} {{Experimental_Inline}}{{optional_inline}}
+- {{domxref("RTCAudioSourceStats.totalAudioEnergy", "totalAudioEnergy")}}{{optional_inline}}
   - : A number that represents the total audio energy of the media source over the lifetime of the stats object.
-- {{domxref("RTCAudioSourceStats.totalSamplesDuration", "totalSamplesDuration")}} {{Experimental_Inline}}{{optional_inline}}
+- {{domxref("RTCAudioSourceStats.totalSamplesDuration", "totalSamplesDuration")}}{{optional_inline}}
   - : A number that represents the total duration of all samples produced by the media source over the lifetime of the stats object.
 
 ### Common media-source properties

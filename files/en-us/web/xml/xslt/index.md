@@ -3,6 +3,8 @@ title: "XSLT: Extensible Stylesheet Language Transformations"
 short-title: XSLT
 slug: Web/XML/XSLT
 page-type: landing-page
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

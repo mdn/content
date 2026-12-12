@@ -106,7 +106,7 @@ sequenceDiagram
 
 ![A server sending an uncompressed HTTP body to a client via network nodes. The body is compressed and decompressed by nodes on the network depending on 'Transfer-Encoding' headers before it reaches the client.](httpte1.svg)
 
-To do this, HTTP uses a mechanism similar to the content negotiation for end-to-end compression: the node transmitting the request advertizes its will using the {{HTTPHeader("TE")}} header and the other node chooses the adequate method, applies it, and indicates its choice with the {{HTTPHeader("Transfer-Encoding")}} header.
+To do this, HTTP uses a mechanism similar to the content negotiation for end-to-end compression: the node transmitting the request advertises its will using the {{HTTPHeader("TE")}} header and the other node chooses the adequate method, applies it, and indicates its choice with the {{HTTPHeader("Transfer-Encoding")}} header.
 
 <!--
 %%{init: { "sequence": { "wrap": true, "width": 175, "noteAlign": "center" }} }%%

@@ -2,6 +2,8 @@
 title: <xsl:otherwise>
 slug: Web/XML/XSLT/Reference/Element/otherwise
 page-type: xslt-element
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

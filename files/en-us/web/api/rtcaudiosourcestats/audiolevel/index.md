@@ -3,12 +3,10 @@ title: "RTCAudioSourceStats: audioLevel property"
 short-title: audioLevel
 slug: Web/API/RTCAudioSourceStats/audioLevel
 page-type: web-api-instance-property
-status:
-  - experimental
 browser-compat: api.RTCStatsReport.type_media-source.audioLevel
 ---
 
-{{APIRef("WebRTC")}}{{SeeCompatTable}}
+{{APIRef("WebRTC")}}
 
 The **`audioLevel`** property of the {{domxref("RTCAudioSourceStats")}} dictionary represents the audio level of the media source.
 

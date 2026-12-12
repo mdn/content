@@ -126,10 +126,10 @@ You can specify:
   - : Controls whether or not the document is permitted to use the {{domxref("NavigatorUAData.getHighEntropyValues()")}} method to retrieve high-entropy user-agent data.
     If the permission is not allowed, the method will only return the `brands`, `mobile`, and `platform` low-entropy data.
 
-- {{httpheader("Permissions-Policy/clipboard-read", "clipboard-read")}} {{non-standard_inline}}
+- {{httpheader("Permissions-Policy/clipboard-read", "clipboard-read")}} {{non-standard_inline}} {{experimental_inline}}
   - : Controls whether the current document is allowed to read data from the system clipboard using the {{domxref("Clipboard.read", "read()")}} and {{domxref("Clipboard.readText", "readText()")}} methods of the [Clipboard API](/en-US/docs/Web/API/Clipboard_API) without further user permission.
 
-- {{httpheader("Permissions-Policy/clipboard-write", "clipboard-write")}} {{non-standard_inline}}
+- {{httpheader("Permissions-Policy/clipboard-write", "clipboard-write")}} {{non-standard_inline}} {{experimental_inline}}
   - : Controls whether the current document is allowed to write data to the system clipboard using the {{domxref("Clipboard.write", "write()")}} and {{domxref("Clipboard.writeText", "writeText()")}} methods of the [Clipboard API](/en-US/docs/Web/API/Clipboard_API) without further user permission.
 
 - {{httpheader('Permissions-Policy/compute-pressure','compute-pressure')}} {{Experimental_Inline}}
@@ -246,6 +246,9 @@ You can specify:
 
 - {{httpheader('Permissions-Policy/usb', 'usb')}} {{Experimental_Inline}}
   - : Controls whether the current document is allowed to use the [WebUSB API](/en-US/docs/Web/API/WebUSB_API).
+
+- {{httpheader("Permissions-Policy/web-app-installation", "web-app-installation")}} {{experimental_inline}}
+  - : Controls whether or not the current document is allowed to install a [progressive web app (PWA)](/en-US/docs/Glossary/Progressive_web_apps) via the {{domxref("Navigator.install()")}} method or the {{htmlelement("install")}} element.
 
 - {{httpheader("Permissions-Policy/web-share", "web-share")}} {{experimental_inline}}
   - : Controls whether or not the current document is allowed to use the {{domxref("Navigator.share","Navigator.share()")}} of [Web Share API](/en-US/docs/Web/API/Web_Share_API) to share text, links, images, and other content to arbitrary destinations of user's choice, e.g., mobile apps.

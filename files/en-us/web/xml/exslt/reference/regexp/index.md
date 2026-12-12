@@ -2,6 +2,8 @@
 title: Regular expressions (regexp)
 slug: Web/XML/EXSLT/Reference/regexp
 page-type: landing-page
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

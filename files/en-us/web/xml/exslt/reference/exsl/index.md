@@ -2,6 +2,8 @@
 title: Common (exsl)
 slug: Web/XML/EXSLT/Reference/exsl
 page-type: landing-page
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

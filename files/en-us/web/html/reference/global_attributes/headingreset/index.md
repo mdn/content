@@ -3,13 +3,9 @@ title: "`headingreset` HTML global attribute"
 short-title: headingreset
 slug: Web/HTML/Reference/Global_attributes/headingreset
 page-type: html-attribute
-status:
-  - experimental
 browser-compat: html.global_attributes.headingreset
 sidebar: htmlsidebar
 ---
-
-{{SeeCompatTable}}
 
 The **`headingreset`** [global attribute](/en-US/docs/Web/HTML/Reference/Global_attributes) stops the [`headingoffset`](/en-US/docs/Web/HTML/Reference/Global_attributes/headingoffset) values of ancestor elements from applying to the [heading elements](/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements) inside the element it is set on.
 

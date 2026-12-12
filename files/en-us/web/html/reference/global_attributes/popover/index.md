@@ -182,6 +182,12 @@ Click the _Open Menu_ button, then click the info icons (ⓘ) next to the menu o
 > [!NOTE]
 > See our [Popover API examples landing page](https://mdn.github.io/dom-examples/popover-api/) to access the full collection of MDN popover examples.
 
+## Accessibility
+
+Adding the `popover` attribute does not give an element a specific widget role, regardless of whether its state is `"auto"`, `"hint"`, or `"manual"`. On elements with a generic implicit role (such as {{htmlelement("div")}} or {{htmlelement("span")}}), the browser maps the element's role to [`group`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/group_role).
+
+You are still responsible for providing appropriate semantics for the popover's purpose — for example, using a semantic HTML element like {{htmlelement("dialog")}} or {{htmlelement("output")}}, or applying an explicit ARIA `role` where appropriate — and for placing the popover near its invoker in the DOM so reading order matches keyboard focus order. See [Popover accessibility features](/en-US/docs/Web/API/Popover_API/Using#popover_accessibility_features) for details on how `popover` and `popovertarget` are exposed to assistive technology.
+
 ## Specifications
 
 {{Specifications}}

@@ -203,13 +203,16 @@ In this example, the `--random-size` custom property does not "store" the random
 
 This is not true in the case of using `random()` when registering a custom property with {{cssxref("@property")}}. Registered custom properties compute random values and store them.
 
+> [!NOTE]
+> Because the [`initial-value`](/en-US/docs/Web/CSS/Reference/At-rules/@property/initial-value) descriptor has to be a {{glossary("computationally independent")}} value, a `random()` function in it needs to use either a {{cssxref("dashed-ident")}} or `fixed <number>` as its `<random-key>`. See [Setting an initial value using `random()`](/en-US/docs/Web/CSS/Reference/At-rules/@property/initial-value#setting_an_initial_value_using_random) for an example.
+
 In this example, as `--defaultSize` is registered, `.a`, `.b`, and `.c` will be squares of equal size, but their colors will be random, as `--random-angle` was not registered:
 
 ```css
 @property --defaultSize {
   syntax: "<length> | <percentage>";
   inherits: true;
-  initial-value: random(100px, 200px);
+  initial-value: random(--my-key, 100px, 200px);
 }
 :root {
   --random-angle: random(0deg, 360deg);

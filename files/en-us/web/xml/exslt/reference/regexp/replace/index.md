@@ -2,6 +2,8 @@
 title: regexp:replace()
 slug: Web/XML/EXSLT/Reference/regexp/replace
 page-type: exslt-function
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

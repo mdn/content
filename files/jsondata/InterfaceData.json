@@ -4496,6 +4496,10 @@
       "inh": "XRCompositionLayer",
       "impl": []
     },
+    "XRFisheyeLayer": {
+      "inh": "XRCompositionLayer",
+      "impl": []
+    },
     "XRFrame": {
       "inh": "",
       "impl": []

@@ -2,6 +2,8 @@
 title: PI Parameters
 slug: Web/XML/XSLT/Guides/PI_Parameters
 page-type: guide
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 
