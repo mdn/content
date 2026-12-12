@@ -72,6 +72,8 @@ Firefox 164 is the current [Nightly version of Firefox](https://www.firefox.com/
 
 ## Changes for add-on developers
 
+- On Linux, Firefox now looks for [native manifests](/en-US/docs/Mozilla/Add-ons/WebExtensions/Native_manifests) in the per-user `$XDG_CONFIG_HOME/mozilla` directory, or `~/.config/mozilla` if `XDG_CONFIG_HOME` isn't set, before the `~/.mozilla` directory and the global locations. This location follows the [XDG Base Directory Specification](https://specifications.freedesktop.org/basedir/latest/). ([Firefox bug 2005167](https://bugzil.la/2005167))
+
 <!-- ### Removals -->
 
 <!-- ### Other -->
