@@ -12,6 +12,8 @@ It provides methods to set and get the setting's underlying value, to clear any 
 
 Note that while this object is based on the [ChromeSetting](https://developer.chrome.com/docs/extensions/reference/api/types#type-ChromeSetting) type, this object does not distinguish between setting the value in normal browsing windows and in private browsing windows. This means that all parts of the API relating to private browsing (such as the `scope` option to `ChromeSetting.set()`) are not implemented.
 
+Settings of this type include those in the {{WebExtAPIRef("browserSettings")}} and {{WebExtAPIRef("privacy")}} namespaces, {{WebExtAPIRef("proxy.settings")}}, and {{WebExtAPIRef("dns.dohSettings")}}.
+
 ## Methods
 
 - {{WebExtAPIRef("types.BrowserSetting.get()")}}
