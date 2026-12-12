@@ -25,6 +25,9 @@ sidebar: addonsidebar
 
 This key specifies the version of manifest.json used by this extension.
 
+> [!CALLOUT]
+> If you are migrating an extension from Manifest V2, see the [Manifest V3 migration guide](https://extensionworkshop.com/documentation/develop/manifest-v3-migration-guide) on Extension Workshop.
+
 ## Example
 
 ```json

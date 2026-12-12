@@ -193,6 +193,9 @@ Support for the `scripts`, `page`, and `service_worker` properties varies betwee
 
 To support browsers with different Manifest V3 background script implementations, specify both `scripts` and `service_worker` in the `background` key. Browsers that support extension background service workers use `service_worker`, while browsers that use event pages for this case use `scripts`.
 
+> [!CALLOUT]
+> If you are migrating an extension from Manifest V2, see the [Manifest V3 migration guide](https://extensionworkshop.com/documentation/develop/manifest-v3-migration-guide) on Extension Workshop.
+
 You do not need to include `preferred_environment` for this fallback behavior. Use `preferred_environment` only when you want Safari, or another browser that supports more than one background environment, to prefer `service_worker` where available.
 
 This example shows the relevant parts of a manifest that includes both `scripts` and `service_worker`:

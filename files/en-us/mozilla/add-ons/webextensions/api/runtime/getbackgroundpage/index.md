@@ -12,18 +12,20 @@ This provides a convenient way for other privileged extension scripts to get dir
 
 Note that variables that were declared using [`const`](/en-US/docs/Web/JavaScript/Reference/Statements/const) or [`let`](/en-US/docs/Web/JavaScript/Reference/Statements/let) do not appear in the `Window` object returned by this function.
 
-**Also note that this method cannot be used in a private window in Firefox**—it always returns `null`. For more info see [related bug at bugzilla](https://bugzil.la/1329304).
+> [!NOTE]
+> In Firefox, this method cannot be used in Private Browsing mode; it always returns `null`. For more information, see [Firefox bug 1329304](https://bugzil.la/1329304).
 
 If the background page is an event page, the system will ensure it is loaded before resolving the promise.
 
 This is an asynchronous function that returns a {{JSxRef("Promise")}}.
 
 > [!NOTE]
-> In Firefox, this method cannot be used in Private Browsing mode — it always returns `null`. For more info see [Firefox bug 1329304](https://bugzil.la/1329304).
+> In Chrome, this method is not available as Chrome only supports `background.service_worker` in Manifest V3. See [Migrate to a service worker](https://developer.chrome.com/docs/extensions/develop/migrate/to-service-workers) for details.
 >
-> In Chrome, this method is available only with persistent background pages, which are not available in Manifest V3, so consider using Manifest V2. See [Migrate to a service worker](https://developer.chrome.com/docs/extensions/develop/migrate/to-service-workers) for details.
->
-> Consider using {{WebExtAPIRef("runtime.sendMessage","runtime.sendMessage()")}} or {{WebExtAPIRef("runtime.connect","runtime.connect()")}}, which work correctly in both scenarios above.
+> Consider using {{WebExtAPIRef("runtime.sendMessage","runtime.sendMessage()")}} or {{WebExtAPIRef("runtime.connect","runtime.connect()")}}, which works for service workers and background pages.
+
+> [!CALLOUT]
+> If you are migrating an extension from Manifest V2, see the [Manifest V3 migration guide](https://extensionworkshop.com/documentation/develop/manifest-v3-migration-guide) on Extension Workshop.
 
 ## Syntax
 
