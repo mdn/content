@@ -56,7 +56,8 @@ border-shape: inset(10px 20px 10px 20px round 20px);
 
 - `<length-percentage>{1,4}`
   - : When all of the four arguments are supplied they represent the top, right, bottom, and left offsets from the reference box inward that define the positions of the edges of the inset rectangle. These arguments follow the syntax of the margin shorthand, which let you set all
-    four insets with one, two, or four values.
+    four insets with one to four values. With three values, the first sets the top inset,
+    the second sets both side insets, and the third sets the bottom inset.
 
     If a pair of insets for a dimension adds up to more than 100% of that dimension, both values are proportionally reduced so their sum equals 100%. For example, the value `inset(90% 10% 60% 10%)` has a top inset of `90%` and a bottom inset of `60%`. These values are reduced proportionally to `inset(60% 10% 40% 10%)`. Shapes such as this, that enclose no area and have no {{cssxref("shape-margin")}}, do not affect wrapping.
 
