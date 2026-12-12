@@ -180,7 +180,7 @@ However, there's no generic way to store arbitrary data types. Furthermore, the 
 
 The {{domxref("Window/storage_event", "storage")}} event is fired whenever a change is made to the {{domxref("Storage")}} object of another document that shares the same storage space. This won't work on the same page that is making the changes — it is really a way for other pages on the origin using the storage to sync any changes that are made. Pages on other origins can't access the same storage objects.
 
-For `localStorage`, the storage space is shared between all tabs with the same origin. For `sessionStorage`, the storage space is only shared within the tab, among all iframes from the same origin.
+For `localStorage`, the storage space is shared between all tabs with the same origin and the same top-level site. For `sessionStorage`, the storage space is only shared within the tab, among all iframes from the same origin.
 
 On the events page (see [events.js](https://github.com/mdn/dom-examples/blob/main/web-storage/event.js)) the only JavaScript is as follows:
 
