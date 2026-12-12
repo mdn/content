@@ -70,7 +70,7 @@ The `<header>` element originally existed at the very beginning of HTML for head
 
 The `<header>` element defines a [`banner`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/banner_role) landmark when its context is the {{HTMLElement('body')}} element.
 
-When placed inside an {{HTMLElement('article')}}, {{HTMLElement('main')}}, {{HTMLElement('section')}}, {{HTMLElement('nav')}}, {{HTMLElement('aside')}}, or an element with the same ARIA role as these elements' implicit ARIA role, the `<header>` element has the [`generic`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/generic_role) role instead, and is no longer considered a landmark. In this case, it cannot be labeled with [`aria-label`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) or [`aria-labelledby`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby).
+When placed inside an {{HTMLElement('article')}}, {{HTMLElement('main')}}, {{HTMLElement('section')}}, {{HTMLElement('nav')}}, {{HTMLElement('aside')}}, or an element with the same ARIA role as these elements' implicit ARIA role, the `<header>` element has the [`sectionheader`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/sectionheader_role) role instead, and is no longer considered a landmark. In this case, it can be labeled with [`aria-label`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) or [`aria-labelledby`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby). Browsers and assistive technologies may not expose the `sectionheader` role of a `<header>` that has no accessible name, isn't focusable, and has no other global ARIA attributes.
 
 ## Examples
 
@@ -158,8 +158,8 @@ When placed inside an {{HTMLElement('article')}}, {{HTMLElement('main')}}, {{HTM
       <td>
         <a href="/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/banner_role">banner</a
         >, or
-        <a href="/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/generic_role"
-          >generic</a
+        <a href="/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/sectionheader_role"
+          >sectionheader</a
         >
         if a descendant of an
         <code><a href="/en-US/docs/Web/HTML/Reference/Elements/article">article</a></code

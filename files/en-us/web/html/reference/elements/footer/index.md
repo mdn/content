@@ -53,6 +53,10 @@ This element only includes the [global attributes](/en-US/docs/Web/HTML/Referenc
 
 ## Accessibility
 
+The `<footer>` element defines a [`contentinfo`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/contentinfo_role) landmark when its context is the {{HTMLElement('body')}} element.
+
+When placed inside an {{HTMLElement('article')}}, {{HTMLElement('main')}}, {{HTMLElement('section')}}, {{HTMLElement('nav')}}, {{HTMLElement('aside')}}, or an element with the same ARIA role as these elements' implicit ARIA role, the `<footer>` element has the [`sectionfooter`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/sectionfooter_role) role instead, and is no longer considered a landmark. In this case, it can be labeled with [`aria-label`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) or [`aria-labelledby`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby). Browsers and assistive technologies may not expose the `sectionfooter` role of a `<footer>` that has no accessible name, isn't focusable, and has no other global ARIA attributes.
+
 Prior to the release of Safari 13, the `contentinfo` [landmark role](/en-US/docs/Learn_web_development/Core/Accessibility/WAI-ARIA_basics#signpostslandmarks) was not properly exposed by [VoiceOver](https://help.apple.com/voiceover/info/guide/). If needing to support legacy Safari browsers, add `role="contentinfo"` to the `footer` element to ensure the landmark will be properly exposed.
 
 - Related: [WebKit Bugzilla: 146930 – AX: HTML native elements (header, footer, main, aside, nav) should work the same as ARIA landmarks, sometimes they don't](https://webkit.org/b/146930)
@@ -124,7 +128,7 @@ footer {
       <th scope="row">Implicit ARIA role</th>
       <td>
         <a href="/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/contentinfo_role">contentinfo</a>, or
-        <a href="/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/generic_role">generic</a>
+        <a href="/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/sectionfooter_role">sectionfooter</a>
         if a descendant of an
         <a href="/en-US/docs/Web/HTML/Reference/Elements/article">article</a>,
         <a href="/en-US/docs/Web/HTML/Reference/Elements/aside">aside</a>,

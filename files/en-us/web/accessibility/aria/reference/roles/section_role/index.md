@@ -48,6 +48,8 @@ The structural `section` role is an abstract role for categorizing all the secti
 - [ARIA: `math` role](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/math_role)
 - [ARIA: `note` role](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/note_role)
 - [ARIA: `paragraph` role](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
+- [ARIA: `sectionfooter` role](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/sectionfooter_role)
+- [ARIA: `sectionheader` role](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/sectionheader_role)
 - [ARIA: `status` role](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/status_role)
 - [ARIA: `strong` role](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
 - [ARIA: `subscript` role](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
