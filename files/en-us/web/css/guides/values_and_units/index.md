@@ -39,7 +39,6 @@ Every CSS declaration consists of a property/value pair. The value can take vari
 - {{cssxref("ident()")}}
 - {{cssxref("if()")}}
 - {{cssxref("inherit()")}}
-- {{cssxref("integrity()")}}
 - {{cssxref("log()")}}
 - {{cssxref("max()")}}
 - {{cssxref("min()")}}
@@ -57,7 +56,10 @@ Every CSS declaration consists of a property/value pair. The value can take vari
 - {{cssxref("sqrt()")}}
 - {{cssxref("tan()")}}
 - {{cssxref("type()")}}
-- {{cssxref("url_function", "url()")}}
+- {{cssxref("url_function", "url()")}}, with the following [URL modifiers](/en-US/docs/Web/CSS/Reference/Values/url-modifier):
+  - {{cssxref("url-modifier", "cross-origin()")}}
+  - {{cssxref("url-modifier", "integrity()")}}
+  - {{cssxref("url-modifier", "referrer-policy()")}}
 
 The CSS values and units module also introduces the `cycle()`, `first-valid()`, and `src()` functions. Currently, no browsers support these features.
 
@@ -90,7 +92,7 @@ The CSS values and units module also introduces the `cycle()`, `first-valid()`, 
 - {{cssxref("time-percentage")}}
 - {{cssxref("time")}}
 - {{cssxref("url_value", "&lt;url&gt;")}}
-- [`<url-modifier>`](/en-US/docs/Web/CSS/Reference/Values/url_function#url-modifier)
+- {{cssxref("url-modifier")}}
 
 The CSS values and units module also introduces the {{cssxref("frequency")}} and {{cssxref("frequency-percentage")}} data types. Currently, no browsers support these features.
 
