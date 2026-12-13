@@ -81,6 +81,90 @@ These add an accessibility tab to the browser developer tools. For example, we i
 
 aXe is also installable using `npm`, and can be integrated with task runners like [Grunt](https://gruntjs.com/) and [Gulp](https://gulpjs.com/), automation frameworks like [Selenium](https://www.selenium.dev/) and [Cucumber](https://cucumber.io/), unit testing frameworks like [Jasmine](https://jasmine.github.io/), and more besides (again, see the [main aXe page](https://www.deque.com/axe/) for details).
 
+### Testing a modal with the keyboard
+
+An audit can check whether controls have labels, but it can't tell you whether focus moves to the right place when you open or close a modal. Try the two versions of a notification settings dialog below with your keyboard.
+
+#### HTML
+
+```html
+<button id="open-panel" type="button">Open simulated modal</button>
+<button id="open-dialog" type="button">Open native modal</button>
+<p>
+  <label><input type="checkbox" /> Show timestamps</label>
+</p>
+
+<div id="panel" hidden>
+  <h2>Notification settings</h2>
+  <label><input type="checkbox" /> Email updates</label>
+  <button id="close-panel" type="button">Close</button>
+</div>
+
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <h2 id="dialog-title">Notification settings</h2>
+  <label><input type="checkbox" autofocus /> Email updates</label>
+  <form method="dialog">
+    <button type="submit">Close</button>
+  </form>
+</dialog>
+```
+
+#### CSS
+
+```css
+#panel,
+dialog {
+  border: 2px solid;
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+
+#panel {
+  background: Canvas;
+  color: CanvasText;
+  position: fixed;
+  inset: 5rem 1rem auto;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+```
+
+#### JavaScript
+
+```js
+const panel = document.querySelector("#panel");
+const dialog = document.querySelector("#dialog");
+
+document.querySelector("#open-panel").addEventListener("click", () => {
+  panel.hidden = false;
+});
+
+document.querySelector("#close-panel").addEventListener("click", () => {
+  panel.hidden = true;
+});
+
+document.querySelector("#open-dialog").addEventListener("click", () => {
+  dialog.showModal();
+});
+```
+
+#### Result
+
+{{EmbedLiveSample("Testing a modal with the keyboard", "", "290")}}
+
+1. Tab to **Open simulated modal** and press <kbd>Enter</kbd>. Focus stays on the opener. Press <kbd>Tab</kbd> twice and notice that you can still reach the background **Show timestamps** checkbox. Press <kbd>Escape</kbd> and observe that the panel stays open. Tab to its **Close** button and activate it.
+2. Tab to **Open native modal** and press <kbd>Enter</kbd>. Focus moves to **Email updates**. Press <kbd>Tab</kbd> and <kbd>Shift</kbd>+<kbd>Tab</kbd> to check that you can't reach the background checkbox while the dialog is open. Press <kbd>Escape</kbd> and check that focus returns to **Open native modal**.
+3. Reopen the native modal with a screen reader running, or inspect it in your browser's accessibility inspector. Check for a dialog named **Notification settings**. The native element supplies the dialog role, and `aria-labelledby` supplies its name. The simulated modal's heading alone doesn't give its container a dialog role or name.
+
+The native {{HTMLElement("dialog")}} element opened with [`showModal()`](/en-US/docs/Web/API/HTMLDialogElement/showModal) makes background content in the same document inert. The keyboard and accessibility-tree checks confirm how those features behave in the example.
+
 ## Screen readers
 
 One of the most common types of assistive technology (AT) that disabled people use — and one of the most common ones you'll use to test the accessibility of your webpages — is **screen readers**. These are pieces of software that read out webpage content or content from other apps installed on someone's operating system. Screen readers enable people to use computers without having to see any visual content.
