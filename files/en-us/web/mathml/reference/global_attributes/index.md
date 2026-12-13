@@ -18,6 +18,8 @@ In addition to the basic MathML global attributes, the following global attribut
 
 ## List of global attributes
 
+The `autofocus`, `class`, `data-*`, `id`, `nonce`, `style`, and `tabindex` attributes are shared with HTML: they have the same syntax and semantics as the corresponding [HTML global attributes](/en-US/docs/Web/HTML/Reference/Global_attributes). Apart from `data-*`, which has its own MathML page, their entries in this list link to the HTML reference.
+
 - [`autofocus`](/en-US/docs/Web/HTML/Reference/Global_attributes/autofocus)
   - : A boolean attribute that indicates that the element should be focused on page load.
 - [`class`](/en-US/docs/Web/HTML/Reference/Global_attributes/class)
