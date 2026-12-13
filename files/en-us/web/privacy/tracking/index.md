@@ -162,7 +162,7 @@ Another situation in which sites have to exchange state is [federated login](/en
 
 #### Anti-tracking and site reliability
 
-Even if a site is tracking users, using the techniques described above, the proper functioning of the site may depend on the tracker being allowed to work. For example, the site's code may assume that the tracker is present, and break if it isn't. If the tracker is completely blocked, then the site won't work properly.
+A site that tracks users may not work properly if its tracker is blocked: for example, the site's code may assume the tracker is present and fail if it isn't.
 
 In cases like this, browsers sometimes have to decide whether the harm caused by allowing the tracker is greater than the benefit that the website provides. This is part of the reason that browsers provide user-configurable levels of anti-tracking, so users can choose a trade-off based on their own values.
 
