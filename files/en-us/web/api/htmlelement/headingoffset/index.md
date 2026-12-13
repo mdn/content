@@ -28,7 +28,7 @@ Reading the property afterwards still returns at most `8`.
 Heading offsets let you write reusable content, such as a card or an article, with an `<h1>` for its main heading.
 An offset on an element around the content then lets you use it at any depth in a page, effectively renumbering its headings.
 Each heading's renumbered level is its computed heading level.
-This computed heading level sets the default styles for the headings, and is used for matching headings with the {{cssxref(":heading_function", ":heading()")}} pseudo-class and for the heading level that screen readers report.
+This computed heading level sets the default styles for the headings, and is used for matching headings with the {{cssxref(":heading_function", ":heading()")}} pseudo-class and for the heading level that {{Glossary("screen reader", "screen readers")}} report.
 
 Setting the property from script is useful when your code inserts that content into the page.
 For example, a script that adds an article after an `<h2>` heading can set `headingOffset` to `2` on the article's container, so that the article's `<h1>` becomes a level 3 heading.

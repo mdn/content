@@ -22,7 +22,7 @@ Setting it to `true` adds the attribute, and setting it to `false` removes it.
 ## Description
 
 Resetting heading offsets is useful for content that isn't part of the structure of the surrounding document, such as a {{htmlelement("dialog")}}, a popover, or markup inserted from another source.
-The headings in that content then take the level of their element name, wherever the content is placed in the page.
+The headings in that content are then not affected by offsets from the page around it, wherever the content is placed in the page.
 
 Setting the property from script is useful when your code creates or moves that content and can't know where in the page it will end up.
 For example, a [custom element](/en-US/docs/Web/API/Web_components/Using_custom_elements) that builds a dialog in its [shadow DOM](/en-US/docs/Web/API/Web_components/Using_shadow_DOM) can set `headingReset` on the dialog.
