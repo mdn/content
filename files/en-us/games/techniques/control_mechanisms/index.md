@@ -9,7 +9,7 @@ One of HTML5's main advantages as a game development platform is the ability to 
 
 ## Case study
 
-We'll be using the [Captain Rogers: Battle at Andromeda demo](https://rogers2.enclavegames.com/demo/) as an example.
+We'll be using the [Captain Rogers: Battle at Andromeda demo](https://rogers2.enclavegames.com/) as an example.
 
 ![Captain Rogers: Battle at Andromeda - cover of the game containing Enclave Games and Blackmoon Design logos, Roger's space ship and title of the game.](captainrogers2-cover.png)
 

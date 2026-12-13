@@ -106,7 +106,7 @@ You can see a [live demo](https://end3r.github.io/JavaScript-Game-Controls/) in 
 
 ## Phaser approach
 
-Let's move on to the final Gamepad API implementation in the [Captain Rogers: Battle at Andromeda](https://rogers2.enclavegames.com/demo/) game we created with Phaser. This is pure JavaScript code however too, so can be used in any other project no matter what framework was used.
+Let's move on to the final Gamepad API implementation in the [Captain Rogers: Battle at Andromeda](https://rogers2.enclavegames.com/) game we created with Phaser. This is pure JavaScript code however too, so can be used in any other project no matter what framework was used.
 
 First off, we'll create a small library that will take care of handling the input for us. Here's the `GamepadAPI` object, which contains useful variables and functions:
 
