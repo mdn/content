@@ -36,15 +36,26 @@ For details, including how to get more precise timestamps, see the [Reduced prec
 This example measures how long each call to the {{domxref("AudioWorkletProcessor.process", "process()")}} method of an audio processor takes.
 Once per second of audio, it sends the longest time to the main thread.
 
-The processor copies its input to its output and uses `performance.now()` to time the copy.
-It uses the {{domxref("AudioWorkletGlobalScope.currentFrame", "currentFrame")}} and {{domxref("AudioWorkletGlobalScope.sampleRate", "sampleRate")}} properties of the global scope to work out when a second of audio has passed.
+Each call to `process()` has to finish before the next block of audio is needed, or the listener hears clicks and gaps.
+With 128-frame blocks at a sample rate of 48000 Hz, this is about 2.7 milliseconds.
+
+To give `performance.now()` something to measure, the processor does a deliberately slow calculation for every sample.
+It sets each output sample to the average of the last `SAMPLES_TO_AVERAGE` input samples, recalculating the whole average each time (this smooths the sound, like a simple low-pass filter).
+The times that are logged depend on the device and the browser.
+If you increase `SAMPLES_TO_AVERAGE`, the times increase, and you can hear what happens when they get close to the limit.
+
+The processor uses the {{domxref("AudioWorkletGlobalScope.currentFrame", "currentFrame")}} and {{domxref("AudioWorkletGlobalScope.sampleRate", "sampleRate")}} properties of the global scope to work out when a second of audio has passed.
 It then sends the result to the main thread using its {{domxref("AudioWorkletProcessor.port", "port")}}.
 
 ```js
 // timing-processor.js
+const SAMPLES_TO_AVERAGE = 2048;
+
 class TimingProcessor extends AudioWorkletProcessor {
   constructor() {
     super();
+    this.history = new Float32Array(SAMPLES_TO_AVERAGE); // Recent input samples
+    this.position = 0;
     this.longest = 0;
     this.nextReportFrame = currentFrame + sampleRate;
   }
@@ -52,11 +63,22 @@ class TimingProcessor extends AudioWorkletProcessor {
   process(inputs, outputs, parameters) {
     const start = performance.now();
 
-    // Copy each input channel to the matching output channel
-    const input = inputs[0];
-    const output = outputs[0];
-    for (let channel = 0; channel < input.length; channel++) {
-      output[channel].set(input[channel]);
+    // Filter the first channel of the first input
+    const input = inputs[0][0];
+    const output = outputs[0][0];
+    if (input) {
+      for (let i = 0; i < input.length; i++) {
+        // Replace the oldest sample in the history with the new one
+        this.history[this.position] = input[i];
+        this.position = (this.position + 1) % SAMPLES_TO_AVERAGE;
+
+        // Average the recent samples
+        let sum = 0;
+        for (let j = 0; j < SAMPLES_TO_AVERAGE; j++) {
+          sum += this.history[j];
+        }
+        output[i] = sum / SAMPLES_TO_AVERAGE;
+      }
     }
 
     const duration = performance.now() - start;
@@ -97,8 +119,6 @@ oscillator.stop(audioContext.currentTime + 5);
 
 Browsers usually don't let an {{domxref("AudioContext")}} start until the user interacts with the page (see the [Autoplay guide](/en-US/docs/Web/Media/Guides/Autoplay)).
 So in practice, you'd run this code from an event handler, such as a handler for a button's {{domxref("Element/click_event", "click")}} event.
-
-A copy this small takes less time than the resolution of the timestamps, so the longest time is usually reported as `0`, or as the smallest time step that the timestamps can show.
 
 ## Specifications
 
