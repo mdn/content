@@ -30,6 +30,8 @@ unwrapKey(format, wrappedKey, unwrappingKey, unwrapAlgo, unwrappedKeyAlgo, extra
 - `format`
   - : A string describing the data format of the key to unwrap. It can be one of the following:
     - `raw`: [Raw](/en-US/docs/Web/API/SubtleCrypto/importKey#raw) format.
+    - `raw-secret`: [Raw secret](/en-US/docs/Web/API/SubtleCrypto/importKey#raw_secret) format.
+    - `raw-public`: [Raw public](/en-US/docs/Web/API/SubtleCrypto/importKey#raw_public) format.
     - `pkcs8`: [PKCS #8](/en-US/docs/Web/API/SubtleCrypto/importKey#pkcs_8) format.
     - `spki`: [SubjectPublicKeyInfo](/en-US/docs/Web/API/SubtleCrypto/importKey#subjectpublickeyinfo) format.
     - `jwk`: [JSON Web Key](/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key) format.
@@ -89,7 +91,7 @@ The promise is rejected when one of the following exceptions is encountered:
 - `InvalidAccessError` {{domxref("DOMException")}}
   - : Raised when the unwrapping key is not a key for the requested unwrap algorithm or if the `keyUsages` value of that key doesn't contain `unwrap`.
 - `NotSupportedError` {{domxref("DOMException")}}
-  - : Raised when trying to use an algorithm that is either unknown or isn't suitable for encryption or wrapping.
+  - : Raised when trying to use an algorithm that is either unknown or isn't suitable for encryption or wrapping, or when `unwrappedKeyAlgo` doesn't support the given `format`: for example, `raw-secret` with an ECDSA key.
 - `SyntaxError` {{domxref("DOMException")}}
   - : Raised when `keyUsages` is empty but the unwrapped key is of type `secret` or `private`.
 - {{jsxref("TypeError")}}
