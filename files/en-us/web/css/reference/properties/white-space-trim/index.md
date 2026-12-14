@@ -87,7 +87,7 @@ The source code of a document often contains white space that is there only to m
 
 The `discard-before` and `discard-after` values affect the white space outside the element, before and after it. They only remove white space that is collapsible, so they have no effect on white space that is preserved by {{cssxref("white-space-collapse")}}.
 
-The `discard-inner` value affects the white space inside the element, at the start and end of its content. It removes white space whether or not it is collapsible. For inline boxes, such as a {{htmlelement("span")}}, all white space at the start and end of the element's content is removed. For block containers, such as a {{htmlelement("pre")}}, the white space is removed up to and including the last line break before the first character that isn't white space, and from the first line break after the last character that isn't white space. This keeps any indentation at the start of the first line of content. For example, you can write the content of a `<pre>` element on separate lines from its start and end tags, without adding blank lines to the rendered output.
+The `discard-inner` value affects the white space inside the element, at the start and end of its content. It removes white space whether or not it is collapsible. For inline boxes, such as a {{htmlelement("span")}}, all white space at the start and end of the element's content is removed. For block containers, such as a {{htmlelement("pre")}}, the white space is removed up to and including the last line break before the first character that isn't white space, and from the first line break after the last character that isn't white space. This keeps any indentation at the start of the first line of content. For example, you can write the content of a `<pre>` element on separate lines from its start and end tags, without adding blank lines to the rendered output. See [Removing blank lines from preformatted text](#removing_blank_lines_from_preformatted_text) for an example.
 
 White space is removed before the remaining white space is collapsed. Removing white space can change where lines are allowed to wrap, because a space between two words is a place where a line can break.
 
@@ -127,26 +127,40 @@ pre {
 
 ## Examples
 
-### Trimming white space inside an element
+### Removing blank lines from preformatted text
 
-This example demonstrates how to use `discard-inner` to remove white space at the start and end of an element's content.
+This example demonstrates how to use `discard-inner` to lay out the content of a {{htmlelement("pre")}} element on separate lines from its tags, without adding blank lines to the rendered output.
 
 #### HTML
 
-We include two paragraphs with the same content. In each paragraph, some text is wrapped in a {{htmlelement("span")}} element, with a space inside the start and end tags, and surrounded by square brackets. The spans have different classes, which we use to apply different `white-space-trim` values.
+We include two `<pre>` elements with the same content. In the source code, the content starts and ends with a blank line. The elements have different classes, which we use to apply different `white-space-trim` values.
 
 ```html
-<p>[<span class="none"> some text </span>]</p>
-<p>[<span class="discard-inner"> some text </span>]</p>
+<pre class="none">
+
+  some
+preformatted
+
+  text
+
+</pre>
+<pre class="discard-inner">
+
+  some
+preformatted
+
+  text
+
+</pre>
 ```
 
 #### CSS
 
-We give the spans a {{cssxref("background-color")}}, so that you can see the spaces inside them. The first span uses the default value of `none`, and the second span sets `white-space-trim: discard-inner`. The other styles are hidden for brevity.
+We give the `<pre>` elements a {{cssxref("border")}}, so that you can see where their content starts and ends. The first element uses the default value of `none`, and the second element sets `white-space-trim: discard-inner`. The other styles are hidden for brevity.
 
 ```css
-span {
-  background-color: wheat;
+pre {
+  border: 2px dashed gray;
 }
 
 .discard-inner {
@@ -155,8 +169,15 @@ span {
 ```
 
 ```css hidden
-p {
-  font-size: 1.5rem;
+body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+pre {
+  margin: 0;
 }
 ```
 
@@ -177,9 +198,9 @@ p {
 
 #### Result
 
-{{EmbedLiveSample("Trimming white space inside an element", "", 150)}}
+{{EmbedLiveSample("Removing blank lines from preformatted text", "", 250)}}
 
-In the first paragraph, the spaces inside the span are rendered, so there's a gap between the text and each bracket. In the second paragraph, `discard-inner` removes them, so the text touches the brackets.
+In the first box, the blank lines at the start and end of the content are rendered, because white space is preserved in `<pre>` elements. In the second box, `discard-inner` removes them. The indentation at the start of the first line of text and the blank line in the middle of the content are kept.
 
 ### Creating a comma-separated list
 
