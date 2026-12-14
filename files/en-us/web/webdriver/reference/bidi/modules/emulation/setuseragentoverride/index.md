@@ -53,7 +53,7 @@ The `params` field contains:
     This field cannot be used if [`userContexts`](#usercontexts) is also specified.
 - `userAgent`
   - : A string that specifies the user agent string to report.
-    It can be `null` to remove the override at the specified scope.
+    Set this field to `null` to remove the override at the specified scope.
 - `userContexts` {{optional_inline}}
   - : An array of one or more strings that contains the IDs of the [user contexts](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browser#user_contexts) to affect.
     User context IDs are returned by commands such as [`browser.createUserContext`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browser/createUserContext) or [`browser.getUserContexts`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browser/getUserContexts).
