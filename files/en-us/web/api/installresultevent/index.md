@@ -29,7 +29,7 @@ _This interface also inherits the properties of its parent, {{domxref("Event")}}
 
 ### Querying installation
 
-Given an {{htmlelement("install")}} element, we can check its installation result by adding an {{domxref("HTMLInstallElement.installresult_event", "installresult")}} event listener. Inside the event hander, we use a [`switch`](/en-US/docs/Web/JavaScript/Reference/Statements/switch) statement to query the {{domxref("InstallResultEvent.result", "result")}} property and log a human-readable description.
+Given an {{htmlelement("install")}} element, we can check its installation result by adding an {{domxref("HTMLInstallElement.installresult_event", "installresult")}} event listener. Inside the event handler, we use a [`switch`](/en-US/docs/Web/JavaScript/Reference/Statements/switch) statement to query the {{domxref("InstallResultEvent.result", "result")}} property and log a human-readable description.
 
 ```js
 const installElem = document.querySelector("install");

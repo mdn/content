@@ -104,7 +104,7 @@ For an app to be installed via an `<install>` element, the following criteria mu
 
 - The app must meet the basic PWA [installability](/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable#installability) criteria, namely, it must have a valid manifest and must be served over HTTPS, or from a `localhost` address.
 - The app must have a manifest ID available, either in the manifest file `id` field, or provided in the `<install>` element's `manifestId` attribute.
-- The `<install>` element must be included in a top-level browsing context. It won't function when embeded in an {{htmlelement("iframe")}}.
+- The `<install>` element must be included in a top-level browsing context. It won't function when embedded in an {{htmlelement("iframe")}}.
 
 ## Security considerations
 
