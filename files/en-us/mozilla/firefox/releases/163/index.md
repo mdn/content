@@ -104,5 +104,5 @@ You can find more such features on the [Experimental features](/en-US/docs/Mozil
 
 - **`runScripts` option for `setHTMLUnsafe()`** (Nightly): `dom.element.set-html-unsafe.run-scripts.enabled`
 
-  The `runScripts` option of {{domxref("Element.setHTMLUnsafe()")}} and {{domxref("ShadowRoot.setHTMLUnsafe()")}} is now supported. When it's set to `true`, {{htmlelement("script")}} elements in the inserted HTML are run.
+  The `runScripts` option of {{domxref("Element.setHTMLUnsafe()")}} and {{domxref("ShadowRoot.setHTMLUnsafe()")}} is now supported. Setting it to `true` allows {{htmlelement("script")}} elements in the inserted HTML to be run; by default, the inserted script elements do not run.
   ([Firefox bug 2074433](https://bugzil.la/2074433)).

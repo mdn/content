@@ -909,6 +909,20 @@ The `document.parsed`, `document.contentLoaded`, and `document.loaded` propertie
 - `dom.document.load_promises.enabled`
   - : Set to `true` to enable.
 
+### `runScripts` option for `setHTMLUnsafe()`
+
+The `runScripts` option of {{domxref("Element.setHTMLUnsafe()")}} and {{domxref("ShadowRoot.setHTMLUnsafe()")}} is now supported. Setting it to `true` allows {{htmlelement("script")}} elements in the inserted HTML to be run; by default, the inserted script elements do not run. ([Firefox bug 2074433](https://bugzil.la/2074433)).
+
+| Release channel   | Version added | Enabled by default? |
+| ----------------- | ------------- | ------------------- |
+| Nightly           | 163           | Yes                 |
+| Developer Edition | 163           | No                  |
+| Beta              | 163           | No                  |
+| Release           | 163           | No                  |
+
+- `dom.element.set-html-unsafe.run-scripts.enabled`
+  - : Set to `true` to enable.
+
 ## Security and privacy
 
 ### Insecure page labeling
