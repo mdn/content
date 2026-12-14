@@ -7,7 +7,7 @@ browser-compat: css.types.ident
 sidebar: cssref
 ---
 
-The **`ident()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) builds an {{cssxref("ident")}} by joining together strings, integers, and other identifiers. It is most useful for generating names, such as a unique {{cssxref("view-transition-name")}} or {{cssxref("anchor-name")}} for each element.
+The **`ident()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) builds an {{cssxref("ident")}} by joining together strings, integers, and other identifiers.
 
 ## Syntax
 
@@ -37,41 +37,38 @@ This function accepts one or more space-separated values from the following list
 
 ### Return value
 
-An identifier made of all of the values joined together, in order.
+An {{cssxref("ident")}} made of all of the values joined together, in order.
 
 ## Description
 
+The `ident()` function creates an {{cssxref("ident")}} by joining together the space-separated strings, integers, and other identifiers passed to it. It is most useful for generating names, such as a unique {{cssxref("view-transition-name")}} or {{cssxref("anchor-name")}} for each element.
+
 Many CSS properties take a name, given as a {{cssxref("custom-ident")}} or a {{cssxref("dashed-ident")}}, to connect related styles together. For example, {{cssxref("view-transition-name")}} identifies an element in a [view transition](/en-US/docs/Web/API/View_Transition_API), and {{cssxref("anchor-name")}} identifies an element used in [anchor positioning](/en-US/docs/Web/CSS/Guides/Anchor_positioning). Some of these names need to be unique for each element, which usually means writing a separate rule for each element, or setting the names with inline styles.
 
-The `ident()` function lets you build these names in CSS from other values. It joins its values together, in order, to make an identifier. Strings are added without their quotes, so `ident("item-" 1)` returns the identifier `item-1`. Each value can also be written as a function that produces a string, an integer, or an identifier, such as {{cssxref("var()")}}, {{cssxref("attr()")}}, or {{cssxref("sibling-index()")}}.
+The `ident()` function lets you build these names in CSS from other values. Strings are added without their quotes, so `ident("item-" 1)` returns the identifier `item-1`. Each value can also be written as a function that produces a string, an integer, or an identifier, such as {{cssxref("var()")}}, {{cssxref("attr()")}}, or {{cssxref("sibling-index()")}}.
 
-For example, you can combine a shared prefix with {{cssxref("sibling-index()")}} to give every element in a list its own `view-transition-name`:
+For example, the following declaration combines a shared prefix with {{cssxref("sibling-index()")}} to give every element in a list its own `view-transition-name`, such as `vtn-1`, `vtn-2`, and `vtn-3`:
 
 ```css
 .item {
-  /* vtn-1, vtn-2, vtn-3, … */
   view-transition-name: ident("vtn-" sibling-index());
 }
 ```
 
-You can also use values from other elements. In the following example, each card's `id` attribute is stored in a custom property, which is then used in the `view-transition-name` of the card and of its heading:
+You can also use values from other elements. In the following example, each card's `id` attribute is stored in a custom property. The custom property is then used to build the `view-transition-name` of the card, such as `card1`, and of its heading, such as `card1-title`:
 
 ```css
 .card[id] {
-  /* For example: card1, card2, card3, … */
   --id: attr(id);
   view-transition-name: ident(var(--id));
 
   h1 {
-    /* For example: card1-title, card2-title, card3-title, … */
     view-transition-name: ident(var(--id) "-title");
   }
 }
 ```
 
-In this example, the {{cssxref("attr()")}} function returns the `id` attribute as a string, and `ident()` turns that string into an identifier. For a single attribute, you could use `attr(id type(<custom-ident>))` instead. However, `ident()` lets you combine values from several sources, such as a custom property inherited from a parent element and a string.
-
-To create a `<dashed-ident>`, such as the name of an anchor, use `--` as the first value:
+To create a {{cssxref("dashed-ident")}}, such as the name of an anchor, use `--` as the first value. In the following example, the {{cssxref("attr()")}} function returns each element's `id` attribute as a string, and `ident()` joins `--` and that string into a `<dashed-ident>`, such as `--card1`:
 
 ```css
 .element {
@@ -79,11 +76,13 @@ To create a `<dashed-ident>`, such as the name of an anchor, use `--` as the fir
 }
 ```
 
+If you only need the value of a single attribute as a `<custom-ident>`, you could use `attr(id type(<custom-ident>))` instead, which parses the `id` attribute as a `<custom-ident>` instead of returning it as a string. However, `ident()` lets you combine values from several sources, such as `--` and an attribute, or a custom property inherited from a parent element and a string.
+
 ### Substitution
 
-The `ident()` function works like {{cssxref("var()")}}: it is replaced with the identifier it builds before the property value is checked. A declaration that uses `ident()` is valid as long as the `ident()` function itself is written correctly. The identifier is built when the element's [computed value](/en-US/docs/Web/CSS/Guides/Cascade/Property_value_processing#computed_value) is determined, after functions like `var()` and `attr()` have been replaced.
+Like {{cssxref("var()")}}, `ident()` is a _substitution function_. This means the browser replaces the `ident()` function with the identifier it builds, before checking whether the property value is valid. As a result, a declaration that uses `ident()` is valid as long as the `ident()` function itself is written correctly. The identifier is built when the element's [computed value](/en-US/docs/Web/CSS/Guides/Cascade/Property_value_processing#computed_value) is determined, after functions like `var()` and `attr()` have been replaced.
 
-If any of the values doesn't produce a string, an integer, or an identifier at that point, or if the result isn't a valid identifier, for example because it's empty, the declaration is [invalid at computed-value time](/en-US/docs/Web/CSS/Guides/Syntax/Error_handling#invalid_custom_properties).
+If any of the values doesn't produce a string, an integer, or an identifier at that point, or if the result isn't a valid identifier, for example because it's empty, the declaration is [invalid at computed-value time](/en-US/docs/Web/CSS/Guides/Syntax/Error_handling#invalid_custom_properties). Unlike an invalid declaration, it isn't ignored in favor of other declarations: the property is set to its [inherited](/en-US/docs/Web/CSS/Guides/Cascade/Inheritance) value if it's an inherited property, or to its [initial](/en-US/docs/Web/CSS/Guides/Cascade/Property_value_processing#initial_value) value otherwise.
 
 ## Formal syntax
 
@@ -182,7 +181,7 @@ ul {
 
 {{EmbedLiveSample("Pairing elements with anchor positioning", "", 150)}}
 
-Each label is positioned above its pin. Without `ident()`, you would need to write a separate `anchor-name` and `position-anchor` rule for each pin and label, or set the names with inline styles.
+Each label is positioned above its pin. Without `ident()`, you would need to write a separate `anchor-name` and `position-anchor` rule for each pin and label.
 
 ### Choosing a custom property based on an attribute
 
