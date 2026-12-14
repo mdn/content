@@ -90,7 +90,7 @@ When you remove the tab override, the tab uses the user context override if one 
 
 ## Examples
 
-### Setting screen dimensions for a phone
+### Overriding screen dimensions for a phone
 
 Assume you have a [WebDriver BiDi connection](/en-US/docs/Web/WebDriver/How_to/Create_BiDi_connection) and an [active session](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/session/new).
 
