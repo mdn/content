@@ -18,7 +18,7 @@ sidebar: htmlsidebar
 
 Some of the features that the web platform exposes to websites are considered _powerful features_: they are important for certain use cases but can potentially be abused by websites. To help mitigate against this, browsers only allow websites to use such features after the user has granted permission for the site to use them. Typically, the website triggers a permission request from JavaScript in response to a user action such as a button press, and the user is shown a browser-generated dialog box with options such as "Accept" and "Deny".
 
-This can be problematic because all the browser knows is that the website has asked to use the feature in response to some user action: it has no reliable signal that the user actually wanted to use the feature. This leads to confusing UX with out-of-context, easily-missable permission prompts popping up and hard-to-recover-from states if a user accidentally denied permission because they were not sure what was being asked of them.
+This can be problematic because all the browser knows is that the website has asked to use the feature in response to some user action: it has no reliable signal that the user actually wanted to use the feature. This leads to confusing UX with out-of-context, easily missed permission prompts popping up and hard-to-recover-from states if a user accidentally denied permission because they were not sure what was being asked of them.
 
 Any user interfaces to control such features were either implemented in the website and therefore inconsistent with no guarantee of accessibility, or implemented in the browser's built-in user interface, which hampers discoverability.
 
