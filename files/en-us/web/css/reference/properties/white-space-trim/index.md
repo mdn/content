@@ -22,24 +22,27 @@ white-space-trim: none;
 white-space-trim: discard-inner;
 ```
 
+```css interactive-example-choice
+white-space-trim: discard-before discard-after;
+```
+
+```css interactive-example-choice
+white-space-trim: discard-before discard-after discard-inner;
+```
+
 ```html interactive-example
 <section class="default-example" id="default-example">
-  <pre id="example-element">
-
-  function greet() {
-    return "Hello!";
-  }
-
-</pre>
+  <p>Before <span id="example-element"> inline text </span> after</p>
 </section>
 ```
 
 ```css interactive-example
+p {
+  font-size: 1.5rem;
+}
+
 #example-element {
-  border: 2px dashed #999999;
-  font-size: 1.25rem;
-  text-align: left;
-  width: 16rem;
+  background-color: wheat;
 }
 ```
 
@@ -67,16 +70,16 @@ white-space-trim: unset;
 
 ### Values
 
-The `white-space-trim` property is specified as either the keyword `none`, or one or more of the `discard-before`, `discard-after`, and `discard-inner` keywords, in any order.
+This property is specified as either the keyword `none`, or one or more of the `discard-before`, `discard-after`, and `discard-inner` keywords, in any order.
 
 - `none`
   - : No white space is removed. This is the default.
 - `discard-before`
-  - : Collapses all [collapsible](/en-US/docs/Web/CSS/Guides/Text/Whitespace#collapsing_and_transformation) white space immediately before the start of the element.
+  - : Removes all [collapsible](/en-US/docs/Web/CSS/Guides/Text/Whitespace#collapsing_and_transformation) white space immediately before the start of the element.
 - `discard-after`
-  - : Collapses all collapsible white space immediately after the end of the element.
+  - : Removes all collapsible white space immediately after the end of the element.
 - `discard-inner`
-  - : Removes white space at the start and end of the element. For block containers, the browser removes all white space at the start of the element up to and including the last line break before the first non-white-space character, and all white space at the end of the element starting from the first line break after the last non-white-space character. Indentation on the first line of content is kept. For other elements, such as inline boxes, the browser removes all white space at the start and end of the element.
+  - : Removes white space at the start and end of the element's content.
 
 ## Description
 
@@ -84,33 +87,29 @@ The source code of a document often contains white space that is there only to m
 
 The `discard-before` and `discard-after` values affect the white space outside the element, before and after it. They only remove white space that is collapsible, so they have no effect on white space that is preserved by {{cssxref("white-space-collapse")}}.
 
-The `discard-inner` value affects the white space inside the element, at its start and end. It removes white space whether or not it is collapsible, which makes it useful for preformatted text. For example, you can lay out the content of a {{htmlelement("pre")}} element on separate lines from its start and end tags, without adding blank lines to the rendered output.
+The `discard-inner` value affects the white space inside the element, at the start and end of its content. It removes white space whether or not it is collapsible. For inline boxes, such as a {{htmlelement("span")}}, all white space at the start and end of the element's content is removed. For block containers, such as a {{htmlelement("pre")}}, the white space is removed up to and including the last line break before the first character that isn't white space, and from the first line break after the last character that isn't white space. This keeps any indentation at the start of the first line of content. For example, you can write the content of a `<pre>` element on separate lines from its start and end tags, without adding blank lines to the rendered output.
 
-White space trimming happens before white space is collapsed. Removing white space can change where lines are allowed to wrap, because a space between two words is a place where a line can break.
-
-The `white-space-trim` property applies to inline boxes and block containers, and isn't inherited.
+White space is removed before the remaining white space is collapsed. Removing white space can change where lines are allowed to wrap, because a space between two words is a place where a line can break.
 
 ### Using with the `white-space` shorthand
 
 The `white-space-trim` property is a longhand of the {{cssxref("white-space")}} shorthand property, along with {{cssxref("white-space-collapse")}} and {{cssxref("text-wrap-mode")}}. As with other shorthands, any longhand that is omitted from a `white-space` declaration is reset to its initial value. The special `white-space` keywords `normal`, `pre`, `pre-wrap`, and `pre-line` also set `white-space-trim` to `none`.
 
-This means that if you declare `white-space` after `white-space-trim`, the `white-space-trim` value is reset:
+This means that if you declare `white-space` after `white-space-trim`, the `white-space-trim` value is reset. In the following example, the `.reset` rule declares `white-space` last, so its `white-space-trim` value is reset to `none`. The `.kept` rule declares `white-space-trim` last, so it keeps its `discard-inner` value:
 
 ```css
-/* white-space-trim is reset to none */
-pre {
+.reset {
   white-space-trim: discard-inner;
   white-space: pre;
 }
 
-/* white-space-trim is discard-inner */
-pre {
+.kept {
   white-space: pre;
   white-space-trim: discard-inner;
 }
 ```
 
-You can also set all three longhands in a single `white-space` declaration:
+You can also set all three longhands in a single `white-space` declaration. The following example sets `white-space-collapse` to `preserve`, `text-wrap-mode` to `nowrap`, and `white-space-trim` to `discard-inner`:
 
 ```css
 pre {
@@ -128,46 +127,26 @@ pre {
 
 ## Examples
 
-### Removing blank lines from preformatted text
+### Trimming white space inside an element
 
-In this example, we have two {{htmlelement("pre")}} elements with the same content. In the source code, the content starts and ends with a blank line. The first element uses the default value of `none`, while the second element sets `white-space-trim: discard-inner`.
+This example demonstrates how to use `discard-inner` to remove white space at the start and end of an element's content.
 
 #### HTML
 
+We include two paragraphs with the same content. In each paragraph, some text is wrapped in a {{htmlelement("span")}} element, with a space inside the start and end tags, and surrounded by square brackets. The spans have different classes, which we use to apply different `white-space-trim` values.
+
 ```html
-<div class="container">
-  <pre class="none">
-
-  some
-preformatted
-
-  text
-
-</pre>
-  <pre class="discard-inner">
-
-  some
-preformatted
-
-  text
-
-</pre>
-</div>
+<p>[<span class="none"> some text </span>]</p>
+<p>[<span class="discard-inner"> some text </span>]</p>
 ```
 
 #### CSS
 
-```css
-.container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  align-items: flex-start;
-}
+We give the spans a {{cssxref("background-color")}}, so that you can see the spaces inside them. The first span uses the default value of `none`, and the second span sets `white-space-trim: discard-inner`. The other styles are hidden for brevity.
 
-pre {
-  margin: 0;
-  border: 2px dashed #999999;
+```css
+span {
+  background-color: wheat;
 }
 
 .discard-inner {
@@ -175,19 +154,40 @@ pre {
 }
 ```
 
+```css hidden
+p {
+  font-size: 1.5rem;
+}
+```
+
+```css hidden
+@layer no-support {
+  @supports not (white-space-trim: discard-inner) {
+    body::before {
+      content: "Your browser doesn't support the white-space-trim property";
+      background-color: wheat;
+      display: block;
+      text-align: center;
+      padding: 1rem 0;
+      margin-bottom: 1rem;
+    }
+  }
+}
+```
+
 #### Result
 
-{{EmbedLiveSample("Removing blank lines from preformatted text", "", 250)}}
+{{EmbedLiveSample("Trimming white space inside an element", "", 150)}}
 
-In the first box, the blank lines at the start and end of the content are preserved, because white space is preserved in `<pre>` elements.
-
-In the second box, `white-space-trim: discard-inner` removes the blank lines at the start and end of the content. The indentation at the start of the first line of text and the blank line in the middle of the content are kept.
+In the first paragraph, the spaces inside the span are rendered, so there's a gap between the text and each bracket. In the second paragraph, `discard-inner` removes them, so the text touches the brackets.
 
 ### Creating a comma-separated list
 
-In this example, we display the items of an HTML list on one line, separated by commas. The commas are added with the {{cssxref("::before")}} pseudo-element.
+This example demonstrates how to use `discard-before` to display the items of a list on one line, separated by commas.
 
 #### HTML
+
+We include two lists with the same items. Each list item is on its own line in the source code. The lists have different classes, which we use to apply different `white-space-trim` values.
 
 ```html
 <ul class="none">
@@ -204,12 +204,9 @@ In this example, we display the items of an HTML list on one line, separated by 
 
 #### CSS
 
-```css
-ul {
-  padding: 0;
-  font-size: 1.25rem;
-}
+We display the list items inline, and add a comma before every item except the first using the {{cssxref("::before")}} pseudo-element. In the second list, we set `white-space-trim: discard-before` on the `::before` pseudo-element. The other styles are hidden for brevity.
 
+```css
 li {
   display: inline;
 }
@@ -223,13 +220,33 @@ li + li::before {
 }
 ```
 
+```css hidden
+ul {
+  padding: 0;
+  font-size: 1.25rem;
+}
+```
+
+```css hidden
+@layer no-support {
+  @supports not (white-space-trim: discard-inner) {
+    body::before {
+      content: "Your browser doesn't support the white-space-trim property";
+      background-color: wheat;
+      display: block;
+      text-align: center;
+      padding: 1rem 0;
+      margin-bottom: 1rem;
+    }
+  }
+}
+```
+
 #### Result
 
 {{EmbedLiveSample("Creating a comma-separated list", "", 150)}}
 
-In the first list, the line breaks between the `<li>` elements in the source code are rendered as spaces. As a result, there is a space before each comma.
-
-In the second list, `white-space-trim: discard-before` on the `::before` pseudo-element removes the white space before each comma, so the items are separated correctly.
+In the first list, the line breaks between the `<li>` elements in the source code are rendered as spaces, so there's a space before each comma. In the second list, `discard-before` removes the white space before each comma, so the items are separated correctly.
 
 ## Specifications
 
