@@ -926,7 +926,7 @@ The `document.parsed`, `document.contentLoaded`, and `document.loaded` propertie
 
 ### `runScripts` option for `setHTMLUnsafe()`
 
-The `runScripts` option of {{domxref("Element.setHTMLUnsafe()")}} and {{domxref("ShadowRoot.setHTMLUnsafe()")}} is supported. When it's set to `true`, {{htmlelement("script")}} elements in the inserted HTML are run; by default they are inserted but never run. ([Firefox bug 2074433](https://bugzil.la/2074433)).
+The `runScripts` option of {{domxref("Element.setHTMLUnsafe()")}} and {{domxref("ShadowRoot.setHTMLUnsafe()")}} is now supported. Setting it to `true` allows {{htmlelement("script")}} elements in the inserted HTML to be run; by default, the inserted script elements do not run. ([Firefox bug 2074433](https://bugzil.la/2074433)).
 
 | Release channel   | Version added | Enabled by default? |
 | ----------------- | ------------- | ------------------- |
