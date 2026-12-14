@@ -10,7 +10,7 @@ The [CSS overflow](/en-US/docs/Web/CSS/Guides/Overflow) module defines features 
 
 ## Carousel concepts
 
-**Carousels** are a common feature on the web. They typically take the form of a scrolling content area containing several items, such as presentation slides, ads, headline news stories, or key product features.
+**Carousels** are a common feature on the web. They typically take the form of a scrolling content area containing several items, such as presentation slides, ads, headline news stories, or key product features. Such content is sometimes navigated between as a set of tabs, and sometimes like regular pages of content.
 
 Users can move through the items by clicking or activating navigational buttons or by swiping. The navigation usually includes:
 
@@ -18,8 +18,6 @@ Users can move through the items by clicking or activating navigational buttons 
   - : Generally "previous" and "next" buttons or links.
 - **scroll markers**
   - : A series of button or link icons, each representing one or more items depending on how many items are shown at each scroll position within the carousel.
-
-![A carousel with a content area in the middle, previous and next buttons to the left and right, and scroll markers at the bottom](/shared-assets/images/diagrams/css/carousels/carousel.svg)
 
 A key feature of carousels is **pagination** — the items feel like separate pieces of content that are moved between rather than forming one continuous section of content. You might show one item at a time or several items on each carousel "page". When several items are visible, you might show an entirely new group of items each time the "next" or "previous" button is pressed. Alternatively, you could add a single new item to one end of the list while moving the item at the other end out of view.
 
@@ -247,15 +245,17 @@ Scroll markers are a group of buttons, each one of which scrolls the carousel to
 
 In this section, we will add scroll markers to the carousel, which involves three main features:
 
-- The {{cssxref("scroll-marker-group")}} property is set on the scroll container element. It needs to be set to a non-`none` value for the {{cssxref("::scroll-marker-group")}} pseudo-element to be generated; its value specifies where the scroll marker group appears in the carousel's tab order and layout box order (but not DOM structure) — `before` puts it at the start, before the scroll buttons, while `after` puts it at the end.
+- The {{cssxref("scroll-marker-group")}} property is set on the scroll container element. It needs to be set to a non-`none` value for the {{cssxref("::scroll-marker-group")}} pseudo-element to be generated. Its value consists of one or two keywords:
+  - The first, mandatory keyword specifies where the scroll marker group appears in the carousel's tab order and layout box order (but not DOM structure) — `before` puts it at the start, before the scroll buttons, while `after` puts it at the end.
+  - The second, optional keyword specifies how the `::scroll-marker-group` will behave. This can be [`links`](/en-US/docs/Web/CSS/Reference/Properties/scroll-marker-group#links_2) to make the scroll markers behave like regular navigation links, or [`tabs`](/en-US/docs/Web/CSS/Reference/Properties/scroll-marker-group#tabs_2) to make the scroll markers and associated content behave like a tablist component. If the second keyword is not specified, the behavior defaults to `links`.
 - The {{cssxref("::scroll-marker-group")}} pseudo-element exists inside a scroll container, and is used to collect together, contain, and lay out scroll markers as a whole group.
 - {{cssxref("::scroll-marker")}} pseudo-elements exist inside the children and {{cssxref("::column")}} fragments of a scroll container ancestor, and represent their scroll markers. These are collected inside the ancestor's {{cssxref("::scroll-marker-group")}} for layout purposes.
 
-To begin with, the list's `scroll-marker-group` property is set to `after`, so the `::scroll-marker-group` pseudo-element is placed after the list's DOM content in the focus and layout box order; this means it comes after the scroll buttons:
+To begin with, the list's `scroll-marker-group` property is set to `after tabs`, so the `::scroll-marker-group` pseudo-element is placed after the content and the scroll markers plus content behave like a tablist:
 
 ```css live-sample___first-example
 ul {
-  scroll-marker-group: after;
+  scroll-marker-group: after tabs;
 }
 ```
 
@@ -304,9 +304,6 @@ li::scroll-marker:target-current {
   background-color: black;
 }
 ```
-
-> [!NOTE]
-> When a scroll marker group container is created on a scroll container using the `scroll-marker-group` property, the scroll container is rendered with [`tablist`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/tablist_role)/[`tab`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/tab_role) semantics. You can <kbd>Tab</kbd> to it with the keyboard, then move between the different "pages" using the left and right (or up and down) cursor keys, which also changes the state of the associated scroll markers and scroll buttons as expected. The scroll markers can also be tabbed between normally, as expected.
 
 ## Single page carousel final result
 
@@ -515,7 +512,7 @@ ul::scroll-button(right) {
 }
 
 ul {
-  scroll-marker-group: after;
+  scroll-marker-group: after tabs;
 }
 
 ul::scroll-marker-group {
