@@ -117,7 +117,7 @@ When you remove a tab's override, the tab uses its user context's override if on
 
 ## Examples
 
-### Setting screen orientation for a phone
+### Overriding screen orientation for a phone
 
 Assume you have a [WebDriver BiDi connection](/en-US/docs/Web/WebDriver/How_to/Create_BiDi_connection) and an [active session](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/session/new).
 
