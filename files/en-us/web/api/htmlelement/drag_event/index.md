@@ -45,6 +45,7 @@ A {{domxref("DragEvent")}}. Inherits from {{domxref("Event")}}.
   <div id="draggable" draggable="true">This div is draggable</div>
 </div>
 <div class="dropzone" id="drop-target"></div>
+<button id="reset" type="button">Reset</button>
 ```
 
 #### CSS
@@ -130,9 +131,16 @@ target.addEventListener("drop", (event) => {
     event.target.appendChild(dragged);
   }
 });
+
+const reset = document.getElementById("reset");
+reset.addEventListener("click", () => {
+  window.location.reload();
+});
 ```
 
 #### Result
+
+Drag the element into the second drop zone. Reset the example by pressing the "Reset" button.
 
 {{EmbedLiveSample('Drag and drop example')}}
 
