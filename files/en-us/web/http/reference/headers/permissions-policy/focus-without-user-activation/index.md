@@ -11,7 +11,7 @@ sidebar: http
 
 {{SeeCompatTable}}
 
-The HTTP {{HTTPHeader("Permissions-Policy")}} header **`focus-without-user-activation`** directive controls whether focus can be changed programmatically or automatically without {{glossary("Transient activation", "transient user activation")}}. 
+The HTTP {{HTTPHeader("Permissions-Policy")}} header **`focus-without-user-activation`** directive controls whether focus can be changed programmatically or automatically without {{glossary("Transient activation", "transient user activation")}}.
 This lets an embedding page prevent embedded content from taking focus without user interaction.
 
 The directive applies to:
