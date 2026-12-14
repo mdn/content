@@ -36,7 +36,7 @@ Firefox 162 was released on [December 8, 2026](https://whattrainisitnow.com/rele
 
 ### HTTP
 
-- Streaming request bodies are now supported by default on all channels. You can pass a {{domxref("ReadableStream")}} as the `body` of a {{domxref("Request")}}, enabling incremental upload without buffering the full payload first. ([Firefox bug 2089458](https://bugzil.la/2089458))
+- Request bodies can now be streamed, allowing web applications to send data incrementally using a {{domxref("ReadableStream")}} (without buffering the entire body first). The `ReadableStream` can be passed as the [`body`](/en-US/docs/Web/API/RequestInit#body) of a {{domxref("Window.fetch()", "fetch()")}} call or a {{domxref("Request")}}, with the [`duplex`](/en-US/docs/Web/API/RequestInit#duplex) option set to `"half"`. Streaming uploads require an HTTP/2 or HTTP/3 connection. The {{domxref("Request.body")}} and {{domxref("Request.duplex")}} properties are also now supported. ([Firefox bug 2089458](https://bugzil.la/2089458))
 
 ### APIs
 
