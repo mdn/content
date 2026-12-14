@@ -10,7 +10,7 @@ sidebar: cssref
 The **`white-space-collapse`** [CSS](/en-US/docs/Web/CSS) property controls how {{Glossary("whitespace", "white space")}} inside an element is collapsed.
 
 > [!NOTE]
-> The `white-space-collapse` and {{CSSxRef("text-wrap-mode")}} properties can be declared together using the {{CSSxRef("white-space")}} shorthand property.
+> The `white-space-collapse`, {{CSSxRef("text-wrap-mode")}}, and {{CSSxRef("white-space-trim")}} properties can be declared together using the {{CSSxRef("white-space")}} shorthand property.
 
 ## Syntax
 
@@ -126,6 +126,6 @@ h2 {
 
 ## See also
 
-- Shorthand for `white-space-collapse` and {{CSSxRef("text-wrap-mode")}}: The {{CSSxRef("white-space")}} property.
+- Shorthand for `white-space-collapse`, {{CSSxRef("text-wrap-mode")}}, and {{CSSxRef("white-space-trim")}}: The {{CSSxRef("white-space")}} property.
 - [CSS text module](/en-US/docs/Web/CSS/Guides/Text)
 - [Handling whitespace in CSS](/en-US/docs/Web/CSS/Guides/Text/Whitespace)
