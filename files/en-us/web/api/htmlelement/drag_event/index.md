@@ -46,6 +46,7 @@ A {{domxref("DragEvent")}}. Inherits from {{domxref("Event")}}.
 </div>
 <div class="dropzone" id="drop-target"></div>
 <button id="reset" type="button">Reset</button>
+<pre id="log"></pre>
 ```
 
 #### CSS
@@ -83,10 +84,22 @@ body {
 ```js
 let dragged;
 
+const logElement = document.getElementById("log");
+function log(text) {
+  logElement.innerText = text;
+}
+
 /* events fired on the draggable target */
 const source = document.getElementById("draggable");
 source.addEventListener("drag", (event) => {
-  console.log("dragging");
+  // Show the pointer coordinates of the latest drag event
+  log(
+    [
+      `clientX: ${event.clientX}, clientY: ${event.clientY}`,
+      `pageX: ${event.pageX}, pageY: ${event.pageY}`,
+      `screenX: ${event.screenX}, screenY: ${event.screenY}`,
+    ].join("\n"),
+  );
 });
 
 source.addEventListener("dragstart", (event) => {
@@ -140,9 +153,9 @@ reset.addEventListener("click", () => {
 
 #### Result
 
-Drag the element into the second drop zone. Reset the example by pressing the "Reset" button.
+Drag the element into the second drop zone. While you drag, the log shows the pointer coordinates from the latest `drag` event. Reset the example by pressing the "Reset" button.
 
-{{EmbedLiveSample('Drag and drop example')}}
+{{EmbedLiveSample('Drag and drop example', '100%', '230')}}
 
 ## Specifications
 
