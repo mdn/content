@@ -35,6 +35,8 @@ exportKey(format, key)
 - `format`
   - : A string value describing the data format in which the key should be exported. It can be one of the following:
     - `raw`: [Raw](/en-US/docs/Web/API/SubtleCrypto/importKey#raw) format.
+    - `raw-secret`: [Raw secret](/en-US/docs/Web/API/SubtleCrypto/importKey#raw_secret) format.
+    - `raw-public`: [Raw public](/en-US/docs/Web/API/SubtleCrypto/importKey#raw_public) format.
     - `pkcs8`: [PKCS #8](/en-US/docs/Web/API/SubtleCrypto/importKey#pkcs_8) format.
     - `spki`: [SubjectPublicKeyInfo](/en-US/docs/Web/API/SubtleCrypto/importKey#subjectpublickeyinfo) format.
     - `jwk`: [JSON Web Key](/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key) format.
@@ -58,7 +60,7 @@ The promise is rejected when one of the following exceptions is encountered:
 - `InvalidAccessError` {{domxref("DOMException")}}
   - : Raised when trying to export a non-extractable key.
 - `NotSupportedError` {{domxref("DOMException")}}
-  - : Raised when trying to export in an unknown format.
+  - : The key's algorithm doesn't support the given `format`: for example, `raw-secret` with an ECDSA key, or `raw-public` with an AES key.
 - {{jsxref("TypeError")}}
   - : Raised when trying to use an invalid format.
 

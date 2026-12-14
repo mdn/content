@@ -23,6 +23,8 @@ importKey(format, keyData, algorithm, extractable, keyUsages)
 - `format`
   - : A string describing the data format of the key to import. It can be one of the following:
     - `raw`: [Raw](#raw) format.
+    - `raw-secret`: [Raw secret](#raw_secret) format.
+    - `raw-public`: [Raw public](#raw_public) format.
     - `pkcs8`: [PKCS #8](#pkcs_8) format.
     - `spki`: [SubjectPublicKeyInfo](#subjectpublickeyinfo) format.
     - `jwk`: [JSON Web Key](#json_web_key) format.
@@ -67,6 +69,8 @@ A [`Promise`](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) that 
 
 The promise is rejected when one of the following exceptions is encountered:
 
+- `NotSupportedError` {{domxref("DOMException")}}
+  - : The algorithm doesn't support the given `format`: for example, `raw-secret` with an ECDSA key, or `raw-public` with an AES key.
 - `SyntaxError` {{domxref("DOMException")}}
   - : Raised when `keyUsages` is empty but the unwrapped key is of type `secret` or `private`.
 - {{jsxref("TypeError")}}
@@ -74,13 +78,44 @@ The promise is rejected when one of the following exceptions is encountered:
 
 ## Supported formats
 
-This API supports four different key import/export formats: Raw, PKCS #8, SubjectPublicKeyInfo, and JSON Web Key.
+This API supports the following key import/export formats: Raw, Raw secret, Raw public, PKCS #8, SubjectPublicKeyInfo, and JSON Web Key.
 
 ### Raw
 
-You can use this format to import or export AES or HMAC secret keys, or Elliptic Curve public keys (ECDSA or ECDH).
+You can use this format to import or export secret or public keys where supported (for some algorithms, the methods accept [`raw-secret`](#raw_secret) or [`raw-public`](#raw_public) but not `raw`).
+In this format the key is supplied as an [`ArrayBuffer`](/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer) containing only the raw bytes for the key.
+The data doesn't say which algorithm the key is for, or whether it is a public, private, or secret key.
 
-In this format the key is supplied as an [`ArrayBuffer`](/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer) containing the raw bytes for the key.
+The methods accept `raw` for these algorithms:
+
+- AES-CBC, AES-CTR, AES-GCM, and AES-KW: import or export secret keys.
+- HMAC: import or export secret keys.
+- HKDF and PBKDF2: import secret keys only.
+- ECDSA and ECDH: import or export public keys.
+- Ed25519 and X25519: import or export public keys.
+
+Note that when importing Elliptic Curve public keys, the data may contain _compressed_ elliptic curve points.
+
+### Raw secret
+
+You can use this format to import or export secret keys where supported (for some algorithms, the methods accept `raw-secret` but not `raw`).
+In this format the key is supplied as an [`ArrayBuffer`](/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer) containing only the raw bytes for the key, as in the [Raw](#raw) format.
+
+The methods accept either `raw-secret` or `raw` for these algorithms:
+
+- AES-CBC, AES-CTR, AES-GCM, and AES-KW: import or export.
+- HMAC: import or export.
+- HKDF and PBKDF2: import only.
+
+### Raw public
+
+You can use this format to import or export public keys where supported (for some algorithms, the methods accept `raw-public` but not `raw`).
+In this format the key is supplied as an [`ArrayBuffer`](/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer) containing only the raw bytes for the key, as in the [Raw](#raw) format.
+
+The methods accept either `raw-public` or `raw` for these algorithms:
+
+- ECDSA and ECDH: import or export.
+- Ed25519 and X25519: import or export.
 
 Note that when importing Elliptic Curve public keys, the data may contain _compressed_ elliptic curve points.
 
