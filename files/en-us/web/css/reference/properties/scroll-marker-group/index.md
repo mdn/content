@@ -70,7 +70,7 @@ This property is specified as either the keyword `none`, or a position keyword (
 
 When [creating CSS carousels](/en-US/docs/Web/CSS/Guides/Overflow/Carousels), the `scroll-marker-group` property is used to specify whether an associated {{glossary("scroll container")}} has a {{cssxref("::scroll-marker-group")}} pseudo-element generated, and if so, where it is generated and how it behaves.
 
-The default value of `scroll-marker-group` is none, which means no `::scroll-marker-group` is generated. If you set its value to the `before` or `after` keyword, a `::scroll-marker-group` will be generated and placed `before` _or_ `after` the contents of the scroll group container in the default visual and tab order, respectively.
+The default value of `scroll-marker-group` is `none`, which means no `::scroll-marker-group` is generated. If you set its value to the `before` or `after` keyword, a `::scroll-marker-group` will be generated and placed `before` _or_ `after` the contents of the scroll group container in the default visual and tab order, respectively.
 
 The `scroll-marker-group` property also accepts a second, optional, mode keyword, which specifies how the `::scroll-marker-group` will behave. This can be one of the following:
 
@@ -78,10 +78,10 @@ The `scroll-marker-group` property also accepts a second, optional, mode keyword
   - : The generated group behaves like a navigation component. Specifically, it behaves like a {{htmlelement("nav")}} element, with the `::scroll-marker-group` pseudo-element having a role of [`navigation`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/navigation_role), and the contained {{cssxref("::scroll-marker")}} pseudo-elements having a role of [`link`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/link_role). Notable behavior includes:
     - The sequential content items inside the scroll container keep their default roles. They are general content items that are navigated to using the scroll marker group.
     - Each `::scroll-marker` is a separate tab stop — they are tabbed to individually to focus them.
-    - To jump to a content item, its corresponding `::scroll-marker` needs to be activated (that is, clicked, or focused follows by the <kbd>Return</kbd> key).
+    - To jump to a content item, its corresponding `::scroll-marker` needs to be activated (that is, clicked, or focused followed by pressing the <kbd>Return</kbd> key).
     - When a `::scroll-marker` is activated, the sequential focus starting point is moved to the corresponding content item. This means that the next time you press tab, the focus will move to the first focusable element inside that content item.
 - `tabs`: For tabbed content
-  - : The generated group and its associated content items behave like a tablist component, following the [WAI-ARIA APG Tabs Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/). The the `::scroll-marker-group` pseudo-element has a role of [`tablist`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/tablist_role), the contained `::scroll-marker` pseudo-elements have a role of [`tab`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/tab_role), and the associated content items have a role of [`tabpanel`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/tabpanel_role).
+  - : The generated group and its associated content items behave like a tablist component, following the [WAI-ARIA APG Tabs Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/). The `::scroll-marker-group` pseudo-element has a role of [`tablist`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/tablist_role), the contained `::scroll-marker` pseudo-elements have a role of [`tab`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/tab_role), and the associated content items have a role of [`tabpanel`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/tabpanel_role).
 
     > [!NOTE]
     > If the associated content items are {{cssxref("::column")}} pseudo-elements, the `tabpanel` role is given to the `::column`'s originating element.

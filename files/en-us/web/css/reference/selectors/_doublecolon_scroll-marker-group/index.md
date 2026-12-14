@@ -37,7 +37,7 @@ scroll-marker-group: after;
 
 As an accessibility best practice, match the visual rendering position of the scroll marker group container with the tab order. When positioning the group at the start of the content, put it at the beginning of the tab order using `before`. When positioning the group at the end of the content, put it at the end of the tab order using `after`.
 
-The `scroll-marker-group` property can also accept a second (space-separated) keyword, specifying the mode (or behavior) of the generated `::scroll-marker-group`. The default `links` value causes it to behave like a navigation menu, whereas the `tabs` value causes it to behave like a `tablist`. See the `scroll-marker-group` property reference page for more [details](/en-US/docs/Web/CSS/Reference/Properties/scroll-marker-group#links_2) of the two behaviors, and an [example](/en-US/docs/Web/CSS/Reference/Properties/scroll-marker-group#comparison_of_different_mode_values) illustrating the diferences.
+The `scroll-marker-group` property can also accept a second (space-separated) keyword, specifying the mode (or behavior) of the generated `::scroll-marker-group`. The default `links` value causes it to behave like a navigation menu, whereas the `tabs` value causes it to behave like a `tablist`. See the `scroll-marker-group` property reference page for more [details](/en-US/docs/Web/CSS/Reference/Properties/scroll-marker-group#links_2) of the two behaviors, and an [example](/en-US/docs/Web/CSS/Reference/Properties/scroll-marker-group#comparison_of_different_mode_values) illustrating the differences.
 
 ```css
 scroll-marker-group: before links;
