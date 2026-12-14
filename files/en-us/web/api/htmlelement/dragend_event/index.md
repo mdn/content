@@ -8,9 +8,9 @@ browser-compat: api.HTMLElement.dragend_event
 
 {{APIRef("HTML Drag and Drop API")}}
 
-The `dragend` event is fired when a drag operation ends (by releasing a mouse button or hitting the escape key).
+The `dragend` event of the {{domxref("HTMLElement")}} interface is fired when a drag operation ends (by releasing a mouse button or hitting the escape key). It is fired at the element being dragged, or for a text selection, at the text node where the drag started.
 
-This event is cancelable and may bubble up to the {{domxref("Document")}} and {{domxref("Window")}} objects.
+This event is not cancelable and may bubble up to the {{domxref("Document")}} and {{domxref("Window")}} objects.
 
 ## Syntax
 
@@ -28,7 +28,7 @@ ondragend = (event) => { }
 
 ## Event type
 
-A {{domxref("DragEvent")}}. Inherits from {{domxref("Event")}}.
+A {{domxref("DragEvent")}}. Inherits from {{domxref("MouseEvent")}}, {{domxref("UIEvent")}}, and {{domxref("Event")}}.
 
 {{InheritanceDiagram("DragEvent")}}
 

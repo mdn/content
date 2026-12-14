@@ -8,9 +8,9 @@ browser-compat: api.HTMLElement.dragover_event
 
 {{APIRef("HTML Drag and Drop API")}}
 
-The `dragover` event is fired repeatedly when an element or text selection is being dragged over a potential drop target.
+The `dragover` event of the {{domxref("HTMLElement")}} interface is fired repeatedly when an element or a text selection is being dragged over a potential drop target. It is fired at that drop target.
 
-The firing frequency depends on the browser, operating system, and pointer movement. The `dragover` event can continue to fire while the pointer is stationary, and can fire more frequently while it is moving. Do not rely on a fixed interval or expect an event for every pointer movement. The [HTML specification](https://html.spec.whatwg.org/multipage/dnd.html#drag-and-drop-processing-model) uses a firing frequency of roughly 350 ms (±200 ms). In practice, browsers use native drag updates and platform-specific timers to dispatch these events, so this interval does not describe all browser behavior.
+How often the `dragover` event fires depends on the browser, operating system, and pointer movement. The event can continue to fire while the pointer is stationary and can fire more frequently while it is moving. Do not rely on a fixed interval or expect an event for every pointer movement. The HTML specification says the event fires every 350 ms (±200 ms), but in practice browsers fire it based on the operating system's own drag-and-drop updates and timers, so this interval does not describe all browser behavior.
 
 This event is cancelable and may bubble up to the {{domxref("Document")}} and {{domxref("Window")}} objects.
 
@@ -30,7 +30,7 @@ ondragover = (event) => { }
 
 ## Event type
 
-A {{domxref("DragEvent")}}. Inherits from {{domxref("Event")}}.
+A {{domxref("DragEvent")}}. Inherits from {{domxref("MouseEvent")}}, {{domxref("UIEvent")}}, and {{domxref("Event")}}.
 
 {{InheritanceDiagram("DragEvent")}}
 
@@ -100,7 +100,7 @@ target.addEventListener("drop", (event) => {
   // prevent default action (open as link for some elements)
   event.preventDefault();
   // move dragged element to the selected drop target
-  if (event.target.className === "dropzone") {
+  if (dragged && event.target.className === "dropzone") {
     dragged.parentNode.removeChild(dragged);
     event.target.appendChild(dragged);
   }

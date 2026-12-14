@@ -8,7 +8,7 @@ browser-compat: api.HTMLElement.drop_event
 
 {{APIRef("HTML Drag and Drop API")}}
 
-The **`drop`** event is fired when an element or text selection is dropped on a valid drop target. To ensure that the `drop` event always fires as expected, you should always include a [`preventDefault()`](/en-US/docs/Web/API/Event/preventDefault) call in the part of your code which handles the [`dragover`](/en-US/docs/Web/API/HTMLElement/dragover_event) event.
+The **`drop`** event of the {{domxref("HTMLElement")}} interface is fired when an element or a text selection is dropped on a valid drop target. It is fired at that drop target. To ensure that the `drop` event always fires as expected, you should always include a [`preventDefault()`](/en-US/docs/Web/API/Event/preventDefault) call in the part of your code which handles the [`dragover`](/en-US/docs/Web/API/HTMLElement/dragover_event) event.
 
 This event is cancelable and may bubble up to the {{domxref("Document")}} and {{domxref("Window")}} objects.
 
@@ -28,7 +28,7 @@ ondrop = (event) => { }
 
 ## Event type
 
-A {{domxref("DragEvent")}}. Inherits from {{domxref("Event")}}.
+A {{domxref("DragEvent")}}. Inherits from {{domxref("MouseEvent")}}, {{domxref("UIEvent")}}, and {{domxref("Event")}}.
 
 {{InheritanceDiagram("DragEvent")}}
 
@@ -98,7 +98,7 @@ target.addEventListener("drop", (event) => {
   // prevent default action (open as a link for some elements)
   event.preventDefault();
   // move dragged element to the selected drop target
-  if (event.target.className === "dropzone") {
+  if (dragged && event.target.className === "dropzone") {
     dragged.parentNode.removeChild(dragged);
     event.target.appendChild(dragged);
   }
