@@ -155,6 +155,7 @@ css.selectors.headingfunction
 CSS_RGBCOLOR
 csslint
 cssref
+CSSRGB
 cssruleview
 cssxref
 ctron
@@ -324,6 +325,7 @@ indexeddb-examples
 indexifembedded
 inputreport
 inputsourceschange
+installresult
 interestfor
 intitle
 intl.uidirection.locale
@@ -559,6 +561,7 @@ onefive
 onendstreaming
 ongesturestart
 onInputCancelled
+oninstallresult
 oninterest
 onlocation
 onloseinterest
@@ -721,7 +724,9 @@ sdch
 sdrag
 searchjl
 searchplugins
+sectionfooter
 sectionhead
+sectionheader
 security.insecure_connection_text.pbmode
 seekbackward
 seekforward

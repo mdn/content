@@ -50,6 +50,8 @@ Revoking the blob URL immediately after the image gets rendered would make the i
 
 Access to resources via blob URLs are subject to the same restrictions as all other storage mechanisms, i.e., [state partitioning](/en-US/docs/Web/Privacy/Guides/State_Partitioning). Blob URLs have an associated creator origin (which is stored in the URL itself) and can only be fetched from environments where the storage key matches that of the creator environment. Blob URL _navigations_ are not subject to this restriction, although browsers may enforce privacy measures such as [`noopener`](/en-US/docs/Web/HTML/Reference/Attributes/rel/noopener) for cross-site navigations to a blob URL.
 
+Another exception to the storage key restriction is that a top-level document loaded from a blob URL can fetch its own URL, even if the storage key differs. For example, if a third-party {{HTMLElement("iframe")}} creates a blob URL for a media file and opens it in a new window with {{domxref("Window.open()")}}, the browser displays it in a document it generates for the media file, whose media element can still load the blob URL.
+
 ### Using object URLs for media streams
 
 In older versions of the Media Source specification, attaching a stream to a {{HTMLElement("video")}} element required creating an object URL for the {{domxref("MediaStream")}}. This is no longer necessary, and browsers are removing support for doing this.

@@ -2,6 +2,8 @@
 title: <xsl:processing-instruction>
 slug: Web/XML/XSLT/Reference/Element/processing-instruction
 page-type: xslt-element
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

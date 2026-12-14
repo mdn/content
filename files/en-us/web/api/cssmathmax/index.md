@@ -13,7 +13,7 @@ The **`CSSMathMax`** interface of the [CSS Typed Object Model API](/en-US/docs/W
 
 ## Constructor
 
-- {{domxref("CSSMathMax.CSSMathMax", "CSSMathMax()")}} {{Experimental_Inline}}
+- {{domxref("CSSMathMax.CSSMathMax", "CSSMathMax()")}}
   - : Creates a new `CSSMathMax` object.
 
 ## Instance properties

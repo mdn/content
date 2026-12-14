@@ -3,12 +3,10 @@ title: "CSSMathMax: CSSMathMax() constructor"
 short-title: CSSMathMax()
 slug: Web/API/CSSMathMax/CSSMathMax
 page-type: web-api-constructor
-status:
-  - experimental
 browser-compat: api.CSSMathMax.CSSMathMax
 ---
 
-{{SeeCompatTable}}{{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
+{{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
 The **`CSSMathMax()`** constructor creates a new {{domxref("CSSMathMax")}} object which represents the CSS {{CSSXref('max', 'max()')}} function.
 

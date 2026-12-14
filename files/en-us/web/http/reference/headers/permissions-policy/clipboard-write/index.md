@@ -3,9 +3,14 @@ title: "Permissions-Policy: clipboard-write directive"
 short-title: clipboard-write
 slug: Web/HTTP/Reference/Headers/Permissions-Policy/clipboard-write
 page-type: http-permissions-policy-directive
+status:
+  - experimental
+  - non-standard
 browser-compat: http.headers.Permissions-Policy.clipboard-write
 sidebar: http
 ---
+
+{{SeeCompatTable}}{{non-standard_header}}
 
 The HTTP {{HTTPHeader('Permissions-Policy')}} header `clipboard-write` directive controls whether the current document is allowed to write data to the system clipboard using the {{domxref("Clipboard.write", "write()")}} and {{domxref("Clipboard.writeText", "writeText()")}} methods of the [Clipboard API](/en-US/docs/Web/API/Clipboard_API).
 

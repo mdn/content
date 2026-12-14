@@ -2,6 +2,8 @@
 title: <xsl:decimal-format>
 slug: Web/XML/XSLT/Reference/Element/decimal-format
 page-type: xslt-element
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

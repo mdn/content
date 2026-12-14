@@ -152,10 +152,20 @@ They can be passed trusted types (`TrustedHTML`, `TrustedScript`, or `TrustedScr
 - {{domxref("Element.insertAdjacentHTML")}}
 - {{domxref("Element.outerHTML")}}
 - {{domxref("Element.setHTMLUnsafe()")}}
+- {{domxref("Element.appendHTMLUnsafe()")}}
+- {{domxref("Element.prependHTMLUnsafe()")}}
+- {{domxref("Element.afterHTMLUnsafe()")}}
+- {{domxref("Element.beforeHTMLUnsafe()")}}
+- {{domxref("Element.replaceWithHTMLUnsafe()")}}
 - {{domxref("HTMLIFrameElement.srcdoc")}}
 - {{domxref("Range.createContextualFragment()")}}
 - {{domxref("ShadowRoot.innerHTML")}}
 - {{domxref("ShadowRoot.setHTMLUnsafe()")}}
+- {{domxref("ShadowRoot.appendHTMLUnsafe()")}}
+- {{domxref("ShadowRoot.prependHTMLUnsafe()")}}
+- {{domxref("CharacterData.afterHTMLUnsafe()")}}
+- {{domxref("CharacterData.beforeHTMLUnsafe()")}}
+- {{domxref("CharacterData.replaceWithHTMLUnsafe()")}}
 
 #### TrustedScript
 

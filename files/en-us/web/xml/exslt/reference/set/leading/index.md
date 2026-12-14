@@ -2,6 +2,8 @@
 title: set:leading()
 slug: Web/XML/EXSLT/Reference/set/leading
 page-type: exslt-function
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

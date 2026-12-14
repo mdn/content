@@ -7,7 +7,7 @@ browser-compat: css.types.basic-shape
 sidebar: cssref
 ---
 
-The **`<basic-shape>`** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) represents a shape used in the {{cssxref("border-shape")}}, {{cssxref("clip-path")}}, {{cssxref("offset-path")}}, and {{cssxref("shape-outside")}} properties.
+The **`<basic-shape>`** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) represents a shape.
 
 {{InteractiveExample("CSS Demo: &lt;basic-shape&gt;")}}
 
@@ -60,9 +60,49 @@ clip-path: path("M 50,245 A 160,160 0,0,1 360,120 z");
 }
 ```
 
+## Associated properties
+
+This data type is accepted in the value of the following CSS properties:
+
+- {{cssxref("border-shape")}}
+- {{cssxref("clip-path")}}
+- {{cssxref("offset")}}
+- {{cssxref("offset-path")}}
+- {{cssxref("shape-outside")}}
+
 ## Syntax
 
-The `<basic-shape>` data type is used to create basic shapes including rectangles by [container inset](#syntax_for_rectangles_by_container_insets), by [coordinate distance](#syntax_for_rectangles_by_distance), or by [set dimensions](#syntax_for_rectangles_with_dimensions), [circles](#syntax_for_circles), [ellipses](#syntax_for_ellipses), [polygons](#syntax_for_polygons), [paths](#syntax_for_paths), and [author created shapes](#syntax_for_shapes). These basic shapes are defined using one `<basic_shape>` CSS functions, with each value requiring a parameter that follows the shape's function-specific syntax.
+```plain
+<basic-shape> = <basic-shape-rect> | <circle()> | <ellipse()> |  <polygon()> | <path()> | <shape()>
+```
+
+### Values
+
+The `<basic-shape>` data type is defined using a data type or function chosen from the following list:
+
+- `<basic-shape-rect>`
+  - : One of three rectangle functions: {{cssxref("basic-shape/inset","inset()")}}, {{cssxref("basic-shape/rect","rect()")}}, or {{cssxref("basic-shape/xywh","xywh()")}}.
+
+- {{cssxref("basic-shape/circle","circle()")}}
+  - : A circle specified as a `<radial-size>` defining the circle's radius and an optional `<position>` defining the center of the circle.
+
+- {{cssxref("basic-shape/ellipse","ellipse()")}}
+  - : An ellipse specified by two `<radial-size>` values defining the horizontal and vertical radii and an optional `<position>` defining the center of the ellipse.
+
+- {{cssxref("basic-shape/polygon","polygon()")}}
+  - : A polygon specified by a set of comma-separated coordinate pairs, optionally preceded by a {{SVGAttr("fill-rule")}}, a corner-rounding parameter, or both.
+
+- {{cssxref("basic-shape/path","path()")}}
+  - : A custom shape specified by a quoted SVG path definition, optionally preceded by a {{SVGAttr("fill-rule")}}.
+
+- {{cssxref("basic-shape/shape","shape()")}}
+  - : A custom shape starting `from` a coordinate pair, followed by a series of shape commands, optionally preceded by a {{SVGAttr("fill-rule")}}.
+
+## Description
+
+The `<basic-shape>` data type is used to create basic shapes including rectangles (by [container inset](#syntax_for_rectangles_by_container_insets), [coordinate distance](#syntax_for_rectangles_by_distance), or [set dimensions](#syntax_for_rectangles_with_dimensions)), [circles](#syntax_for_circles), [ellipses](#syntax_for_ellipses), [polygons](#syntax_for_polygons), [paths](#syntax_for_paths), and [author created shapes](#syntax_for_shapes). The basic shapes are defined using `<basic-shape>` CSS functions, with each function requiring a parameter that follows the shape's function-specific syntax.
+
+When using this data type to define shapes, the reference box is defined by each property that uses `<basic-shape>` values. The coordinate system for the shape has its origin at the top-left corner of the reference box with the x-axis running to the right and the y-axis running downwards. All the lengths expressed in percentages are resolved from the used dimensions of the reference box.
 
 ### Common parameters
 
@@ -177,7 +217,7 @@ shape( <'fill-rule'>? from <coordinate-pair> , <shape-command># )
 
 The `from <coordinate-pair>` parameter represents the starting point for the first shape command, and `<shape-command>` defines one or more shape commands, which are similar to the [SVG path commands](/en-US/docs/Web/SVG/Reference/Attribute/d#path_commands). The `shape()` function is not a valid {{cssxref("shape-outside")}} property value.
 
-## Description
+### Reference box
 
 When creating a shape, the reference box is defined by the property that uses `<basic-shape>` values. The coordinate system for the shape has its origin at the top-left corner of the element's margin box by default, with the x-axis running to the right and the y-axis running downwards. All the lengths expressed in percentages are resolved from the dimensions of the reference box.
 

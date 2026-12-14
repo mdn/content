@@ -24,7 +24,7 @@ For example, to provide attribution for this page, you can write:
 > ["Attributions and copyright licensing"](/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license) by Mozilla Contributors, licensed under [CC-BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/).
 
 You may also want to link "Mozilla Contributors" to a `contributors.txt` file linked in the page footer you're referencing for a list of authors, if reasonable.
-See [Recommended practices for attribution](https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution) for more details.
+See [Recommended practices for attribution](https://wiki.creativecommons.org/Recommended_practices_for_attribution) for more details.
 
 ### Code samples
 

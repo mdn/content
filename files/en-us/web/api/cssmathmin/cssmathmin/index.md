@@ -3,12 +3,10 @@ title: "CSSMathMin: CSSMathMin() constructor"
 short-title: CSSMathMin()
 slug: Web/API/CSSMathMin/CSSMathMin
 page-type: web-api-constructor
-status:
-  - experimental
 browser-compat: api.CSSMathMin.CSSMathMin
 ---
 
-{{SeeCompatTable}}{{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
+{{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
 The **`CSSMathMin()`** constructor creates a new {{domxref("CSSMathMin")}} object that represents the CSS {{CSSXref('min','min()')}} function.
 

@@ -2,6 +2,8 @@
 title: Sets (set)
 slug: Web/XML/EXSLT/Reference/set
 page-type: landing-page
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

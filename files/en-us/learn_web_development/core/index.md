@@ -38,6 +38,6 @@ In particular, if you've never done any coding before, we'd recommend the [Your 
 >
 > ### Try our partner video courses
 >
-> Interested in an interactive video course to complement our articles? Scrimba's [Frontend Developer Career Path](https://scrimba.com/the-frontend-developer-career-path-c0j?via=mdn)<sup>[_MDN learning partner_](/en-US/docs/MDN/Writing_guidelines/Learning_content#partner_links_and_embeds)</sup> also teaches the topics contained in the MDN Core modules and more!
+> Interested in an interactive video course to complement our articles? Scrimba's [Frontend Developer Path](https://scrimba.com/frontend-path-c0j?via=mdn)<sup>[_MDN learning partner_](/en-US/docs/MDN/Writing_guidelines/Learning_content#partner_links_and_embeds)</sup> also teaches the topics contained in the MDN Core modules and more!
 >
 > <mdn-scrim-inline url="https://scrimba.com/s06icdv" scrimtitle="Scrimba + MDN"></scrim-inline>

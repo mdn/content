@@ -138,7 +138,7 @@ If the image is really large and therefore doesn't fit on the screen, don't worr
 This section will cover some essential HTML elements you'll use for marking up text.
 
 > [!NOTE]
-> Scrimba's [The basics of semantic HTML](https://scrimba.com/the-frontend-developer-career-path-c0j/~0xid?via=mdn) <sup>[_MDN learning partner_](/en-US/docs/MDN/Writing_guidelines/Learning_content#partner_links_and_embeds)</sup> is an interactive lesson providing a useful description of HTML, with particular emphasis on why the _semantic_ aspect of it is important.
+> Scrimba's [The basics of semantic HTML](https://scrimba.com/frontend-path-c0j/~0xid?via=mdn) <sup>[_MDN learning partner_](/en-US/docs/MDN/Writing_guidelines/Learning_content#partner_links_and_embeds)</sup> is an interactive lesson providing a useful description of HTML, with particular emphasis on why the _semantic_ aspect of it is important.
 
 ### Headings
 

@@ -2,6 +2,8 @@
 title: <xsl:call-template>
 slug: Web/XML/XSLT/Reference/Element/call-template
 page-type: xslt-element
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

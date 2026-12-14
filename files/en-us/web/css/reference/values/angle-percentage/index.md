@@ -7,9 +7,14 @@ browser-compat: css.types.angle-percentage
 sidebar: cssref
 ---
 
-The **`<angle-percentage>`** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) represents a value that can be either an {{Cssxref("angle")}} or a {{Cssxref("percentage")}}.
+The **`<angle-percentage>`** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) represents a value that can be either an {{Cssxref("angle")}} or a {{Cssxref("percentage")}}, with percentage values resolving to angles.
 
-Where an `<angle-percentage>` is specified as an allowable type, this means that the percentage resolves to an angle and therefore can be used in a {{cssxref("calc()")}} expression.
+## Associated functions
+
+This data type is accepted as a parameter for the following CSS functions:
+
+- {{cssxref("conic-gradient()")}}
+- {{cssxref("repeating-conic-gradient()")}}
 
 ## Syntax
 
