@@ -22,9 +22,9 @@ const response = await fetch("/config_resources/config.json");
 const jsonData = await response.json();
 ```
 
-### Cross-origin requests with host permissions
+### Cross-origin requests
 
-If an extension context attempts to fetch a resource from another origin, such as `https://www.mozilla.org`, the browser blocks the request unless the extension has the appropriate [host permissions](/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/host_permissions).
+When an extension context fetches a resource from another origin, such as `https://www.mozilla.org`, how the browser handles the request depends on whether the extension has the appropriate [host permissions](/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/host_permissions).
 
 When the extension **has** host permissions for the target, the `Origin` header is not included in `GET` and `HEAD` requests, mirroring the behavior of a same-origin request. This behavior means the server treats the request as if it came from the same origin.
 
@@ -130,13 +130,12 @@ browser.runtime.onMessage.addListener(function (request, sender, sendResponse) {
 In the content script:
 
 ```js example-bad
-browser.runtime.sendMessage(
-  {
+browser.runtime
+  .sendMessage({
     contentScriptQuery: "fetchUrl",
-    url: `https://another-site.com/price-query?itemId=${encodeURIComponent(request.itemId)}`,
-  },
-  (response) => parsePrice(response.text()),
-);
+    url: "https://another-site.com/price-query?itemId=12345",
+  })
+  .then((response) => parsePrice(response));
 ```
 
 In this code, the content script can ask the extension to fetch any URL the extension has access to. A malicious web page could forge messages and trick the extension into providing access to cross-origin resources.
@@ -166,10 +165,9 @@ browser.runtime.onMessage.addListener(function (request, sender, sendResponse) {
 And in the content script:
 
 ```js example-good
-browser.runtime.sendMessage(
-  { contentScriptQuery: "queryPrice", itemId: 12345 },
-  (price) => console.log(price),
-);
+browser.runtime
+  .sendMessage({ contentScriptQuery: "queryPrice", itemId: 12345 })
+  .then((price) => console.log(price));
 ```
 
 ### Prefer HTTPS over HTTP
