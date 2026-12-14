@@ -40,7 +40,7 @@ Firefox 162 was released on [December 8, 2026](https://whattrainisitnow.com/rele
 
 ### APIs
 
-- The `raw-secret` and `raw-public` key format aliases are now supported in the [Web Crypto API](/en-US/docs/Web/API/Web_Crypto_API). These can be used as the `format` argument to {{domxref("SubtleCrypto.importKey()")}} and {{domxref("SubtleCrypto.exportKey()")}}. ([Firefox bug 2086697](https://bugzil.la/2086697))
+- The [`raw-secret`](/en-US/docs/Web/API/SubtleCrypto/importKey#raw_secret) and [`raw-public`](/en-US/docs/Web/API/SubtleCrypto/importKey#raw_public) key format aliases are now supported in the [Web Crypto API](/en-US/docs/Web/API/Web_Crypto_API). These can be used as the `format` argument to {{domxref("SubtleCrypto.importKey()")}}, {{domxref("SubtleCrypto.exportKey()")}}, {{domxref("SubtleCrypto.wrapKey()")}}, and {{domxref("SubtleCrypto.unwrapKey()")}}. ([Firefox bug 2086697](https://bugzil.la/2086697))
 
 #### DOM
 
