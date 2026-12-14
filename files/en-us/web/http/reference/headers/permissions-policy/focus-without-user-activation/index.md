@@ -11,12 +11,12 @@ sidebar: http
 
 {{SeeCompatTable}}
 
-The HTTP {{HTTPHeader("Permissions-Policy")}} header **`focus-without-user-activation`** directive controls whether a document can move focus without {{glossary("Transient activation", "transient user activation")}}.
+The HTTP {{HTTPHeader("Permissions-Policy")}} header **`focus-without-user-activation`** directive controls whether focus can be changed programmatically or automatically without {{glossary("Transient activation", "transient user activation")}}. 
 This lets an embedding page prevent embedded content from taking focus without user interaction.
 
 The directive applies to:
 
-- Programmatic focus changes, such as calls to {{domxref("HTMLElement.focus()")}} and {{domxref("Window.focus()")}}.
+- Programmatic focus changes via {{domxref("HTMLElement.focus()")}} and {{domxref("Window.focus()")}}.
 - Automatic focus through the [`autofocus`](/en-US/docs/Web/HTML/Reference/Global_attributes/autofocus) attribute.
 - Focus changes when showing a {{htmlelement("dialog")}} or [popover](/en-US/docs/Web/HTML/Reference/Global_attributes/popover).
 
@@ -51,7 +51,7 @@ The default allowlist for `focus-without-user-activation` is `self`.
 
 ### Requiring user activation for focus changes
 
-The following response header disallows focus without user activation in the document and all its embedded iframes:
+The following response header disallows focus without transient activation in the document and all its embedded iframes:
 
 ```http
 Permissions-Policy: focus-without-user-activation=()
