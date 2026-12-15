@@ -756,6 +756,20 @@ This adds the promise-based methods {{domxref("SourceBuffer.appendBufferAsync", 
 - `media.mediasource.experimental.enabled`
   - : Set to `true` to enable.
 
+#### MP3 audio in Media Source Extensions
+
+[Media Source Extensions](/en-US/docs/Web/API/Media_Source_Extensions_API) support MPEG audio, including MP3, using the `audio/mpeg` MIME type (without a `codecs` parameter). This lets you pass `audio/mpeg` to {{domxref("MediaSource.isTypeSupported_static", "MediaSource.isTypeSupported()")}} and {{domxref("MediaSource.addSourceBuffer()")}}, and append raw MP3 data to a {{domxref("SourceBuffer")}}. ([Firefox bug 1169485](https://bugzil.la/1169485)).
+
+| Release channel   | Version added | Enabled by default? |
+| ----------------- | ------------- | ------------------- |
+| Nightly           | 162           | Yes                 |
+| Developer Edition | 162           | No                  |
+| Beta              | 162           | No                  |
+| Release           | 162           | No                  |
+
+- `media.mediasource.mp3.enabled`
+  - : Set to `true` to enable.
+
 #### AVIF compliance strictness
 
 The `image.avif.compliance_strictness` preference can be used to control the _strictness_ applied when processing [AVIF](/en-US/docs/Web/Media/Guides/Formats/Image_types#avif_image) images.
