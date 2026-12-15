@@ -19,7 +19,7 @@ const segments = segmenterFr.segment(string);
 
 console.log(segments.containing(5));
 // Expected output:
-// Object {segment: 'ma', index: 4, input: 'Que ma joie demeure', isWordLike: true}
+// Object { segment: "ma", index: 4, input: "Que ma joie demeure", isWordLike: true }
 ```
 
 ## Syntax

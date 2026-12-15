@@ -15,7 +15,7 @@ The **`codePointAt()`** method of {{jsxref("String")}} values returns a non-nega
 const icons = "☃★♲";
 
 console.log(icons.codePointAt(1));
-// Expected output: "9733"
+// Expected output: 9733
 ```
 
 ## Syntax
