@@ -15,7 +15,7 @@ The **`toLocaleString()`** method of {{jsxref("TypedArray")}} instances returns 
 const uint8 = new Uint32Array([500, 8123, 12]);
 
 console.log(uint8.toLocaleString());
-// Expected output: "500,8123,12"
+// Expected output (with es-ES as the default locale): "500,8123,12"
 
 console.log(uint8.toLocaleString("en-GB"));
 // Expected output: "500,8,123,12"

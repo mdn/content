@@ -23,13 +23,13 @@ const options = {
 };
 
 console.log(event.toLocaleDateString("de-DE", options));
-// Expected output (varies according to local timezone): Donnerstag, 20. Dezember 2012
+// Expected output (varies according to local timezone): "Donnerstag, 20. Dezember 2012"
 
 console.log(event.toLocaleDateString("ar-EG", options));
-// Expected output (varies according to local timezone): الخميس، ٢٠ ديسمبر، ٢٠١٢
+// Expected output (varies according to local timezone): "الخميس، ٢٠ ديسمبر ٢٠١٢"
 
 console.log(event.toLocaleDateString(undefined, options));
-// Expected output (varies according to local timezone and default locale): Thursday, December 20, 2012
+// Expected output (varies according to local timezone and default locale): "Thursday, December 20, 2012"
 ```
 
 ## Syntax
