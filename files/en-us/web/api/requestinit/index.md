@@ -25,7 +25,7 @@ You can also construct a `Request` with a `RequestInit`, and pass the `Request` 
     See the [Attribution Reporting API](/en-US/docs/Web/API/Attribution_Reporting_API) for more details.
 
 - `body` {{optional_inline}}
-  - : The request body contains content to send to the server, for example in a {{httpmethod("POST")}} or {{httpmethod("PUT")}} request. It is specified as an instance of any of the following types:
+  - : The request body contains content to send to the server, for example in a {{httpmethod("POST")}} or {{httpmethod("PUT")}} request (requests that use the `GET` or `HEAD` method can't have a body). It is specified as an instance of any of the following types:
     - a string
     - {{jsxref("ArrayBuffer")}}
     - {{domxref("Blob")}}
@@ -35,6 +35,10 @@ You can also construct a `Request` with a `RequestInit`, and pass the `Request` 
     - {{jsxref("TypedArray")}}
     - {{domxref("URLSearchParams")}}
     - {{domxref("ReadableStream")}}
+
+    Other objects are converted to strings using their `toString()` method. To send a JavaScript object as JSON, convert it with {{jsxref("JSON.stringify()")}} first, and set the `Content-Type` header to `application/json`.
+
+    If the body is a {{domxref("ReadableStream")}}, you must also set the [`duplex`](#duplex) option to `"half"`. See [Streaming the request body](/en-US/docs/Web/API/Fetch_API/Using_Fetch#streaming_the_request_body) for other restrictions.
 
     See [Setting a body](/en-US/docs/Web/API/Fetch_API/Using_Fetch#setting_a_body) for more details.
 
