@@ -2,6 +2,8 @@
 title: Strings (str)
 slug: Web/XML/EXSLT/Reference/str
 page-type: landing-page
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

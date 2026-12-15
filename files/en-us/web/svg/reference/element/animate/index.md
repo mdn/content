@@ -14,7 +14,14 @@ The **`<animate>`** [SVG](/en-US/docs/Web/SVG) element provides a way to animate
 
 ## Attributes
 
-This element only includes global attributes.
+### Global attributes
+
+- [Core attributes](/en-US/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Event attributes](/en-US/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### Specific attributes
+
+- [Animation attributes](/en-US/docs/Web/SVG/Reference/Attribute#animation_attributes)
 
 ## DOM Interface
 
@@ -48,7 +55,7 @@ svg {
 
 ## Accessibility concerns
 
-Blinking and flashing animation can be problematic for people with cognitive concerns such as Attention Deficit Hyperactivity Disorder (ADHD). Additionally, certain kinds of motion can be a trigger for Vestibular disorders, epilepsy, and migraine and Scotopic sensitivity.
+Blinking and flashing animation can be problematic for people with cognitive concerns such as Attention Deficit Hyperactivity Disorder (ADHD). Additionally, certain kinds of motion can be a trigger for vestibular disorders, epilepsy, migraine, and scotopic sensitivity.
 
 Consider providing a mechanism for pausing or disabling animation, as well as using the [Reduced Motion Media Query](/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion) or equivalent [User Agent client hint](/en-US/docs/Web/HTTP/Guides/Client_hints#user_agent_client_hints) {{HTTPHeader("Sec-CH-Prefers-Reduced-Motion")}} to create a complementary experience for users who have expressed a preference for no animated experiences.
 

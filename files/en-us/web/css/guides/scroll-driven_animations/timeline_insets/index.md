@@ -515,6 +515,7 @@ body .animated_element {
     center 25%,
     center 75%;
   background-repeat: repeat-x;
+}
 ```
 
 {{EmbedLiveSample("center", "100%", "310")}}

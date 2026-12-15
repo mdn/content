@@ -110,7 +110,7 @@ console.log(moods.match(regexpEmoticons));
       <td>
         <p>
           <a href="/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape"><strong>Digit character class escape:</strong></a>
-          Matches any digit (Arabic numeral). Equivalent to <code>[0-9]</code>.
+          Matches any ASCII digit. Equivalent to <code>[0-9]</code>.
           For example, <code>/\d/</code> or <code>/[0-9]/</code> matches "2" in
           "B2 is the suite number".
         </p>
@@ -121,7 +121,7 @@ console.log(moods.match(regexpEmoticons));
       <td>
         <p>
           <a href="/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape"><strong>Non-digit character class escape:</strong></a>
-          Matches any character that is not a digit (Arabic numeral). Equivalent
+          Matches any character that is not an ASCII digit. Equivalent
           to <code>[^0-9]</code>. For example, <code>/\D/</code> or
           <code>/[^0-9]/</code> matches "B" in "B2 is the suite number".
         </p>
@@ -132,8 +132,9 @@ console.log(moods.match(regexpEmoticons));
       <td>
         <p>
           <a href="/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape"><strong>Word character class escape:</strong></a>
-          Matches any alphanumeric character from the basic Latin alphabet,
-          including the underscore. Equivalent to <code>[A-Za-z0-9_]</code>. For
+          Matches any ASCII letter, digit, or underscore. With case-insensitive
+          matching in Unicode-aware mode, this also includes characters that
+          case-fold to one of those letters. Equivalent to <code>[A-Za-z0-9_]</code>. For
           example, <code>/\w/</code> matches "a" in "apple", "5" in "$5.28", "3"
           in "3D" and "m" in "Émanuel".
         </p>
@@ -144,8 +145,8 @@ console.log(moods.match(regexpEmoticons));
       <td>
         <p>
           <a href="/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape"><strong>Non-word character class escape:</strong></a>
-          Matches any character that is not a word character from the basic
-          Latin alphabet. Equivalent to <code>[^A-Za-z0-9_]</code>. For example,
+          Matches any character that <code>\w</code> does not match.
+          Equivalent to <code>[^A-Za-z0-9_]</code>. For example,
           <code>/\W/</code> or <code>/[^A-Za-z0-9_]/</code> matches "%" in "50%"
           and "É" in "Émanuel".
         </p>
@@ -247,7 +248,7 @@ console.log(moods.match(regexpEmoticons));
       </td>
       <td>
         <a href="/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape"><strong>Unicode code point escape:</strong></a>
-        Matches the character with the Unicode value <code>U+<em>H…H</em></code> (1 to 6 hexadecimal digits).
+        Matches the character with the Unicode value <code>U+<em>H…H</em></code> (one or more hexadecimal digits with a value no greater than <code>0x10FFFF</code>).
         Only valid in <a href="/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#unicode-aware_mode">Unicode-aware mode</a>.
       </td>
     </tr>
@@ -259,9 +260,8 @@ console.log(moods.match(regexpEmoticons));
       <td>
         <p>
           <a href="/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Unicode_character_class_escape"><strong>Unicode character class escape:</strong></a>
-          Matches a character based on its Unicode character properties: for example, emoji characters, or Japanese
-          <em>katakana</em> characters, or Chinese/Japanese Han/Kanji characters,
-          etc.).
+          Matches a character based on its Unicode character properties, such as whether it is an emoji or belongs to the Katakana script.
+          With the <code>v</code> flag, <code>\p</code> can also match a finite sequence of characters using a Unicode property of strings.
           Only valid in <a href="/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#unicode-aware_mode">Unicode-aware mode</a>.
         </p>
       </td>
@@ -337,14 +337,14 @@ console.table(randomData.match(regexpFourDigits));
 
 See more examples in the [character class escape](/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape) reference.
 
-### Looking for a word (from the latin alphabet) starting with A
+### Looking for a word (from the Latin alphabet) starting with A
 
-In this example, we match a word starting with the letter A. `\b` indicates a [word boundary](/en-US/docs/Web/JavaScript/Guide/Regular_expressions/Assertions) (i.e., do not start matching in the middle of a word). `[aA]` indicates the letter "a" or "A". `\w+` indicates any character _from the Latin alphabet_, multiple times (`+` is a [quantifier](/en-US/docs/Web/JavaScript/Guide/Regular_expressions/Quantifiers)). Note that because we already match until there are no more word characters, an end `\b` boundary is not necessary.
+In this example, we match a word starting with the letter A. `\b` indicates a [word boundary](/en-US/docs/Web/JavaScript/Guide/Regular_expressions/Assertions) (i.e., do not start matching in the middle of a word). `[aA]` indicates the letter "a" or "A". `\w*` matches zero or more word characters (ASCII letters, digits, or underscores). The `*` [quantifier](/en-US/docs/Web/JavaScript/Guide/Regular_expressions/Quantifiers) lets the pattern match "a" or "A" on its own. Because the pattern already matches until there are no more word characters, an end `\b` boundary is not necessary.
 
 ```js
 const aliceExcerpt =
   "I'm sure I'm not Ada,' she said, 'for her hair goes in such long ringlets, and mine doesn't go in ringlets at all.";
-const regexpWordStartingWithA = /\b[aA]\w+/g;
+const regexpWordStartingWithA = /\b[aA]\w*/g;
 
 console.table(aliceExcerpt.match(regexpWordStartingWithA));
 // ['Ada', 'and', 'at', 'all']
@@ -362,7 +362,7 @@ const regexpBMPWord = /([\u0000-\u0019\u0021-\uFFFF])+/gu;
 // BMP goes through U+0000 to U+FFFF but space is U+0020
 
 console.table(nonEnglishText.match(regexpBMPWord));
-["Приключения", "Алисы", "в", "Стране", "чудес"];
+// ["Приключения", "Алисы", "в", "Стране", "чудес"]
 ```
 
 See more examples in the [Unicode character class escape](/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Unicode_character_class_escape) reference.
@@ -387,7 +387,7 @@ console.log("Number of vowels:", aliceExcerpt.match(regexpVowels).length);
 - [Quantifiers](/en-US/docs/Web/JavaScript/Guide/Regular_expressions/Quantifiers) guide
 - [Groups and backreferences](/en-US/docs/Web/JavaScript/Guide/Regular_expressions/Groups_and_backreferences) guide
 - [`RegExp`](/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp)
-- [Regular expressions](/en-US/docs/Web/JavaScript/Guide/Regular_expressions) reference
+- [Regular expressions](/en-US/docs/Web/JavaScript/Reference/Regular_expressions) reference
 - [Character class: `[...]`, `[^...]`](/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Character_class)
 - [Character class escape: `\d`, `\D`, `\w`, `\W`, `\s`, `\S`](/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape)
 - [Character escape: `\n`, `\u{...}`](/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape)

@@ -185,6 +185,8 @@ For this approach to work, it must not be possible for an attacker to guess the 
 
 This in turn means that the server cannot serve static HTML, because it must insert a new nonce each time. Typically the server would use a templating engine to insert the nonce.
 
+You should also prevent shared [HTTP caches](/en-US/docs/Web/HTTP/Guides/Caching) (such as CDNs or reverse proxies) from storing and reusing responses that contain a nonce. Because HTTP caching specifications do not require shared caches to treat responses with a CSP nonce as uncacheable, a cached response could be served with the same nonce to multiple users, allowing an attacker to learn the nonce and bypass the policy. To prevent shared caching while still allowing private browser caching, set the {{httpheader("Cache-Control")}} header with the [`private`](/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control#private) directive (`Cache-Control: private`) on responses that use nonces (rather than `no-store`, which disables caching altogether).
+
 Here's a snippet of [Express](/en-US/docs/Learn_web_development/Extensions/Server-side/Express_Nodejs) code to demonstrate:
 
 ```js

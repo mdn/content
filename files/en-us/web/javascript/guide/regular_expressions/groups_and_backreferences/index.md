@@ -45,10 +45,9 @@ console.log(findDuplicates.match(regex));
         </p>
         <p>
           A regular expression may have multiple capturing groups. In results,
-          matches to capturing groups typically in an array whose members are in
-          the same order as the left parentheses in the capturing group. This is
-          usually just the order of the capturing groups themselves. This
-          becomes important when capturing groups are nested. Matches are
+          matches to capturing groups are typically returned in an array whose members are in
+          the same order as the left parentheses in the capturing group.
+          This becomes important when capturing groups are nested. Matches are
           accessed using the index of the result's elements (<code
             >[1], …, [n]</code
           >) or from the predefined <code>RegExp</code> object's properties
@@ -84,7 +83,7 @@ console.log(findDuplicates.match(regex));
         <p>
           <a href="/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Named_capturing_group"><strong>Named capturing group:</strong></a>
           Matches "x" and stores it on
-          the groups property of the returned matches under the name specified
+          the <code>groups</code> property of the returned matches under the name specified
           by <code>&#x3C;Name></code>. The angle brackets (<code>&#x3C;</code>
           and <code>></code>) are required for group name.
         </p>
@@ -112,7 +111,7 @@ console.log(findDuplicates.match(regex));
       <td>
         <p>
           <a href="/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Modifier"><strong>Modifier:</strong></a>
-          Enables or disables the specified flags only to the enclosed pattern. Only the <code>i</code>, <code>m</code>, and <code>s</code> flags can be used in a modifier.
+          Enables or disables the specified flags only for the enclosed pattern. Only the <code>i</code>, <code>m</code>, and <code>s</code> flags can be used in a modifier.
         </p>
       </td>
     </tr>
@@ -207,7 +206,7 @@ See more examples in the [backreference](/en-US/docs/Web/JavaScript/Reference/Re
 
 ### Using groups and match indices
 
-By providing the `d` flag, the indices of each capturing group is returned. This is especially useful if you are correlating each matched group with the original text — for example, to provide compiler diagnostics.
+With the `d` flag, the result includes the indices of each capturing group. This is especially useful if you are correlating each matched group with the original text — for example, to provide compiler diagnostics.
 
 ```js
 const code = `function add(x, y) {
@@ -237,7 +236,7 @@ console.log(lines.join("\n"));
 - [Assertions](/en-US/docs/Web/JavaScript/Guide/Regular_expressions/Assertions) guide
 - [Quantifiers](/en-US/docs/Web/JavaScript/Guide/Regular_expressions/Quantifiers) guide
 - [`RegExp`](/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp)
-- [Regular expressions](/en-US/docs/Web/JavaScript/Guide/Regular_expressions) reference
+- [Regular expressions](/en-US/docs/Web/JavaScript/Reference/Regular_expressions) reference
 - [Backreference: `\1`, `\2`](/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Backreference)
 - [Capturing group: `(...)`](/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Capturing_group)
 - [Named backreference: `\k<name>`](/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Named_backreference)

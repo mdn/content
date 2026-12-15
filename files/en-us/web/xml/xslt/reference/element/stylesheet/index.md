@@ -2,6 +2,8 @@
 title: <xsl:stylesheet>
 slug: Web/XML/XSLT/Reference/Element/stylesheet
 page-type: xslt-element
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

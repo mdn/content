@@ -2,6 +2,8 @@
 title: math:lowest()
 slug: Web/XML/EXSLT/Reference/math/lowest
 page-type: exslt-function
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

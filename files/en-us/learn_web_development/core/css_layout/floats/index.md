@@ -145,6 +145,18 @@ To float the box, add the {{cssxref("float")}} and {{cssxref("margin-right")}} p
 </p>
 ```
 
+```css hidden
+body {
+  width: 90%;
+  max-width: 900px;
+  margin: 0 auto;
+  font:
+    0.9em/1.2 "Helvetica",
+    "Arial",
+    sans-serif;
+}
+```
+
 ```css
 .box {
   float: left;
@@ -414,7 +426,7 @@ Once again, this is because the float has been taken out of normal flow. You mig
 
 ### display: flow-root
 
-To solve this problem is to use the value `flow-root` of the `display` property. This exists only to solve this particular problem without using hacks — there will be no unintended consequences when you use it.
+To contain the float, set {{cssxref("display")}} to `flow-root` on its wrapper. This creates a new block formatting context, so the wrapper's height includes the float.
 
 ```css
 .wrapper {

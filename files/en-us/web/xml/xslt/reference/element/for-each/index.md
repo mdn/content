@@ -2,6 +2,8 @@
 title: <xsl:for-each>
 slug: Web/XML/XSLT/Reference/Element/for-each
 page-type: xslt-element
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 
