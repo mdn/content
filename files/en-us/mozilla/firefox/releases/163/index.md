@@ -99,8 +99,8 @@ You can find more such features on the [Experimental features](/en-US/docs/Mozil
 
 - **`line-clamp` CSS property** (Nightly): `layout.css.line-clamp.enabled`
 
-  The unprefixed {{cssxref("line-clamp")}} property is now enabled by default in Nightly. It limits a block's content to a number of lines, to the height of its container (`auto`), or to the smaller of the two, and can show an ellipsis, a custom `<string>`, or nothing (`no-ellipsis`) where the content is cut off. Support is partial: some layout cases, particularly height-based clamping with `auto`, don't work yet. The prefixed `-webkit-line-clamp` property is now an alias of `line-clamp`.
-  ([Firefox bug 2092739](https://bugzil.la/2092739)).
+  The {{cssxref("line-clamp")}} CSS property now works without the `-webkit-` vendor prefix. It limits a block's content to the specified number of lines, to the block's height limit (`auto`), or to the smaller of the two. Optionally, it also allows inserting an ellipsis, a custom `<string>`, or nothing (`no-ellipsis`) where the content is cut off. The prefixed `-webkit-line-clamp` property is now an alias of `line-clamp`.
+  ([Firefox bug 2042986](https://bugzil.la/2042986) and [Firefox bug 2092739](https://bugzil.la/2092739)).
 
 - **`runScripts` option for `setHTMLUnsafe()`** (Nightly): `dom.element.set-html-unsafe.run-scripts.enabled`
 
