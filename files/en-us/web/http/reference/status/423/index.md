@@ -9,7 +9,7 @@ sidebar: http
 The HTTP **`423 Locked`** [client error response](/en-US/docs/Web/HTTP/Reference/Status#client_error_responses) status code indicates that an operation failed because the source or destination resource is locked.
 
 For {{Glossary("WebDAV")}} requests, the XML response body should include a precondition or postcondition code that explains the lock error.
-Other APIs can use `423 Locked` with their own response format.
+Other web APIs also use it to indicate that a resource is locked, and their response bodies can use other formats, such as JSON.
 
 ## Status
 
