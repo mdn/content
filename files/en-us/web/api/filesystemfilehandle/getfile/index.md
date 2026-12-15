@@ -39,15 +39,28 @@ A {{jsxref('Promise')}} which resolves to a {{domxref('File')}} object.
 ## Examples
 
 The following asynchronous function presents a file picker and once a file is chosen,
-uses the `getFile()` method to retrieve the contents.
+uses the `getFile()` method to retrieve the {{domxref('File')}} object.
 
 ```js
 async function getTheFile() {
+  const pickerOpts = {
+    types: [
+      {
+        description: "Images",
+        accept: {
+          "image/*": [".png", ".gif", ".jpeg", ".jpg"],
+        },
+      },
+    ],
+    excludeAcceptAllOption: true,
+    multiple: false,
+  };
+
   // open file picker
   const [fileHandle] = await window.showOpenFilePicker(pickerOpts);
-
-  // get file contents
-  const fileData = await fileHandle.getFile();
+  // get the File object
+  const fileObject = await fileHandle.getFile();
+  return fileObject;
 }
 ```
 
