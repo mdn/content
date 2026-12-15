@@ -731,7 +731,7 @@ You can use the Sauce Labs API to annotate your test with more details, such as 
 
 To do this, you need to:
 
-1. With Node.js 22.19.0 or later, install the Node Sauce Labs wrapper:
+1. Install the Node Sauce Labs wrapper using the following command (requires Node.js 22.19.0 or later):
 
    ```bash
    npm install saucelabs --save-dev
