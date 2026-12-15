@@ -56,7 +56,7 @@ Firefox 163 is the current [Beta version of Firefox](https://www.firefox.com/en-
 
 ### APIs
 
-- The {{domxref("HTMLElement/drag_event", "drag")}} event now reports the pointer's coordinates in its {{domxref("MouseEvent.clientX", "clientX")}}, {{domxref("MouseEvent.clientY", "clientY")}}, {{domxref("MouseEvent.screenX", "screenX")}}, {{domxref("MouseEvent.screenY", "screenY")}}, and related properties, instead of always `0`, matching other browsers. ([Firefox bug 505521](https://bugzil.la/505521)).
+- The {{domxref("HTMLElement/drag_event", "drag")}} event now reports the pointer's coordinates in its {{domxref("MouseEvent.clientX", "clientX")}}, {{domxref("MouseEvent.clientY", "clientY")}}, {{domxref("MouseEvent.screenX", "screenX")}}, {{domxref("MouseEvent.screenY", "screenY")}}, and related properties, matching other browsers. Previously it reported a fixed position that didn't follow the pointer. ([Firefox bug 505521](https://bugzil.la/505521)).
 - The {{domxref("IntersectionObserver.delay")}} property and the [`delay`](/en-US/docs/Web/API/IntersectionObserver/IntersectionObserver#delay) option of the {{domxref("IntersectionObserver.IntersectionObserver()", "IntersectionObserver()")}} constructor are now supported. They set the minimum time in milliseconds between notifications for a given target, so you can limit how often the observer reports changes, for example while the page is scrolling. ([Firefox bug 2067944](https://bugzil.la/2067944)).
 - The [WebGPU](/en-US/docs/Web/API/WebGPU_API) `texture-component-swizzle` feature is now supported (see {{domxref("GPUSupportedFeatures")}}). When it is enabled on a device, the [`swizzle`](/en-US/docs/Web/API/GPUTexture/createView#swizzle) option of {{domxref("GPUTexture.createView()")}} can rearrange or replace a texture's red, green, blue, and alpha channels when a shader reads the view. ([Firefox bug 2005065](https://bugzil.la/2005065)).
 
@@ -104,5 +104,5 @@ You can find more such features on the [Experimental features](/en-US/docs/Mozil
 
 - **`runScripts` option for `setHTMLUnsafe()`** (Nightly): `dom.element.set-html-unsafe.run-scripts.enabled`
 
-  The `runScripts` option of {{domxref("Element.setHTMLUnsafe()")}} and {{domxref("ShadowRoot.setHTMLUnsafe()")}} is now supported. When it's set to `true`, {{htmlelement("script")}} elements in the inserted HTML are run.
+  The `runScripts` option of {{domxref("Element.setHTMLUnsafe()")}} and {{domxref("ShadowRoot.setHTMLUnsafe()")}} is now supported. Setting it to `true` allows {{htmlelement("script")}} elements in the inserted HTML to be run; by default, the inserted script elements do not run.
   ([Firefox bug 2074433](https://bugzil.la/2074433)).

@@ -511,7 +511,7 @@ The {{cssxref("ident_function", "ident()")}} CSS function joins one or more stri
 
 ### `inherit()` CSS function
 
-The [`inherit()`](/en-US/docs/Web/CSS/Reference/Values/inherit_function) CSS function returns the parent element's computed value for a [custom property](/en-US/docs/Web/CSS/Reference/Properties/--*) and accepts an optional fallback. This makes it possible to to derive a new value from the parent's value or the fallback, for example when nesting `inherit()` inside `calc()`.
+The [`inherit()`](/en-US/docs/Web/CSS/Reference/Values/inherit_function) CSS function returns the parent element's computed value for a [custom property](/en-US/docs/Web/CSS/Reference/Properties/--*) and accepts an optional fallback. This makes it possible to derive a new value from the parent's value or the fallback, for example when nesting `inherit()` inside `calc()`.
 ([Firefox bug 2091710](https://bugzil.la/2091710)).
 
 | Release channel   | Version added | Enabled by default? |
@@ -589,22 +589,6 @@ This includes all the instance methods on `Intl.Locale` that are prefixed with "
 
 - `javascript.options.experimental.intl_locale_info`
   - : Set to `true` to enable on Nightly.
-
-### Multiple import maps
-
-Support for [multiple import maps](/en-US/docs/Web/HTML/Reference/Elements/script/type/importmap#merging_multiple_import_maps).
-These give developers more flexibility when structuring and loading JavaScript modules, because they no longer need to know all their module mappings up front, and declare them in a single import map loading any modules.
-([Firefox bug 1916277](https://bugzil.la/1916277)).
-
-| Release channel   | Version added | Enabled by default? |
-| ----------------- | ------------- | ------------------- |
-| Nightly           | 150           | No                  |
-| Developer Edition | 150           | No                  |
-| Beta              | 150           | No                  |
-| Release           | 150           | No                  |
-
-- `dom.multiple_import_maps.enabled`
-  - : Set to `true` to enable.
 
 ### Buffer boundary assertions in regular expressions
 
@@ -686,21 +670,6 @@ The [numeric factory functions](/en-US/docs/Web/API/CSS/factory_functions_static
 
 - `layout.css.namespace.exposed-in-workers-and-worklets`
   - : Set to `true` to enable (enabled by default in Nightly).
-
-### Streaming request bodies
-
-You can now set a {{domxref("ReadableStream")}} as a request body (for example, via the {{domxref("Request.Request", "Request()")}} constructor or the {{domxref("Window.fetch()")}} method). This allows you to stream uploads incrementally rather than having to wait for the whole body to be available.
-([Firefox bug 1594633](https://bugzil.la/1594633)).
-
-| Release channel   | Version added | Enabled by default? |
-| ----------------- | ------------- | ------------------- |
-| Nightly           | 158           | Yes                 |
-| Developer Edition | 158           | No                  |
-| Beta              | 158           | No                  |
-| Release           | 158           | No                  |
-
-- `dom.fetch.streaming_upload`
-  - : Set to `true` to enable.
 
 ### Graphics: Canvas, WebGL, and WebGPU
 
@@ -896,21 +865,6 @@ Notifications have the [`requireInteraction`](/en-US/docs/Web/API/Notification/r
 - `dom.webnotifications.requireinteraction.enabled`
   - : Set to `true` to enable.
 
-### `navigate` option for notifications
-
-The `navigate` option of the {{domxref("Notification.Notification", "Notification()")}} constructor and {{domxref("ServiceWorkerRegistration.showNotification()")}} takes a URL to open when the user clicks the notification, so you no longer need a click handler just to open a page. The new read-only {{domxref("Notification.navigate")}} property returns that URL. When the option is set, the {{domxref("Notification.click_event", "click")}} and {{domxref("ServiceWorkerGlobalScope.notificationclick_event", "notificationclick")}} events no longer fire for that notification. Each entry in the {{domxref("Notification.actions", "actions")}} option can set its own `navigate` URL, and an action button without one still fires `notificationclick` rather than using the notification's URL.
-([Firefox bug 2066184](https://bugzil.la/2066184)).
-
-| Release channel   | Version added | Enabled by default? |
-| ----------------- | ------------- | ------------------- |
-| Nightly           | 157           | No                  |
-| Developer Edition | 157           | No                  |
-| Beta              | 157           | No                  |
-| Release           | 157           | No                  |
-
-- `dom.webnotifications.navigate.enabled`
-  - : Set to `true` to enable.
-
 ### Container Timing API
 
 The [Container Timing API](/en-US/docs/Web/API/PerformanceContainerTiming) reports when the contents of a container element are painted, letting you measure the render time of a region of the page rather than of the whole viewport.
@@ -942,9 +896,9 @@ The `ML-KEM-512`, `ML-KEM-768`, and `ML-KEM-1024` algorithm names are supported,
 - `dom.webcrypto.encapsulation.enabled`
   - : Set to `true` to enable.
 
-### Load Promises
+### Document load promises
 
-The `document.parsed`, `document.contentLoaded`, and `document.loaded` properties are now supported. Each returns a {{jsxref("Promise")}} that resolves when the document has finished parsing, when `DOMContentLoaded` has fired, or when `load` has fired, respectively. ([Firefox bug 2091511](https://bugzil.la/2091511))
+The `document.parsed`, `document.contentLoaded`, and `document.loaded` properties are now supported. Each returns a {{jsxref("Promise")}} that resolves when the document has finished parsing, when `DOMContentLoaded` has fired, or when the document and its subresources have finished loading, respectively. ([Firefox bug 2091511](https://bugzil.la/2091511)).
 
 | Release channel   | Version added | Enabled by default? |
 | ----------------- | ------------- | ------------------- |
@@ -954,6 +908,20 @@ The `document.parsed`, `document.contentLoaded`, and `document.loaded` propertie
 | Release           | 162           | No                  |
 
 - `dom.document.load_promises.enabled`
+  - : Set to `true` to enable.
+
+### `runScripts` option for `setHTMLUnsafe()`
+
+The `runScripts` option of {{domxref("Element.setHTMLUnsafe()")}} and {{domxref("ShadowRoot.setHTMLUnsafe()")}} is now supported. Setting it to `true` allows {{htmlelement("script")}} elements in the inserted HTML to be run; by default, the inserted script elements do not run. ([Firefox bug 2074433](https://bugzil.la/2074433)).
+
+| Release channel   | Version added | Enabled by default? |
+| ----------------- | ------------- | ------------------- |
+| Nightly           | 163           | Yes                 |
+| Developer Edition | 163           | No                  |
+| Beta              | 163           | No                  |
+| Release           | 163           | No                  |
+
+- `dom.element.set-html-unsafe.run-scripts.enabled`
   - : Set to `true` to enable.
 
 ## Security and privacy

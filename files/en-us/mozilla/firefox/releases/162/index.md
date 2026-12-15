@@ -11,14 +11,18 @@ Firefox 162 was released on [December 8, 2026](https://whattrainisitnow.com/rele
 
 ## Changes for web developers
 
+### Accessibility
+
+- The [`sectionheader`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/sectionheader_role) and [`sectionfooter`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/sectionfooter_role) ARIA roles are now supported. They identify the header and footer of a section, distinct from the page-level landmark roles [`banner`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/banner_role) and [`contentinfo`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/contentinfo_role). A {{HTMLElement("header")}} or {{HTMLElement("footer")}} element nested in an `<article>`, `<aside>`, `<main>`, `<nav>`, or `<section>` element now has the `sectionheader` or `sectionfooter` role, instead of `generic`. ([Firefox bug 1893684](https://bugzil.la/1893684)).
+
 ### HTML
 
-- The `sectionheader` and `sectionfooter` ARIA roles are now supported. They identify the header and footer of a section, distinct from the page-level landmark roles [`banner`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/banner_role) and [`contentinfo`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/contentinfo_role). ([Firefox bug 1893684](https://bugzil.la/1893684))
 - The [`headingoffset`](/en-US/docs/Web/HTML/Reference/Global_attributes/headingoffset) and [`headingreset`](/en-US/docs/Web/HTML/Reference/Global_attributes/headingreset) global attributes are now supported, along with the corresponding {{domxref("HTMLElement.headingOffset")}} and {{domxref("HTMLElement.headingReset")}} properties. The `headingoffset` attribute increases the computed heading level of the headings inside an element. For example, if a reusable card uses an `<h1>` for its title, putting the card inside `<section headingoffset="1">` makes the title a level 2 heading, without changing the card's markup. The `headingreset` attribute stops the offsets of ancestor elements from applying to the headings inside the element it's set on. ([Firefox bug 2044348](https://bugzil.la/2044348))
 - The `blocking="render"` attribute of the {{HTMLElement("link",,"blocking")}}, {{HTMLElement("script",,"blocking")}}, and {{HTMLElement("style",,"blocking")}} elements is now supported.
   This lets you {{Glossary("Render blocking", "block rendering")}} of the page until the marked stylesheet has loaded or script has run, so the page doesn't first appear unstyled or incomplete.
   You can also use [`<link rel="expect">`](/en-US/docs/Web/HTML/Reference/Attributes/rel#expect) with `blocking="render"` to block rendering until a particular element in the document has been parsed.
   ([Firefox bug 2088945](https://bugzil.la/2088945)).
+- A document can now contain more than one [`<script type="importmap">`](/en-US/docs/Web/HTML/Reference/Elements/script/type/importmap) element. Firefox [merges multiple import maps](/en-US/docs/Web/HTML/Reference/Elements/script/type/importmap#merging_multiple_import_maps) into a single map as it registers them. As a result, you no longer need to declare all module mappings up front in one import map. ([Firefox bug 2093267](https://bugzil.la/2093267)).
 
 ### CSS
 
@@ -29,13 +33,14 @@ Firefox 162 was released on [December 8, 2026](https://whattrainisitnow.com/rele
 ### JavaScript
 
 - Regular expression buffer boundary assertions (`\A` and `\z`) are now supported. `\A` matches only at the start of the input string and `\z` only at the end, regardless of the `m` (multiline) flag — unlike `^` and `$`, which are affected by `m`. ([Firefox bug 2059792](https://bugzil.la/2059792))
-- Multiple [`<script type="importmap">`](/en-US/docs/Web/HTML/Reference/Elements/script/type/importmap) elements are now supported by default on all channels. Import maps are merged in document order, with later entries overriding earlier ones for the same specifier. ([Firefox bug 2093267](https://bugzil.la/2093267))
 
 ### HTTP
 
-- Streaming request bodies are now supported by default on all channels. You can pass a {{domxref("ReadableStream")}} as the `body` of a {{domxref("Request")}}, enabling incremental upload without buffering the full payload first. ([Firefox bug 2089458](https://bugzil.la/2089458))
+- Request bodies can now be streamed, allowing web applications to send data incrementally using a {{domxref("ReadableStream")}} (without buffering the entire body first). The `ReadableStream` can be passed as the [`body`](/en-US/docs/Web/API/RequestInit#body) of a {{domxref("Window.fetch()", "fetch()")}} call or a {{domxref("Request")}}, with the [`duplex`](/en-US/docs/Web/API/RequestInit#duplex) option set to `"half"`. Streaming uploads require an HTTP/2 or HTTP/3 connection. The {{domxref("Request.body")}} and {{domxref("Request.duplex")}} properties are also now supported. ([Firefox bug 2089458](https://bugzil.la/2089458))
 
 ### APIs
+
+- The [`raw-secret`](/en-US/docs/Web/API/SubtleCrypto/importKey#raw_secret) and [`raw-public`](/en-US/docs/Web/API/SubtleCrypto/importKey#raw_public) key format aliases are now supported in the [Web Crypto API](/en-US/docs/Web/API/Web_Crypto_API). These can be used as the `format` argument to {{domxref("SubtleCrypto.importKey()")}}, {{domxref("SubtleCrypto.exportKey()")}}, {{domxref("SubtleCrypto.wrapKey()")}}, and {{domxref("SubtleCrypto.unwrapKey()")}}. ([Firefox bug 2086697](https://bugzil.la/2086697)).
 
 #### DOM
 
@@ -46,7 +51,6 @@ Firefox 162 was released on [December 8, 2026](https://whattrainisitnow.com/rele
   ([Firefox bug 2088945](https://bugzil.la/2088945)).
 - Declarative Web Push is now supported as part of the [Push API](/en-US/docs/Web/API/Push_API). Push messages sent in the declarative format are shown directly as notifications, without involving a service worker. The notification's {{domxref("Notification.navigate", "navigate")}} URL is opened when the user clicks it. Push subscriptions can now also be managed without a service worker registration, through the {{domxref("PushManager")}} object returned by `window.pushManager`. ([Firefox bug 1935325](https://bugzil.la/1935325))
 - Mouse buttons 4 and 5 (typically the _Browser Back_ and _Browser Forward_ buttons, if present) now fire {{domxref("Element/mousedown_event", "mousedown")}}, {{domxref("Element/mouseup_event", "mouseup")}}, and {{domxref("Element/auxclick_event", "auxclick")}} events on desktop, with the {{domxref("MouseEvent.button")}} property set to `3` and `4`, respectively. Calling {{domxref("Event.preventDefault()", "preventDefault()")}} on the `mouseup` event (but not `auxclick`) stops the back or forward navigation, so you can use the buttons for your own actions. ([Firefox bug 2073171](https://bugzil.la/2073171), [Firefox bug 2094975](https://bugzil.la/2094975))
-- The `raw-secret` and `raw-public` key format aliases are now supported in the [Web Crypto API](/en-US/docs/Web/API/Web_Crypto_API). These can be used as the `format` argument to {{domxref("SubtleCrypto.importKey()")}} and {{domxref("SubtleCrypto.exportKey()")}}. ([Firefox bug 2086697](https://bugzil.la/2086697))
 
 #### Media, WebRTC, and Web Audio
 
@@ -79,7 +83,7 @@ To experiment with them, search for the appropriate preference on the `about:con
 You can find more such features on the [Experimental features](/en-US/docs/Mozilla/Firefox/Experimental_features) page.
 
 - **`ident()` CSS function** (`layout.css.ident-function.enabled`): The {{cssxref("ident_function", "ident()")}} CSS function joins one or more strings, integers, and identifiers into a single CSS identifier, for example to build a name from a {{cssxref("var()")}} or {{cssxref("attr()")}} value. It can be used in CSS property values where an identifier is accepted. This feature is enabled by default in Nightly. ([Firefox bug 2088337](https://bugzil.la/2088337))
-- **`inherit()` CSS function** (`layout.css.inherit-function.enabled`): The [`inherit()`](/en-US/docs/Web/CSS/Reference/Values/inherit_function) CSS function returns the parent element's computed value for a [custom property](/en-US/docs/Web/CSS/Reference/Properties/--*) and accepts an optional fallback. This makes it possible to to derive a new value from the parent's value or the fallback, for example when nesting `inherit()` inside `calc()`. ([Firefox bug 2091710](https://bugzil.la/2091710))
+- **`inherit()` CSS function** (`layout.css.inherit-function.enabled`): The [`inherit()`](/en-US/docs/Web/CSS/Reference/Values/inherit_function) CSS function returns the parent element's computed value for a [custom property](/en-US/docs/Web/CSS/Reference/Properties/--*) and accepts an optional fallback. This makes it possible to derive a new value from the parent's value or the fallback, for example when nesting `inherit()` inside `calc()`. ([Firefox bug 2091710](https://bugzil.la/2091710))
 - **`random-item()` CSS function** (`layout.css.random-item.enabled`): The {{cssxref("random-item")}} CSS function selects one value at random from a list of values, and uses it in a property value. ([Firefox bug 2092915](https://bugzil.la/2092915))
 - **Cookie blocking for `file:` URLs** (Nightly only): A new preference blocks cookies for `file:` URLs, preventing local HTML files from setting or reading cookies. ([Firefox bug 2094146](https://bugzil.la/2094146))
-- **Load Promises** (`dom.document.load_promises.enabled`): The `document.parsed`, `document.contentLoaded`, and `document.loaded` properties are now supported. Each returns a {{jsxref("Promise")}} that resolves when the document has finished parsing, when `DOMContentLoaded` has fired, or when `load` has fired, respectively. ([Firefox bug 2091511](https://bugzil.la/2091511))
+- **Document load promises** (`dom.document.load_promises.enabled`): The `document.parsed`, `document.contentLoaded`, and `document.loaded` properties are now supported. Each returns a {{jsxref("Promise")}} that resolves when the document has finished parsing, when `DOMContentLoaded` has fired, or when the document and its subresources have finished loading, respectively. ([Firefox bug 2091511](https://bugzil.la/2091511)).
