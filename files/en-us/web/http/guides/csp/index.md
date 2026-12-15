@@ -200,6 +200,7 @@ function content(nonce) {
 
 app.get("/", (req, res) => {
   const nonce = crypto.randomUUID();
+  res.setHeader("Cache-Control", "private");
   res.setHeader("Content-Security-Policy", `script-src 'nonce-${nonce}'`);
   res.send(content(nonce));
 });
@@ -210,6 +211,7 @@ On every request, the server generates a new nonce, inserts it into the CSP and 
 - generates a new nonce for every request
 - can use nonces with both external and inline scripts
 - uses the same nonce for all `<script>` tags in the document
+- sets `Cache-Control: private` on the response
 
 It's important that the server uses some kind of templating to insert nonces, and does not just insert them into all `<script>` tags: otherwise, the server might inadvertently insert nonces into scripts that were injected by an attacker.
 
