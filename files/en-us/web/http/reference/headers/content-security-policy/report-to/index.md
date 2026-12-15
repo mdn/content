@@ -72,7 +72,7 @@ The JSON for a single report might look like this:
 
 ## Usage notes
 
-The `report-to` directive is intended to replace `report-uri`, and browsers that support `report-to` ignore the `report-uri` directive.
+The `report-to` directive is intended to replace `report-uri`, and browsers that support `report-to` ignore the `report-uri` directive if the `report-to` directive is present.
 However, until `report-to` is broadly supported you can specify both directives as shown:
 
 ```http
