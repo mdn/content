@@ -10,7 +10,7 @@ sidebar: http
 ---
 
 > [!WARNING]
-> The {{CSP("report-to")}} directive is intended to replace `report-uri`, and in browsers that support `report-to`, the `report-uri` directive is ignored.
+> The {{CSP("report-to")}} directive is intended to replace `report-uri`, and in browsers that support `report-to`, the `report-uri` directive is ignored if the `report-to` directive is present.
 >
 > However until `report-to` is broadly supported you can specify both headers as shown:
 >
@@ -146,7 +146,7 @@ This header allows the browser to report but not block on violations when testin
 The HTTP header would be much the same.
 
 ```http
-Content-Security-Policy-Report-Only: default-src 'none'; style-src cdn.example.com; report-to /_/csp-reports
+Content-Security-Policy-Report-Only: default-src 'none'; style-src cdn.example.com; report-uri /_/csp-reports
 ```
 
 The report would be the same except for the disposition `"report"` and of course the `"original-policy"`:
