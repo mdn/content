@@ -39,6 +39,20 @@ const locale = new Intl.Locale("sl", { variants: "rozaj-biske" });
 console.log(locale.variants); // "biske-rozaj"
 ```
 
+### Canonicalization removing a variant
+
+The Ålandic variant subtag `aaland`, as in `sv-aaland`, is canonicalized to the region subtag `AX`, as in `sv-AX`. If a region already exists, the variant subtag is dropped.
+
+```js
+const locale = new Intl.Locale("sv-aaland");
+console.log(locale.baseName); // "sv-AX"
+console.log(locale.variants); // undefined
+
+const locale2 = new Intl.Locale("sv-FI-aaland");
+console.log(locale2.baseName); // "sv-FI"
+console.log(locale2.variants); // undefined
+```
+
 ## Specifications
 
 {{Specifications}}
