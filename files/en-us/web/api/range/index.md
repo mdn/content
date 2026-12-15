@@ -11,7 +11,7 @@ The **`Range`** interface represents a fragment of a document that can contain n
 
 A range can be created by using the {{ domxref("Document.createRange()") }} method. Range objects can also be retrieved by using the {{ domxref("Selection/getRangeAt", "getRangeAt()") }} method of the {{ domxref("Selection") }} object or the {{domxref("Document/caretRangeFromPoint", "caretRangeFromPoint()")}} method of the {{domxref("Document")}} object.
 
-There also is the {{domxref("Range.Range()", "Range()")}} constructor available.
+There also is the {{domxref("Range.Range()", "Range()")}} constructor available. `Range` objects can also be styled using the [CSS Custom Highlight API](/en-US/docs/Web/API/CSS_Custom_Highlight_API); see [Create ranges](/en-US/docs/Web/API/CSS_Custom_Highlight_API#create_ranges) for guidance on choosing between `Range` and {{domxref("StaticRange")}}.
 
 {{InheritanceDiagram}}
 
@@ -93,3 +93,6 @@ _There are no inherited methods._
 ## See also
 
 - [The DOM interfaces index](/en-US/docs/Web/API/Document_Object_Model)
+- {{domxref("StaticRange")}}
+- {{domxref("AbstractRange")}}
+- [CSS Custom Highlight API](/en-US/docs/Web/API/CSS_Custom_Highlight_API)

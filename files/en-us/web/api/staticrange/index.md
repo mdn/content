@@ -7,9 +7,11 @@ browser-compat: api.StaticRange
 
 {{APIRef("DOM")}}
 
-The [DOM](/en-US/docs/Web/API/Document_Object_Model) **`StaticRange`** interface extends {{domxref("AbstractRange")}} to provide a method to specify a range of content in the DOM whose contents don't update to reflect changes which occur within the DOM tree.
+The [DOM](/en-US/docs/Web/API/Document_Object_Model) **`StaticRange`** interface extends {{domxref("AbstractRange")}} to provide a lightweight range object representing a fixed span of content in the DOM whose boundary points do not update when the DOM mutates.
 
-This interface offers the same set of properties and methods as `AbstractRange`.
+Unlike a {{domxref("Range")}}, a `StaticRange` is fixed in time and does not track subsequent changes in the document tree. If the DOM changes, the content spanned by a `StaticRange` may shift or no longer be valid, allowing the {{Glossary("user agent")}} to avoid the overhead of maintaining live ranges when updates are unnecessary.
+
+Static ranges are commonly created manually for {{domxref("Highlight")}} objects in the [CSS Custom Highlight API](/en-US/docs/Web/API/CSS_Custom_Highlight_API), and are also returned by {{domxref("InputEvent.getTargetRanges()")}} and {{domxref("Selection.getComposedRanges()")}}.
 
 `AbstractRange` and `StaticRange` are not available from [web workers](/en-US/docs/Web/API/Web_Workers_API).
 
@@ -24,10 +26,6 @@ This interface offers the same set of properties and methods as `AbstractRange`.
 
 _Inherits properties from its parent interface, {{domxref("AbstractRange")}}._
 
-## Usage notes
-
-A DOM range specifies a span of content in a document, potentially beginning inside one node (or element) and ending inside another one. Unlike a {{domxref("Range")}}, a `StaticRange` represents a range which is fixed in time; it does not change to try to keep the same content within it as the document changes. If any changes are made to the DOM, the actual data contained within the range specified by a `StaticRange` may change. This lets the {{Glossary("user agent")}} avoid a lot of work that is unnecessary if the web app or site doesn't need a live-updating range.
-
 ## Specifications
 
 {{Specifications}}
@@ -40,3 +38,4 @@ A DOM range specifies a span of content in a document, potentially beginning ins
 
 - Live updating range of content within the DOM: {{domxref("Range")}}
 - {{domxref("AbstractRange")}}, the abstract interface from which all ranges are derived
+- [CSS Custom Highlight API](/en-US/docs/Web/API/CSS_Custom_Highlight_API)

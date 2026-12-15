@@ -31,7 +31,7 @@ The **`AbstractRange`** abstract interface is the base class upon which all {{Gl
 
 _The `AbstractRange` interface doesn't provide any methods._
 
-## Usage notes
+## Description
 
 ### Range types
 
@@ -40,7 +40,7 @@ All ranges of content within a {{domxref("Document", "document")}} are described
 - {{domxref("Range")}}
   - : The `Range` interface has been around for a long time and has only recently been redefined to be based upon `AbstractRange` as the need arose to define other forms of range data. `Range` provides methods that allow you to alter the range's endpoints, as well as methods to compare ranges, detect intersections between ranges, and so forth.
 - {{domxref("StaticRange")}}
-  - : A `StaticRange` is a basic range which cannot be changed once it's been created. Specifically, as the node tree mutates and changes, the range does not. This is useful when you need to specify a range that will only be used once, since it avoids the performance and resource impact of the more complex {{domxref("Range")}} interface.
+  - : A `StaticRange` is a lightweight range whose boundary points do not automatically update as the node tree mutates and changes. This avoids the performance and resource overhead of live {{domxref("Range")}} tracking, and is used in APIs such as the [CSS Custom Highlight API](/en-US/docs/Web/API/CSS_Custom_Highlight_API) ({{domxref("Highlight")}}), {{domxref("InputEvent.getTargetRanges()")}}, and {{domxref("Selection.getComposedRanges()")}}.
 
 ### Contents of elements
 
@@ -136,9 +136,9 @@ The resulting document fragment looks like this:
 
 Notice especially that the contents of this fragment are all _below_ the shared common parent of the topmost nodes within it. The parent `<section>` is not needed to replicate the cloned content, so it isn't included.
 
-## Example
+## Examples
 
-Consider this simple HTML fragment of HTML.
+Consider this simple HTML fragment.
 
 ```html
 <p><strong>This</strong> is a paragraph.</p>
@@ -166,7 +166,7 @@ We then finish up by calling {{domxref("Range.cloneContents", "cloneContents()")
 
 The result looks like this:
 
-{{EmbedLiveSample("Example", 600, 80)}}
+{{EmbedLiveSample("Examples", 600, 80)}}
 
 ## Specifications
 
@@ -175,3 +175,9 @@ The result looks like this:
 ## Browser compatibility
 
 {{Compat}}
+
+## See also
+
+- {{domxref("Range")}}
+- {{domxref("StaticRange")}}
+- [CSS Custom Highlight API](/en-US/docs/Web/API/CSS_Custom_Highlight_API)
