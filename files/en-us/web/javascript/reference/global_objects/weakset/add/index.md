@@ -24,8 +24,8 @@ try {
 } catch (error) {
   console.log(error);
   // Expected output (Chrome): TypeError: Invalid value used in weak set
-  // Expected output (Firefox): TypeError: WeakSet value must be an object, got 1
-  // Expected output (Safari): TypeError: Attempted to add a non-object key to a WeakSet
+  // Expected output (Firefox): TypeError: WeakSet value 1 must be an object or an unregistered symbol
+  // Expected output (Safari): TypeError: WeakSet values must be objects or non-registered symbols
 }
 ```
 

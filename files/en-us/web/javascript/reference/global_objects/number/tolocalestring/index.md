@@ -25,7 +25,7 @@ console.log(eArabic("123456.789"));
 // Expected output: "123456.789"
 
 console.log(eArabic(NaN));
-// Expected output: "ليس رقم"
+// Expected output: "ليس رقمًا"
 ```
 
 ## Syntax

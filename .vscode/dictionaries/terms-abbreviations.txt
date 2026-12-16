@@ -630,6 +630,7 @@ selectedness
 semimajor
 semiminor
 semitrusted
+Serbo-Croatian
 serverside
 SESAC
 sessionless
@@ -936,3 +937,4 @@ zoomable
 ZQSD
 ZWNBSP
 ZWSP
+Ålandic
