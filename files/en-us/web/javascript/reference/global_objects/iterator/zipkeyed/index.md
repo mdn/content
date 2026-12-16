@@ -41,7 +41,7 @@ A new {{jsxref("Iterator")}} object. Each of its elements is an object with the 
 
 The `Iterator.zipKeyed()` function behaves like {{jsxref("Iterator.zip()")}}; the only difference is that you can specify the keys used in the resulting objects, while `Iterator.zip()` always uses numeric indices (by yielding arrays).
 
-If we represent iterables as arrays, the input may looks like this:
+If we represent iterables as arrays, the input may look like this:
 
 ```js
 ({
@@ -51,7 +51,7 @@ If we represent iterables as arrays, the input may looks like this:
 });
 ```
 
-The resulting iterator, regardless of the options, will start by yielding the following arrays:
+The resulting iterator, regardless of the options, will start by yielding the following objects:
 
 ```js
 ({ a: a1, b: b1, c: c1 });
