@@ -212,8 +212,8 @@ request.onupgradeneeded = (event) => {
   // no two customers have the same email, so use a unique index.
   objectStore.createIndex("email", "email", { unique: true });
 
-  // Use transaction oncomplete to make sure the objectStore creation is
-  // finished before adding data into it.
+  // Wait for the upgrade transaction to finish before starting a separate
+  // read/write transaction.
   objectStore.transaction.oncomplete = (event) => {
     // Store values in the newly created objectStore.
     const customerObjectStore = db
@@ -252,7 +252,8 @@ request.onupgradeneeded = (event) => {
   // Create another object store called "names" with the autoIncrement flag set as true.
   const objStore = db.createObjectStore("names", { autoIncrement: true });
 
-  // Because the "names" object store has the key generator, the key for the name value is generated automatically.
+  // Add records directly in the upgrade transaction.
+  // The key generator assigns a key to each name.
   // The added records would be like:
   // key : 1 => value : "Bill"
   // key : 2 => value : "Donna"
@@ -291,7 +292,9 @@ const transaction = db.transaction(["customers"], "readwrite");
 // const transaction = db.transaction(["customers"], IDBTransaction.READ_WRITE);
 ```
 
-The `transaction()` function takes two arguments (though one is optional) and returns a transaction object. The first argument is a list of object stores that the transaction will span. You can pass an empty array if you want the transaction to span all object stores, but don't do it because the spec says an empty array should generate an InvalidAccessError. If you don't specify anything for the second argument, you get a read-only transaction. Since you want to write to it here you need to pass the `"readwrite"` flag.
+The first argument to {{domxref("IDBDatabase.transaction", "transaction()")}} specifies which object stores the transaction can access. Here, we only need the `"customers"` store. To access every store in the database, pass {{domxref("IDBDatabase.objectStoreNames", "db.objectStoreNames")}} instead. If you pass an empty list, `transaction()` throws an `InvalidAccessError` exception.
+
+The second argument sets the transaction mode. The default is `"readonly"`, so we specify `"readwrite"` to add records.
 
 Now that you have a transaction you need to understand its lifetime. Transactions are tied very closely to the event loop. If you make a transaction and return to the event loop without using it then the transaction will become inactive. The only way to keep the transaction active is to make a request on it. When the request is finished you'll get a DOM event and, assuming that the request succeeded, you'll have another opportunity to extend the transaction during that callback. If you return to the event loop without extending the transaction then it will become inactive, and so on. As long as there are pending requests the transaction remains active. Transaction lifetimes are really very simple but it might take a little time to get used to. A few more examples will help, too. If you start seeing `TRANSACTION_INACTIVE_ERR` error codes then you've messed something up.
 
