@@ -44,6 +44,17 @@ p {
 #example-element {
   background-color: wheat;
 }
+
+@supports not (white-space-trim: discard-inner) {
+  body::before {
+    content: "Your browser doesn't support the white-space-trim property.";
+    background-color: wheat;
+    display: block;
+    text-align: center;
+    padding: 1rem 0;
+    margin-bottom: 1rem;
+  }
+}
 ```
 
 ## Syntax
