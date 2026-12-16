@@ -55,6 +55,17 @@ background-image: filter(
   align-items: center;
   justify-content: center;
 }
+
+@supports not (background-image: filter(url("a.png"), blur(1px))) {
+  body::before {
+    content: "Your browser doesn't support the filter() function.";
+    background-color: wheat;
+    display: block;
+    text-align: center;
+    padding: 1rem 0;
+    margin-bottom: 1rem;
+  }
+}
 ```
 
 ## Syntax
