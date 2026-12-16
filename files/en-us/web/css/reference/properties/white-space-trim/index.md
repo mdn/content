@@ -79,15 +79,24 @@ This property is specified as either the keyword `none`, or one or more of the `
 - `discard-after`
   - : Removes all collapsible white space immediately after the end of the element.
 - `discard-inner`
-  - : Removes white space at the start and end of the element's content.
+  - : Removes all white space at the start and end of the element's content, including white space that is preserved.
 
 ## Description
 
-The source code of a document often contains white space that is there only to make the code easier to read, such as line breaks and indentation between tags. Usually this white space is [collapsed](/en-US/docs/Web/CSS/Guides/Text/Whitespace) and has little effect on the rendered page. However, when white space is preserved, or when content is added with [generated content](/en-US/docs/Web/CSS/Reference/Properties/content), it can produce unwanted gaps. The `white-space-trim` property lets you remove white space at the edges of an element without editing the source code.
+The source code of a document often contains white space that is there only to make the code easier to read, such as line breaks and indentation between tags. Usually this white space is [collapsed](/en-US/docs/Web/CSS/Guides/Text/Whitespace) and has little effect on the rendered page. However, it can still produce unwanted gaps, for example next to content added with [generated content](/en-US/docs/Web/CSS/Reference/Properties/content), or at the start and end of a {{htmlelement("pre")}} element, where white space is preserved. The `white-space-trim` property lets you remove white space at the edges of an element without editing the source code.
 
-The `discard-before` and `discard-after` values affect the white space outside the element, before and after it. They only remove white space that is collapsible, so they have no effect on white space that is preserved by {{cssxref("white-space-collapse")}}.
+### Collapsible and preserved white space
 
-The `discard-inner` value affects the white space inside the element, at the start and end of its content. It removes white space whether or not it is collapsible. For inline boxes, such as a {{htmlelement("span")}}, all white space at the start and end of the element's content is removed. For block containers, such as a {{htmlelement("pre")}}, the white space is removed up to and including the last line break before the first character that isn't white space, and from the first line break after the last character that isn't white space. This keeps any indentation at the start of the first line of content. For example, you can write the content of a `<pre>` element on separate lines from its start and end tags, without adding blank lines to the rendered output. See [Removing blank lines from preformatted text](#removing_blank_lines_from_preformatted_text) for an example.
+Whether white space is removed depends on the `white-space-trim` value, and on whether the white space is _collapsible_ or _preserved_, as set by the {{cssxref("white-space-collapse")}} property:
+
+- `discard-before` and `discard-after` remove the white space outside the element, immediately before and after it. They only remove collapsible white space. Preserved white space isn't removed.
+- `discard-inner` removes the white space inside the element, at the start and end of its content. It removes both collapsible and preserved white space.
+
+The white space before and after an element isn't part of the element itself. Whether it's collapsible depends on the `white-space-collapse` value of the element that contains it, not of the element that `white-space-trim` is set on. For example, if a {{htmlelement("span")}} element with `white-space-trim: discard-before` is inside a paragraph that has `white-space-collapse: preserve`, the space before the `<span>` is preserved, so it isn't removed.
+
+### Trimming white space inside an element
+
+For inline boxes, such as a `<span>` element, `discard-inner` removes all white space at the start and end of the element's content. For block containers, such as a `<pre>` element, the white space is removed up to and including the last line break before the first character that isn't white space, and from the first line break after the last character that isn't white space. This keeps any indentation at the start of the first line of content. For example, you can write the content of a `<pre>` element on separate lines from its start and end tags, without adding blank lines to the rendered output. See [Removing blank lines from preformatted text](#removing_blank_lines_from_preformatted_text) for an example.
 
 White space is removed before the remaining white space is collapsed. Removing white space can change where lines are allowed to wrap, because a space between two words is a place where a line can break.
 
