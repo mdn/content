@@ -87,7 +87,7 @@ The weighted average of the values, of the same data type as the values.
 
 The `calc-mix()` function returns a weighted average of its values. Each value can be given a percentage that sets how much it contributes to the result.
 
-The `calc-mix()` function is a [math function](/en-US/docs/Web/CSS/Guides/Values_and_units/Using_math_functions), like {{cssxref("calc()")}}, so it can be used anywhere a number, dimension, or percentage is allowed. It multiplies each value by its mix percentage, then adds the results together. For example, `calc-mix(100px 75%, 200px 25%)` is equivalent to `calc(100px * 0.75 + 200px * 0.25)`, which is `125px`.
+Like {{cssxref("calc()")}}, it's a [math function](/en-US/docs/Web/CSS/Guides/Values_and_units/Using_math_functions), so it can be used anywhere a number, dimension, or percentage is allowed. It multiplies each value by its mix percentage, then adds the results together. For example, `calc-mix(100px 75%, 200px 25%)` is equivalent to `calc(100px * 0.75 + 200px * 0.25)`, which is `125px`.
 
 This is useful for finding a value at a point between other values. For example, `calc-mix(10rem calc(100% - var(--progress)), 30rem var(--progress))` returns `10rem` when `--progress` is `0%`, `30rem` when it's `100%`, and the corresponding value in between for other percentages.
 
