@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { createHash } from "node:crypto";
 
 import { Octokit } from "@octokit/rest";
-import { parse } from "node-html-parser";
+import * as cheerio from "cheerio";
 import parseDiff from "parse-diff";
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
@@ -230,11 +230,11 @@ function postAboutDangerousContent(docs, patch, config) {
       }
     }
 
-    const root = parse(renderedHtml);
-    const anchorElements = root.querySelectorAll("a[href]");
+    const $ = cheerio.load(renderedHtml);
+    const anchorElements = $("a[href]").toArray();
     const externalUrls = {};
     for (const node of anchorElements) {
-      let href = node.getAttribute("href");
+      let href = $(node).attr("href");
       if (!href) continue;
       href = href.split("#")[0];
       if (href.startsWith("//") || href.includes("://")) {
