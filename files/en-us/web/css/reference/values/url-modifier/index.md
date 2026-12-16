@@ -15,7 +15,7 @@ spec-urls:
 sidebar: cssref
 ---
 
-The **`<url-modifier>`** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) represents a modifier that changes how a {{cssxref("url_value", "&lt;url&gt;")}} is interpreted, or how the resource it points to is requested. URL modifiers are added after the URL string in a {{cssxref("url_function", "url()")}} or `src()` function.
+The **`<url-modifier>`** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) represents a modifier that changes how a {{cssxref("url_value", "&lt;url&gt;")}} is interpreted, or how the resource it points to is requested.
 
 ## Syntax
 
@@ -55,7 +55,7 @@ URL modifiers let you control how a resource referenced in CSS is requested, in 
 
 ### Using URL modifiers
 
-URL modifiers are written after the URL string, separated by spaces. A URL can have any number of modifiers:
+URL modifiers are written after the URL string in a {{cssxref("url_function", "url()")}} or `src()` function, separated by spaces. A URL can have any number of modifiers:
 
 <!-- prettier-ignore-start -->
 ```css
