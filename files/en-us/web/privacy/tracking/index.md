@@ -7,25 +7,31 @@ sidebar: privacy
 
 **Tracking** is the practice of collecting and correlating information about a user's activities across multiple websites. This enables the tracker to build a profile of the user, which may include, or enable the tracker to deduce, a great deal of personal information about them.
 
-The motivation for tracking is that the record of a user's browsing history is valuable, especially to the advertising industry, as it enables them to serve ads that are highly targeted to a person's interests. This can result in a significant violation of users' privacy, as browsing histories can reveal sensitive details about a person's health, beliefs, and relationships, and are often collected and shared with third parties without the user's knowledge or consent. For this reason, browsers and browser extensions have attempted to prevent websites from tracking users.
+The motivation for tracking is that the record of a user's browsing history is valuable, especially to the advertising industry, as it enables them to serve ads that are highly targeted to a person's interests. This can result in a significant violation of users' privacy, as browsing histories can reveal sensitive details about a person's activities, beliefs, relationships, and so on, and these details are often collected and shared with third parties without the user's knowledge or consent. For this reason, browsers and browser extensions have attempted to prevent websites from tracking users.
 
-In this guide we'll describe the main techniques that are used to track users, and the mechanisms that browsers have adopted to protect users from trackers.
+In the first half of this guide we'll look at the main methods that trackers use:
 
-## Tracker architecture
+- [Stateful tracking](#stateful_tracking), in which the client-side part of the tracker stores an identifier for the user, which it sends to the tracker's server when the user visits a tracked page.
 
-The tracker's goal is to assemble a record of sites that the user has visited, and potentially other information about their browsing activities.
+- [Fingerprinting](#fingerprinting), which is like stateful tracking except that instead of storing an identifier, the tracker derives the identifier by collecting distinguishing features of the user's environment.
 
-The most common tracking architecture consists of a server, which maintains the information about tracked users, and a client component, which is embedded in a large number of web pages belonging to sites that the user might visit.
+- [Navigational tracking](#navigational_tracking), which uses a navigation to transmit a user identifier from the linking site to the destination, for example using a URL parameter.
+
+- [Bounce tracking](#bounce_tracking), which is a variant of navigational tracking in which a navigation goes to a third-party tracker before being redirected to the destination that the user intended.
+
+In the second half, we'll look at the [defenses](#anti-tracking) that browsers have implemented to protect users from trackers.
+
+## Stateful tracking
+
+In _stateful tracking_, the tracker consists of a server, which maintains the information about tracked users, and a client component, which is embedded in a large number of web pages belonging to sites that the user might visit.
 
 The tracker generally has a good reason to encourage other sites to embed its client: for example, the tracker might operate a social media site, and might provide small client-side components that other sites can embed, that enable users to share the embedding page on their social media profile.
 
-When the user loads a page that embeds the client, the client is able to communicate with the server, and the server can record the fact that the user has visited this page.
+The embedded client stores an identifier for the user in the browser's client-side storage. Whenever the user loads a page that embeds the client, the client sends the identifier to the server, which adds the page to the list of pages associated with this user.
 
-The embedded client has a way to identify the browser in which it's loaded: most often (but [not always](#fingerprinting)), it does this by storing an identifier in the browser's client-side storage. Whenever the user loads a page that embeds the client, the client sends the identifier to the server, which adds the page to the list of pages associated with this user.
+![Two pages, cat-videos.example and yak-videos.example, each embed a tracker client. Each client reads user ID 123456 from the browser's tracker storage and reports the visit to the tracker server, which records both pages against that ID.](stateful-tracking.svg)
 
-![Two pages, cat-videos.example and yak-videos.example, each embed a tracker client. Each client reads user ID 123456 from the browser's tracker storage and reports the visit to the tracker server, which records both pages against that ID.](tracker-architecture.svg)
-
-In this architecture, the embedded client component is a _third-party resource_. In the next section we'll expore the difference between first and third parties in a little more detail.
+In this architecture, the embedded client component is a _third-party resource_. In the next section we'll explore the difference between first and third parties in a little more detail.
 
 ### First and third parties
 
@@ -41,17 +47,7 @@ Common examples of third party resources are:
 
 In the example shown above, users may not have any intention of interacting with the site `third-party.example`, or even be aware of its existence. This makes tracking especially problematic for privacy, because it violates the principle of [_transparency_](/en-US/docs/Web/Privacy/Privacy_primer#requesting_personal_data): that the user should be aware of how their personal data is shared, and with whom. Because the user is directly interacting with the first party, it's more reasonable to assume that they intend to share any data that they share with that party. But typically the involvement of a third party is not apparent to the user, and so the fact that it may be collecting data about them is also not apparent.
 
-## Client-side storage
-
-We've seen that trackers often store an identifier for the user in the browser, and send the identifier to the tracker's server whenever the user visits a page that embeds the tracker. This enables the tracker to maintain a list of pages that the user visits. This type of tracking is sometimes called _stateful_ tracking.
-
-We can distinguish two sorts of stateful tracking:
-
-- Those that use client-side storage APIs, such as [local storage](/en-US/docs/Web/API/Web_Storage_API), [IndexedDB](/en-US/docs/Web/API/IndexedDB_API), or [cookies](/en-US/docs/Web/HTTP/Guides/Cookies).
-
-- Those that use other features of the web platform that are not generally intended for general-purpose storage, such as the browser's HTTP cache. In this guide, we will call this _covert stateful tracking_.
-
-### Tracking using client-side storage APIs
+### Stateful tracking using third-party cookies
 
 Trackers can use various different client-side storage APIs to store identifiers, such as [local storage](/en-US/docs/Web/API/Web_Storage_API) or [IndexedDB](/en-US/docs/Web/API/IndexedDB_API). Most often, though, trackers use [cookies](/en-US/docs/Web/HTTP/Guides/Cookies).
 
@@ -73,11 +69,25 @@ In this situation, the cookies that are exchanged are associated with a differen
 
 ### Covert stateful tracking
 
-This is a variant of stateful tracking in which trackers don't use client-side storage APIs to store identifiers, but instead store identifiers in parts of the web platform that are not intended for general storage.
+Covert stateful tracking is a variant of stateful tracking in which trackers don't use client-side storage APIs to store identifiers, but instead store identifiers in parts of the web platform that are not intended for general storage.
 
 For example: in {{glossary("HSTS", "HTTP Strict Transport Security (HSTS)")}}, a website informs the browser that it should always use [HTTPS](/en-US/docs/Web/Security/Defenses/Transport_Layer_Security) for connections, even if the scheme in the URL is HTTP. This gives a single domain the ability to store one bit of information: by registering a number of domains and forcing the browser to load resources from them, the tracker can encode a complete identifier. See [Protecting Against HSTS Abuse](https://webkit.org/blog/8146/protecting-against-hsts-abuse/) for more details of this technique.
 
 These stored identifiers are sometimes called "supercookies", because they will not be cleared when the browser clears cookies: that is the attraction of them for trackers.
+
+Any form of web tracking is usually harmful to privacy. However it is easier for users, browsers, and browser extensions to have some control over tracking that uses storage APIs, than tracking that uses more covert methods.
+
+For example:
+
+- The browser's developer tools can show users the cookies that the browser has stored.
+- Users have the ability to clear cookies.
+- Browsers and browser extensions have the ability to clear cookies automatically based on the user's preferences.
+
+Even if users don't take advantage of these tools, privacy researchers and advocates can use them to identify and highlight tracking. This helps the development of tools and regulations that can help protect the privacy of all users.
+
+Covert tracking is more harmful because it attempts to evade this kind of visibility and control.
+
+See the W3C's [Unsanctioned Web Tracking](https://www.w3.org/2001/tag/doc/unsanctioned-tracking/) for more details.
 
 ## Fingerprinting
 
@@ -101,6 +111,8 @@ Active fingerprinting involves the website running code on the device to probe f
 
 Active fingerprinting can give trackers a much more fine-grained fingerprint, which is more likely to be enough to identify a user. However, it's easier for a browser to detect and therefore combat.
 
+Note that because fingerprinting evades user visibility and control, it's considered to be a covert method, alongside [covert stateful tracking](#covert_stateful_tracking).
+
 ## Navigational tracking
 
 Navigational tracking is the practice of using a navigation to transmit an identifier for a user from the linking site to the destination, typically by adding the identifier to the link, a technique known as _link decoration_:
@@ -111,31 +123,13 @@ Navigational tracking is the practice of using a navigation to transmit an ident
 
 Navigational tracking is a little different from the other methods we've looked at: it doesn't necessarily use an embedded third-party resource, and the data is not always shared with an invisible third party: it may be passed from one first party site to another.
 
-### Bounce tracking
+## Bounce tracking
 
 Bounce tracking, also known as redirect tracking, is a variant of navigational tracking in which the link goes to the tracker, instead of the expected destination. The tracker can then set and receive its cookies, before immediately redirecting the browser to the destination that the user expected. This may happen so quickly that the user doesn't even notice.
 
 ![A link on cat-videos.example points to tracker.example, with more-cat-videos.example as a redirect parameter. The browser navigates to tracker.example, which sets and reads first-party cookies and then redirects the browser to more-cat-videos.example.](redirect-tracking.svg)
 
 For trackers, the advantage of bounce tracking is that it works even if the browser has blocked or restricted third-party cookies. Because the browser has navigated to the tracker, the tracker is (temporarily) considered to be a first party, so is allowed to set and receive cookies even if third-party cookies are blocked.
-
-## Covert tracking
-
-_Covert tracking_ is tracking whose operation is intended to be hidden from user visibility and control. This excludes tracking that uses [web platform storage APIs](#tracking_using_client-side_storage_apis), but includes [covert stateful tracking](#covert_stateful_tracking) and [fingerprinting](#fingerprinting). It may also include [bounce tracking](#bounce_tracking).
-
-Any form of web tracking is usually harmful to privacy. However it is easier for users, browsers, and browser extensions to have some control over tracking that uses storage APIs, than tracking that uses more covert methods.
-
-For example:
-
-- The browser's developer tools can show users the cookies that the browser has stored.
-- Users have the ability to clear cookies.
-- Browsers and browser extensions have the ability to clear cookies automatically based on the user's preferences.
-
-Even if users don't take advantage of these tools, privacy researchers and advocates can use them to identify and highlight tracking. This helps the development of tools and regulations that can help protect the privacy of all users.
-
-Covert tracking is more harmful because it attempts to evade this kind of visibility and control.
-
-See the W3C's [Unsanctioned Web Tracking](https://www.w3.org/2001/tag/doc/unsanctioned-tracking/) for more details.
 
 ## Anti-tracking
 
@@ -190,7 +184,7 @@ For this reason, completely blocking trackers is often not the default behavior,
 
 #### Blocking storage APIs
 
-As a less drastic measure, browsers may allow the resource to load but prevent it from reading or writing any storage on the device, including cookies, local storage, IndexedDB, or any caches. This should be effective against any tracking that depends on [storing identifiers using web storage APIs](#client-side_storage).
+As a less drastic measure, browsers may allow the resource to load but prevent it from reading or writing any storage on the device, including cookies, local storage, IndexedDB, or any caches. This should be effective against any tracking that depends on [storing identifiers using web storage APIs](#stateful_tracking).
 
 #### Partitioned storage
 
