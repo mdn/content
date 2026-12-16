@@ -34,7 +34,9 @@ A {{jsxref("Promise")}} that is resolved once the clipboard's contents have been
 
 Writing to the clipboard can only be done in a [secure context](/en-US/docs/Web/Security/Defenses/Secure_Contexts).
 
-Additional security requirements are covered in the [Security consideration](/en-US/docs/Web/API/Clipboard_API#security_considerations) section of the API overview topic.
+Depending on the browser, writing also requires [transient user activation](/en-US/docs/Web/Security/Defenses/User_activation#transient_activation) or a granted `clipboard-write` permission.
+Transient activation is short-lived, and the qualifying user interactions and activation duration can vary by browser.
+See [Security considerations](/en-US/docs/Web/API/Clipboard_API#security_considerations) in the Clipboard API overview for browser-specific requirements.
 
 ## Examples
 
