@@ -37,7 +37,7 @@ clearBufferfi(buffer, drawbuffer, depth, stencil)
     - `gl.DEPTH_STENCIL`: clears depth and stencil buffers (used with
       `clearBufferfi`).
 
-- `drawBuffer`
+- `drawbuffer`
   - : A {{domxref("WebGL_API/Types", "GLint")}} specifying the draw buffer to clear.
 - `values`
   - : An {{jsxref("Array")}} of {{domxref("WebGL_API/Types", "GLint")}}, {{domxref("WebGL_API/Types", "GLuint")}}

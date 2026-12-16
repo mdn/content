@@ -22,7 +22,7 @@ forEach(callbackFn, thisArg)
 
 ### Parameters
 
-- `callback`
+- `callbackFn`
   - : Function to execute for each `AbstractRange` object, taking three arguments:
     - `range`, `key`
       - : The current `AbstractRange` object being processed in the `Highlight`. As there are no

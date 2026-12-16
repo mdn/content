@@ -18,7 +18,8 @@ applied.
 ## Syntax
 
 ```js-nolint
-new OverconstrainedError()
+new OverconstrainedError(constraint)
+new OverconstrainedError(constraint, message)
 ```
 
 ### Parameters

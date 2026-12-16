@@ -22,7 +22,7 @@ getUniformBlockIndex(program, uniformBlockName)
 
 - `program`
   - : A {{domxref("WebGLProgram")}} containing the uniform block.
-- `uniformName`
+- `uniformBlockName`
   - : A string specifying the name of the uniform block to whose index
     to retrieve.
 

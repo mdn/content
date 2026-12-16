@@ -27,7 +27,7 @@ initStorageEvent(type, canBubble, cancelable, key, oldValue, newValue, url, stor
 
 ### Parameters
 
-- `typeArg`
+- `type`
   - : The name of the event.
 - `canBubble` {{optional_inline}}
   - : A boolean indicating whether the event bubbles up through the DOM or not.

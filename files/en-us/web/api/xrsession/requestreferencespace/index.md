@@ -24,7 +24,7 @@ requestReferenceSpace(referenceSpaceType)
 
 ### Parameters
 
-- `type`
+- `referenceSpaceType`
   - : A string specifying the type of reference space for which an instance is to be returned.
     The string must be one of the values below.
 
