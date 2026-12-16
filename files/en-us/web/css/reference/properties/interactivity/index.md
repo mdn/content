@@ -11,7 +11,7 @@ sidebar: cssref
 
 {{seecompattable}}
 
-The **`interactivity`** [CSS](/en-US/docs/Web/CSS) property specifies whether an element and its descendant nodes are set to be [inert](/en-US/docs/Web/HTML/Reference/Global_attributes/inert).
+The **`interactivity`** [CSS](/en-US/docs/Web/CSS) property specifies whether an element and its descendant nodes are set to be **inert**.
 
 ## Syntax
 
@@ -40,19 +40,27 @@ This property is specified as one of the following keyword values:
 
 ## Description
 
-The `interactivity` property can be used to set whether an element and its descendants are inert. See the HTML [`inert`](/en-US/docs/Web/HTML/Reference/Global_attributes/inert) attribute reference page for a detailed description of the inert state.
+The `interactivity` property can be used to set whether an element and its descendants are inert, meaning for example that the content isn't interactive or searchable, and is hidden from assistive technologies. See the HTML [`inert`](/en-US/docs/Web/HTML/Reference/Global_attributes/inert) attribute reference page for a detailed description of the inert state.
 
-A typical use case for `interactivity: inert` is in paginated content, like carousels, when you only want the currently-visible page's content and controls to be interacted with. In such cases, unexpectedly focusing on an off-screen link or button could spoil the experience.
+You should use inertness with great care — making content inert when it is still meant to be discoverable can cause serious accessibility problems. See [accessibility concerns](#accessibility_concerns) for guidance.
+
+A typical valid use case for `interactivity: inert` is in paginated content (like carousels), when you only want the currently-visible page's content and controls to be interacted with. In such cases, unexpectedly focusing on an off-screen link or button could spoil the experience.
+
+### How do HTML and CSS inertness interact?
 
 If an element's inert state is specified both by HTML (the `inert` attribute, or an automatic browser setting) and CSS (the `interactive` property) at the same time, the CSS will have no effect — it cannot override the HTML's inertness.
 
-For example, the following HTML element will be inert:
+For example, the following HTML element will always be inert until the `inert` attribute is removed; setting `interactive: auto` on it has no effect:
 
 ```html
 <button inert>You can't press me</button>
 ```
 
-Setting `interactive: auto` on it will have no effect.
+```css
+button {
+  interactive: auto;
+}
+```
 
 ### Default inertness
 
@@ -73,7 +81,14 @@ Most elements are interactive by default, but this is not always the case:
 
 ### Basic `interactivity` usage
 
-In this example we have two {{htmlelement("input")}} elements. The second one has `interactivity: inert` set on it via a class, and therefore is not focusable or editable in supporting browsers.
+This example demonstrates basic usage of `interactivity`.
+
+> [!WARNING]
+> This example's purpose is merely to demonstrate the effect of `interactivity: inert`, and isn't actually a good use case for this feature. If you want to make a button or input field inoperable, use a feature such as the [`disabled`](/en-US/docs/Web/HTML/Reference/Attributes/disabled) attribute instead. The inert state completely hides content from the accessibility tree, potentially making assistive technology users completely unaware of it. Content marked as disabled on the other hand won't currently be functional, but it can still be discovered by users of assistive technology.
+
+#### HTML
+
+We include two {{htmlelement("input")}} elements:
 
 ```html live-sample___basic-interactivity
 <p>
@@ -85,15 +100,46 @@ In this example we have two {{htmlelement("input")}} elements. The second one ha
 <p>
   <label>
     This input is not interactive:
-    <input type="text" name="two" value="Not editable" class="inert" />
+    <input
+      type="text"
+      name="two"
+      value="Not editable or discoverable"
+      class="inert" />
   </label>
 </p>
 ```
+
+#### CSS
+
+We set the second `<input>` to be inert using `interactivity: inert`, meaning that it is not interactive (for example, focusable or editable) in supporting browsers:
 
 ```css live-sample___basic-interactivity
 .inert {
   interactivity: inert;
   background-color: lightpink;
+}
+```
+
+```css hidden live-sample___basic-interactivity
+html {
+  font-family: sans-serif;
+}
+
+input {
+  width: 200px;
+}
+
+@supports not (interactivity: inert) {
+  body::before {
+    content: "Your browser does not support the interactivity property.";
+    background-color: wheat;
+    text-align: center;
+    padding: 1rem 0;
+
+    z-index: 1;
+    position: fixed;
+    inset: 25% 0 auto;
+  }
 }
 ```
 
@@ -107,9 +153,12 @@ The output looks like this:
 
 In this example we explore the effects of the `interactivity` property.
 
+> [!WARNING]
+> This example's purpose is merely to demonstrate the effect of `interactivity: inert`, and isn't actually a good use case for this feature. If you want to make a button or input field inoperable, use a feature such as the [`disabled`](/en-US/docs/Web/HTML/Reference/Attributes/disabled) attribute instead. The inert state completely hides content from the accessibility tree, potentially making assistive technology users completely unaware of it. Content marked as disabled on the other hand won't currently be functional, but it can still be discovered by users of assistive technology.
+
 #### HTML
 
-The markup features two {{htmlelement("p")}} elements, each of which contain a link. The second paragraph also has a class of `inert` set on it, and a child {{htmlelement("span")}} element with [`contenteditable`](/en-US/docs/Web/HTML/Reference/Global_attributes/contenteditable) set on it to make it editable.
+The markup features two {{htmlelement("p")}} elements, each of which contain a link. The second paragraph also has a class of `inert` set on it, and a child {{htmlelement("span")}} element with [`contenteditable`](/en-US/docs/Web/HTML/Reference/Global_attributes/contenteditable) set on it to make it editable:
 
 ```html-nolint live-sample___inertness-effects
 <p>
@@ -143,7 +192,7 @@ The markup features two {{htmlelement("p")}} elements, each of which contain a l
 
 #### CSS
 
-We set the `interactivity` property on the second paragraph to a value of `inert`, making it inert. This means that you should be able to edit the `contenteditable` text in the first paragraph, but not in the second, and you shouldn't be able to search for text, select text, or interact with the link within the second paragraph.
+We set the `interactivity` property on the second paragraph to a value of `inert`, making it inert:
 
 ```css live-sample___inertness-effects
 .inert {
@@ -161,7 +210,7 @@ We set the `interactivity` property on the second paragraph to a value of `inert
 
 ```css hidden live-sample___inertness-effects
 body {
-  font: 1.2em / 1.5 system-ui;
+  font: 1.2em / 1.5 sans-serif;
 }
 
 p {
@@ -170,11 +219,24 @@ p {
   width: 90%;
   margin: 20px auto;
 }
+
+@supports not (interactivity: inert) {
+  body::before {
+    content: "Your browser does not support the interactivity property.";
+    background-color: wheat;
+    text-align: center;
+    padding: 1rem 0;
+
+    z-index: 1;
+    position: fixed;
+    inset: 40% 0 auto;
+  }
+}
 ```
 
 #### JavaScript
 
-We set an event handler on each paragraph that toggles a class name when clicked, adding the classname then removing the class after two seconds.
+We set an event handler on each paragraph that toggles a class name when clicked, adding the classname then removing the class after two seconds:
 
 ```js live-sample___inertness-effects
 const paras = document.querySelectorAll("p");
@@ -194,9 +256,9 @@ for (para of paras) {
 
 #### Result
 
-{{ EmbedLiveSample("inertness-effects", "100%", "380") }}
+{{ EmbedLiveSample("inertness-effects", "100%", "420") }}
 
-Note how the second paragraph is inert; it therefore does not behave like the first paragraph. For example, the link cannot be clicked or focused, the text cannot be selected or searched, the `contenteditable` `<span>` is not editable, and `click` events do not register on it.
+Note how the second paragraph is inert; it therefore does not behave like the first paragraph. For example, the link cannot be clicked or focused, the text cannot be selected or searched, the `contenteditable` `<span>` is not editable, and `click` events do not register on it. It is also not discoverable via assistive technologies like screen readers.
 
 ### Setting off-screen elements to inert using a view timeline
 
@@ -239,26 +301,6 @@ The HTML consists of a top-level [heading](/en-US/docs/Web/HTML/Reference/Elemen
 #### CSS
 
 A {{cssxref("width")}} of `100vw` is set on the unordered list to make it as wide as the viewport. We add a fixed {{cssxref("height")}}, some {{cssxref("padding")}}, and an {{cssxref("overflow-x")}} value of `scroll` so overflowing content will scroll. Its child list items are laid out horizontally with {{cssxref("display", "display: flex")}}. This flex container is given a {{cssxref("scroll-snap-type")}} value of `x mandatory` to make it into a [scroll snap container](/en-US/docs/Glossary/Scroll_snap#scroll_snap_container). The `x` keyword causes the container's [snap targets](/en-US/docs/Glossary/Scroll_snap#snap_target) to be snapped horizontally. The `mandatory` keyword means that the container will always snap to a snap target at the end of a scrolling action.
-
-```css hidden live-sample___offscreen-inert
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: "Helvetica", "Arial", sans-serif;
-}
-
-h1 {
-  text-align: center;
-  margin: 0;
-}
-
-button {
-  background-color: white;
-}
-```
 
 ```css live-sample___offscreen-inert
 ul {
@@ -314,6 +356,39 @@ Finally, the animation {{cssxref("@keyframes")}} are defined. `interactivity: in
 }
 ```
 
+```css hidden live-sample___offscreen-inert
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Helvetica", "Arial", sans-serif;
+}
+
+h1 {
+  text-align: center;
+  margin: 0;
+}
+
+button {
+  background-color: white;
+}
+
+@supports not (interactivity: inert) {
+  body::before {
+    content: "Your browser does not support the interactivity property.";
+    background-color: wheat;
+    text-align: center;
+    padding: 2rem 0;
+
+    z-index: 1;
+    position: fixed;
+    inset: 40% 0 auto;
+  }
+}
+```
+
 See the {{cssxref("animation-range")}} reference page for an explanation of the position values.
 
 #### Result
@@ -324,9 +399,16 @@ Scroll the unordered list horizontally to see the pagination effect — each pag
 
 ## Accessibility concerns
 
-Consider accessibility carefully when making elements inert. By default, there is no visual way to tell whether or not an element or its subtree is inert. As a web developer, it is your responsibility to clearly indicate the content parts that are active and those that are inert.
+Consider accessibility carefully when making content inert. Inert content is removed from the accessibility tree and can't be focused, so it is unavailable to people using assistive technologies such as screen readers, and can't be operated by keyboard users. Sighted users may still be able to see it, but can't interact with it, select its text, or find it using the browser's find-in-page feature.
 
-While providing visual and non-visual cues about content inertness, also remember that the visual viewport may contain only sections of content. Users may be zoomed in to a small section of content, or users may not be able to view the content at all. Inert sections not being obviously inert can lead to frustration and bad user experience.
+When using inertness:
+
+- Only make content inert if it is also visually hidden or obscured, for example, content behind an overlay or off-screen carousel pages. Don't make content inert if users need it to understand or operate the active parts of the page.
+- Don't use inertness to make individual form controls inoperable. Use the [`disabled`](/en-US/docs/Web/HTML/Reference/Attributes/disabled) attribute instead; disabled controls can't be operated, but can still be discovered by assistive technology users. If a control also needs to remain focusable, use [`aria-disabled="true"`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-disabled) and prevent its activation using JavaScript.
+- Manage focus. If an element that has focus is about to become inert, first move focus to a logical place in the active content.
+- If users can make the inert content active again, provide an accessible control for doing so outside the inert content.
+
+By default, there is no visual indication that content is inert. If any inert content remains visible, clearly indicate which parts of the page are active and which are inert. Don't rely on visual styling alone: users may be zoomed in on a small part of the page, or unable to see it at all. Put any non-visual cues in the active content, because assistive technologies can't access cues inside inert content.
 
 ## Specifications
 
