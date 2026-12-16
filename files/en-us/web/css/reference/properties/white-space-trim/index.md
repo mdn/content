@@ -111,32 +111,6 @@ For inline boxes, such as a `<span>` element, `discard-inner` removes all white 
 
 White space is removed before the remaining white space is collapsed. Removing white space can change where lines are allowed to wrap, because a space between two words is a place where a line can break.
 
-### Using with the `white-space` shorthand
-
-The `white-space-trim` property is a longhand of the {{cssxref("white-space")}} shorthand property, along with {{cssxref("white-space-collapse")}} and {{cssxref("text-wrap-mode")}}. As with other shorthands, any longhand that is omitted from a `white-space` declaration is reset to its initial value. The special `white-space` keywords `normal`, `pre`, `pre-wrap`, and `pre-line` also set `white-space-trim` to `none`.
-
-This means that if you declare `white-space` after `white-space-trim`, the `white-space-trim` value is reset. In the following example, the `.reset` rule declares `white-space` last, so its `white-space-trim` value is reset to `none`. The `.kept` rule declares `white-space-trim` last, so it keeps its `discard-inner` value:
-
-```css
-.reset {
-  white-space-trim: discard-inner;
-  white-space: pre;
-}
-
-.kept {
-  white-space: pre;
-  white-space-trim: discard-inner;
-}
-```
-
-You can also set all three longhands in a single `white-space` declaration. The following example sets `white-space-collapse` to `preserve`, `text-wrap-mode` to `nowrap`, and `white-space-trim` to `discard-inner`:
-
-```css
-pre {
-  white-space: preserve nowrap discard-inner;
-}
-```
-
 ## Formal definition
 
 {{cssinfo}}
