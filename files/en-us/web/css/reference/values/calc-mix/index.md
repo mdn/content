@@ -7,7 +7,7 @@ browser-compat: css.types.calc-mix
 sidebar: cssref
 ---
 
-The **`calc-mix()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) returns a weighted average of two or more numeric values, such as lengths, angles, or numbers. Each value can be given a percentage that sets how much it contributes to the result.
+The **`calc-mix()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) returns a weighted average of two or more numeric values, such as lengths, angles, or numbers.
 
 {{InteractiveExample("CSS Demo: calc-mix()")}}
 
@@ -40,6 +40,17 @@ width: calc-mix(100px 25%, 300px 25%);
   border: 2px solid steelblue;
   text-align: center;
 }
+
+@supports not (width: calc-mix(1px, 2px)) {
+  body::before {
+    content: "Your browser doesn't support the calc-mix() function.";
+    background-color: wheat;
+    display: block;
+    text-align: center;
+    padding: 1rem 0;
+    margin-bottom: 1rem;
+  }
+}
 ```
 
 ## Syntax
@@ -66,13 +77,15 @@ The `calc-mix()` function accepts one or more comma-separated items. Each item c
 - {{cssxref("calc-sum", "&lt;calc-sum&gt;")}}
   - : A value or calculation that resolves to a {{cssxref("number")}}, a {{cssxref("dimension")}}, or a {{cssxref("percentage")}}. All of the values must resolve to the same [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types).
 - {{cssxref("percentage")}} {{optional_inline}}
-  - : A percentage between `0%` and `100%`, which sets how much the value contributes to the result. This is called the _mix percentage_.
+  - : A percentage between `0%` and `100%`, which sets how much the value contributes to the result. This is called the _mix percentage_. If omitted, the value gets an equal share of the percentage left over by the other values. See [Mix percentages](#mix_percentages) for details.
 
 ### Return value
 
 The weighted average of the values, of the same data type as the values.
 
 ## Description
+
+The `calc-mix()` function returns a weighted average of its values. Each value can be given a percentage that sets how much it contributes to the result.
 
 The `calc-mix()` function is a [math function](/en-US/docs/Web/CSS/Guides/Values_and_units/Using_math_functions), like {{cssxref("calc()")}}, so it can be used anywhere a number, dimension, or percentage is allowed. It multiplies each value by its mix percentage, then adds the results together. For example, `calc-mix(100px 75%, 200px 25%)` is equivalent to `calc(100px * 0.75 + 200px * 0.25)`, which is `125px`.
 
