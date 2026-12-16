@@ -153,10 +153,10 @@ This example demonstrates how to use `discard-inner` to lay out the content of a
 
 #### HTML
 
-We include two `<pre>` elements with the same content. In the source code, the content starts and ends with a blank line. The elements have different classes, which we use to apply different `white-space-trim` values.
+We include two `<pre>` elements with the same content. In the source code, the content starts and ends with a blank line. The second element has a class, which we use to apply a `white-space-trim` value.
 
 ```html
-<pre class="none">
+<pre>
 
   some
 preformatted
@@ -228,10 +228,10 @@ This example demonstrates how to use `discard-before` to display the items of a 
 
 #### HTML
 
-We include two lists with the same items. Each list item is on its own line in the source code. The lists have different classes, which we use to apply different `white-space-trim` values.
+We include two lists with the same items. Each list item is on its own line in the source code. The second list has a class, which we use to apply a `white-space-trim` value.
 
 ```html
-<ul class="none">
+<ul>
   <li>Apples</li>
   <li>Bananas</li>
   <li>Cherries</li>
