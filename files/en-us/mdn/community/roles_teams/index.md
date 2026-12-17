@@ -311,15 +311,15 @@ We manage teams using the [GitHub teams](https://docs.github.com/en/organization
 
 The teams in the [MDN GitHub organization](https://github.com/orgs/mdn/teams) include:
 
-- `@Core`: Core MDN Web Docs team
+- `@mdn-team`: Core MDN Web Docs team
 - `@mdn-community-engagement`: People responsible for community engagement across our repositories
-- `@mdn-product`: People responsible for the MDN Plus product
 - `@localization-team-leads`: People who lead our individual localization teams
 - `@OWD`: Contributors from the Open Web Docs non-profit organization
 - `@sre`: Site reliability engineers who support MDN Web Docs
-- `@yari-content`: The umbrella team for all MDN Web Docs content reviewers
-  - There is a subteam for the different topic areas — accessibility, Add-ons, CSS, HTML, HTTP, JavaScript, SVG, Web API, and WebAssembly. For example, there's `@yari-content-css` and `@yari-content-svg`.
-  - There are also subteams for different languages — Brazilian Portuguese, Chinese, French, Japanese, Korean, Russian, and Spanish. For example, there's `@yari-content-fr` and `@yari-content-ko`.
+- `@content-reviewers`: The umbrella team for all MDN Web Docs content reviewers
+  - There is a subteam for the different topic areas: accessibility, Add-ons, CSS, HTML, HTTP, JavaScript, Learn, MathML, Web API, and WebAssembly. For example, there's `@css` and `@web-api`.
+- `@localization`: The umbrella team for our localization efforts
+  - There is a subteam for each language: Brazilian Portuguese, Chinese, French, German, Italian, Japanese, Korean, Russian, and Spanish. For example, there's `@fr-content` and `@ko-content`.
 
 To become a member of a team, you must:
 
