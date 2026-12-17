@@ -25,8 +25,7 @@ forEach(callbackFn, thisArg)
 - `callbackFn`
   - : Function to execute for each `AbstractRange` object, taking three arguments:
     - `range`, `key`
-      - : The current `AbstractRange` object being processed in the `Highlight`. As there are no
-        keys in `Highlight`, the `range` is passed for both arguments.
+      - : The current `AbstractRange` object being processed in the `Highlight`. As there are no keys in `Highlight`, the `range` is passed for both arguments.
     - `highlight`
       - : The `Highlight` object which `forEach()` was called upon.
 
