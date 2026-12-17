@@ -8,9 +8,7 @@ browser-compat: api.WebGL2RenderingContext.clearBufferiv
 
 {{APIRef("WebGL")}}{{AvailableInWorkers}}
 
-The **`WebGL2RenderingContext.clearBuffer[fiuv]()`** methods of
-the [WebGL 2 API](/en-US/docs/Web/API/WebGL_API) clear buffers from the
-currently bound framebuffer.
+The **`WebGL2RenderingContext.clearBuffer[fiuv]()`** methods of the [WebGL 2 API](/en-US/docs/Web/API/WebGL_API) clear buffers from the currently bound framebuffer.
 
 ## Syntax
 
@@ -34,16 +32,12 @@ clearBufferfi(buffer, drawbuffer, depth, stencil)
     - `gl.COLOR`: Color buffer.
     - `gl.DEPTH`: Depth buffer.
     - `gl.STENCIL`: Stencil buffer.
-    - `gl.DEPTH_STENCIL`: clears depth and stencil buffers (used with
-      `clearBufferfi`).
+    - `gl.DEPTH_STENCIL`: clears depth and stencil buffers (used with `clearBufferfi`).
 
 - `drawbuffer`
   - : A {{domxref("WebGL_API/Types", "GLint")}} specifying the draw buffer to clear.
 - `values`
-  - : An {{jsxref("Array")}} of {{domxref("WebGL_API/Types", "GLint")}}, {{domxref("WebGL_API/Types", "GLuint")}}
-    or {{domxref("WebGL_API/Types", "GLfloat")}} values or
-    an {{jsxref("Int32Array")}}, {{jsxref("Uint32Array")}} or {{jsxref("Float32Array")}}
-    specifying the values to clear to.
+  - : An {{jsxref("Array")}} of {{domxref("WebGL_API/Types", "GLint")}}, {{domxref("WebGL_API/Types", "GLuint")}} or {{domxref("WebGL_API/Types", "GLfloat")}} values or an {{jsxref("Int32Array")}}, {{jsxref("Uint32Array")}} or {{jsxref("Float32Array")}} specifying the values to clear to.
 - `depth`
   - : A {{domxref("WebGL_API/Types", "GLfloat")}} specifying the value to clear a depth render buffer to.
 - `stencil`
