@@ -11,7 +11,7 @@ sidebar: cssref
 
 {{seecompattable}}
 
-The **`scroll-marker-group`** [CSS](/en-US/docs/Web/CSS) property controls whether a {{glossary("scroll container")}} element has a {{cssxref("::scroll-marker-group")}} pseudo-element generated. If present, the property also specifies whether the scroll marker group should be placed `before` _or_ `after` the contents of the scroll group container in the default visual and tab order, and can optionally specify the behavior of the scroll marker group.
+The **`scroll-marker-group`** [CSS](/en-US/docs/Web/CSS) property controls whether a {{glossary("scroll container")}} element has a {{cssxref("::scroll-marker-group")}} pseudo-element generated. If present, the property also specifies whether the scroll marker group should be placed `before` _or_ `after` the contents of the scroll group container in the default visual rendering order, and can optionally specify the behavior of the scroll marker group.
 
 > [!NOTE]
 > To create a scroll marker group container from an existing element that contains a set of {{htmlelement("a")}} elements, use the {{cssxref("scroll-target-group")}} property. Read about the [differences in behavior](/en-US/docs/Web/CSS/Reference/Properties/scroll-target-group#differences_between_scroll-target-group_and_scroll-marker-group) between the two.
@@ -41,10 +41,10 @@ scroll-marker-group: unset;
 This property is specified as either the keyword `none`, or a position keyword (`before` or `after`) optionally followed by a mode keyword (`links` or `tabs`).
 
 - `after`
-  - : A {{cssxref("::scroll-marker-group")}} pseudo-element is generated as a sibling of the scroll container's child DOM elements, immediately preceding them, and any generated {{cssxref("::scroll-button()")}} pseudo-elements. It appears at the end of the container's tab order and layout box order (but not DOM structure).
+  - : A {{cssxref("::scroll-marker-group")}} pseudo-element is generated as a sibling of the scroll container's child DOM elements, immediately preceding them, and any generated {{cssxref("::scroll-button()")}} pseudo-elements. It appears at the end of the container's layout box order (but not DOM structure or tab order).
 
 - `before`
-  - : A `::scroll-marker-group` pseudo-element is generated as a sibling of the scroll container's child DOM elements, immediately preceding them, and any generated {{cssxref("::scroll-button()")}} pseudo-elements. The scroll marker group appears at the start of the container's tab order and layout box order.
+  - : A `::scroll-marker-group` pseudo-element is generated as a sibling of the scroll container's child DOM elements, immediately preceding them, and any generated {{cssxref("::scroll-button()")}} pseudo-elements. The scroll marker group appears at the start of the container's layout box order.
 
 - `links`
   - : The generated `::scroll-marker-group` behaves like a [navigation](#links_2) component. If only the `before` or `after` keyword is specified, the mode defaults to `links`.
@@ -54,9 +54,6 @@ This property is specified as either the keyword `none`, or a position keyword (
 
 - `tabs`
   - : The generated `::scroll-marker-group` behaves like a [tablist](#tabs_2) component.
-
-> [!NOTE]
-> As an accessibility best practice, match the visual rendering position of the scroll marker group container with the tab order. When positioning the marker group at the start of the content with styles applied to {{cssxref("::scroll-marker-group")}}, put it at the beginning of the tab order using `before`. When positioning the group at the end of the content, put it at the end of the tab order using `after`.
 
 ## Formal definition
 
@@ -80,6 +77,7 @@ The `scroll-marker-group` property also accepts a second, optional, mode keyword
     - Each `::scroll-marker` is a separate tab stop — they are tabbed to individually to focus them.
     - To jump to a content item, its corresponding `::scroll-marker` needs to be activated (that is, clicked, or focused followed by pressing the <kbd>Return</kbd> key).
     - When a `::scroll-marker` is activated, the sequential focus starting point is moved to the corresponding content item. This means that the next time you press tab, the focus will move to the first focusable element inside that content item.
+    - All interactive elements inside the content items are included in the tab order.
 - `tabs`: For tabbed content
   - : The generated group and its associated content items behave like a tablist component, following the [WAI-ARIA APG Tabs Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/). The `::scroll-marker-group` pseudo-element has a role of [`tablist`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/tablist_role), the contained `::scroll-marker` pseudo-elements have a role of [`tab`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/tab_role), and the associated content items have a role of [`tabpanel`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/tabpanel_role).
 
