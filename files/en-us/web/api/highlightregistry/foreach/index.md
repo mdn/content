@@ -22,7 +22,7 @@ forEach(callbackFn, thisArg)
 
 ### Parameters
 
-- `callback`
+- `callbackFn`
   - : Function to execute for each `Highlight` object, taking three arguments:
     - `highlight`
       - : The current highlight.
