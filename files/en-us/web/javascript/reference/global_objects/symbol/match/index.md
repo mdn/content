@@ -16,9 +16,9 @@ For more information, see [`RegExp.prototype[Symbol.match]()`](/en-US/docs/Web/J
 ```js interactive-example
 const regexp = /foo/;
 // console.log('/foo/'.startsWith(regexp));
-// Expected output (Chrome): Error: First argument to String.prototype.startsWith must not be a regular expression
-// Expected output (Firefox): Error: Invalid type: first can't be a Regular Expression
-// Expected output (Safari): Error: Argument to String.prototype.startsWith cannot be a RegExp
+// Expected output (Chrome): TypeError: First argument to String.prototype.startsWith must not be a regular expression
+// Expected output (Firefox): TypeError: Invalid type: first can't be a Regular Expression
+// Expected output (Safari): TypeError: Argument to String.prototype.startsWith cannot be a RegExp
 
 regexp[Symbol.match] = false;
 

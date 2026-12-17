@@ -15,10 +15,10 @@ The **`trimStart()`** method of {{jsxref("String")}} values removes whitespace f
 const greeting = "   Hello world!   ";
 
 console.log(greeting);
-// Expected output: "   Hello world!   ";
+// Expected output: "   Hello world!   "
 
 console.log(greeting.trimStart());
-// Expected output: "Hello world!   ";
+// Expected output: "Hello world!   "
 ```
 
 ## Syntax
