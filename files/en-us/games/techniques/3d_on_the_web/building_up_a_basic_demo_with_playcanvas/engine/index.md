@@ -451,5 +451,5 @@ canvas {
 ## Summary
 
 Now you know the basics of the PlayCanvas engine; happy experimentation!
-To see what else the engine can do, browse the [PlayCanvas engine examples](https://playcanvas.com/examples), each of which includes the source code.
+To see what else the engine can do, browse the [PlayCanvas engine examples](https://playcanvas.com/examples/), each of which includes the source code.
 You can continue by reading the [PlayCanvas editor](/en-US/docs/Games/Techniques/3D_on_the_web/Building_up_a_basic_demo_with_PlayCanvas/editor) article, go back to the [Building up a basic demo with PlayCanvas](/en-US/docs/Games/Techniques/3D_on_the_web/Building_up_a_basic_demo_with_PlayCanvas) page, or go back a level higher to the main [3D Games on the Web](/en-US/docs/Games/Techniques/3D_on_the_web) page.

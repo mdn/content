@@ -3,9 +3,13 @@ title: "`wrap-inside` CSS property"
 short-title: wrap-inside
 slug: Web/CSS/Reference/Properties/wrap-inside
 page-type: css-property
+status:
+  - experimental
 browser-compat: css.properties.wrap-inside
 sidebar: cssref
 ---
+
+{{SeeCompatTable}}
 
 The **`wrap-inside`** [CSS](/en-US/docs/Web/CSS) property specifies whether line breaks are allowed inside an inline box, or should be avoided if possible.
 

@@ -10,8 +10,7 @@ browser-compat: api.RTCPeerConnection.getConfiguration
 
 The **`getConfiguration()`** method of the {{domxref("RTCPeerConnection")}} interface returns an object which indicates the current configuration of the {{domxref("RTCPeerConnection")}} on which the method is called.
 
-The returned configuration is the last configuration applied via {{domxref("RTCPeerConnection.setConfiguration","setConfiguration()")}}, or if
-`setConfiguration()` hasn't been called, the configuration the `RTCPeerConnection` was constructed with.
+The returned configuration is the last configuration applied via {{domxref("RTCPeerConnection.setConfiguration","setConfiguration()")}}, or if `setConfiguration()` hasn't been called, the configuration the `RTCPeerConnection` was constructed with.
 The configuration includes a list of the ICE servers used by the connection, information about transport policies, and identity information.
 
 ## Syntax
@@ -31,28 +30,43 @@ See [`RTCPeerConnection()`](/en-US/docs/Web/API/RTCPeerConnection/RTCPeerConnect
 
 ## Examples
 
-This example adds a new certificate to an active connection if it doesn't already have
-one in use.
+### Allowing direct routes once the user trusts a caller
+
+This example shows the common pattern for changing a configuration: getting the current configuration using `getConfiguration()`, modifying it, and then setting it with `setConfiguration()`.
+Starting from the current configuration ensures that only one option is changed, which is important because only some of the options can be changed after the connection is created.
+See the `setConfiguration()` [exceptions](/en-US/docs/Web/API/RTCPeerConnection/setConfiguration#exceptions) for more information.
+
+The code first starts a call with `iceTransportPolicy` set to `"relay"`, which sends all traffic through a {{Glossary("TURN")}} server (so that an unknown caller can't learn the user's {{Glossary("IP address", "IP addresses")}}).
 
 ```js
-let configuration = myPeerConnection.getConfiguration();
+const myPeerConnection = new RTCPeerConnection({
+  iceServers: [
+    {
+      urls: "turn:turn.example.org",
+      username: "webrtc",
+      credential: "turnpassword",
+    },
+  ],
+  iceTransportPolicy: "relay",
+});
+```
 
-if (configuration.certificates?.length === 0) {
-  RTCPeerConnection.generateCertificate({
-    name: "RSASSA-PKCS1-v1_5",
-    hash: "SHA-256",
-    modulusLength: 2048,
-    publicExponent: new Uint8Array([1, 0, 1]),
-  }).then((cert) => {
-    configuration.certificates = [cert];
-    myPeerConnection.setConfiguration(configuration);
-  });
+When the user adds the caller as a contact, `allowDirectRoutes()` is invoked to change the policy to `"all"`, so the connection can also use a direct route between the peers.
+The function gets the current configuration, changes only its `iceTransportPolicy`, and passes it to {{domxref("RTCPeerConnection.setConfiguration()", "setConfiguration()")}}.
+
+```js
+// Called when the user adds the caller as a contact
+function allowDirectRoutes() {
+  const configuration = myPeerConnection.getConfiguration();
+  configuration.iceTransportPolicy = "all";
+  myPeerConnection.setConfiguration(configuration);
+  myPeerConnection.restartIce();
 }
 ```
 
-This example fetches the current configuration of the {{domxref("RTCPeerConnection")}}, then looks to see if it has any certificates set by examining whether or not (a) the configuration has a value for `certificates`, and (b) whether its length is zero.
-
-If it's determined that there are no certificates in place, {{domxref("RTCPeerConnection.generateCertificate_static", "RTCPeerConnection.generateCertificate()")}} is called to create a new certificate; we provide a fulfillment handler which adds a new array containing the one newly-created certificate to the current configuration and passes it to {{domxref("RTCPeerConnection.setConfiguration", "setConfiguration()")}} to add the certificate to the connection.
+The new policy will be used the next time the connection gathers ICE candidates (the possible network routes between the peers).
+The function triggers this by calling {{domxref("RTCPeerConnection.restartIce()", "restartIce()")}}, which fires a {{domxref("RTCPeerConnection.negotiationneeded_event", "negotiationneeded")}} event.
+The app's handler for that event sends a new offer to the other peer, and the connection then gathers candidates using the new policy.
 
 ## Specifications
 

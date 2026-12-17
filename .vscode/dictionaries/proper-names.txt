@@ -26,6 +26,7 @@ Anek
 Annonay
 Ansari
 Ansyari
+Anytown
 Apapou
 Araneae
 Arjun
@@ -577,6 +578,7 @@ Stratford
 Stylo
 sunhpark42
 Supabase
+Susnet
 SVGOMG
 Swooop
 Symfony

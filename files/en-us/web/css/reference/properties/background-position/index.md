@@ -228,7 +228,5 @@ div {
 
 ## See also
 
-- {{cssxref("background-position-x")}}
-- {{cssxref("background-position-y")}}
 - [Using multiple backgrounds](/en-US/docs/Web/CSS/Guides/Backgrounds_and_borders/Using_multiple_backgrounds)
 - {{cssxref("transform-origin")}}

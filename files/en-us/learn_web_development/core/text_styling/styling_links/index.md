@@ -96,9 +96,6 @@ To start with, we'll write out our empty rulesets:
 a {
 }
 
-a:link {
-}
-
 a:visited {
 }
 
@@ -113,6 +110,8 @@ a:active {
 ```
 
 This order is important because link styles build on one another. For example, the styles in the first rule will apply to all the subsequent ones. When a link is activated, it's usually also hovered over. If you put these in the wrong order, and you're changing the same properties in each ruleset, things won't work as you expect. To remember the order, you could try using a mnemonic like **L**o**V**e **F**ears **HA**te.
+
+The mnemonic starts with **L** for `:link`, but our first rule uses `a` instead. `a` selects all links, while `a:link` selects only unvisited links that have an `href`. `a:link` is rarely used in real projects, so we will leave it out.
 
 Now let's add some more information to get this styled properly:
 
@@ -129,10 +128,6 @@ p {
 }
 
 a {
-  outline-color: transparent;
-}
-
-a:link {
   color: #6900ff;
 }
 
@@ -171,9 +166,8 @@ Putting the two together gives us this result:
 
 So what did we do here? This certainly looks different to the default styling, but it still provides a familiar enough experience for users to know what's going on:
 
-- The first two rules are not that interesting to this discussion.
-- The third rule uses the `a` selector to get rid of the focus outline (which varies across browsers anyway).
-- Next, we use the `a:link` and `a:visited` selectors to set a couple of color variations on unvisited and visited links, so they are distinct.
+- The third rule uses the `a` selector to set a color for all links. We keep the default focus outline, so keyboard users can still see which link is focused.
+- Next, we use the `a:visited` selector to give visited links a different color, so they are distinct from unvisited links.
 - The next two rules use `a:focus` and `a:hover` to set focused and hovered links to have no underline and different background colors.
 - Finally, `a:active` is used to give the links an inverted color scheme while they are being activated, to make it clear something important is happening!
 
@@ -340,15 +334,9 @@ a {
   flex: 1;
   text-decoration: none;
   outline-color: transparent;
+  background: palegoldenrod;
   text-align: center;
   line-height: 3;
-  color: black;
-}
-
-a:link,
-a:visited,
-a:focus {
-  background: palegoldenrod;
   color: black;
 }
 
@@ -376,6 +364,7 @@ The CSS includes the styling for the container and the links it contains.
 - The third rule styles the links:
   - The first declaration, `flex: 1`, means that the widths of the items will be adjusted so they use all the available space in the container.
   - Next, we turn off the default {{cssxref("text-decoration")}} and {{cssxref("outline")}} — we don't want those spoiling our look.
+  - We also give every link a pale yellow background, which changes to orange on hover and dark red on active.
   - The last three declarations are to center the text inside each link, set the {{cssxref("line-height")}} to 3 to give the buttons some height (which also has the advantage of centering the text vertically), and set the text color to black.
 
 ## Summary

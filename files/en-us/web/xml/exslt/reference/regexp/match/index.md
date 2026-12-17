@@ -2,6 +2,8 @@
 title: regexp:match()
 slug: Web/XML/EXSLT/Reference/regexp/match
 page-type: exslt-function
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

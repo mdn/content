@@ -53,6 +53,16 @@ clip-path: circle(closest-corner at 70% 70%);
 }
 ```
 
+## Associated properties
+
+This function is accepted within the values of the following CSS properties:
+
+- {{cssxref("border-shape")}}
+- {{cssxref("clip-path")}}
+- {{cssxref("offset")}}
+- {{cssxref("offset-path")}}
+- {{cssxref("shape-outside")}}
+
 ## Syntax
 
 ```css
@@ -120,12 +130,12 @@ img {
 
 ### Radius keyword interactive example
 
-This example allows you to test the effect of moving the center point of the circle when using each of the four `<shape-radius>` keywords.
+This example lets you test the effect of moving the circle's center point when using each of the four `<shape-radius>` keywords.
 
 #### HTML
 
 The HTML first defines controls for selecting a chosen radius keyword and setting the position where the circle is to be displayed, followed by a {{htmlelement("pre")}} element for displaying the {{cssxref("clip-path")}} that the control values select.
-After this a `#support-note` element is provided for indicating when particular radius keywords are not supported.
+After this, a `#support-note` element is provided for indicating when particular radius keywords are not supported.
 
 ```html live-sample___circle-keywords-interactive
 <div class="controls">
@@ -159,7 +169,7 @@ After this a `#support-note` element is provided for indicating when particular 
 
 The HTML then defines a number of {{htmlelement("div")}} elements that are used to render the circle, reference box and center marker.
 The most important elements are the reference box (`#refbox`) and the `.fill` element it contains, which define the gradient that is drawn (as discussed in the following CSS section).
-A `clipPath` is set on the reference box in JavaScript to clip that gradient to a circular shape.
+JavaScript sets a `clipPath` on the reference box to clip the gradient to a circular shape.
 
 ```html live-sample___circle-keywords-interactive
 <div class="canvas">
@@ -268,7 +278,7 @@ body {
 
 #### JavaScript
 
-First we get handles to each of the elements used by the example.
+First, we get references to each element used in the example.
 
 ```js live-sample___circle-keywords-interactive
 const select = document.getElementById("radius-keyword");
@@ -280,8 +290,7 @@ const marker = document.getElementById("center-marker");
 const supportNote = document.getElementById("support-note");
 ```
 
-Then we define the `checkSupport()` function used to feature-test whether each radius keyword is supported and enable/disable the associated selection options.
-This uses the {{domxref("CSS.supports_static", "CSS.supports()")}} method to check for keyword support.
+Then we define the `checkSupport()` function, which uses the {{domxref("CSS.supports_static", "CSS.supports()")}} method to feature-test each radius keyword, then disables the options for unsupported features.
 
 ```js live-sample___circle-keywords-interactive
 function checkSupport() {
@@ -307,7 +316,7 @@ function checkSupport() {
 }
 ```
 
-Next we define an `update()` function that is called whenever the input controls are changed.
+Next we define an `update()` function, called when input controls change.
 This sets the clip path on the reference box based on the selected keyword and position, and moves the center marker to match.
 
 ```js live-sample___circle-keywords-interactive
@@ -335,11 +344,11 @@ update();
 
 #### Result
 
-Change the position of the circle center and the keyword used to see their relative effects.
-Note that the reference box, together with the selected radius keyword and position, is used to calculate the clipping circle.
-This circle can extend beyond the reference box (for example, with `closest-corner` or `farthest-corner`); the `.fill` gradient is deliberately sized larger than the reference box so that it always fully covers the clipped circle, however far it extends.
-
 {{EmbedLiveSample("circle-keywords-interactive", "", "640px")}}
+
+Change the positions of the circle center and the radius keyword to see their relative effects.
+The reference box, along with the selected radius keyword and position, is used to calculate the clipping circle.
+This circle can extend beyond the reference box (for example, with `closest-corner` or `farthest-corner`). The `.fill` gradient is sized larger than the reference box so that it always fully covers the clipped circle, however far it extends.
 
 ## Specifications
 
@@ -351,5 +360,7 @@ This circle can extend beyond the reference box (for example, with `closest-corn
 
 ## See also
 
-- Properties that use this data type: {{cssxref("border-shape")}}, {{cssxref("clip-path")}}, {{cssxref("shape-outside")}}
+- {{cssxref("basic-shape/ellipse", "ellipse()")}}
+- {{cssxref("basic-shape")}} data type
 - [Guide to Basic Shapes](/en-US/docs/Web/CSS/Guides/Shapes/Using_shape-outside)
+- [CSS shapes](/en-US/docs/Web/CSS/Guides/Shapes) module

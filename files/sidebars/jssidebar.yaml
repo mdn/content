@@ -31,6 +31,12 @@ sidebar:
           - /Web/JavaScript/Guide/Representing_dates_times/Cookbook
       - link: /Web/JavaScript/Guide/Regular_expressions
         title: Guide_RegExp
+        details: open
+        children:
+          - /Web/JavaScript/Guide/Regular_expressions/Character_classes
+          - /Web/JavaScript/Guide/Regular_expressions/Assertions
+          - /Web/JavaScript/Guide/Regular_expressions/Groups_and_backreferences
+          - /Web/JavaScript/Guide/Regular_expressions/Quantifiers
       - link: /Web/JavaScript/Guide/Indexed_collections
         title: Guide_Indexed_collections
       - link: /Web/JavaScript/Guide/Keyed_collections

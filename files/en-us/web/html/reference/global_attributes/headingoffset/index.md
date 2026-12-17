@@ -3,13 +3,9 @@ title: "`headingoffset` HTML global attribute"
 short-title: headingoffset
 slug: Web/HTML/Reference/Global_attributes/headingoffset
 page-type: html-attribute
-status:
-  - experimental
 browser-compat: html.global_attributes.headingoffset
 sidebar: htmlsidebar
 ---
-
-{{SeeCompatTable}}
 
 The **`headingoffset`** [global attribute](/en-US/docs/Web/HTML/Reference/Global_attributes) increases the computed heading level of the [heading elements](/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements) inside the element it is set on, without changing the elements used to write them.
 

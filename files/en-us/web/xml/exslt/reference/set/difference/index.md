@@ -2,6 +2,8 @@
 title: set:difference()
 slug: Web/XML/EXSLT/Reference/set/difference
 page-type: exslt-function
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

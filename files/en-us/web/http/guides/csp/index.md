@@ -185,6 +185,8 @@ For this approach to work, it must not be possible for an attacker to guess the 
 
 This in turn means that the server cannot serve static HTML, because it must insert a new nonce each time. Typically the server would use a templating engine to insert the nonce.
 
+You should also prevent shared [HTTP caches](/en-US/docs/Web/HTTP/Guides/Caching) (such as CDNs or reverse proxies) from storing and reusing responses that contain a nonce. Because HTTP caching specifications do not require shared caches to treat responses with a CSP nonce as uncacheable, a cached response could be served with the same nonce to multiple users, allowing an attacker to learn the nonce and bypass the policy. Set the {{httpheader("Cache-Control")}} header with the [`private`](/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control#private) directive (`Cache-Control: private`) on responses that use nonces to prevent shared caching. This setting still allows browser caching, unlike `no-store`, which disables caching altogether.
+
 Here's a snippet of [Express](/en-US/docs/Learn_web_development/Extensions/Server-side/Express_Nodejs) code to demonstrate:
 
 ```js
@@ -198,6 +200,7 @@ function content(nonce) {
 
 app.get("/", (req, res) => {
   const nonce = crypto.randomUUID();
+  res.setHeader("Cache-Control", "private");
   res.setHeader("Content-Security-Policy", `script-src 'nonce-${nonce}'`);
   res.send(content(nonce));
 });
@@ -208,6 +211,7 @@ On every request, the server generates a new nonce, inserts it into the CSP and 
 - generates a new nonce for every request
 - can use nonces with both external and inline scripts
 - uses the same nonce for all `<script>` tags in the document
+- sets `Cache-Control: private` on the response
 
 It's important that the server uses some kind of templating to insert nonces, and does not just insert them into all `<script>` tags: otherwise, the server might inadvertently insert nonces into scripts that were injected by an attacker.
 

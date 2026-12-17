@@ -2,6 +2,8 @@
 title: <xsl:apply-imports>
 slug: Web/XML/XSLT/Reference/Element/apply-imports
 page-type: xslt-element
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

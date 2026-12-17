@@ -3,9 +3,13 @@ title: "`hyphenate-limit-lines` CSS property"
 short-title: hyphenate-limit-lines
 slug: Web/CSS/Reference/Properties/hyphenate-limit-lines
 page-type: css-property
+status:
+  - experimental
 browser-compat: css.properties.hyphenate-limit-lines
 sidebar: cssref
 ---
+
+{{SeeCompatTable}}
 
 The **`hyphenate-limit-lines`** [CSS](/en-US/docs/Web/CSS) property specifies the maximum number of consecutive hyphenated lines in an element.
 

@@ -2,6 +2,8 @@
 title: exsl:object-type()
 slug: Web/XML/EXSLT/Reference/exsl/object-type
 page-type: exslt-function
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

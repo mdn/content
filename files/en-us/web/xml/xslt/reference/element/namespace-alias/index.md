@@ -2,6 +2,8 @@
 title: <xsl:namespace-alias>
 slug: Web/XML/XSLT/Reference/Element/namespace-alias
 page-type: xslt-element
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 
