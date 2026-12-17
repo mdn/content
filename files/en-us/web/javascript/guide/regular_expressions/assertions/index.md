@@ -103,10 +103,27 @@ console.log(text.match(regexpFoxQuality));
       <td>
         <p>
           <a href="/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Word_boundary_assertion"><strong>Word boundary assertion:</strong></a>
-          Matches a word boundary. This is the position where a word character
-          is not followed or preceded by another word character, such as between
-          a letter and a space, or the first letter of the input.
+          Matches a word boundary. This is the position where an ASCII word character
+          (<code>[A-Za-z0-9_]</code>) is not followed or preceded by another ASCII word
+          character, such as between an ASCII letter and a space, or the first letter of
+          the input.
         </p>
+        <div class="notecard note">
+          <p>
+            <strong>Note:</strong> <code>\b</code> only recognizes ASCII letters, digits,
+            and underscores as word characters, so it does not work reliably for general
+            user-provided or non-English text containing Unicode letters with diacritics
+            or non-Latin scripts (for example,
+            <code>/\buni/i.test("Réunion")</code> is <code>true</code>). For Unicode
+            letters, use lookaround assertions with Unicode property escapes such as
+            <code>\p{L}</code> and the <code>u</code> flag (for example,
+            <code>/(?&#x3C;!\p{L})uni/iu</code>) or
+            <a
+              href="/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter"
+              ><code>Intl.Segmenter</code></a
+            >.
+          </p>
+        </div>
         <p>Examples:</p>
         <ul>
           <li><code>/\bm/</code> matches the "m" in "moon".</li>
@@ -139,9 +156,9 @@ console.log(text.match(regexpFoxQuality));
         <p>
           <a href="/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Word_boundary_assertion"><strong>Non-word-boundary assertion:</strong></a>
           Matches a non-word boundary. This is a position where the previous and
-          next character are of the same type: Either both must be words, or
-          both must be non-words, for example between two letters or between two
-          spaces. The beginning and end of a string are considered non-words.
+          next character are of the same type: Either both must be ASCII word characters
+          (<code>[A-Za-z0-9_]</code>), or both must be non-word characters (such as
+          non-ASCII letters, spaces, or the beginning and end of a string).
           Same as the matched word boundary, the matched non-word boundary is
           also not included in the match. For example,
           <code>/\Bon/</code> matches "on" in "at noon", and
