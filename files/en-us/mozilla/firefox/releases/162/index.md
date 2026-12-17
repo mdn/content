@@ -36,9 +36,11 @@ Firefox 162 was released on [December 8, 2026](https://whattrainisitnow.com/rele
 
 ### HTTP
 
-- Streaming request bodies are now supported by default on all channels. You can pass a {{domxref("ReadableStream")}} as the `body` of a {{domxref("Request")}}, enabling incremental upload without buffering the full payload first. ([Firefox bug 2089458](https://bugzil.la/2089458))
+- Request bodies can now be streamed, allowing web applications to send data incrementally using a {{domxref("ReadableStream")}} (without buffering the entire body first). The `ReadableStream` can be passed as the [`body`](/en-US/docs/Web/API/RequestInit#body) of a {{domxref("Window.fetch()", "fetch()")}} call or a {{domxref("Request")}}, with the [`duplex`](/en-US/docs/Web/API/RequestInit#duplex) option set to `"half"`. Streaming uploads require an HTTP/2 or HTTP/3 connection. The {{domxref("Request.body")}} and {{domxref("Request.duplex")}} properties are also now supported. ([Firefox bug 2089458](https://bugzil.la/2089458))
 
 ### APIs
+
+- The [`raw-secret`](/en-US/docs/Web/API/SubtleCrypto/importKey#raw_secret) and [`raw-public`](/en-US/docs/Web/API/SubtleCrypto/importKey#raw_public) key format aliases are now supported in the [Web Crypto API](/en-US/docs/Web/API/Web_Crypto_API). These can be used as the `format` argument to {{domxref("SubtleCrypto.importKey()")}}, {{domxref("SubtleCrypto.exportKey()")}}, {{domxref("SubtleCrypto.wrapKey()")}}, and {{domxref("SubtleCrypto.unwrapKey()")}}. ([Firefox bug 2086697](https://bugzil.la/2086697)).
 
 #### DOM
 
@@ -49,7 +51,6 @@ Firefox 162 was released on [December 8, 2026](https://whattrainisitnow.com/rele
   ([Firefox bug 2088945](https://bugzil.la/2088945)).
 - Declarative Web Push is now supported as part of the [Push API](/en-US/docs/Web/API/Push_API). Push messages sent in the declarative format are shown directly as notifications, without involving a service worker. The notification's {{domxref("Notification.navigate", "navigate")}} URL is opened when the user clicks it. Push subscriptions can now also be managed without a service worker registration, through the {{domxref("PushManager")}} object returned by `window.pushManager`. ([Firefox bug 1935325](https://bugzil.la/1935325))
 - Mouse buttons 4 and 5 (typically the _Browser Back_ and _Browser Forward_ buttons, if present) now fire {{domxref("Element/mousedown_event", "mousedown")}}, {{domxref("Element/mouseup_event", "mouseup")}}, and {{domxref("Element/auxclick_event", "auxclick")}} events on desktop, with the {{domxref("MouseEvent.button")}} property set to `3` and `4`, respectively. Calling {{domxref("Event.preventDefault()", "preventDefault()")}} on the `mouseup` event (but not `auxclick`) stops the back or forward navigation, so you can use the buttons for your own actions. ([Firefox bug 2073171](https://bugzil.la/2073171), [Firefox bug 2094975](https://bugzil.la/2094975))
-- The `raw-secret` and `raw-public` key format aliases are now supported in the [Web Crypto API](/en-US/docs/Web/API/Web_Crypto_API). These can be used as the `format` argument to {{domxref("SubtleCrypto.importKey()")}} and {{domxref("SubtleCrypto.exportKey()")}}. ([Firefox bug 2086697](https://bugzil.la/2086697))
 
 #### Media, WebRTC, and Web Audio
 

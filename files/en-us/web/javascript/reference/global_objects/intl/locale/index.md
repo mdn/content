@@ -47,7 +47,7 @@ Traditionally, the Intl API used strings to represent locales, just as Unicode d
 | {{jsxref("Intl/Locale/numberingSystem", "numberingSystem")}} | `nu` (extension)                   |
 | {{jsxref("Intl/Locale/numeric", "numeric")}}                 | `kn` (extension)                   |
 
-The information above is exactly provided as-is when the `Locale` object is constructed, without consulting any external database. The `Intl.Locale` object additionally provides some methods that return information about the locale's real-world information, such as available calendars, collations, and numbering systems.
+The information above generally follows the input given when the `Locale` object is constructed (except for certain canonicalizations), without looking up the locale's default preferences. The `Intl.Locale` object additionally provides some methods that return information about the locale's real-world information, such as available calendars, collations, and numbering systems.
 
 ### Region preferences
 

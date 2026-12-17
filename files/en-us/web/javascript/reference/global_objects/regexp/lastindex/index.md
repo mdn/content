@@ -138,16 +138,16 @@ const input = `const message = "Hello " + "world";`;
 let offset = 26;
 const remainingInput = input.slice(offset);
 const nextString = stringPattern.exec(remainingInput);
-console.log(nextString[0]); // "world"
-offset += nextString.index + nextString.length;
+console.log(nextString[0]); // '"world"'
+offset += nextString.index + nextString[0].length;
 ```
 
 Consider this:
 
 ```js
 stringPattern.lastIndex = offset;
-const nextString = stringPattern.exec(remainingInput);
-console.log(nextString[0]); // "world"
+const nextString = stringPattern.exec(input);
+console.log(nextString[0]); // '"world"'
 offset = stringPattern.lastIndex;
 ```
 

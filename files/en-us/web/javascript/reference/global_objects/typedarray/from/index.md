@@ -15,9 +15,9 @@ from an array-like or iterable object. This method is nearly the same as
 {{InteractiveExample("JavaScript Demo: TypedArray.from()", "shorter")}}
 
 ```js interactive-example
-const uint16 = Int16Array.from("12345");
+const int16 = Int16Array.from("12345");
 
-console.log(uint16);
+console.log(int16);
 // Expected output: Int16Array [1, 2, 3, 4, 5]
 ```
 
