@@ -15,12 +15,12 @@ The **`requestReferenceSpace()`** method of the {{DOMxRef("XRSession")}} interfa
 ## Syntax
 
 ```js-nolint
-requestReferenceSpace(referenceSpaceType)
+requestReferenceSpace(type)
 ```
 
 ### Parameters
 
-- `referenceSpaceType`
+- `type`
   - : A string specifying the type of reference space for which an instance is to be returned.
     The string must be one of the values below.
 
