@@ -96,7 +96,9 @@ The Clipboard API extends the following APIs, adding the listed features.
 The Clipboard API allows users to programmatically read and write text and other kinds of data to and from the system clipboard in [secure contexts](/en-US/docs/Web/Security/Defenses/Secure_Contexts).
 
 When reading from the clipboard, the specification requires that a user has recently interacted with the page ([transient user activation](/en-US/docs/Web/Security/Defenses/User_activation)) and that the call is made as a result of the user interacting with a browser or OS "paste element" (such as choosing "Paste" on a native context menu). In practice, browsers often allow read operations that do not satisfy these requirements, while placing other requirements instead (such as a permission or per-operation prompt).
-For writing to the clipboard the specification expects that the page has been granted the [Permissions API](/en-US/docs/Web/API/Permissions_API) `clipboard-write` permission, and the browser may also require [transient user activation](/en-US/docs/Web/Security/Defenses/User_activation).
+
+For writing to the clipboard, the specification requires [transient user activation](/en-US/docs/Web/Security/Defenses/User_activation).
+The specification also requires the document to have focus when reading or writing.
 Browsers may place additional restrictions over use of the methods to access the clipboard.
 
 [Custom formats](#custom_clipboard_formats) are stored on the system clipboard under names that any site or native application can write to.
@@ -110,8 +112,9 @@ The differences are captured in the [Browser compatibility](#browser_compatibili
 Chromium browsers:
 
 - If a read isn't allowed by the spec and the document has focus, it triggers a request to use permission `clipboard-read`, and succeeds if the permission is granted (either because the user accepted the prompt, or because the permission was granted already).
-- Writing requires either the `clipboard-write` permission or transient activation.
-  If the permission is granted, it persists, and further transient activation is not required.
+- Writing requires transient activation, unless the page has been granted the `clipboard-read` permission (for example, because the user accepted a prompt to read the clipboard).
+- Writing is only allowed when the document has focus.
+- The `clipboard-write` permission is supported, but is granted by default, so it has no effect on whether writing is allowed.
 - The HTTP [Permissions-Policy](/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy) permissions {{httpheader("Permissions-Policy/clipboard-read", "clipboard-read")}} and {{httpheader("Permissions-Policy/clipboard-write", "clipboard-write")}} must be granted for {{HTMLElement("iframe")}} elements that access the clipboard.
 
 Firefox & Safari:
