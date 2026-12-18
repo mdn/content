@@ -32,7 +32,7 @@ Firefox 162 was released on [December 8, 2026](https://whattrainisitnow.com/rele
 
 ### JavaScript
 
-- The [`\A`, `\z`, and `\Z` buffer boundary assertions](/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Buffer_boundary_assertion) are now supported in regular expressions with the `u` or `v` flag. `\A` matches the start of the whole string and `\z` matches its end, even when the [`m`](/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/multiline) flag makes `^` and `$` match at line boundaries. `\Z` also matches before a line break at the end of the string. ([Firefox bug 2059792](https://bugzil.la/2059792)).
+- The [`\A`, `\z`, and `\Z` buffer boundary assertions](/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Buffer_boundary_assertion) are now supported in regular expressions with the `u` or `v` flag. `\A` matches the start of the whole string and `\z` matches its end, even when the [`m`](/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/multiline) flag makes `^` and `$` match at line boundaries. `\Z` matches the end of the string like `\z`, and it also matches before a line break at the end of the string. ([Firefox bug 2059792](https://bugzil.la/2059792)).
 
 ### HTTP
 
