@@ -223,7 +223,13 @@
     },
     "CSS Custom Highlight API": {
       "overview": ["CSS Custom Highlight API"],
-      "interfaces": ["Highlight", "HighlightRegistry"],
+      "interfaces": [
+        "Highlight",
+        "HighlightRegistry",
+        "AbstractRange",
+        "Range",
+        "StaticRange"
+      ],
       "methods": [],
       "properties": ["CSS.highlights_static"],
       "events": []

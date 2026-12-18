@@ -31,16 +31,18 @@ The **`AbstractRange`** abstract interface is the base class upon which all {{Gl
 
 _The `AbstractRange` interface doesn't provide any methods._
 
-## Usage notes
-
-### Range types
+## Description
 
 All ranges of content within a {{domxref("Document", "document")}} are described using instances of interfaces based on `AbstractRange`. There are two such interfaces:
 
 - {{domxref("Range")}}
-  - : The `Range` interface has been around for a long time and has only recently been redefined to be based upon `AbstractRange` as the need arose to define other forms of range data. `Range` provides methods that allow you to alter the range's endpoints, as well as methods to compare ranges, detect intersections between ranges, and so forth.
+  - : A range that the browser updates as the DOM changes, so that it stays matched to the content. You can also change where a `Range` starts and ends, compare it with other ranges, and copy, extract, or delete the content it covers. Ranges are returned by {{domxref("Document.createRange()")}} and {{domxref("Selection.getRangeAt()")}}.
 - {{domxref("StaticRange")}}
-  - : A `StaticRange` is a basic range which cannot be changed once it's been created. Specifically, as the node tree mutates and changes, the range does not. This is useful when you need to specify a range that will only be used once, since it avoids the performance and resource impact of the more complex {{domxref("Range")}} interface.
+  - : A fixed range: its start and end stay the same, even if the DOM changes. Static ranges are returned by {{domxref("InputEvent.getTargetRanges()")}} and {{domxref("Selection.getComposedRanges()")}}.
+
+Using static ranges instead of `Range` objects can make DOM changes faster, because the browser doesn't have to update static ranges when the DOM changes.
+
+Both types of range can be added to {{domxref("Highlight")}} objects in the [CSS Custom Highlight API](/en-US/docs/Web/API/CSS_Custom_Highlight_API).
 
 ### Contents of elements
 
@@ -136,9 +138,11 @@ The resulting document fragment looks like this:
 
 Notice especially that the contents of this fragment are all _below_ the shared common parent of the topmost nodes within it. The parent `<section>` is not needed to replicate the cloned content, so it isn't included.
 
-## Example
+## Examples
 
-Consider this simple HTML fragment of HTML.
+### Cloning a word from a paragraph
+
+Consider this simple HTML fragment.
 
 ```html
 <p><strong>This</strong> is a paragraph.</p>
@@ -166,7 +170,7 @@ We then finish up by calling {{domxref("Range.cloneContents", "cloneContents()")
 
 The result looks like this:
 
-{{EmbedLiveSample("Example", 600, 80)}}
+{{EmbedLiveSample("Cloning a word from a paragraph", 600, 80)}}
 
 ## Specifications
 
@@ -175,3 +179,9 @@ The result looks like this:
 ## Browser compatibility
 
 {{Compat}}
+
+## See also
+
+- {{domxref("Range")}}
+- {{domxref("StaticRange")}}
+- [CSS Custom Highlight API](/en-US/docs/Web/API/CSS_Custom_Highlight_API)

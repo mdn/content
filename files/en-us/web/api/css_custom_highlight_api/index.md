@@ -17,31 +17,59 @@ The CSS Custom Highlight API provides a mechanism for styling arbitrary text ran
 
 Styling text ranges on a webpage can be very useful. For example, text editing web apps highlight spelling or grammar errors, and code editors highlight syntax errors.
 
-The CSS Custom Highlight API extends the concept of other highlight pseudo-elements such as {{cssxref('::selection')}}, {{cssxref('::spelling-error')}}, {{cssxref('::grammar-error')}}, and {{cssxref('::target-text')}} by providing a way to create and style arbitrary {{domxref('Range')}} objects, rather than being limited to browser-defined ranges.
+The CSS Custom Highlight API extends the concept of other highlight pseudo-elements such as {{cssxref("::selection")}}, {{cssxref("::spelling-error")}}, {{cssxref("::grammar-error")}}, and {{cssxref("::target-text")}} by providing a way to create and style arbitrary {{domxref("StaticRange")}} or {{domxref("Range")}} objects, rather than being limited to browser-defined ranges.
 
 Using the CSS Custom Highlight API, you can programmatically create text ranges and highlight them without affecting the DOM structure in the page.
 
 There are four steps to style text ranges on a webpage using the CSS Custom Highlight API:
 
-1. Creating {{domxref("Range")}} objects.
+1. Creating {{domxref("StaticRange")}} or {{domxref("Range")}} objects.
 2. Creating {{domxref("Highlight")}} objects for these ranges.
 3. Registering the highlights using the {{domxref("HighlightRegistry")}}.
 4. Styling the highlights using the {{cssxref("::highlight", "::highlight()")}} pseudo-element.
 
 ### Create ranges
 
-The first step is to define the text ranges that you want to style by creating {{domxref("Range")}} objects in JavaScript. For example:
+The first step is to create {{domxref("StaticRange")}} or {{domxref("Range")}} objects for the text ranges that you want to style.
+
+Use `StaticRange` objects if the DOM won't change while the highlight is displayed or if your code watches for DOM changes and recreates the ranges after each change. A `StaticRange` isn't updated when the DOM changes. After a change, it might cover the wrong text or no longer be [valid](/en-US/docs/Web/API/StaticRange#description), and the highlight ignores ranges that aren't valid.
+
+Use `Range` objects if you want the browser to keep the ranges matched to the content as the DOM changes. This is convenient, but updating ranges on every DOM change has a significant performance cost.
+
+To create `StaticRange` objects, pass an object with `startContainer`, `startOffset`, `endContainer`, and `endOffset` properties to the {{domxref("StaticRange.StaticRange", "StaticRange()")}} constructor. This example and the next one create two ranges in the text of an element with the ID `foo`. The element must start with at least 60 characters of text:
 
 ```js
-const parentNode = document.getElementById("foo");
+const textNode = document.getElementById("foo").firstChild;
+
+const range1 = new StaticRange({
+  startContainer: textNode,
+  startOffset: 10,
+  endContainer: textNode,
+  endOffset: 20,
+});
+
+const range2 = new StaticRange({
+  startContainer: textNode,
+  startOffset: 40,
+  endContainer: textNode,
+  endOffset: 60,
+});
+```
+
+If the DOM might change while the highlight is displayed, watch for changes (for example, with a {{domxref("MutationObserver")}}), and after each change, remove the stale static ranges from the highlight and add new ones that match the updated content.
+
+To create {{domxref("Range")}} objects instead:
+
+```js
+const textNode = document.getElementById("foo").firstChild;
 
 const range1 = new Range();
-range1.setStart(parentNode, 10);
-range1.setEnd(parentNode, 20);
+range1.setStart(textNode, 10);
+range1.setEnd(textNode, 20);
 
 const range2 = new Range();
-range2.setStart(parentNode, 40);
-range2.setEnd(parentNode, 60);
+range2.setStart(textNode, 40);
+range2.setEnd(textNode, 60);
 ```
 
 ### Create highlights
@@ -110,6 +138,15 @@ If compatibility with assistive technologies is a concern, consider using semant
 - {{domxref("HighlightRegistry")}}
   - : Accessible via {{domxref("CSS/highlights_static", "CSS.highlights")}}, this {{jsxref("Map")}}-like object is used to register highlights with custom identifiers.
 
+### Related interfaces
+
+- {{domxref("AbstractRange")}}
+  - : The base interface for different types of ranges. A {{domxref("Highlight")}} can contain any type of range.
+- {{domxref("StaticRange")}}
+  - : A fixed range: its start and end stay the same, even if the DOM changes. Use it for highlights if the DOM won't change or if your code replaces the ranges after each change.
+- {{domxref("Range")}}
+  - : A range that the browser updates as the DOM changes, so that it stays matched to the content. Use it for highlights that must follow content as it changes.
+
 ## Examples
 
 ### Highlighting search results
@@ -157,7 +194,7 @@ The `::highlight()` pseudo-element is used in CSS to style the highlights regist
 
 #### JavaScript
 
-JavaScript is used to listen to the `input` event on the search field. When the event is fired, the code locates matches for the input text in the article text. It then creates ranges for the matches, and uses the CSS Custom Highlight API to create and register a `search-results` highlight object:
+JavaScript is used to listen to the `input` event on the search field. When the event is fired, the code locates matches for the input text in the article text, creates ranges for the matches, and uses the CSS Custom Highlight API to create and register a `search-results` highlight object. The code uses `StaticRange` objects because the article doesn't change while the highlights are shown, and the ranges are recreated on every `input` event:
 
 ```js
 const query = document.getElementById("query");
@@ -206,14 +243,17 @@ query.addEventListener("input", () => {
         startPos = index + str.length;
       }
 
-      // Create a range object for each instance of
+      // Create a StaticRange object for each instance of
       // str we found in the text node.
-      return indices.map((index) => {
-        const range = new Range();
-        range.setStart(el, index);
-        range.setEnd(el, index + str.length);
-        return range;
-      });
+      return indices.map(
+        (index) =>
+          new StaticRange({
+            startContainer: el,
+            startOffset: index,
+            endContainer: el,
+            endOffset: index + str.length,
+          }),
+      );
     });
 
   // Create a Highlight object for the ranges.
