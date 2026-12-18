@@ -758,7 +758,7 @@ This adds the promise-based methods {{domxref("SourceBuffer.appendBufferAsync", 
 
 #### MP3 audio in Media Source Extensions
 
-[Media Source Extensions](/en-US/docs/Web/API/Media_Source_Extensions_API) support MPEG audio, including MP3, using the `audio/mpeg` MIME type (without a `codecs` parameter). This lets you pass `audio/mpeg` to {{domxref("MediaSource.isTypeSupported_static", "MediaSource.isTypeSupported()")}} and {{domxref("MediaSource.addSourceBuffer()")}}, and append raw MP3 data to a {{domxref("SourceBuffer")}}. ([Firefox bug 1169485](https://bugzil.la/1169485)).
+[Media Source Extensions](/en-US/docs/Web/API/Media_Source_Extensions_API) support MPEG audio, including MP3, using the `audio/mpeg` MIME type (without a `codecs` parameter). This lets you pass `audio/mpeg` to {{domxref("MediaSource.isTypeSupported_static", "MediaSource.isTypeSupported()")}} and {{domxref("MediaSource.addSourceBuffer()")}} and append raw MP3 data to a {{domxref("SourceBuffer")}}. {{domxref("MediaCapabilities.decodingInfo()")}} also accepts `audio/mpeg` for `media-source` configurations.([Firefox bug 1169485](https://bugzil.la/1169485), [Firefox bug 2094470](https://bugzil.la/2094470)).
 
 | Release channel   | Version added | Enabled by default? |
 | ----------------- | ------------- | ------------------- |
