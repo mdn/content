@@ -46,7 +46,7 @@ In some situations, you might not want to display an anchor-positioned element. 
 The `position-visibility` property can be used to `always` show the anchor-positioned element, or conditionally hide it in certain situations:
 
 - `anchor-visible`: The associated anchor element is completely hidden.
-- `anchor-valid`: The anchor-positioned element's `position-anchor` property doesn't reference a valid {{cssxref("anchor-name")}} set on an anchor element in the same document, or the anchor isn't [inside the positioned element's containing block](#anchors-and-containing-blocks)
+- `anchor-valid`: The anchor-positioned element's `position-anchor` property doesn't reference a valid {{cssxref("anchor-name")}} set on an anchor element in the same document, or the anchor isn't [inside the positioned element's containing block](/en-US/docs/Web/CSS/Guides/Anchor_positioning/Using#anchors_and_containing_blocks).
 - `no-overflow`: The anchor-positioned element is partially or completely hidden.
 
 When an element is hidden due to `position-visibility`, it is referred to as **strongly hidden**. This means that it will act as though it and its descendant elements have a {{cssxref("visibility")}} value of `hidden` set, regardless of what their actual visibility value is.
