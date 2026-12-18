@@ -84,7 +84,7 @@ The `anchor()` function enables positioning an element relative to the edges of 
 
 It returns a `<length>` value specifying the distance from the edge of the containing block corresponding to the inset property to the edge of the anchor element specified by the `<anchor-side>` value. As it returns a `<length>`, it can be used within [other CSS functions](/en-US/docs/Web/CSS/Reference/Values/Functions) that accept length values, including {{cssxref("calc()")}}, {{cssxref("clamp()")}}, etc.
 
-The first parameter is considered invalid, and the fallback `<length-percentage>` value is used if one is available, if:
+The first parameter is considered invalid, and the fallback `<length-percentage>` value is used if one is available, in the following circumstances:
 
 - No anchor with the name specified by the `<anchor-name>` exists.
 - An anchor with that name exists, but the anchor isn't valid (for example, it is hidden, or is not [inside the positioned element's containing block](/en-US/docs/Web/CSS/Guides/Anchor_positioning/Using#anchors_and_containing_blocks)).
