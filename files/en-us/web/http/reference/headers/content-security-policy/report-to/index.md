@@ -74,7 +74,7 @@ The JSON for a single report might look like this:
 
 The `report-to` directive is intended to replace `report-uri`.
 If a policy contains both directives, browsers that support `report-to` ignore `report-uri`.
-However, until `report-to` is broadly supported you can specify both directives as shown:
+You can specify both directives as shown:
 
 ```http
 Content-Security-Policy: …; report-uri https://endpoint.example.com; report-to endpoint_name
