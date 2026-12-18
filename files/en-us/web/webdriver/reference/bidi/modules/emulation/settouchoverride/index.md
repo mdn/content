@@ -8,8 +8,6 @@ spec-urls: https://w3c.github.io/webdriver-bidi/#command-emulation-setTouchOverr
 sidebar: webdriver
 ---
 
-{{SeeCompatTable}}
-
 The `emulation.setTouchOverride` [command](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules#commands) of the [`emulation`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/emulation) module overrides the maximum number of touch points the browser reports it can track at the same time for the specified [top-level contexts](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browsingContext#top-level_context) or [user contexts](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browser#user_contexts), or for the entire session.
 
 ## Syntax
@@ -93,7 +91,6 @@ Whether the override makes these properties available to page scripts depends on
 
 An override for a top-level context takes precedence over an override for its user context.
 A user context override takes precedence over a session-wide override.
-
 When you clear a top-level context override, the override for its user context applies if one is set.
 If the user context has no override, the browser uses the session-wide override if one is set.
 If no override applies, the browser reports its usual value.
