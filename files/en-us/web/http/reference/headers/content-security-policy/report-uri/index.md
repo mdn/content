@@ -13,7 +13,7 @@ sidebar: http
 > The {{CSP("report-to")}} directive is intended to replace `report-uri`.
 > If a policy contains both directives, browsers that support `report-to` ignore `report-uri`.
 >
-> You can specify both headers as shown:
+> You can specify both directives as shown:
 >
 > ```http
 > Content-Security-Policy: …; report-uri https://endpoint.example.com; report-to endpoint_name
