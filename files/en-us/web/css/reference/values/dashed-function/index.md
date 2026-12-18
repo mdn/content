@@ -3,13 +3,9 @@ title: "`<dashed-function>` CSS type"
 short-title: <dashed-function>
 slug: Web/CSS/Reference/Values/dashed-function
 page-type: css-type
-status:
-  - experimental
 browser-compat: css.types.dashed-function
 sidebar: cssref
 ---
-
-{{SeeCompatTable}}
 
 The **`<dashed-function>`** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) represents the syntax used to call [CSS custom functions](/en-US/docs/Web/CSS/Guides/Custom_functions_and_mixins/Using_custom_functions), which are defined using the {{cssxref("@function")}} at-rule.
 
