@@ -33,14 +33,16 @@ _The `AbstractRange` interface doesn't provide any methods._
 
 ## Description
 
-### Range types
-
 All ranges of content within a {{domxref("Document", "document")}} are described using instances of interfaces based on `AbstractRange`. There are two such interfaces:
 
 - {{domxref("Range")}}
-  - : The `Range` interface has been around for a long time and has only recently been redefined to be based upon `AbstractRange` as the need arose to define other forms of range data. `Range` provides methods that allow you to alter the range's endpoints, as well as methods to compare ranges, detect intersections between ranges, and so forth.
+  - : A range that the browser updates as the DOM changes, so that it stays matched to the content. You can also change where a `Range` starts and ends, compare it with other ranges, and copy, extract, or delete the content it covers. Ranges are returned by {{domxref("Document.createRange()")}} and {{domxref("Selection.getRangeAt()")}}.
 - {{domxref("StaticRange")}}
-  - : A `StaticRange` is a lightweight range whose boundary points do not automatically update as the node tree mutates and changes. This avoids the performance and resource overhead of live {{domxref("Range")}} tracking, and is used in APIs such as the [CSS Custom Highlight API](/en-US/docs/Web/API/CSS_Custom_Highlight_API) ({{domxref("Highlight")}}), {{domxref("InputEvent.getTargetRanges()")}}, and {{domxref("Selection.getComposedRanges()")}}.
+  - : A fixed range: its start and end stay the same, even if the DOM changes. Static ranges are returned by {{domxref("InputEvent.getTargetRanges()")}} and {{domxref("Selection.getComposedRanges()")}}.
+
+Using static ranges instead of `Range` objects can make DOM changes faster, because the browser doesn't have to update static ranges when the DOM changes.
+
+Both types of range can be added to {{domxref("Highlight")}} objects in the [CSS Custom Highlight API](/en-US/docs/Web/API/CSS_Custom_Highlight_API).
 
 ### Contents of elements
 
@@ -138,6 +140,8 @@ Notice especially that the contents of this fragment are all _below_ the shared 
 
 ## Examples
 
+### Cloning a word from a paragraph
+
 Consider this simple HTML fragment.
 
 ```html
@@ -166,7 +170,7 @@ We then finish up by calling {{domxref("Range.cloneContents", "cloneContents()")
 
 The result looks like this:
 
-{{EmbedLiveSample("Examples", 600, 80)}}
+{{EmbedLiveSample("Cloning a word from a paragraph", 600, 80)}}
 
 ## Specifications
 

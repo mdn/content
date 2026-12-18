@@ -30,46 +30,46 @@ There are four steps to style text ranges on a webpage using the CSS Custom High
 
 ### Create ranges
 
-The first step is to define the text ranges that you want to style using either {{domxref("StaticRange")}} or {{domxref("Range")}} objects.
+The first step is to create {{domxref("StaticRange")}} or {{domxref("Range")}} objects for the text ranges that you want to style.
 
-Use `StaticRange` objects if the DOM won't change while the highlight is displayed, or if your code watches for DOM changes and recreates the ranges after each change.
-A `StaticRange` isn't updated when the DOM changes, so after a change it might cover the wrong text, or be ignored if it no longer fits the content.
+Use `StaticRange` objects if the DOM won't change while the highlight is displayed or if your code watches for DOM changes and recreates the ranges after each change. A `StaticRange` isn't updated when the DOM changes. After a change, it might cover the wrong text or no longer be [valid](/en-US/docs/Web/API/StaticRange#description), and the highlight ignores ranges that aren't valid.
 
-Use `Range` objects if you want the browser to keep the ranges matched to the content as the DOM changes.
-This is convenient, but updating live ranges on every DOM change has a significant performance cost.
+Use `Range` objects if you want the browser to keep the ranges matched to the content as the DOM changes. This is convenient, but updating ranges on every DOM change has a significant performance cost.
 
-To create `StaticRange` objects, pass the start and end containers and offsets to the {{domxref("StaticRange.StaticRange", "StaticRange()")}} constructor:
+To create `StaticRange` objects, pass an object with `startContainer`, `startOffset`, `endContainer`, and `endOffset` properties to the {{domxref("StaticRange.StaticRange", "StaticRange()")}} constructor. This example and the next one create two ranges in the text of an element with the ID `foo`. The element must start with at least 60 characters of text:
 
 ```js
-const parentNode = document.getElementById("foo");
+const textNode = document.getElementById("foo").firstChild;
 
 const range1 = new StaticRange({
-  startContainer: parentNode,
+  startContainer: textNode,
   startOffset: 10,
-  endContainer: parentNode,
+  endContainer: textNode,
   endOffset: 20,
 });
 
 const range2 = new StaticRange({
-  startContainer: parentNode,
+  startContainer: textNode,
   startOffset: 40,
-  endContainer: parentNode,
+  endContainer: textNode,
   endOffset: 60,
 });
 ```
 
-To create live {{domxref("Range")}} objects instead:
+If the DOM might change while the highlight is displayed, watch for changes (for example, with a {{domxref("MutationObserver")}}), and after each change, remove the stale static ranges from the highlight and add new ones that match the updated content.
+
+To create {{domxref("Range")}} objects instead:
 
 ```js
-const parentNode = document.getElementById("foo");
+const textNode = document.getElementById("foo").firstChild;
 
 const range1 = new Range();
-range1.setStart(parentNode, 10);
-range1.setEnd(parentNode, 20);
+range1.setStart(textNode, 10);
+range1.setEnd(textNode, 20);
 
 const range2 = new Range();
-range2.setStart(parentNode, 40);
-range2.setEnd(parentNode, 60);
+range2.setStart(textNode, 40);
+range2.setEnd(textNode, 60);
 ```
 
 ### Create highlights
@@ -141,11 +141,11 @@ If compatibility with assistive technologies is a concern, consider using semant
 ### Related interfaces
 
 - {{domxref("AbstractRange")}}
-  - : The DOM abstract base interface for all range objects passed to {{domxref("Highlight")}}.
+  - : The base interface for different types of ranges. A {{domxref("Highlight")}} can contain any type of range.
 - {{domxref("StaticRange")}}
-  - : Lightweight DOM range interface whose boundary points do not automatically update when the DOM mutates, ideal for highlights over static content or recreated highlights.
+  - : A fixed range: its start and end stay the same, even if the DOM changes. Use it for highlights if the DOM won't change or if your code replaces the ranges after each change.
 - {{domxref("Range")}}
-  - : Live DOM range interface whose boundary points automatically update when the DOM mutates.
+  - : A range that the browser updates as the DOM changes, so that it stays matched to the content. Use it for highlights that must follow content as it changes.
 
 ## Examples
 
@@ -194,7 +194,7 @@ The `::highlight()` pseudo-element is used in CSS to style the highlights regist
 
 #### JavaScript
 
-JavaScript is used to listen to the `input` event on the search field. When the event is fired, the code locates matches for the input text in the article text, creates `StaticRange` objects for the matches, and uses the CSS Custom Highlight API to create and register a `search-results` highlight object. Because the article content does not change while searching and the ranges are recreated on every `input` event, `StaticRange` objects are used instead of live `Range` objects to avoid DOM mutation tracking overhead:
+JavaScript is used to listen to the `input` event on the search field. When the event is fired, the code locates matches for the input text in the article text, creates ranges for the matches, and uses the CSS Custom Highlight API to create and register a `search-results` highlight object. The code uses `StaticRange` objects because the article doesn't change while the highlights are shown, and the ranges are recreated on every `input` event:
 
 ```js
 const query = document.getElementById("query");

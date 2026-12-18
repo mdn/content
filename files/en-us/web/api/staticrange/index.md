@@ -7,11 +7,7 @@ browser-compat: api.StaticRange
 
 {{APIRef("DOM")}}
 
-The [DOM](/en-US/docs/Web/API/Document_Object_Model) **`StaticRange`** interface extends {{domxref("AbstractRange")}} to provide a lightweight range object representing a fixed span of content in the DOM whose boundary points do not update when the DOM mutates.
-
-Unlike a {{domxref("Range")}}, a `StaticRange` is fixed in time and does not track subsequent changes in the document tree. If the DOM changes, the content spanned by a `StaticRange` may shift or no longer be valid, allowing the {{Glossary("user agent")}} to avoid the overhead of maintaining live ranges when updates are unnecessary.
-
-Static ranges are commonly created manually for {{domxref("Highlight")}} objects in the [CSS Custom Highlight API](/en-US/docs/Web/API/CSS_Custom_Highlight_API), and are also returned by {{domxref("InputEvent.getTargetRanges()")}} and {{domxref("Selection.getComposedRanges()")}}.
+The **`StaticRange`** interface of the [DOM](/en-US/docs/Web/API/Document_Object_Model) represents a fixed range of content in a document: its start and end stay the same, even if the document changes.
 
 `AbstractRange` and `StaticRange` are not available from [web workers](/en-US/docs/Web/API/Web_Workers_API).
 
@@ -25,6 +21,24 @@ Static ranges are commonly created manually for {{domxref("Highlight")}} objects
 ## Instance properties
 
 _Inherits properties from its parent interface, {{domxref("AbstractRange")}}._
+
+## Description
+
+Because a static range's start and end don't move, after the DOM changes it might cover different content than before (for example, if text is inserted earlier in the same text node), or it might no longer be valid.
+
+A static range is valid only if all of the following are true:
+
+- Its start and end are in the same tree of nodes.
+- Each offset is no larger than the length of its node. For text and comment nodes, the length is the number of characters in their text; for other nodes, such as elements, it's the number of child nodes.
+- Its start isn't after its end.
+
+The {{domxref("StaticRange.StaticRange", "StaticRange()")}} constructor doesn't check this, so you can create a static range that isn't valid without getting an error.
+
+If the DOM might change while you're using static ranges, watch for changes (for example, with a {{domxref("MutationObserver")}}) and replace the ranges after each change.
+
+Using static ranges instead of {{domxref("Range")}} objects can make DOM changes faster, because the browser doesn't have to update static ranges when the DOM changes.
+
+Static ranges are returned by {{domxref("InputEvent.getTargetRanges()")}} and {{domxref("Selection.getComposedRanges()")}}. You can also add them to {{domxref("Highlight")}} objects in the [CSS Custom Highlight API](/en-US/docs/Web/API/CSS_Custom_Highlight_API). A `Highlight` ignores static ranges that aren't valid.
 
 ## Specifications
 
