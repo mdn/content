@@ -83,7 +83,7 @@ The `result` object in the response contains the following field:
     - `dataType` is not `request` or `response`.
     - `disown` is `true`, but `collector` is not specified.
 - `no such network collector`
-  - : No collector with the given `collector` ID is found in the session.
+  - : No collector with the ID specified in `collector` is found in the session.
 - `no such network data`
   - : Thrown in any of the following cases:
     - The browser keeps no data of the specified `dataType` for the request, for example because no collector collected it, or because every collector that collected it has released it.
@@ -171,7 +171,8 @@ The browser responds with the JSON that the page received, as text:
 
 ### Retrieving a binary response body
 
-Using the same connection, session, and collector as in the first example, suppose the page also loaded the image `https://example.com/logo.png`.
+Use the same connection, session, and collector as in the first example.
+Suppose the page also loaded the image `https://example.com/logo.png`.
 You received the image's request ID in a `network.responseCompleted` event.
 
 Send the following message to retrieve the image:
@@ -204,7 +205,8 @@ The image isn't valid UTF-8 text, so the browser responds with its bytes Base64-
 
 ### Retrieving a request body
 
-Using the same connection, session, and collector as in the first example, suppose the page's script added an item by sending a `POST` request with a JSON body to `https://example.com/api/items`.
+Use the same connection, session, and collector as in the first example.
+Suppose the page's script added an item by sending a `POST` request with a JSON body to `https://example.com/api/items`.
 You received the request ID in a `network.responseCompleted` event.
 
 The collector also collects request bodies.

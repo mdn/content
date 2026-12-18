@@ -50,7 +50,7 @@ The `result` field in the response is an empty object (`{}`).
     - A required parameter is missing or has an invalid type.
     - `dataType` is not `request` or `response`.
 - `no such network collector`
-  - : No collector with the given `collector` ID is found in the session.
+  - : No collector with the ID specified in `collector` is found in the session.
 - `no such network data`
   - : The browser has no data of the specified `dataType` for the request, for example because no collector collected it, or because every collector that collected it has released it.
 

@@ -7,7 +7,7 @@ browser-compat: webdriver.bidi.network.removeDataCollector
 sidebar: webdriver
 ---
 
-The `network.removeDataCollector` [command](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules#commands) of the [`network`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network) module removes a [data collector](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network#data_collectors) that was added with [`network.addDataCollector`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network/addDataCollector).
+The `network.removeDataCollector` [command](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules#commands) of the [`network`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network) module removes a [data collector](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network#data_collectors) that was added to the session with [`network.addDataCollector`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network/addDataCollector).
 The collector stops collecting data and releases the data that it has collected.
 
 ## Syntax
@@ -38,7 +38,7 @@ The `result` field in the response is an empty object (`{}`).
 - [`invalid argument`](/en-US/docs/Web/WebDriver/Reference/Errors/InvalidArgument)
   - : A required parameter is missing or has an invalid type.
 - `no such network collector`
-  - : No collector with the given `collector` ID is found in the session, for example because it was already removed or another session added it.
+  - : No collector with the ID specified in `collector` is found in the session, for example because it was already removed or another session added it.
 
 ## Description
 
@@ -98,7 +98,8 @@ If you then send [`network.getData`](/en-US/docs/Web/WebDriver/Reference/BiDi/Mo
 
 ### Removing one of two collectors
 
-Using the same connection, session, and subscription as in the first example, suppose you added two collectors for response bodies using `network.addDataCollector`, which returned their IDs.
+Use the same connection, session, and subscription as in the first example.
+Suppose you added two collectors for response bodies using [`network.addDataCollector`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network/addDataCollector), which returned their IDs.
 The first collector is for the tab, and the second one is for all contexts.
 Both collected the body of the response to another request for `https://example.com/api/items` in the tab.
 You received the request ID in the `network.responseCompleted` event for that request.

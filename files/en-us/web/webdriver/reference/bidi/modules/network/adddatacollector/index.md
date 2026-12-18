@@ -7,8 +7,7 @@ browser-compat: webdriver.bidi.network.addDataCollector
 sidebar: webdriver
 ---
 
-The `network.addDataCollector` [command](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules#commands) of the [`network`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network) module adds a [data collector](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network#data_collectors), which makes the browser keep the bodies of requests or responses.
-You can then retrieve these bodies using [`network.getData`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network/getData).
+The `network.addDataCollector` [command](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules#commands) of the [`network`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network) module adds a [data collector](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network#data_collectors), a rule the browser uses to keep the bodies of matching requests or responses.
 
 ## Syntax
 
@@ -84,7 +83,8 @@ The `result` object in the response contains the following field:
 
 - `collector`
   - : A string that contains the ID of the collector.
-    [`network.getData`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network/getData) and [`network.disownData`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network/disownData) take it to specify the collector, and [`network.removeDataCollector`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network/removeDataCollector) takes it to remove the collector.
+    Use this ID with the [`network.removeDataCollector`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network/removeDataCollector) command to remove the collector.
+    You can also specify it in the `collector` parameter of [`network.getData`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network/getData) and [`network.disownData`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network/disownData).
 
 ### Errors
 
@@ -105,6 +105,8 @@ The `result` object in the response contains the following field:
   - : No user context with an ID specified in `userContexts` is found.
 
 ## Description
+
+You can retrieve the bodies that a collector keeps using [`network.getData`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network/getData).
 
 A collector collects the body of a request or response only when all of the following are true:
 
@@ -147,7 +149,7 @@ Send the following message to collect the bodies of responses from all contexts:
 }
 ```
 
-The browser responds with the ID of the collector:
+The browser confirms that it added the collector and responds with the collector ID:
 
 ```json
 {
@@ -215,7 +217,8 @@ The browser responds with the JSON that the page received:
 
 ### Collecting response bodies in one tab
 
-Using the same connection, session, and tab as in the first example, suppose you removed the first collector using [`network.removeDataCollector`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network/removeDataCollector).
+Use the same connection, session, and tab as in the first example.
+Suppose you removed the first collector using [`network.removeDataCollector`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network/removeDataCollector).
 You then opened a second tab using [`browsingContext.create`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browsingContext/create), which returned its context ID.
 You then loaded `https://example.com/` in the second tab using [`browsingContext.navigate`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browsingContext/navigate).
 
@@ -233,7 +236,7 @@ Send the following message to collect response bodies only from the first tab:
 }
 ```
 
-The browser responds with the ID of the new collector:
+The browser confirms that it added the new collector and responds with the collector ID:
 
 ```json
 {
