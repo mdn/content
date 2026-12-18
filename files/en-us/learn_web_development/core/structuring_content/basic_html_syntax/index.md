@@ -462,6 +462,9 @@ This code renders as follows:
 
 Only the first paragraph is displayed in the live output; the second line is not rendered because it is an HTML comment.
 
+> [!NOTE]
+> Although HTML comments are not displayed on the webpage, they are still visible in the page's source code, which anyone can inspect using their browser's [developer tools](/en-US/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools). Therefore, you should never include sensitive information in HTML comments.
+
 ## Summary
 
 You made it to the end of the article! We hope you enjoyed your tour of the basics of HTML.
