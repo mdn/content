@@ -41,7 +41,7 @@
     "es": "Elementos de animación",
     "fr": "Éléments d'animation",
     "ja": "アニメーション要素",
-    "ko": "애니메이션 요소",
+    "ko": "애니메이션 엘리먼트들",
     "pt-BR": "Elementos de animação",
     "ru": "Элементы анимации",
     "zh-CN": "动画元素",
@@ -228,12 +228,12 @@
     "zh-TW": "描述性元素"
   },
   "descriptiveElements": {
-    "de": "Beschreibende Elemente",
+    "de": "Beschreibungselemente",
     "en-US": "Descriptive elements",
     "es": "Elementos descriptivos",
     "fr": "Éléments descriptifs",
     "ja": "説明的要素",
-    "ko": "설명 요소",
+    "ko": "기술하는 엘리먼트들",
     "pt-BR": "Elementos descritivos",
     "ru": "Элементы описания",
     "zh-CN": "描述性元素",
@@ -290,13 +290,13 @@
   "filterPrimitiveElements": {
     "de": "Primitive Filterelemente",
     "en-US": "Filter primitive elements",
-    "es": "Filtrar elementos primitivos",
-    "fr": "Éléments de primitive de filtre",
+    "es": "Elementos de Filtros Primitivos",
+    "fr": "Éléments primitives de filtre",
     "ja": "フィルター構成要素",
-    "ko": "필터 원시 요소",
-    "pt-BR": "Elementos de filtro primitivo",
-    "ru": "Элементы простых фильтров",
-    "zh-CN": "滤镜元素",
+    "ko": "기본 필터 엘리먼트들",
+    "pt-BR": "Elementos de filtro simples",
+    "ru": "Фильтры",
+    "zh-CN": "滤镜原语元素",
     "zh-TW": "濾鏡元素"
   },
   "fontElement": {
@@ -336,14 +336,14 @@
     "zh-TW": "漸層元素"
   },
   "gradientElements": {
-    "de": "Gradient-Elemente",
+    "de": "Gradientelemente",
     "en-US": "Gradient elements",
-    "es": "Elementos de degradado",
+    "es": "Elementos de Gradientes",
     "fr": "Éléments de dégradés",
     "ja": "グラデーション要素",
-    "ko": "그라데이션 요소",
+    "ko": "구배(경사) 엘리먼트들",
     "pt-BR": "Elementos de gradiente",
-    "ru": "Элементы градиента",
+    "ru": "Градиентные элементы",
     "zh-CN": "渐变元素",
     "zh-TW": "漸層元素"
   },
@@ -497,9 +497,9 @@
     "es": "Elementos de forma",
     "fr": "Éléments de formes",
     "ja": "図形要素",
-    "ko": "모양 요소",
+    "ko": "모양 엘리먼트들",
     "pt-BR": "Elementos de forma",
-    "ru": "Элементы фигуры",
+    "ru": "Элементы формы",
     "zh-CN": "形状元素",
     "zh-TW": "形狀元素"
   },
@@ -521,10 +521,10 @@
     "es": "Elementos estructurales",
     "fr": "Éléments structurels",
     "ja": "構造的要素",
-    "ko": "구조 요소",
+    "ko": "구조적인 엘리먼트들",
     "pt-BR": "Elementos estruturais",
     "ru": "Структурные элементы",
-    "zh-CN": "结构化元素",
+    "zh-CN": "结构元素",
     "zh-TW": "結構元素"
   },
   "styleAttributes": {
@@ -552,14 +552,14 @@
     "zh-TW": "文字內容子元素"
   },
   "textContentChildElements": {
-    "de": "Untergeordnete Elemente mit Textinhalt",
+    "de": "Kinder von Textinhaltselementen",
     "en-US": "Text content child elements",
-    "es": "Elementos secundarios de contenido de texto",
-    "fr": "Éléments enfants de conteneur de texte",
+    "es": "Elementos secundarios de contenido textual",
+    "fr": "Éléments de contenu textuel enfant",
     "ja": "テキストコンテンツの子要素",
-    "ko": "텍스트 콘텐츠 자식 요소",
-    "pt-BR": "Elementos filhos de conteúdo de texto",
-    "ru": "Дочерние элементы с текстовым контентом",
+    "ko": "텍스트 컨텍스트 하위 엘리먼트들",
+    "pt-BR": "Elementos filho de conteúdo textual",
+    "ru": "Текстовые контентные дочерние элементы",
     "zh-CN": "文本内容子元素",
     "zh-TW": "文字內容子元素"
   },
