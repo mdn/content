@@ -16,6 +16,7 @@ The **`emulation`** module contains commands for overriding the behavior of cert
 - [`emulation.setMediaFeaturesOverride`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/emulation/setMediaFeaturesOverride)
 - [`emulation.setScreenOrientationOverride`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/emulation/setScreenOrientationOverride)
 - [`emulation.setScreenSettingsOverride`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/emulation/setScreenSettingsOverride)
+- [`emulation.setScriptingEnabled`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/emulation/setScriptingEnabled)
 - [`emulation.setTimezoneOverride`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/emulation/setTimezoneOverride)
 
 ## Specifications
