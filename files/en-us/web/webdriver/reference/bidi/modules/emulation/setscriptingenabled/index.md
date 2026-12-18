@@ -7,8 +7,6 @@ browser-compat: webdriver.bidi.emulation.setScriptingEnabled
 sidebar: webdriver
 ---
 
-{{SeeCompatTable}}
-
 The `emulation.setScriptingEnabled` [command](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules#commands) of the [`emulation`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/emulation) module disables scripting on web pages for the specified [top-level contexts](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browsingContext#top-level_context) or [user contexts](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browser#user_contexts).
 
 ## Syntax
@@ -99,7 +97,6 @@ Use [`browsingContext.navigate`](/en-US/docs/Web/WebDriver/Reference/BiDi/Module
 </script>
 ```
 
-If scripting is enabled by default, the page displays `"Script ran"`.
 Use [`script.evaluate`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/script/evaluate) to confirm that `document.getElementById("status").textContent` returns `"Script ran"`.
 
 Send the following message to disable page scripts in the tab:
