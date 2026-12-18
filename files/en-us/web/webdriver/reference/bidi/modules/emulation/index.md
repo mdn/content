@@ -18,6 +18,7 @@ The **`emulation`** module contains commands for overriding the behavior of cert
 - [`emulation.setScreenSettingsOverride`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/emulation/setScreenSettingsOverride)
 - [`emulation.setScriptingEnabled`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/emulation/setScriptingEnabled)
 - [`emulation.setTimezoneOverride`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/emulation/setTimezoneOverride)
+- [`emulation.setTouchOverride`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/emulation/setTouchOverride)
 
 ## Specifications
 
