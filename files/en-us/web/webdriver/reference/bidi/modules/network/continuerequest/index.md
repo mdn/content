@@ -7,7 +7,8 @@ browser-compat: webdriver.bidi.network.continueRequest
 sidebar: webdriver
 ---
 
-The `network.continueRequest` [command](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules#commands) of the [`network`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network) module lets a request that an [intercept](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network#intercepts) blocked before it was sent continue, optionally changing its URL, method, headers, cookies, or body first.
+The `network.continueRequest` [command](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules#commands) of the [`network`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network) module resumes a request that matched an [intercept](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network#intercepts) and that the browser blocked before sending it.
+The client can change the request's URL, method, headers, cookies, or body before resuming it.
 
 ## Syntax
 
@@ -69,7 +70,7 @@ The `params` field contains:
       - : A string that contains the body in the encoding specified by the [`type`](#type) field.
 - `cookies` {{optional_inline}}
   - : An array of objects, each specifying a cookie to send with the request.
-    The cookies replace the value of the request's {{HTTPHeader("Cookie")}} header, or are sent in a new `Cookie` header if the request has none.
+    The cookies replace the value of the request's {{HTTPHeader("Cookie")}} header or are sent in a new `Cookie` header if the request has none.
     They don't change the cookies that the browser stores.
 
     Each object contains the following fields:
@@ -87,9 +88,9 @@ The `params` field contains:
           - : A string that contains the cookie value in the encoding specified by the [`type`](#type_2) field.
 - `headers` {{optional_inline}}
   - : An array of objects, each specifying a header to send with the request.
-    The array replaces the request's headers.
-    A header left out of it might not be sent.
-    To add or change a header, send the headers from the `headers` array in the `request` object of the [`network.beforeRequestSent`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network/beforeRequestSent) event, with your changes.
+    The array replaces the request's existing headers.
+    The browser might not send a header you leave out of the array.
+    To add or change a header, start with the `headers` array in the `request` object of the [`network.beforeRequestSent`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network/beforeRequestSent) event and send it with your changes.
 
     Each object contains the following fields:
     - `name`
@@ -105,7 +106,7 @@ The `params` field contains:
             - `string`: The value is text, which the browser sends encoded as [UTF-8](/en-US/docs/Glossary/UTF-8) bytes.
         - `value`
           - : A string that contains the header value in the encoding specified by the [`type`](#type_3) field.
-            The decoded header value cannot contain line breaks or null characters, or start or end with a space or tab.
+            The decoded header value must not contain line breaks or null characters; it also must not start or end with a space or tab.
 - `method` {{optional_inline}}
   - : A string that contains the [HTTP request method](/en-US/docs/Web/HTTP/Reference/Methods) to use instead of the request's method, such as `POST`.
     It must be a valid HTTP method name.
@@ -113,7 +114,7 @@ The `params` field contains:
   - : A string that contains the ID of the blocked [request](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network#requests).
     Request IDs are in the `request` field of the `request` object in [`network`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network#events) events, such as `network.beforeRequestSent`.
 - `url` {{optional_inline}}
-  - : A string that contains the absolute URL to request instead of the request's URL.
+  - : A string that contains the absolute URL to replace the request's original URL.
 
 ### Return value
 
@@ -131,20 +132,21 @@ The `result` field in the response is an empty object (`{}`).
     - A header name in `headers` is invalid.
     - A header value in `headers` is invalid.
 - `no such request`
-  - : The session has no blocked request with the specified `request` ID, for example because the request was already resumed.
+  - : No blocked request with the ID specified in `request` is found in the session, for example because the request was already resumed.
 
 ## Description
 
-### Which requests can continue
-
 Use `network.continueRequest` for a request blocked in the `beforeRequestSent` phase, which is when its `network.beforeRequestSent` event has `isBlocked` set to `true`.
-For a request blocked after the response started or when the server asks for authentication, use the other commands listed in [Intercepts](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network#intercepts).
+For a request blocked after the response started or when the server asks for authentication, use the other commands listed in [Intercept phases](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network#intercept_phases).
+
+### How to handle command errors
 
 If the command returns an error other than `no such request`, the request stays blocked.
 The parameters processed before the error might already have changed it.
+
 Send `network.continueRequest` again, or end the request with [`network.failRequest`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network/failRequest) or [`network.provideResponse`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network/provideResponse).
 
-### Changing the request
+### How to change the request
 
 The browser applies the changes before it sends the request, so the server receives the changed request.
 Specify only the parameters that you want to change, and the browser keeps the rest of the request as it is.
@@ -168,8 +170,9 @@ The intercept matches requests for `https://example.com/echo` and `https://examp
 
 Suppose the browser has a `theme=dark` cookie for the site, and the page calls `fetch("/echo", { headers: { "X-Debug": "1" } })`.
 The browser blocks the request and sends a `network.beforeRequestSent` event.
-The event's `request` object contains the request ID and, in its `headers` array, the request's headers.
-Send the following message to continue the request with those headers and an `X-Test-Run` header added at the end:
+The event's `request` object contains the request ID in its `request` field and the available headers in its `headers` array.
+
+Send the following message, using the request ID from the event, to continue the request with those headers and an `X-Test-Run` header added at the end:
 
 ```json
 {
@@ -244,8 +247,10 @@ If `headers` had contained only the `X-Test-Run` header, the request would have 
 
 ### Changing the cookies sent with a request
 
-Using the same connection, session, and intercept as in the first example, suppose the page has a `theme=dark` cookie, and you want to check how the server responds to a request with other cookies, without changing the cookies the browser stores.
-When the browser blocks the page's next request and sends a [`network.beforeRequestSent`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network/beforeRequestSent) event with its request ID, send the following message to replace the request's cookies:
+Use the same connection, session, subscription, and intercept as in the first example.
+Suppose the page has a `theme=dark` cookie, and you want to check how the server responds to a request with other cookies, without changing the cookies the browser stores.
+
+When the browser blocks the page's next request to `/echo` and sends a [`network.beforeRequestSent`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network/beforeRequestSent) event with the request ID, send the following message to replace the request's cookies:
 
 ```json
 {
@@ -288,8 +293,10 @@ The page's {{domxref("Document.cookie", "document.cookie")}} is still `theme=dar
 
 ### Changing the body of a request
 
-Using the same connection, session, and intercept as in the first example, suppose the page adds an item to a list by sending `{"name":"Pen"}` in a `POST` request to `https://example.com/api/items`, and you want to test the server with another item name.
-When the browser blocks the request and sends a [`network.beforeRequestSent`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network/beforeRequestSent) event with its request ID, send the following message to replace its body:
+Use the same connection, session, subscription, and intercept as in the first example.
+Suppose the page adds an item to a list by sending `{"name":"Pen"}` in a `POST` request to `https://example.com/api/items`, and you want to test the server with another item name.
+
+When the browser blocks the request and sends a [`network.beforeRequestSent`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network/beforeRequestSent) event with the request ID, send the following message to replace the request's body:
 
 ```json
 {
@@ -322,7 +329,7 @@ The server receives `{"name":"Mug"}`, and the page's `fetch()` call receives the
 Using the same connection, session, and subscription as in the first example, assume you also have a subscription to [`network.responseStarted`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network/responseStarted).
 
 Suppose you want to try a new version of a checkout page, served from `https://example.com/new-checkout`, without changing the links that point to `https://example.com/checkout`.
-You add an intercept for `https://example.com/checkout` in the `beforeRequestSent` phase using [`network.addIntercept`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network/addIntercept), which returns its intercept ID.
+You add an intercept for `https://example.com/checkout` in the `beforeRequestSent` phase using [`network.addIntercept`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network/addIntercept), which returns the intercept ID.
 You then navigate the tab to that URL using [`browsingContext.navigate`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browsingContext/navigate).
 
 The browser blocks the request and sends the following event (only some of the fields are shown):
@@ -347,7 +354,7 @@ The browser blocks the request and sends the following event (only some of the f
 }
 ```
 
-Send the following message to load the new page instead:
+Send the following message to load the new page instead, using the request ID from the `network.beforeRequestSent` event:
 
 ```json
 {
@@ -396,7 +403,8 @@ The browser requests `https://example.com/new-checkout` and sends the following 
 }
 ```
 
-The tab shows the new page, but its location stays `https://example.com/checkout`, and so does the `url` in the response to `browsingContext.navigate`.
+The tab shows the new page, but its location stays `https://example.com/checkout`.
+The `url` field in the response to `browsingContext.navigate` also contains the original URL.
 
 ## Specifications
 

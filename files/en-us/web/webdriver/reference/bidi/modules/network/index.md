@@ -39,13 +39,20 @@ All the events for the original URL and the new URL have the same request ID, an
 
 ## Intercepts
 
-An intercept makes the browser block requests or responses at a chosen point, so that the client can inspect them, change them, or fail them before the browser goes on.
+An intercept is a rule the browser uses to block a matching request or its response at a chosen phase in the [request lifecycle](#request_lifecycle).
+Depending on the phase, the client can inspect the blocked request or its response, change it before resuming the request, or fail the request.
 Add one with [`network.addIntercept`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network/addIntercept), which returns an intercept ID, and remove it with [`network.removeIntercept`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network/removeIntercept).
 
-An intercept matches requests by the phases it covers, and optionally by URL patterns and by the [top-level contexts](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browsingContext#top-level_context) the requests come from.
-It blocks a request only if the session is [subscribed](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/session/subscribe) to the event for the phase in the request's context.
+The browser matches requests to an intercept by the configured phases and optionally by URL patterns and the [top-level contexts](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browsingContext#top-level_context) the requests come from.
+The browser blocks a matching request only if the session is [subscribed](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/session/subscribe) to receive the event for that phase from the request's context.
 When it does, the event for that phase has `isBlocked` set to `true` and includes the matching intercept IDs in its payload.
-The browser then waits until the client sends one of the commands for that phase:
+The browser then waits until the client sends one of the commands for that phase.
+
+### Intercept phases
+
+A phase is a point in the request lifecycle at which the browser can block a matching request or its response.
+
+The following table lists the events and the commands available for each phase:
 
 | Phase               | When the request is blocked                     | Event                                                                                                     | Commands that resume or end the request                                                                                                                                                                                                                                                                                 |
 | ------------------- | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -55,6 +62,8 @@ The browser then waits until the client sends one of the commands for that phase
 
 A command for another phase returns an `invalid argument` error, and the request stays blocked.
 A request can be blocked again in a later phase, by the same intercept or by another one.
+
+### Intercept lifetime
 
 Intercepts belong to the session that adds them.
 Removing an intercept doesn't release the requests it has already blocked.

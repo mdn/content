@@ -124,7 +124,7 @@ The `result` object in the response contains the following field:
 
 ## Description
 
-An intercept sets the criteria the browser uses to match requests.
+The client adds an intercept to its session to set the criteria the browser uses to match requests.
 The browser can block any number of matching requests, at the phases specified for the intercept.
 Depending on the phase, the client can resume a blocked request, change the request or its response before resuming it, or fail it.
 
