@@ -10,7 +10,8 @@ sidebar: http
 ---
 
 > [!WARNING]
-> The {{CSP("report-to")}} directive is intended to replace `report-uri`, and in browsers that support `report-to`, the `report-uri` directive is ignored if the `report-to` directive is present.
+> The {{CSP("report-to")}} directive is intended to replace `report-uri`.
+> If a policy contains both directives, browsers that support `report-to` ignore `report-uri`.
 >
 > However until `report-to` is broadly supported you can specify both headers as shown:
 >
