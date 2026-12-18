@@ -145,8 +145,9 @@ Reporting directives control the destination URL for CSP violation reports in `C
     The endpoints that the token represents are provided through other HTTP headers, such as {{HTTPHeader("Reporting-Endpoints")}} and {{HTTPHeader("Report-To")}} {{deprecated_inline}}.
 
     > [!WARNING]
-    > This directive is intended to replace [`report-uri`](/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/report-uri); in browsers that support `report-to`, the `report-uri` directive is ignored.
-    > However until `report-to` is broadly supported you should specify both headers as shown (where `endpoint_name` is the name of a separately provided endpoint):
+    > This directive is intended to replace [`report-uri`](/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/report-uri).
+    > If a policy contains both directives, browsers that support `report-to` ignore `report-uri`.
+    > You can specify both directives as shown (where `endpoint_name` is the name of a separately provided endpoint):
     >
     > ```http
     > Content-Security-Policy: …; report-uri https://endpoint.example.com; report-to endpoint_name
@@ -451,7 +452,7 @@ A particular endpoint is then selected as the report target in the CSP policy us
 Content-Security-Policy-Report-Only: default-src https:; report-uri /csp-violation-report-url/; report-to csp-endpoint
 ```
 
-Note that the {{CSP("report-uri")}} {{deprecated_inline}} directive is also specified above because `report-to` is not yet broadly supported by browsers.
+Note that the {{CSP("report-uri")}} {{deprecated_inline}} directive is also specified above, so that browsers that don't support `report-to` still send reports.
 
 See [Content Security Policy (CSP) implementation](/en-US/docs/Web/Security/Practical_implementation_guides/CSP) for more examples.
 
