@@ -27,7 +27,7 @@ The `type` field in the `extensionData` parameter of `webExtension.install` spec
 - `path`
   - : A directory that contains the extension's unpacked files, at an absolute path on the computer that runs the browser.
 
-A browser might not support all three forms.
+A browser might not support all three types.
 
 ## Extension lifetime
 
