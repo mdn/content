@@ -14,7 +14,7 @@ The `sectionfooter` role defines information about a section of a page, such as 
   <h2>Everyday Pad Thai</h2>
   <!-- article content -->
   <div role="sectionfooter">
-    <p>Written by Lisa. <a href="#">More recipes by Lisa</a>.</p>
+    <p>Written by Dara. <a href="#">More recipes by Dara</a>.</p>
   </div>
 </article>
 ```
@@ -26,7 +26,7 @@ This is the footer of an article. Using the {{HTMLElement('footer')}} element in
   <h2>Everyday Pad Thai</h2>
   <!-- article content -->
   <footer>
-    <p>Written by Lisa. <a href="#">More recipes by Lisa</a>.</p>
+    <p>Written by Dara. <a href="#">More recipes by Dara</a>.</p>
   </footer>
 </article>
 ```
@@ -37,7 +37,7 @@ The `sectionfooter` role identifies the footer of the section it's nested in, su
 
 The `sectionfooter` role isn't a [landmark role](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles#3._landmark_roles), so a page can have as many section footers as it has sections.
 
-A {{HTMLElement('footer')}} element has the `sectionfooter` role when it's nested in an {{HTMLElement('article')}}, {{HTMLElement('aside')}}, {{HTMLElement('main')}}, {{HTMLElement('nav')}}, or {{HTMLElement('section')}} element. Otherwise, it has the `contentinfo` role.
+A {{HTMLElement('footer')}} element has the `sectionfooter` role when it's nested, at any depth, in an {{HTMLElement('article')}}, {{HTMLElement('aside')}}, {{HTMLElement('main')}}, {{HTMLElement('nav')}}, or {{HTMLElement('section')}} element. Otherwise, it has the `contentinfo` role.
 
 ### Associated ARIA roles, states, and properties
 
@@ -55,7 +55,7 @@ Using the {{HTMLElement('footer')}} element inside an {{HTMLElement('article')}}
 
 ### Use `contentinfo` for the site footer
 
-Don't use `sectionfooter` for content that's repeated on every page of a site. Use the [`contentinfo`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/contentinfo_role) role for it, or a `<footer>` element that isn't nested in a section.
+Don't use `sectionfooter` for content that's repeated on every page of a site. Use the [`contentinfo`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/contentinfo_role) role for it, or a `<footer>` element that isn't nested in a sectioning element.
 
 ## Examples
 
@@ -71,8 +71,8 @@ In the following example, the page has two {{HTMLElement('footer')}} elements. T
       <!-- article content -->
       <footer>
         <p>
-          Posted on <time datetime="2026-09-23">September 23</time> by
-          <a href="#">Lisa</a>.
+          Filed under <a href="#">Noodles</a> and <a href="#">Thai</a>.
+          <a href="#">Leave a comment</a>.
         </p>
       </footer>
     </article>

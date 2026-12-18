@@ -13,7 +13,7 @@ The `sectionheader` role defines the introductory content of a section of a page
 <article>
   <div role="sectionheader">
     <h2>Everyday Pad Thai</h2>
-    <p>Posted on <time datetime="2026-09-23">September 23</time> by Lisa.</p>
+    <p>Posted on <time datetime="2026-09-23">September 23</time> by Dara.</p>
   </div>
   <!-- article content -->
 </article>
@@ -25,7 +25,7 @@ This is the header of an article. Using the {{HTMLElement('header')}} element in
 <article>
   <header>
     <h2>Everyday Pad Thai</h2>
-    <p>Posted on <time datetime="2026-09-23">September 23</time> by Lisa.</p>
+    <p>Posted on <time datetime="2026-09-23">September 23</time> by Dara.</p>
   </header>
   <!-- article content -->
 </article>
@@ -37,7 +37,7 @@ The `sectionheader` role identifies the header of the section it's nested in, su
 
 The `sectionheader` role isn't a [landmark role](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles#3._landmark_roles), so a page can have as many section headers as it has sections.
 
-A {{HTMLElement('header')}} element has the `sectionheader` role when it's nested in an {{HTMLElement('article')}}, {{HTMLElement('aside')}}, {{HTMLElement('main')}}, {{HTMLElement('nav')}}, or {{HTMLElement('section')}} element. Otherwise, it has the `banner` role.
+A {{HTMLElement('header')}} element has the `sectionheader` role when it's nested, at any depth, in an {{HTMLElement('article')}}, {{HTMLElement('aside')}}, {{HTMLElement('main')}}, {{HTMLElement('nav')}}, or {{HTMLElement('section')}} element. Otherwise, it has the `banner` role.
 
 ### Associated ARIA roles, states, and properties
 
@@ -55,7 +55,7 @@ Using the {{HTMLElement('header')}} element inside an {{HTMLElement('article')}}
 
 ### Use `banner` for the site header
 
-Don't use `sectionheader` for content that's repeated on every page of a site. Use the [`banner`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/banner_role) role for it, or a `<header>` element that isn't nested in a section.
+Don't use `sectionheader` for header content repeated on every page of a site. Use a `<header>` element that isn't nested in a sectioning element, or the [`banner`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/banner_role) role instead.
 
 ## Examples
 
@@ -76,7 +76,7 @@ In the following example, the page has two {{HTMLElement('header')}} elements. T
       <header>
         <h2>Everyday Pad Thai</h2>
         <p>
-          Posted on <time datetime="2026-09-23">September 23</time> by Lisa.
+          Posted on <time datetime="2026-09-23">September 23</time> by Dara.
         </p>
       </header>
       <!-- article content -->
