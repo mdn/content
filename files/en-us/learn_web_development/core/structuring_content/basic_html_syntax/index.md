@@ -446,7 +446,7 @@ You can see that the first paragraph has gone wrong, because the browser has int
 
 ## HTML comments
 
-HTML has a mechanism to write comments in the code. Browsers ignore comments, therefore they are invisible to the user. The purpose of comments is to allow you to include notes in the code to explain how it works. This is very useful if you return to a code base after being away for long enough that you don't remember it, or if someone else starts working on it that has never seen it before.
+HTML has a mechanism to write comments in the code. Browsers don't render comments; therefore, content inside comments is invisible to the user. Comments allow you to include notes in your code to explain how it works. This is useful if you return to a codebase after being away for long enough that you don't remember it, or if someone else starts working on it who has never seen it before.
 
 To write an HTML comment, wrap it in the special markers `<!--` and `-->`, as shown below:
 
