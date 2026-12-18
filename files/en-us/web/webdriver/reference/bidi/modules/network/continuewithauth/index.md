@@ -7,8 +7,8 @@ browser-compat: webdriver.bidi.network.continueWithAuth
 sidebar: webdriver
 ---
 
-The `network.continueWithAuth` [command](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules#commands) of the [`network`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network) module continues a request that an [intercept](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network#intercepts) blocked when the server asked for authentication.
-The request can continue with the credentials you specify, without credentials, or with the browser's own handling of the challenge.
+The `network.continueWithAuth` [command](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules#commands) of the [`network`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network) module resumes a request that matched an [intercept](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network#intercepts) and that the browser blocked when the server asked for authentication.
+The client can provide credentials, continue the request without them, or let the browser handle the challenge itself.
 
 ## Syntax
 
@@ -76,24 +76,20 @@ The `result` field in the response is an empty object (`{}`).
     - The `type` field in the `credentials` object is not `password`.
     - The request is blocked in a phase other than `authRequired`.
 - `no such request`
-  - : The session has no blocked request with the specified `request` ID, for example because the request was already resumed.
+  - : No blocked request with the ID specified in `request` is found in the session, for example because the request was already resumed.
 
 ## Description
 
-### Which requests can continue
-
-Use `network.continueWithAuth` for a request blocked in the `authRequired` phase, which is when its `network.authRequired` event has `isBlocked` set to `true`.
+Use `network.continueWithAuth` for a request blocked in the `authRequired` [phase](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network#intercept_phases), which is when its `network.authRequired` event has `isBlocked` set to `true`.
 For a request blocked in another phase, the command returns an `invalid argument` error.
 With this or any other `invalid argument` error, the request stays blocked and unchanged.
 
 In the `authRequired` phase, you can also provide credentials with [`network.continueResponse`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network/continueResponse).
 For the other commands that resume a request in this phase, see [Authentication](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network#authentication).
 
-### What happens after each action
-
 With `provideCredentials`, the browser sends the request again with the credentials.
 If the server rejects them and asks again, you receive another `network.authRequired` event with the same request ID.
-The request is then blocked again until you answer it.
+The browser blocks the request again until you answer it.
 
 With `cancel`, the request completes with the server's response.
 The page receives the response that asked for authentication, such as a `401` status and its body.
@@ -107,10 +103,11 @@ Assume you have a [WebDriver BiDi connection](/en-US/docs/Web/WebDriver/How_to/C
 Assume also that you added an intercept for the `authRequired` phase using [`network.addIntercept`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network/addIntercept).
 The intercept matches requests for `https://example.com/admin/` and `https://example.com/api/admin/stats`.
 
-Suppose you navigate a tab to `https://example.com/admin/` using [`browsingContext.navigate`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browsingContext/navigate).
-The server asks for a username and password for the realm `Shop admin`.
-The browser blocks the request and sends a `network.authRequired` event, which contains the request ID.
-Send the following message to continue the request with a username and password:
+You then navigated a tab to `https://example.com/admin/` using [`browsingContext.navigate`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browsingContext/navigate).
+The server asked for a username and password for the realm `Shop admin`.
+The browser blocked the request and sent a `network.authRequired` event.
+
+Send the following message to continue the request with a username and password, using the request ID from the `network.authRequired` event:
 
 ```json
 {
@@ -143,11 +140,13 @@ The response to `browsingContext.navigate` arrives once the request continues.
 
 ### Going on without credentials
 
-Using the same connection, session, and intercept as in the first example, suppose the page calls `fetch("/api/admin/stats")`.
-The server asks for credentials for another realm, `Shop API`.
-You want to check how the page handles a request that isn't authorized.
-The browser blocks the request and sends a `network.authRequired` event, which contains the request ID.
-Send the following message to continue the request without credentials:
+Use the same connection, session, subscription, and intercept as in the first example.
+Suppose you want to check how the page handles a request that isn't authorized.
+
+The page called `fetch("/api/admin/stats")`, and the server asked for credentials for another realm, `Shop API`.
+The browser blocked the request and sent a `network.authRequired` event.
+
+Send the following message to continue the request without credentials, using the request ID from the `network.authRequired` event:
 
 ```json
 {
@@ -170,7 +169,7 @@ The browser responds with an empty `result` object:
 }
 ```
 
-The page's `fetch()` call receives the server's response, with the `401` status and the body `Unauthorized`.
+The page's `fetch()` call for `/api/admin/stats` receives the server's response, with the `401` status and the body `Unauthorized`.
 
 ## Specifications
 

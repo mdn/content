@@ -207,9 +207,9 @@ It fires when the server asks for credentials with a challenge in the {{HTTPHead
 It doesn't fire when the browser already has credentials for the realm, for example credentials provided earlier, and sends them with the request.
 For how a client answers the challenge, see [Authentication](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network#authentication).
 
-When `isBlocked` is `false`, no intercept of this session blocks the request, and the browser doesn't wait for this client.
+When `isBlocked` is `false`, the request doesn't match any of the session's intercepts, and the browser doesn't wait for this client.
 
-When `isBlocked` is `true`, the request waits in the `authRequired` phase of an [intercept](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network#intercepts) until the client resumes it with one of the following commands:
+When `isBlocked` is `true`, the browser has blocked the request in the `authRequired` [phase](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network#intercept_phases), and the request waits until the client resumes it with one of the following commands:
 
 - [`network.continueWithAuth`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network/continueWithAuth), to provide credentials, to go on without them so that the page receives the server's response, or to let the browser handle the challenge itself
 - [`network.continueResponse`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network/continueResponse), to provide credentials or change the response
@@ -310,7 +310,7 @@ The browser then sends the following event (for brevity, the `headers` arrays in
 ```
 
 The request waits until you resume it.
-Send the following message to continue the request with a username and password using [`network.continueWithAuth`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network/continueWithAuth):
+Send the following [`network.continueWithAuth`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/network/continueWithAuth) message, with the request ID from the event, to continue the request with a username and password:
 
 ```json
 {
