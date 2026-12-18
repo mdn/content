@@ -4,11 +4,12 @@ short-title: intersectionRect
 slug: Web/API/PerformanceContainerTiming/intersectionRect
 page-type: web-api-instance-property
 status:
-  - experimental
+  - deprecated
+  - non-standard
 browser-compat: api.PerformanceContainerTiming.intersectionRect
 ---
 
-{{APIRef("Performance API")}}{{SeeCompatTable}}
+{{APIRef("Performance API")}}{{non-standard_header}}
 
 The **`intersectionRect`** read-only property of the {{domxref("PerformanceContainerTiming")}} interface returns the bounding rectangle of the container's accumulated painted region, calculated since the container root was registered.
 
