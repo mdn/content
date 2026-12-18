@@ -122,6 +122,17 @@ For example, to stop a customizable `<select>` element's picker from being ancho
 }
 ```
 
+### Anchors and containing blocks
+
+For an anchor association to work, the anchor element must be inside the positioned element's [containing block](/en-US/docs/Web/CSS/Guides/Display/Containing_block). If it isn't, the positioned element behaves as if the anchor doesn't exist.
+
+The anchor association can commonly be broken when an ancestor of the positioned element, but not of the anchor, establishes a containing block, for example by having {{cssxref("position", "position: relative")}}, a {{cssxref("transform")}}, or a {{cssxref("filter")}} set on it. To fix this, remove the property that established the containing block, or move the positioned element outside that ancestor.
+
+If the anchor is also absolutely positioned and has the same containing block, it must come before the positioned element in the source order.
+
+> [!NOTE]
+> Elements in the {{glossary("top layer")}}, such as open popovers and modal dialogs, can be anchored to elements outside the top layer regardless of which ancestors they are nested inside.
+
 ## Anchor scoping
 
 When multiple anchor elements are given the same {{cssxref("anchor-name")}} value and a positioned element has that name as its {{cssxref("position-anchor")}} property value, the positioned element will be associated with the _last_ anchor element in the source order with that `anchor-name` value.
@@ -220,7 +231,7 @@ As we saw earlier, associating a positioned element with an anchor is not really
 > CSS anchor positioning also provides mechanisms for specifying fallback positions if the positioned element's default position causes it to overflow the viewport. See the [Fallback options and conditional hiding](/en-US/docs/Web/CSS/Guides/Anchor_positioning/Try_options_hiding) guide for details.
 
 > [!NOTE]
-> The anchor element must be a visible DOM node for the association and positioning to work. If it is hidden (for example via [`display: none`](/en-US/docs/Web/CSS/Reference/Properties/display#none)), the positioned element will be positioned relative to its nearest positioned ancestor. We discuss how to hide an anchor-positioned element when its anchor disappears in [Conditional hiding using `position-visibility`](/en-US/docs/Web/CSS/Guides/Anchor_positioning/Try_options_hiding#conditionally_hiding_anchor-positioned_elements).
+> The anchor element must be a visible DOM node and be [inside the positioned element's containing block](#anchors-and-containing-blocks) for the association and positioning to work. If it is hidden (for example via [`display: none`](/en-US/docs/Web/CSS/Reference/Properties/display#none)), the positioned element will be positioned relative to its nearest positioned ancestor. We discuss how to hide an anchor-positioned element when its anchor disappears in [Conditional hiding using `position-visibility`](/en-US/docs/Web/CSS/Guides/Anchor_positioning/Try_options_hiding#conditionally_hiding_anchor-positioned_elements).
 
 ### Using inset properties with `anchor()` function values
 
