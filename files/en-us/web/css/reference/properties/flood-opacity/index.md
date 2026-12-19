@@ -7,12 +7,14 @@ browser-compat: css.properties.flood-opacity
 sidebar: cssref
 ---
 
-The **`flood-opacity`** [CSS](/en-US/docs/Web/CSS) property defines the opacity of the current filter primitive subregion in {{SVGElement("feFlood")}} and {{SVGElement("feDropShadow")}} elements within a {{SVGElement("filter")}}. If present, it overrides the element's {{SVGAttr("flood-opacity")}} attribute.
+The **`flood-opacity`** [CSS](/en-US/docs/Web/CSS) property defines the opacity of filter primitive subregions.
 
-The property value impacts the {{cssxref("flood-color")}}'s alpha channel; it can increase the transparency of a `flood-color` but cannot make the color defined by the `flood-color` property more opaque.
+## Associated elements
 
-> [!NOTE]
-> The `flood-opacity` property only applies to {{SVGElement("feFlood")}} and {{SVGElement("feDropShadow")}} elements nested in an {{SVGElement("svg")}}. It doesn't apply to other SVG, HTML, or pseudo-elements.
+This property applies to the following elements nested in an SVG {{SVGElement("filter")}} element:
+
+- {{SVGElement("feFlood")}}
+- {{SVGElement("feDropShadow")}}
 
 ## Syntax
 
@@ -31,15 +33,18 @@ flood-opacity: unset;
 
 ### Values
 
-The `<opacity-value>` is a {{cssxref("number")}} or {{cssxref("percentage")}} denoting the opacity of the SVG gradient `<flood>` element.
+This property is specified as one value:
 
-- {{cssxref("number")}}
-  - : A numeric value between `0` and `1`, inclusive.
+- {{cssxref("opacity-value)}}
+  - : A {{cssxref("number")}} between `0` and `1` or a {{cssxref("percentage")}} between `0%` and `100%`, inclusive. Values outside these ranges are clamped to the nearest limit in the range. The default is `1`.
 
-- {{cssxref("percentage")}}
-  - : A percentage value between `0%` and `100%`, inclusive.
+## Description
 
-With `0` or `0%` set, the flood is fully transparent. With `1` or `100%` set, the element is the full opacity of the `flood-color` value, which may or may not be partially opaque.
+The `flood-opacity` property defines the opacity of the current filter primitive subregion in {{SVGElement("feFlood")}} and {{SVGElement("feDropShadow")}} elements within a {{SVGElement("filter")}} element nested in an {{SVGElement("svg")}}. If present, it overrides the element's {{SVGAttr("flood-opacity")}} attribute.
+
+The property value impacts the {{cssxref("flood-color")}}'s alpha channel; it can increase the transparency of a `flood-color` but cannot make the color defined by the `flood-color` property more opaque.
+
+The value is an {{cssxref("opacity-value)}}, a numeric value between `0` and `1` or a percentage value between `0%` and `100%`, inclusive. The {{cssxref("number")}} or {{cssxref("percentage")}} denotes the opacity of the SVG gradient `<flood>` element. With `0` or `0%` set, the flood is fully transparent. With `1` or `100%` set, the element is the full opacity of the `flood-color` value, which may or may not be partially opaque.
 
 ## Formal definition
 
@@ -131,4 +136,5 @@ The attributes defined the first square as fully opaque and the second as fully 
 - {{cssxref("box-shadow")}}
 - {{cssxref("text-shadow")}}
 - {{cssxref("filter-function")}}, including {{cssxref("filter-function/opacity", "opacity()")}}
+- [CSS filter effects](/en-US/docs/Web/CSS/Guides/Filter_effects) module
 - SVG {{SVGAttr("flood-opacity")}} attribute
