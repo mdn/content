@@ -23,8 +23,8 @@ addSourceBuffer(mimeType)
 ### Parameters
 
 - `mimeType`
-  - : A string specifying the MIME type of the
-    {{domxref("SourceBuffer")}} to create and add to the {{domxref("MediaSource")}}.
+  - : A string specifying the MIME type of the {{domxref("SourceBuffer")}} to create and add to the {{domxref("MediaSource")}}.
+    This is the MIME type of a [byte stream format](/en-US/docs/Web/API/Media_Source_Extensions_API#byte_stream_formats), optionally with a [`codecs` parameter](/en-US/docs/Web/Media/Guides/Formats/codecs_parameter).
 
 ### Return value
 
