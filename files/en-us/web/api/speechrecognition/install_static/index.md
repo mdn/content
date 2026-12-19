@@ -40,10 +40,9 @@ install(options)
         - `conversation`
           - : Level 3: Continuous speech with complex vocabulary, high background noise, and multiple primary speakers. Use cases include transcribing meetings and continuous live captioning.
     - `processLocally` {{optional_inline}}
-      - : A boolean.
-        `install()` always installs language packs for [on-device speech recognition](/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API#on-device_speech_recognition), so this option has no effect.
-        This means you can pass `install()` the same options object that you pass to {{domxref("SpeechRecognition.available_static", "available()")}}.
-        See [Browser compatibility](#browser_compatibility) for browser-specific differences.
+      - : A boolean. The default value is `false`.
+        According to the specification, this option has no effect, because `install()` always installs language packs for [on-device speech recognition](/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API#on-device_speech_recognition). It is accepted because `install()` takes the same options object as {{domxref("SpeechRecognition.available_static", "available()")}}.
+        However, some browsers don't install anything and resolve the promise with `false` unless `processLocally` is `true`, so you should always set it to `true`. See [Browser compatibility](#browser_compatibility) for browser-specific details.
 
 ### Return value
 
