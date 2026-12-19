@@ -92,6 +92,8 @@ _`Element` inherits properties from its parent interface, {{DOMxRef("Node")}}, a
 
 _The `Element` interface also includes the following properties._
 
+- {{domxref("Element.ariaActionsElements")}}
+  - : An array of references to the elements representing a control's secondary actions, as referenced in its [`aria-actions`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-actions) attribute.
 - {{domxref("Element.ariaAtomic")}}
   - : A string reflecting the [`aria-atomic`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-atomic) attribute, which indicates whether assistive technologies will present all, or only parts of, the changed region based on the change notifications defined by the [`aria-relevant`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-relevant) attribute.
 - {{domxref("Element.ariaAutoComplete")}}
