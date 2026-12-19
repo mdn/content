@@ -16,6 +16,7 @@ The **CSS view transitions** module defines the behavior of the [View Transition
 ### Properties
 
 - {{cssxref("view-transition-class")}}
+- {{cssxref("view-transition-group")}}
 - {{cssxref("view-transition-name")}}
 - {{cssxref("view-transition-scope")}}
 
@@ -31,6 +32,7 @@ The **CSS view transitions** module defines the behavior of the [View Transition
 - {{cssxref("::view-transition")}}
 - {{cssxref("::view-transition-image-pair()")}}
 - {{cssxref("::view-transition-group()")}}
+- {{cssxref("::view-transition-group-children()")}}
 - {{cssxref("::view-transition-new()")}}
 - {{cssxref("::view-transition-old()")}}
 

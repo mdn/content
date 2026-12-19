@@ -78,5 +78,6 @@ The [specificity](/en-US/docs/Web/CSS/Guides/Cascade/Specificity) of the named v
 
 ## See also
 
+- {{cssxref("::view-transition-group-children()")}}
 - [View Transition API](/en-US/docs/Web/API/View_Transition_API)
 - [Smooth transitions with the View Transition API](https://developer.chrome.com/docs/web-platform/view-transitions/)

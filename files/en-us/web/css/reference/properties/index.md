@@ -593,6 +593,7 @@ Standard properties defined by CSS specifications include the following:
 - {{CSSxRef("view-timeline-name")}}
 - {{CSSxRef("view-timeline")}} (shorthand)
 - {{CSSxRef("view-transition-class")}}
+- {{CSSxRef("view-transition-group")}}
 - {{CSSxRef("view-transition-name")}}
 - {{CSSxRef("visibility")}}
 - {{CSSxRef("white-space-collapse")}}
