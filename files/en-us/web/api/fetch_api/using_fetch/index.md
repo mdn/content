@@ -68,13 +68,16 @@ If the `mode` option is set to `no-cors`, then `method` must be one of `GET`, `P
 
 ### Setting a body
 
-The request body is the payload of the request: it's the thing the client is sending to the server. You cannot include a body with `GET` requests, but it's useful for requests that send content to the server, such as {{httpmethod("POST")}} or {{httpmethod("PUT")}} requests. For example, if you want to upload a file to the server, you might make a `POST` request and include the file as the request body.
+The request body is the payload of the request: it's the thing the client is sending to the server. You cannot include a body with `GET` or `HEAD` requests, but it's useful for requests that send content to the server, such as {{httpmethod("POST")}} or {{httpmethod("PUT")}} requests. For example, if you want to upload a file to the server, you might make a `POST` request and include the file as the request body.
 
 To set a request body, pass it as the `body` option:
 
 ```js
 const response = await fetch("https://example.org/post", {
   method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+  },
   body: JSON.stringify({ username: "example" }),
   // …
 });
@@ -90,16 +93,24 @@ You can supply the body as an instance of any of the following types:
 - {{domxref("File")}}
 - {{domxref("URLSearchParams")}}
 - {{domxref("FormData")}}
-- {{domxref("ReadableStream")}}
+- {{domxref("ReadableStream")}} (see [Streaming the request body](#streaming_the_request_body))
 
-Other objects are converted to strings using their `toString()` method. For example, you can use a {{domxref("URLSearchParams")}} object to encode form data (see [setting headers](#setting_headers) for more information):
+Other objects are converted to strings using their `toString()` method.
+
+If you don't set a {{httpheader("Content-Type")}} header, the browser sets one for some body types:
+
+- a string: `text/plain;charset=UTF-8`
+- {{domxref("URLSearchParams")}}: `application/x-www-form-urlencoded;charset=UTF-8`
+- {{domxref("FormData")}}: `multipart/form-data`, with a boundary string that separates the parts
+- {{domxref("Blob")}} or {{domxref("File")}}: the object's {{domxref("Blob.type", "type")}}, if it has one
+
+For other body types, such as an `ArrayBuffer` or a `ReadableStream`, the request has no `Content-Type` header unless you [set it yourself](#setting_headers). You should also set it if the default doesn't describe your data: for example, a JSON string is sent as `text/plain` unless you set the header to `application/json`.
+
+For example, you can use a {{domxref("URLSearchParams")}} object to send form data, and the browser sets the `Content-Type` header for you:
 
 ```js
 const response = await fetch("https://example.org/post", {
   method: "POST",
-  headers: {
-    "Content-Type": "application/x-www-form-urlencoded",
-  },
   // Automatically converted to "username=example&password=password"
   body: new URLSearchParams({ username: "example", password: "password" }),
   // …
@@ -140,6 +151,39 @@ console.log(response2.status);
 ```
 
 See [Locked and disturbed streams](#locked_and_disturbed_streams) for more information.
+
+### Streaming the request body
+
+For most body types, such as a string or a {{domxref("Blob")}}, all of the data exists before the request starts. If you pass a {{domxref("ReadableStream")}} as the body instead, your code can supply the data a chunk at a time while the request is being sent. This means you can start sending data before you have all of it, and you don't have to hold the whole body in memory.
+
+To stream a request body, you must set the [`duplex`](/en-US/docs/Web/API/RequestInit#duplex) option to `"half"`. Half duplex means that the browser sends the whole request before it starts processing the response. If you don't set `duplex`, `fetch()` rejects with a {{jsxref("TypeError")}}.
+
+Each chunk that the stream produces must be a {{jsxref("Uint8Array")}}. If the stream produces anything else, the browser stops sending the request and `fetch()` rejects with a `TypeError`. To send text, you can first pass the stream through a {{domxref("TextEncoderStream")}}, which converts strings into `Uint8Array` chunks.
+
+In the following example, the `uploadCompressed()` function compresses a {{domxref("File")}} while uploading it. The file's {{domxref("Blob.stream()", "stream()")}} method returns a stream of its contents, and {{domxref("ReadableStream.pipeThrough()")}} passes that stream through a {{domxref("CompressionStream")}}. Each chunk is compressed and sent while the rest of the file is still being read, so the compressed file is never held in memory all at once.
+
+```js
+async function uploadCompressed(file) {
+  const response = await fetch("https://example.org/upload", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/gzip",
+    },
+    body: file.stream().pipeThrough(new CompressionStream("gzip")),
+    duplex: "half",
+  });
+  if (!response.ok) {
+    throw new Error(`Response status: ${response.status}`);
+  }
+}
+```
+
+Streamed request bodies have some restrictions:
+
+- The request must be sent over HTTP/2 or HTTP/3. If the server supports only HTTP/1.x, `fetch()` rejects with a `TypeError`. Browsers use HTTP/2 and HTTP/3 only for HTTPS URLs, so streaming doesn't work over plain HTTP.
+- A stream can be read only once, so the browser can't send a streamed body a second time. This means that if the server responds with a redirect and the [`redirect`](/en-US/docs/Web/API/RequestInit#redirect) option is `follow` (the default), `fetch()` rejects with a `TypeError`. The only exception is a {{httpstatus("303", "303 See Other")}} redirect, which the browser follows with a `GET` request that has no body.
+- The [`mode`](/en-US/docs/Web/API/RequestInit#mode) option can't be `no-cors`. A cross-origin request with a streamed body is always sent with a [CORS preflight request](/en-US/docs/Glossary/Preflight_request), so the server must accept the preflight before the browser sends the body.
+- The [`keepalive`](/en-US/docs/Web/API/RequestInit#keepalive) option can't be `true`.
 
 ### Setting headers
 
