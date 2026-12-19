@@ -33,7 +33,7 @@ matrix and multiplying it by the object's pose matrix.
 ```js
 const modelViewMatrix = mat4.create();
 
-for (const view of pose.view) {
+for (const view of pose.views) {
   const viewport = glLayer.getViewport(view);
   gl.viewport(viewport.x, viewport.y, viewport.width, viewport.height);
 
