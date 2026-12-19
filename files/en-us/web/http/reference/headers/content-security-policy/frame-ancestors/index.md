@@ -69,7 +69,11 @@ Content-Security-Policy: frame-ancestors 'none';
 Content-Security-Policy: frame-ancestors 'self' https://www.example.org;
 
 Content-Security-Policy: frame-ancestors 'self' https://example.org https://example.com https://store.example.com;
+
+Content-Security-Policy: frame-ancestors 'self' https://*.example.org;
 ```
+
+A [`<host-source>`](/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy#host-source) with a wildcard, such as `https://*.example.org`, allows any subdomain of the domain to embed the page (for example `https://store.example.org`), but not the bare domain itself (`https://example.org`).
 
 ## Specifications
 
