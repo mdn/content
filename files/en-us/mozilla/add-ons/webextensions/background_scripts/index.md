@@ -25,6 +25,9 @@ In Manifest V2, background scripts or a page can be persistent or non-persistent
 
 If you have persistent background scripts or a page in Manifest V2 and want to prepare your extension for migration to Manifest V3, [Convert to non-persistent](#convert_to_non-persistent) provides advice on transitioning the scripts or page to the non-persistent model.
 
+> [!CALLOUT]
+> If you are migrating an extension from Manifest V2, also see the [Manifest V3 migration guide](https://extensionworkshop.com/documentation/develop/manifest-v3-migration-guide) on Extension Workshop.
+
 ## Background script environment
 
 ### DOM APIs
