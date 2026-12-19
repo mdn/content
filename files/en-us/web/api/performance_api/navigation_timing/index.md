@@ -41,6 +41,19 @@ This confidence measure is useful for developers when trying to determine whethe
 
 The {{domxref("PerformanceNavigationTiming")}} interface provides additional properties such as {{domxref("PerformanceNavigationTiming.redirectCount","redirectCount")}} returning the number of redirects and {{domxref("PerformanceNavigationTiming.type","type")}} indicating the type of navigation.
 
+## Cross-origin redirects and Timing-Allow-Origin
+
+By default, cross-origin redirects in a navigation chain are hidden from Navigation Timing ({{domxref("PerformanceNavigationTiming.redirectCount", "redirectCount")}} returns `0`) to prevent leaking cross-origin navigation details.
+
+Unlike subresource fetches, where the {{HTTPHeader("Timing-Allow-Origin")}} header grants timing access to the origin that initiated the request, a navigation's `PerformanceNavigationTiming` entry is read by the document at the **destination** origin. For cross-origin navigation redirects, each redirect response in the chain can opt in to exposing `redirectCount` to the destination document by sending a `Timing-Allow-Origin` header containing either `*` or the destination origin.
+
+The browser exposes the actual `redirectCount` for a navigation with cross-origin redirects only when both of the following conditions are met:
+
+- Every redirect response in the navigation redirect chain passes the `Timing-Allow-Origin` check for the destination origin (its `Timing-Allow-Origin` header includes `*` or the serialized destination origin).
+- Either the navigation has no initiating document (for example, a direct navigation from the address bar), or the navigation request's referrer is not suppressed (`no-referrer`).
+
+If any redirect response in the chain omits the destination origin from `Timing-Allow-Origin`, or if a document-initiated navigation uses `no-referrer`, `redirectCount` remains `0`.
+
 ## Example
 
 The `domContentLoadedEventEnd` and `domContentLoadedEventStart` timestamps can be used to measure how long it takes to process the [`DOMContentLoaded`](/en-US/docs/Web/API/Document/DOMContentLoaded_event) event handler.
@@ -67,3 +80,4 @@ For more examples, see the property pages in the {{domxref("PerformanceNavigatio
 
 - {{domxref("PerformanceNavigationTiming")}}
 - {{domxref("PerformanceResourceTiming")}}
+- {{HTTPHeader("Timing-Allow-Origin")}} header
