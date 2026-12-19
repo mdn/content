@@ -79,7 +79,7 @@ When set to `nowrap`, text will overflow rather than break onto multiple lines. 
 
 When set to `wrap`, content flows onto new lines as necessary, wrapping at word break opportunities, such as {{htmlelement("wbr")}} and hyphens, and other language-specific soft-wrap opportunities. The property does not prevent non-breakable pieces of content from overflowing in the inline direction if larger than the container's inline-size.
 
-The `text-wrap-mode` is part of two shorthand properties. The `text-wrap-mode`, along with the {{CSSxRef("white-space-collapse")}} property, can be declared using the {{CSSxRef("white-space")}} shorthand. It can also be set and reset, along with the {{CSSXRef("text-wrap-style")}} property, using the {{CSSXRef("text-wrap")}} shorthand.
+The `text-wrap-mode` is part of two shorthand properties. The `text-wrap-mode`, along with the {{CSSxRef("white-space-collapse")}} and {{CSSxRef("white-space-trim")}} properties, can be declared using the {{CSSxRef("white-space")}} shorthand. It can also be set and reset, along with the {{CSSXRef("text-wrap-style")}} property, using the {{CSSXRef("text-wrap")}} shorthand.
 
 ## Formal definition
 

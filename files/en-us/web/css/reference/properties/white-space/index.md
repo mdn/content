@@ -79,9 +79,7 @@ This property is a shorthand for the following CSS properties:
 
 - {{cssxref("white-space-collapse")}}
 - {{cssxref("text-wrap-mode")}}
-
-> [!NOTE]
-> The spec defines a third constituent property: `white-space-trim`, which is not implemented in any browser yet.
+- {{cssxref("white-space-trim")}}
 
 ## Syntax
 
@@ -92,12 +90,13 @@ white-space: pre;
 white-space: pre-wrap;
 white-space: pre-line;
 
-/* white-space-collapse and text-wrap-mode shorthand values */
+/* white-space-collapse, text-wrap-mode, and white-space-trim shorthand values */
 white-space: nowrap;
 white-space: wrap;
 white-space: break-spaces;
 white-space: collapse;
 white-space: preserve nowrap;
+white-space: preserve nowrap discard-inner;
 
 /* Global values */
 white-space: inherit;
@@ -109,7 +108,7 @@ white-space: unset;
 
 ### Values
 
-The `white-space` property values can be specified as one or two keywords representing the values for the {{CSSxRef("white-space-collapse")}} and {{cssxref("text-wrap-mode")}} properties, or the following special keywords:
+The `white-space` property values can be specified as one or more keywords representing the values for the {{CSSxRef("white-space-collapse")}}, {{cssxref("text-wrap-mode")}}, and {{cssxref("white-space-trim")}} properties, or the following special keywords:
 
 - `normal`
   - : Sequences of white space are [collapsed](/en-US/docs/Web/CSS/Guides/Text/Whitespace#collapsing_and_transformation). Newline characters in the source are handled the same as other white spaces. Lines are broken as necessary to fill line boxes. Equivalent to `collapse wrap`.
@@ -121,7 +120,7 @@ The `white-space` property values can be specified as one or two keywords repres
   - : Sequences of white space are [collapsed](/en-US/docs/Web/CSS/Guides/Text/Whitespace#collapsing_and_transformation). Lines are broken at newline characters, at {{HTMLElement("br")}}, and as necessary to fill line boxes. Equivalent to `preserve-breaks wrap`.
 
 > [!NOTE]
-> The `white-space` property as a shorthand is a relatively new feature (see [browser compatibility](#browser_compatibility)). Originally, it had six keyword values; now, the value `nowrap` is instead interpreted as a value for {{cssxref("text-wrap-mode")}}, while the value `break-spaces` is interpreted as a value for {{cssxref("white-space-collapse")}}. The above four keywords are still specific to `white-space`, but they have longhand equivalents. The change to make `white-space` a shorthand expands acceptable values to even more keywords and combinations, such as `wrap` and `collapse`.
+> The `white-space` property as a shorthand is a relatively new feature (see [browser compatibility](#browser_compatibility)). Originally, it had six keyword values; now, the value `nowrap` is instead interpreted as a value for {{cssxref("text-wrap-mode")}}, while the value `break-spaces` is interpreted as a value for {{cssxref("white-space-collapse")}}. The above four keywords are still specific to `white-space`, but they have longhand equivalents. They also reset {{cssxref("white-space-trim")}} to `none`. The change to make `white-space` a shorthand expands acceptable values to even more keywords and combinations, such as `wrap` and `collapse`.
 
 The following table summarizes the behavior of these four `white-space` keyword values:
 
@@ -358,4 +357,5 @@ text {
 
 - Properties that define how words break _within themselves_: {{CSSxRef("overflow-wrap")}}, {{CSSxRef("word-break")}}, {{CSSxRef("hyphens")}}
 - {{cssxref("tab-size")}}
+- {{cssxref("white-space-trim")}}
 - [Handling whitespace in CSS](/en-US/docs/Web/CSS/Guides/Text/Whitespace)
