@@ -11,7 +11,7 @@ browser-compat: api.VirtualKeyboard
 
 The VirtualKeyboard API provides developers control over the layout of their applications when the on-screen virtual keyboard appears and disappears on devices such as tablets, mobile phones, or other devices where a hardware keyboard may not be available.
 
-Web browsers usually deal with virtual keyboards on their own, by adjusting the viewport height and scrolling to input fields when focused.
+Web browsers usually deal with virtual keyboards on their own, by adjusting the viewport height and scrolling to input fields when focused. By default, only the {{glossary("visual viewport")}} is resized when the virtual keyboard appears; the {{glossary("layout viewport")}} keeps its size, so the page's layout isn't affected. To make the layout viewport resize too, or to make the keyboard overlay the content without resizing either viewport, use the `interactive-widget` property of the [`<meta name="viewport">`](/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport#the_effect_of_interactive_ui_widgets) element.
 
 The figure below illustrates the difference in viewport height and scroll position on a web page when the device has its on-screen virtual keyboard hidden, and when it is shown.
 
@@ -23,7 +23,7 @@ The figure below shows what happens on a dual-screen device when the virtual key
 
 ![A dual-screen device, with its virtual keyboard displayed on one screen, showing that the webpage can only use the vertical space that remains after the keyboard was displayed, even if that leaves empty space on the other screen](dual-screen.png)
 
-The VirtualKeyboard API can be used to opt out of the way the browser automatically handles the virtual keyboard, and take full control of it instead. With the VirtualKeyboard API, the keyboard still appears and disappears as necessary when form controls are focused, but the viewport does not change, and you can use JavaScript and CSS to adapt your layout.
+The VirtualKeyboard API can be used to opt out of the way the browser automatically handles the virtual keyboard, and take full control of it instead. With the VirtualKeyboard API, the keyboard still appears and disappears as necessary when form controls are focused, but neither the visual viewport nor the layout viewport changes size, and you can use JavaScript and CSS to adapt your layout.
 
 ## Concept
 
@@ -35,7 +35,7 @@ The VirtualKeyboard API consists of three parts:
 
 ### Opt out of the automatic virtual keyboard behavior
 
-To opt out of the automatic virtual keyboard behavior of the browser, use `navigator.virtualKeyboard.overlaysContent = true`. The browser will no longer automatically resize the viewport to make space for the virtual keyboard, which will overlay your content instead.
+To opt out of the automatic virtual keyboard behavior of the browser, use `navigator.virtualKeyboard.overlaysContent = true`. The browser will no longer automatically resize the visual viewport to make space for the virtual keyboard, which will overlay your content instead. This has the same effect as setting `interactive-widget=overlays-content` in the [viewport `<meta>` element](/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport#the_effect_of_interactive_ui_widgets).
 
 ### Detect the virtual keyboard geometry using JavaScript
 
