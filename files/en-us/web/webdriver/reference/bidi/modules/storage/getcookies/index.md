@@ -7,7 +7,7 @@ browser-compat: webdriver.bidi.storage.getCookies
 sidebar: webdriver
 ---
 
-The `storage.getCookies` [command](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules#commands) of the [`storage`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/storage) module retrieves zero or more cookies that match a specified filter from a specified [storage partition](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/storage#storage_partitions).
+The `storage.getCookies` [command](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules#commands) of the [`storage`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/storage) module retrieves zero or more {{Glossary("Cookie", "cookies")}} that match a specified filter from a specified [storage partition](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/storage#storage_partitions).
 
 ## Syntax
 
@@ -170,7 +170,7 @@ The `result` object in the response contains the following fields:
   - : Thrown in any of the following cases:
     - A required parameter is missing, or a parameter has an invalid type.
     - The [`expiry`](#expiry) or [`size`](#size) field of the `filter` parameter is outside the range `0` to `9007199254740991`.
-    - The [`type`](#type) field of the filter's `value` parameter, the [`type`](#type_2) field of the `partition` parameter, or the [`sameSite`](#samesite) field has an unrecognized value.
+    - The [`type`](#type) field of the filter's `value` object, the [`type`](#type_2) field of the `partition` parameter, or the [`sameSite`](#samesite) field has an unrecognized value.
 - `no such frame`
   - : Thrown if no context with the ID specified in the [`context`](#context) field of the `partition` parameter is found.
 - `no such storage partition`

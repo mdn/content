@@ -7,7 +7,7 @@ browser-compat: webdriver.bidi.storage.setCookie
 sidebar: webdriver
 ---
 
-The `storage.setCookie` [command](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules#commands) of the [`storage`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/storage) module creates or replaces a cookie in the cookie store of a specified [storage partition](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/storage#storage_partitions).
+The `storage.setCookie` [command](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules#commands) of the [`storage`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/storage) module creates or replaces a {{Glossary("Cookie", "cookie")}} in the cookie store of a specified [storage partition](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/storage#storage_partitions).
 
 ## Syntax
 
@@ -86,7 +86,7 @@ The `params` field contains:
           It can be sent with same-site requests and cross-site top-level navigations that use a safe HTTP method, such as `GET`.
         - `none`: The cookie uses the `None` policy.
           It can be sent with both same-site and cross-site requests.
-          This value requires the [`secure`](#secure) parameter to be `true`.
+          This value requires the [`secure`](#secure) field to be `true`.
         - `strict`: The cookie uses the `Strict` policy.
           It can be sent only with same-site requests.
     - `secure` {{optional_inline}}
@@ -147,7 +147,7 @@ The `result` object in the response contains the following fields:
   - : Thrown in any of the following cases:
     - A required parameter is missing, or a parameter has an invalid type.
     - The [`expiry`](#expiry) field of the `cookie` parameter is outside the range `0` to `9007199254740991`.
-    - The [`type`](#type) field of the cookie's `value` parameter, the [`type`](#type_2) field of the `partition` parameter, or the [`sameSite`](#samesite) field has an unrecognized value.
+    - The [`type`](#type) field of the cookie's `value` object, the [`type`](#type_2) field of the `partition` parameter, or the [`sameSite`](#samesite) field has an unrecognized value.
 - `no such frame`
   - : Thrown if no context with the ID specified in the [`context`](#context) field of the `partition` parameter is found.
 - `no such storage partition`
