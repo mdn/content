@@ -30,6 +30,8 @@ new PushEvent(type, options)
       - : The data you want the `PushEvent` to contain, if any.
         When the constructor is invoked, the {{domxref("PushEvent.data")}} property of the resulting object will be set
         to a new {{domxref("PushMessageData")}} object containing these bytes.
+    - `notification`
+      - : A {{domxref("Notification")}} object, or `null`. The {{domxref("PushEvent.notification")}} property of the resulting object is set to this value. Defaults to `null`.
 
 ### Return value
 
