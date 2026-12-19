@@ -36,7 +36,7 @@ _Inherits methods from its parent, {{DOMxRef("FileSystemHandle")}}._
 
 ### Reading a File
 
-The following asynchronous function presents a file picker and once a file is chosen, uses the `getFile()` method to retrieve the contents.
+The following asynchronous function presents a file picker and once a file is chosen, uses the `getFile()` method to retrieve the {{domxref('File')}} object.
 
 ```js
 async function getTheFile() {
@@ -55,11 +55,13 @@ async function getTheFile() {
 
   // open file picker
   const [fileHandle] = await window.showOpenFilePicker(pickerOpts);
-  // get file contents
-  const fileData = await fileHandle.getFile();
-  return fileData;
+  // get the File object
+  const fileObject = await fileHandle.getFile();
+  return fileObject;
 }
 ```
+
+You can then read the file's content using {{domxref('File')}}'s methods such as {{domxref('Blob.arrayBuffer()', 'arrayBuffer()')}}, {{domxref('Blob.text()', 'text()')}} or {{domxref('Blob.stream()', 'stream()')}}.
 
 ### Writing a File
 
