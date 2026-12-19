@@ -7,12 +7,23 @@ browser-compat: html.global_attributes.inert
 sidebar: htmlsidebar
 ---
 
-The **`inert`** [global attribute](/en-US/docs/Web/HTML/Reference/Global_attributes) is a Boolean attribute indicating that the element and all of its flat tree descendants become _inert_. The `inert` attribute can be added to sections of content that should not be interactive. When an element is inert, it along with all of the element's descendants, including normally interactive elements such as links, buttons, and form controls are disabled because they cannot receive focus or be clicked. The `inert` attribute can also be added to elements that should be offscreen or hidden. An inert element, along with its descendants, gets removed from the tab order and accessibility tree.
+The **`inert`** [global attribute](/en-US/docs/Web/HTML/Reference/Global_attributes) is a boolean attribute indicating that the element and all of its flat tree descendants become _inert_.
 
-Modal {{htmlelement("dialog")}}s generated with [`showModal()`](/en-US/docs/Web/API/HTMLDialogElement/showModal) escape inertness, meaning that they don't inherit inertness from their ancestors, but can be made inert by having the `inert` attribute explicitly set on themselves. No other element can escape inertness.
+## Description
+
+The `inert` attribute can be added to sections of content that should not be interactive — typical valid use cases are content behind an overlay or off-screen carousel pages.
+
+You should use inertness with great care — making content inert when it is still meant to be discoverable can cause serious accessibility problems. When an element is inert, it along with all of the element's descendants, including normally interactive elements such as links, buttons, and form controls are disabled because they cannot receive focus or be clicked. Inert elements and their descendants also get removed from the tab order and accessibility tree.
 
 > [!NOTE]
-> While `inert` is a global attribute and can be applied to any element, it is generally used for sections of content. To make individual controls "inert", consider using the [`disabled`](/en-US/docs/Web/HTML/Reference/Attributes/disabled) attribute, along with CSS {{cssxref(":disabled")}} styles, instead.
+> Modal {{htmlelement("dialog")}}s generated with [`showModal()`](/en-US/docs/Web/API/HTMLDialogElement/showModal) escape inertness, meaning that they don't inherit inertness from their ancestors, but can be made inert by having the `inert` attribute explicitly set on themselves. No other element can escape inertness.
+
+The following other features can be used to set an element and its descendants to an inert state:
+
+- The CSS {{cssxref("interactivity")}} property.
+- The {{domxref("HTMLElement.inert")}} DOM property.
+
+### Inertness behavior list
 
 Inert HTML elements and their flat tree descendants:
 
@@ -23,18 +34,25 @@ Inert HTML elements and their flat tree descendants:
 - Cannot have otherwise-editable content edited. This includes, for example, the contents of textual {{htmlelement("input")}} fields, and text elements with [`contenteditable`](/en-US/docs/Web/HTML/Reference/Global_attributes/contenteditable) set on them.
 - Are hidden from assistive technologies as they are excluded from the accessibility tree.
 
-The following other features can be used to set an element and its descendants to an inert state:
-
-- The CSS {{cssxref("interactivity")}} property.
-- The {{domxref("HTMLElement.inert")}} DOM property.
-
 ## Accessibility concerns
 
-Use careful consideration for accessibility when applying the `inert` attribute. By default, there is no visual way to tell whether or not an element or its subtree is inert. As a web developer, it is your responsibility to clearly indicate the content parts that are active and those that are inert.
+Consider accessibility carefully when making content inert. Inert content is removed from the accessibility tree and can't be focused, so it is unavailable to people using assistive technologies such as screen readers, and can't be operated by keyboard users. Sighted users may still be able to see it, but can't interact with it, select its text, or find it using the browser's find-in-page feature.
 
-While providing visual and non-visual cues about content inertness, also remember that the visual viewport may contain only sections of content. Users may be zoomed in to a small section of content, or users may not be able to view the content at all. Inert sections not being obviously inert can lead to frustration and bad user experience.
+When using inertness:
+
+- Only make content inert if it is also visually hidden or obscured, for example, content behind an overlay or off-screen carousel pages. Don't make content inert if users need it to understand or operate the active parts of the page.
+- Don't use inertness to make individual form controls inoperable. Use the [`disabled`](/en-US/docs/Web/HTML/Reference/Attributes/disabled) attribute instead; disabled controls can't be operated, but can still be discovered by assistive technology users. If a control also needs to remain focusable, use [`aria-disabled="true"`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-disabled) and prevent its activation using JavaScript.
+- Manage focus. If an element that has focus is about to become inert, first move focus to a logical place in the active content.
+- If users can make the inert content active again, provide an accessible control for doing so outside the inert content.
+
+By default, there is no visual indication that content is inert. If any inert content remains visible, clearly indicate which parts of the page are active and which are inert. Don't rely on visual styling alone: users may be zoomed in on a small part of the page, or unable to see it at all. Put any non-visual cues in the active content, because assistive technologies can't access cues inside inert content.
 
 ## Examples
+
+### Basic `inert` usage
+
+> [!WARNING]
+> This example's purpose is merely to demonstrate the effect of `inert`, and isn't actually a good use case for this feature. If you want to make a button or input field inoperable, use a feature such as the [`disabled`](/en-US/docs/Web/HTML/Reference/Attributes/disabled) attribute instead. The inert state completely hides content from the accessibility tree, potentially making assistive technology users completely unaware of it. Content marked as disabled on the other hand won't currently be functional, but it can still be discovered by users of assistive technology.
 
 In this example, the second {{htmlelement("div")}} and all of its descendants are made inert via the `inert` attribute:
 
