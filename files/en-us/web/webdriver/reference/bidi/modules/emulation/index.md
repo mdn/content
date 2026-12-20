@@ -13,6 +13,7 @@ The **`emulation`** module contains commands for overriding the behavior of cert
 
 - [`emulation.setGeolocationOverride`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/emulation/setGeolocationOverride)
 - [`emulation.setLocaleOverride`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/emulation/setLocaleOverride)
+- [`emulation.setMediaFeaturesOverride`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/emulation/setMediaFeaturesOverride)
 - [`emulation.setTimezoneOverride`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/emulation/setTimezoneOverride)
 
 ## Specifications
