@@ -45,20 +45,29 @@ A {{jsxref("Promise")}} that resolves to a {{domxref("Response")}} object.
 ### Exceptions
 
 - `AbortError` {{domxref("DOMException")}}
-  - : The request was aborted due to a call to the {{domxref("AbortController")}}
-    {{domxref("AbortController.abort", "abort()")}} method.
+  - : The request was aborted due to a call to the {{domxref("AbortController")}} {{domxref("AbortController.abort", "abort()")}} method.
 - `NotAllowedError` {{domxref("DOMException")}}
-  - : Thrown if:
-    - Use of the [Topics API](/en-US/docs/Web/API/Topics_API) is specifically disallowed by a {{httpheader('Permissions-Policy/browsing-topics','browsing-topics')}} [Permissions Policy](/en-US/docs/Web/HTTP/Guides/Permissions_Policy), and `browsingTopics` is set to `true`.
-    - Use of [Private State Token API](/en-US/docs/Web/API/Private_State_Token_API) operations is specifically disallowed by a {{httpheader('Permissions-Policy/private-state-token-issuance','private-state-token-issuance')}} or {{httpheader('Permissions-Policy/private-state-token-redemption','private-state-token-redemption')}} [Permissions Policy](/en-US/docs/Web/HTTP/Guides/Permissions_Policy), and the `privateToken` option is specified, including a disallowed `privateToken.operation` type.
+  - : Use of the [Private State Token API](/en-US/docs/Web/API/Private_State_Token_API) operations is specifically disallowed by a {{httpheader('Permissions-Policy/private-state-token-issuance','private-state-token-issuance')}} or {{httpheader('Permissions-Policy/private-state-token-redemption','private-state-token-redemption')}} [Permissions Policy](/en-US/docs/Web/HTTP/Guides/Permissions_Policy), and the `privateToken` option is specified, including a disallowed `privateToken.operation` type.
+- `TimeoutError` {{domxref("DOMException")}}
+  - : The request was aborted because the timeout of a signal created using {{domxref("AbortSignal.timeout_static", "AbortSignal.timeout()")}} elapsed.
 - {{jsxref("TypeError")}}
   - : Can occur for the following reasons:
     - The requested URL is invalid.
     - The requested URL includes credentials (username and password).
     - The {{domxref("RequestInit")}} object passed as the value of `options` included properties with invalid values.
-    - The request is blocked by a permissions policy.
+    - The request is blocked, for example by a [Content Security Policy](/en-US/docs/Web/HTTP/Guides/CSP) or because it's [mixed content](/en-US/docs/Web/Security/Defenses/Mixed_content).
     - There is a network error (for example, because the device does not have connectivity).
-    - The `privateToken` init option is specified, including a `privateToken.operation` type of `send-redemption-record`, and the `privateToken.issues` array was empty or not set, or one or more of the specified `issuers` are not trustworthy, HTTPS URLs.
+    - The method is `GET` or `HEAD`, and the request has a body (either the `body` option is set to a value other than `null`, or `resource` is a `Request` that has a `body`).
+    - The `body` option is a {{domxref("ReadableStream")}}, and any of the following are true:
+      - The `duplex` option isn't set.
+      - The `mode` option is `no-cors`.
+      - The `keepalive` option is `true`.
+      - The stream is [locked or disturbed](/en-US/docs/Web/API/Fetch_API/Using_Fetch#locked_and_disturbed_streams).
+      - The connection to the server uses HTTP/1.x.
+      - The server responds with a redirect other than {{httpstatus("303")}}, and the [`redirect`](/en-US/docs/Web/API/RequestInit#redirect) option is `follow` (the default).
+      - The stream produces a chunk that isn't a {{jsxref("Uint8Array")}}.
+      - The stream errors while the request is being sent.
+    - The `privateToken` option is specified, including a `privateToken.operation` type of `send-redemption-record`, and the `privateToken.issuers` array is empty or not set, or one or more of the specified `issuers` aren't trustworthy HTTPS URLs.
 
 ## Examples
 
