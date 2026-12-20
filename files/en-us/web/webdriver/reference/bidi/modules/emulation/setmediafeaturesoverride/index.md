@@ -63,7 +63,7 @@ The `params` field contains:
     Support for individual media features varies by browser.
     The object can include the following fields:
     - `prefers-color-scheme` {{optional_inline}}
-      - : A string that specifies the simulated [color scheme preference](/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-color-scheme), or `null` to clear this feature's override.
+      - : A string that specifies the simulated {{cssxref("@media/prefers-color-scheme", "color scheme preference")}}, or `null` to clear this feature's override.
         The string can be `"dark"` or `"light"`.
 - `userContexts` {{optional_inline}}
   - : An array of one or more strings that contains the IDs of the [user contexts](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browser#user_contexts) to affect.
@@ -98,7 +98,7 @@ Use the `emulation.setMediaFeaturesOverride` command to test how a page responds
 An override for a top-level context takes precedence over an override for its user context.
 A user context override takes precedence over a session-wide override.
 
-When you set or clear an override, the browser reevaluates media queries in the affected documents, including those in iframes, without reloading the page.
+When you set or clear an override, the browser reevaluates {{Glossary("media query", "media queries")}} in the affected documents, including those in iframes, without reloading the page.
 
 ## Examples
 
@@ -106,7 +106,7 @@ When you set or clear an override, the browser reevaluates media queries in the 
 
 Assume you have a [WebDriver BiDi connection](/en-US/docs/Web/WebDriver/How_to/Create_BiDi_connection) and an [active session](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/session/new).
 
-Suppose you want to check whether a tab matches the [dark color scheme media query](/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-color-scheme) when you apply a color scheme override.
+Suppose you want to check whether a tab matches the {{cssxref("@media/prefers-color-scheme", "dark color scheme media query")}} when you apply a color scheme override.
 Open a tab using [`browsingContext.create`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browsingContext/create), which returns its context ID in the `context` field.
 
 Before applying the override, use [`script.evaluate`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/script/evaluate) in the tab to evaluate `matchMedia("(prefers-color-scheme: dark)").matches`.
@@ -131,15 +131,15 @@ The browser responds with an empty `result` object:
 
 ```json
 {
-  "type": "success",
   "id": 3,
+  "type": "success",
   "result": {}
 }
 ```
 
 After the command succeeds, evaluate the same expression again and check that it returns `true`.
 
-To remove the override, send the command again with [`features`](#features) set to `null` and the same [`contexts`](#contexts) array.
+To clear the override, send the command again with [`features`](#features) set to `null` and the same [`contexts`](#contexts) array.
 Evaluate the same expression again and check that it returns the value you observed before applying the override.
 
 ## Specifications
@@ -152,5 +152,5 @@ Evaluate the same expression again and check that it returns the value you obser
 
 ## See also
 
-- [`prefers-color-scheme`](/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-color-scheme) CSS media feature
+- {{cssxref("@media/prefers-color-scheme", "prefers-color-scheme")}} CSS media feature
 - {{DOMxRef("Window.matchMedia()")}} method
