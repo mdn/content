@@ -1040,6 +1040,25 @@ For more details see [Firefox bug 1617609](https://bugzil.la/1617609).
 - `network.cookie.sameSite.laxByDefault`
   - : Set to `true` to enable.
 
+### Cookie blocking for `file:` URLs
+
+Pages opened from local files (`file:` URLs) can no longer set or read cookies: {{domxref("Document.cookie")}} returns an empty string, and writes to it are ignored.
+This matches the HTML specification.
+
+If you test pages by opening them from disk, serve them from a local web server instead.
+Cookies that were already stored for `file:` URLs aren't deleted and become available again if the preference is set to `false`.
+([Firefox bug 2094146](https://bugzil.la/2094146)).
+
+| Release channel   | Version added | Enabled by default? |
+| ----------------- | ------------- | ------------------- |
+| Nightly           | 162           | Yes                 |
+| Developer Edition | 162           | No                  |
+| Beta              | 162           | No                  |
+| Release           | 162           | No                  |
+
+- `network.cookie.blockFileScheme`
+  - : Set to `true` to block cookies for `file:` URLs.
+
 ### Access-Control-Allow-Headers wildcard does not cover Authorization
 
 The [`Access-Control-Allow-Headers`](/en-US/docs/Web/HTTP/Reference/Headers/Access-Control-Allow-Headers) is a response header to a [CORS preflight request](/en-US/docs/Glossary/Preflight_request), that indicates which request headers may be included in the final request.
