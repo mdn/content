@@ -1057,13 +1057,13 @@ For more details see [Firefox bug 1617609](https://bugzil.la/1617609).
 - `network.cookie.sameSite.laxByDefault`
   - : Set to `true` to enable.
 
-### Cookies blocked for `file:` URLs
+### Cookie blocking for `file:` URLs
 
 Pages opened from local files (`file:` URLs) can no longer set or read cookies: {{domxref("Document.cookie")}} returns an empty string, and writes to it are ignored.
 This matches the HTML specification.
 
 If you test pages by opening them from disk, serve them from a local web server instead.
-Cookies that were already stored for `file:` URLs aren't deleted, and become available again if the preference is set to `false`.
+Cookies that were already stored for `file:` URLs aren't deleted and become available again if the preference is set to `false`.
 ([Firefox bug 2094146](https://bugzil.la/2094146)).
 
 | Release channel   | Version added | Enabled by default? |
