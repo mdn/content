@@ -58,11 +58,11 @@ A [`Promise`](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise).
 The promise is rejected when one of the following exceptions is encountered:
 
 - `InvalidAccessError` {{domxref("DOMException")}}
-  - : Raised when trying to export a non-extractable key.
+  - : The key being exported is non-extractable.
 - `NotSupportedError` {{domxref("DOMException")}}
-  - : The key's algorithm doesn't support the given `format`: for example, `raw-secret` with an ECDSA key, or `raw-public` with an AES key.
+  - : Raised when the key's algorithm doesn't support the given `format`: for example, `raw-secret` with an ECDSA key, or `raw-public` with an AES key.
 - {{jsxref("TypeError")}}
-  - : Raised when trying to use an invalid format.
+  - : The specified format is invalid.
 
 ## Examples
 
