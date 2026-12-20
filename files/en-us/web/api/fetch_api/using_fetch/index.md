@@ -180,9 +180,9 @@ async function uploadCompressed(file) {
 
 Streamed request bodies have some restrictions:
 
-- The request must be sent over HTTP/2 or HTTP/3. If the server supports only HTTP/1.x, `fetch()` rejects with a `TypeError`. Browsers use HTTP/2 and HTTP/3 only for HTTPS URLs, so streaming doesn't work over plain HTTP.
+- The request must be sent over {{glossary("HTTP 2", "HTTP/2")}} or {{glossary("HTTP 3", "HTTP/3")}}. If the server supports only HTTP/1.x, `fetch()` rejects with a `TypeError`. Browsers use HTTP/2 and HTTP/3 only for HTTPS URLs, so streaming doesn't work over plain HTTP.
 - A stream can be read only once, so the browser can't send a streamed body a second time. This means that if the server responds with a redirect and the [`redirect`](/en-US/docs/Web/API/RequestInit#redirect) option is `follow` (the default), `fetch()` rejects with a `TypeError`. The only exception is a {{httpstatus("303", "303 See Other")}} redirect, which the browser follows with a `GET` request that has no body.
-- The [`mode`](/en-US/docs/Web/API/RequestInit#mode) option can't be `no-cors`. A cross-origin request with a streamed body is always sent with a [CORS preflight request](/en-US/docs/Glossary/Preflight_request), so the server must accept the preflight before the browser sends the body.
+- The [`mode`](/en-US/docs/Web/API/RequestInit#mode) option can't be `no-cors`. A cross-origin request with a streamed body is always sent with a {{glossary("preflight request", "CORS preflight request")}}, so the server must accept the preflight before the browser sends the body.
 - The [`keepalive`](/en-US/docs/Web/API/RequestInit#keepalive) option can't be `true`.
 
 ### Setting headers

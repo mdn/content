@@ -36,7 +36,7 @@ You can also construct a `Request` with a `RequestInit`, and pass the `Request` 
     - {{domxref("URLSearchParams")}}
     - {{domxref("ReadableStream")}}
 
-    Other objects are converted to strings using their `toString()` method. To send a JavaScript object as JSON, convert it with {{jsxref("JSON.stringify()")}} first, and set the `Content-Type` header to `application/json`.
+    Other objects are converted to strings using their `toString()` method. To send a JavaScript object as JSON, convert it with {{jsxref("JSON.stringify()")}} first, and set the {{httpheader("Content-Type")}} header to `application/json`.
 
     If the body is a {{domxref("ReadableStream")}}, you must also set the [`duplex`](#duplex) option to `"half"`. See [Streaming the request body](/en-US/docs/Web/API/Fetch_API/Using_Fetch#streaming_the_request_body) for other restrictions.
 
