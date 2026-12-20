@@ -31,14 +31,22 @@ _`XRReferenceSpace` also inherits methods from {{domxref("EventTarget")}} in add
 
 ## Reference space types
 
-The types of reference space are listed in the table below, with brief information about their use cases and which interface is used to implement them.
+Choose a reference space based on what you want to position and how the viewer can move.
+For example, to place a virtual object on the floor, use a floor-relative space.
+In that space, a point at `y = 0` is on the floor, even when the viewer crouches.
 
 - `bounded-floor`
-  - : An {{domxref("XRBoundedReferenceSpace")}} similar to the `local` type, except the user is not expected to move outside a predetermined boundary, given by the {{domxref("XRBoundedReferenceSpace.boundsGeometry", "boundsGeometry")}} in the returned object.
+  - : An {{domxref("XRBoundedReferenceSpace")}} with its origin on the floor and a boundary around the area available for movement.
+    Use {{domxref("XRBoundedReferenceSpace.boundsGeometry", "boundsGeometry")}} to find the edges of that area, for example to place game objects inside the play area.
 - `local`
-  - : An `XRReferenceSpace` tracking space whose native origin is located near the viewer's position at the time the session was created. The exact position depends on the underlying platform and implementation. The user isn't expected to move much if at all beyond their starting position, and tracking is optimized for this use case. For devices with six degrees of freedom (6DoF) tracking, the `local` reference space tries to keep the origin stable relative to the environment.
+  - : An `XRReferenceSpace` with its origin near the viewer's position when the session starts.
+    The exact position depends on the platform. You can't assume that `y = 0` corresponds to the floor.
+    Use this space for experiences where the viewer stays near their starting position, such as a seated flight simulator.
+    On devices that track six degrees of freedom (6DoF), the origin stays as stable as possible relative to the environment.
 - `local-floor`
-  - : An `XRReferenceSpace` similar to the `local` type, except the starting position is placed in a safe location for the viewer to stand, where the value of the y axis is 0 at floor level. If that floor level isn't known, the {{Glossary("user agent")}} will estimate the floor level. If the estimated floor level is non-zero, the browser is expected to round it such a way as to avoid [fingerprinting](/en-US/docs/Glossary/Fingerprinting) (likely to the nearest centimeter).
+  - : An `XRReferenceSpace` similar to `local`, with its origin on the floor at a safe standing position.
+    Use this space to place objects relative to the floor when you don't need the boundaries of the room.
+    If the floor level is unknown, the {{Glossary("user agent")}} estimates it. If the estimate differs from the default, the user agent must round it to reduce [fingerprinting](/en-US/docs/Glossary/Fingerprinting).
 - `unbounded`
   - : An `XRReferenceSpace` tracking space which allows the user total freedom of movement, possibly over extremely long distances from their origin point. The viewer isn't tracked at all; tracking is optimized for stability around the user's current position, so the native origin may drift as needed to accommodate that need.
 - `viewer`
