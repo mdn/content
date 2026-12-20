@@ -212,8 +212,8 @@ request.onupgradeneeded = (event) => {
   // no two customers have the same email, so use a unique index.
   objectStore.createIndex("email", "email", { unique: true });
 
-  // Use transaction oncomplete to make sure the objectStore creation is
-  // finished before adding data into it.
+  // db.transaction() throws while the upgrade transaction is still running,
+  // so wait for it to complete before adding data in a new transaction.
   objectStore.transaction.oncomplete = (event) => {
     // Store values in the newly created objectStore.
     const customerObjectStore = db
@@ -262,6 +262,8 @@ request.onupgradeneeded = (event) => {
 };
 ```
 
+This example adds the records in the upgrade transaction itself, using the object store returned by `createObjectStore()`, while the example in [Structuring the database](#structuring_the_database) waits for the upgrade transaction to complete and adds them in a new transaction. Both approaches work. Writing in the upgrade transaction commits the data and the schema changes together: if an `add()` fails, the whole upgrade is aborted and neither the data nor the new object store is kept. Adding the data in a separate transaction keeps the new schema even if adding the data fails.
+
 For more details about the key generator, see [Key generators](https://w3c.github.io/IndexedDB/#key-generator-construct) in the spec.
 
 ## Adding, retrieving, and removing data
@@ -273,7 +275,7 @@ To change the "schema" or structure of the database—which involves creating or
 To read the records of an existing object store, the transaction can either be in `readonly` or `readwrite` mode. To make changes to an existing object store, the transaction must be in `readwrite` mode. You open such transactions with {{domxref("IDBDatabase.transaction")}}. The method accepts two parameters: the `storeNames` (the scope, defined as an array of object stores that you want to access) and the `mode` (`readonly` or `readwrite`) for the transaction. The method returns a transaction object containing the {{domxref("IDBIndex.objectStore")}} method, which you can use to access your object store. By default, where no mode is specified, transactions open in `readonly` mode.
 
 > [!NOTE]
-> As of Firefox 40, IndexedDB transactions have relaxed durability guarantees to increase performance (see [Firefox bug 1112702](https://bugzil.la/1112702).) Previously in a `readwrite` transaction, a {{domxref("IDBTransaction.complete_event", "complete")}} event was fired only when all data was guaranteed to have been flushed to disk. In Firefox 40+ the `complete` event is fired after the OS has been told to write the data but potentially before that data has actually been flushed to disk. The `complete` event may thus be delivered quicker than before, however, there exists a small chance that the entire transaction will be lost if the OS crashes or there is a loss of system power before the data is flushed to disk. Since such catastrophic events are rare most consumers should not need to concern themselves further. If you must ensure durability for some reason (e.g., you're storing critical data that cannot be recomputed later) you can force a transaction to flush to disk before delivering the `complete` event by creating a transaction using the experimental (non-standard) `readwriteflush` mode (see {{domxref("IDBDatabase.transaction")}}).
+> You can pass a `durability` hint in the `options` argument of {{domxref("IDBDatabase.transaction()")}}. Use `"strict"` for critical data that can't be recomputed: it asks the browser to fire the {{domxref("IDBTransaction.complete_event", "complete")}} event only after the changes have been written to persistent storage, so that they survive an operating system crash or power loss. Use `"relaxed"` for ephemeral data such as caches: the browser can fire `complete` as soon as the changes have been handed to the operating system, which is faster but can lose the transaction if the operating system crashes or the power fails before the data reaches the disk.
 
 You can speed up data access by using the right scope and mode in the transaction. Here are a couple of tips:
 
@@ -291,7 +293,7 @@ const transaction = db.transaction(["customers"], "readwrite");
 // const transaction = db.transaction(["customers"], IDBTransaction.READ_WRITE);
 ```
 
-The `transaction()` function takes two arguments (though one is optional) and returns a transaction object. The first argument is a list of object stores that the transaction will span. You can pass an empty array if you want the transaction to span all object stores, but don't do it because the spec says an empty array should generate an InvalidAccessError. If you don't specify anything for the second argument, you get a read-only transaction. Since you want to write to it here you need to pass the `"readwrite"` flag.
+The `transaction()` function takes two arguments (though one is optional) and returns a transaction object. The first argument is a list of object stores that the transaction will span. To span all object stores, pass `db.objectStoreNames`; an empty array throws an `InvalidAccessError`. If you don't specify anything for the second argument, you get a read-only transaction. Since you want to write to it here you need to pass the `"readwrite"` flag.
 
 Now that you have a transaction you need to understand its lifetime. Transactions are tied very closely to the event loop. If you make a transaction and return to the event loop without using it then the transaction will become inactive. The only way to keep the transaction active is to make a request on it. When the request is finished you'll get a DOM event and, assuming that the request succeeded, you'll have another opportunity to extend the transaction during that callback. If you return to the event loop without extending the transaction then it will become inactive, and so on. As long as there are pending requests the transaction remains active. Transaction lifetimes are really very simple but it might take a little time to get used to. A few more examples will help, too. If you start seeing `TRANSACTION_INACTIVE_ERR` error codes then you've messed something up.
 
