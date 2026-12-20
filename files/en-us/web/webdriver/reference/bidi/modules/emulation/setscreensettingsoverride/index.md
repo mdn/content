@@ -51,10 +51,10 @@ The `params` field contains:
     This field cannot be used if [`userContexts`](#usercontexts) is also specified, but it is required if `userContexts` is not specified.
 - `screenArea`
   - : An object that specifies the simulated screen dimensions.
-    It can be `null` to remove the override at the specified scope.
+    Set this field to `null` to clear the override at the specified scope.
     It contains the following fields:
     - `height`
-      - : A non-negative integer that specifies the screen height in CSS pixels.
+      - : A non-negative integer that specifies the screen height in {{Glossary("CSS pixel", "CSS pixels")}}.
     - `width`
       - : A non-negative integer that specifies the screen width in CSS pixels.
 - `userContexts` {{optional_inline}}
@@ -85,8 +85,9 @@ The `result` field in the response is an empty object (`{}`).
 The `emulation.setScreenSettingsOverride` command sets the same dimensions for the total screen area ({{domxref("Screen.width", "screen.width")}} and {{domxref("Screen.height", "screen.height")}}) and the available screen area ({{domxref("Screen.availWidth", "screen.availWidth")}} and {{domxref("Screen.availHeight", "screen.availHeight")}}).
 Use [`browsingContext.setViewport`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browsingContext/setViewport) to set the viewport size.
 
-An override set for a tab takes precedence over an override set for its user context.
-When you remove the tab override, the tab uses the user context override if one is set.
+An override set for a user context applies to its open tabs that have no override of their own.
+Tabs opened later in that user context also inherit the override.
+When you remove a tab's override, the tab uses its user context's override if one is set.
 
 ## Examples
 
@@ -126,7 +127,7 @@ The browser responds with an empty `result` object.
 After the command succeeds, use [`script.evaluate`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/script/evaluate) in the tab to read {{domxref("Screen.width", "screen.width")}}, {{domxref("Screen.height", "screen.height")}}, {{domxref("Screen.availWidth", "screen.availWidth")}}, and {{domxref("Screen.availHeight", "screen.availHeight")}}.
 Check that both width properties report `844` and both height properties report `390`.
 
-To remove the override, send the command again with [`screenArea`](#screenarea) set to `null` and the same [`contexts`](#contexts) array.
+To clear the override, send the command again with [`screenArea`](#screenarea) set to `null` and the same [`contexts`](#contexts) array.
 
 ## Specifications
 
@@ -138,5 +139,6 @@ To remove the override, send the command again with [`screenArea`](#screenarea) 
 
 ## See also
 
+- [`browsingContext.setViewport`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browsingContext/setViewport) command
 - [`emulation.setScreenOrientationOverride`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/emulation/setScreenOrientationOverride) command
 - [`emulation.setViewportMetaOverride`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/emulation/setViewportMetaOverride) command

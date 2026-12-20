@@ -51,7 +51,7 @@ The `params` field contains:
     This field cannot be used if [`userContexts`](#usercontexts) is also specified, but it is required if `userContexts` is not specified.
 - `screenOrientation`
   - : An object that specifies the simulated screen orientation.
-    It can be `null` to remove the override at the specified scope.
+    Set this field to `null` to clear the override at the specified scope.
     It contains the following fields:
     - `natural`
       - : A string that specifies the screen's orientation at zero degrees of rotation.
@@ -99,7 +99,7 @@ The `emulation.setScreenOrientationOverride` command simulates the orientation e
 Set [`natural`](#natural) to the device's orientation at 0° of rotation.
 Set [`type`](#type) to the orientation you want to simulate.
 
-The following table shows the screen rotation angle measured counterclockwise from the natural orientation:
+The following table shows the {{domxref("ScreenOrientation.angle", "screen rotation angle")}} measured counterclockwise from the natural orientation:
 
 | `type`                | Simulated orientation | Angle when `natural` is `landscape` | Angle when `natural` is `portrait` |
 | --------------------- | --------------------- | ----------------------------------: | ---------------------------------: |
@@ -153,7 +153,7 @@ The browser responds with an empty `result` object.
 After the command succeeds, use [`script.evaluate`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/script/evaluate) in the tab to read {{domxref("ScreenOrientation.type", "screen.orientation.type")}} and {{domxref("ScreenOrientation.angle", "screen.orientation.angle")}}.
 Check that the type is `landscape-primary` and the angle is 90°.
 
-To remove the override, send the command again with [`screenOrientation`](#screenorientation) set to `null` and the same [`contexts`](#contexts) array.
+To clear the override, send the command again with [`screenOrientation`](#screenorientation) set to `null` and the same [`contexts`](#contexts) array.
 
 ## Specifications
 
@@ -167,3 +167,4 @@ To remove the override, send the command again with [`screenOrientation`](#scree
 
 - [`emulation.setScreenSettingsOverride`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/emulation/setScreenSettingsOverride) command
 - [`emulation.setViewportMetaOverride`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/emulation/setViewportMetaOverride) command
+- [Screen Orientation API](/en-US/docs/Web/API/Screen_Orientation_API)
