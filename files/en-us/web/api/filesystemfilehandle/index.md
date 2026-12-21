@@ -56,8 +56,8 @@ async function getTheFile() {
   // open file picker
   const [fileHandle] = await window.showOpenFilePicker(pickerOpts);
   // get the File object
-  const fileObject = await fileHandle.getFile();
-  return fileObject;
+  const file = await fileHandle.getFile();
+  return file;
 }
 ```
 
