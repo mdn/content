@@ -74,8 +74,8 @@ The `result` field in the response is an empty object (`{}`).
 ## Description
 
 Use the `emulation.setScriptingEnabled` command to test how a page behaves with JavaScript disabled.
-An override for a top-level context also applies to its child contexts.
 
+An override for a top-level context also applies to its child contexts.
 When you clear a top-level context override, the override for its user context applies if one is set.
 If the user context has no override, the browser uses its usual scripting behavior.
 
@@ -87,7 +87,7 @@ Assume you have a [WebDriver BiDi connection](/en-US/docs/Web/WebDriver/How_to/C
 
 Suppose you want to check how a page loads with scripting disabled.
 Open a tab using [`browsingContext.create`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browsingContext/create), which returns its context ID in the `context` field.
-Use [`browsingContext.navigate`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browsingContext/navigate) to load a page with the following markup:
+Use [`browsingContext.navigate`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browsingContext/navigate) with `wait` set to `"complete"` to load a page with the following markup.
 
 ```html
 <!doctype html>
@@ -116,18 +116,18 @@ The browser responds with an empty `result` object:
 
 ```json
 {
-  "type": "success",
   "id": 4,
+  "type": "success",
   "result": {}
 }
 ```
 
-After the command succeeds, navigate to the page again and evaluate the same expression.
+After the command succeeds, navigate to the page again with `wait` set to `"complete"` and evaluate the same expression.
 The `script.evaluate` command bypasses the page's scripting restriction, so you can still read the text.
 Check that the expression returns `"Waiting"`.
 
 To clear the override, send the command again with [`enabled`](#enabled) set to `null` and the same [`contexts`](#contexts) array.
-Navigate to the page again and check that the expression returns `"Script ran"`.
+Navigate to the page again with `wait` set to `"complete"` and check that the expression returns `"Script ran"`.
 
 ## Specifications
 
@@ -140,5 +140,5 @@ Navigate to the page again and check that the expression returns `"Script ran"`.
 ## See also
 
 - [`script.evaluate`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/script/evaluate) command
-- [`scripting`](/en-US/docs/Web/CSS/Reference/At-rules/@media/scripting) CSS media feature
+- {{cssxref("@media/scripting", "scripting")}} CSS media feature
 - [`<noscript>`](/en-US/docs/Web/HTML/Reference/Elements/noscript) element

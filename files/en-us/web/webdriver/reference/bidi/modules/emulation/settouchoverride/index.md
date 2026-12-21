@@ -55,7 +55,7 @@ The `params` field contains:
 - `maxTouchPoints`
   - : A value that controls the maximum number of simultaneous touch points reported by {{domxref("Navigator.maxTouchPoints", "navigator.maxTouchPoints")}} at the specified scope.
     It can take one of the following values:
-    - An integer from `1` to {{jsxref("Number.MAX_SAFE_INTEGER")}}, inclusive: The browser reports the specified count.
+    - An integer from `1` to {{jsxref("Number.MAX_SAFE_INTEGER")}}, inclusive. Browsers may support a smaller range.
     - `null`: The browser clears the touch point override.
 - `userContexts` {{optional_inline}}
   - : An array of one or more strings that contains the IDs of the [user contexts](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browser#user_contexts) to affect.
@@ -91,6 +91,7 @@ Whether the override makes these properties available to page scripts depends on
 
 An override for a top-level context takes precedence over an override for its user context.
 A user context override takes precedence over a session-wide override.
+
 When you clear a top-level context override, the override for its user context applies if one is set.
 If the user context has no override, the browser uses the session-wide override if one is set.
 If no override applies, the browser reports its usual value.
@@ -122,8 +123,8 @@ The browser responds with an empty `result` object:
 
 ```json
 {
-  "type": "success",
   "id": 3,
+  "type": "success",
   "result": {}
 }
 ```

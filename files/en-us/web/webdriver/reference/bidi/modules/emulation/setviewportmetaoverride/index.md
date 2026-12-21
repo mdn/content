@@ -87,13 +87,14 @@ Use the `emulation.setViewportMetaOverride` command to apply the element's setti
 This lets you test how the page would look with its mobile viewport settings.
 For example, you can check whether the page switches to a compact navigation menu at the width specified in the element.
 
-When you set or clear the override, the browser reevaluates [media queries](/en-US/docs/Web/CSS/Guides/Media_queries/Using) in the affected top-level documents without reloading them.
+When you set or clear the override, the browser reevaluates {{Glossary("media query", "media queries")}} in the affected top-level documents without reloading them.
 For a user context override, this includes the documents loaded in that user context's open tabs.
 For example, a `(max-width: 400px)` media query starts matching if the override changes the layout viewport width from `600` to `320` CSS pixels.
 The CSS rules in the matching `@media` block then apply.
 
 An override for a top-level context takes precedence over an override for its user context.
 A user context override takes precedence over a session-wide override.
+
 When you clear a top-level context override, the override for its user context applies if one is set.
 If the user context has no override, the browser uses the session-wide override if one is set.
 If no override applies, the browser handles the element as usual.
@@ -109,7 +110,7 @@ Open the tab using [`browsingContext.create`](/en-US/docs/Web/WebDriver/Referenc
 Set the tab's viewport to `600` by `600` CSS pixels using [`browsingContext.setViewport`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browsingContext/setViewport).
 This establishes the viewport width before you apply the override.
 
-Use [`browsingContext.navigate`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browsingContext/navigate) to load a page containing the following HTML:
+Use [`browsingContext.navigate`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browsingContext/navigate) with `wait` set to `"complete"` to load a page containing the following HTML.
 
 ```html
 <!doctype html>
@@ -136,8 +137,8 @@ The browser responds with an empty `result` object:
 
 ```json
 {
-  "type": "success",
   "id": 5,
+  "type": "success",
   "result": {}
 }
 ```
