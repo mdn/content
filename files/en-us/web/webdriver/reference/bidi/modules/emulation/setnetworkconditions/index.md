@@ -59,7 +59,7 @@ The `params` field contains:
     This field cannot be used if [`userContexts`](#usercontexts) is also specified.
 - `networkConditions`
   - : An object that defines the network condition override.
-    Set this field to `null` to remove the override at the specified scope.
+    Set this field to `null` to clear the override at the specified scope.
     The object contains the following field:
     - `type`
       - : A string that specifies the network condition to simulate.
@@ -70,7 +70,7 @@ The `params` field contains:
     User context IDs are returned by commands such as [`browser.createUserContext`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browser/createUserContext) or [`browser.getUserContexts`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browser/getUserContexts).
     This field cannot be used if [`contexts`](#contexts) is also specified.
 
-If neither `contexts` nor `userContexts` is specified, the command sets or clears the session-wide override.
+If neither `contexts` nor `userContexts` is specified, the command applies to the entire session.
 
 ### Return value
 
@@ -95,7 +95,7 @@ The `emulation.setNetworkConditions` command lets you test how a page behaves wh
 In an affected tab, {{domxref("Navigator.onLine")}} returns `false` and new requests that need the network fail.
 
 An override set for a tab takes precedence over an override set for its user context, which takes precedence over the session-wide override.
-When you remove a tab's override, the tab stays offline if its user context or the session still has an offline override.
+When you clear a tab's override, the tab stays offline if its user context or the session still has an offline override.
 
 ## Examples
 
@@ -105,7 +105,7 @@ Assume you have a [WebDriver BiDi connection](/en-US/docs/Web/WebDriver/How_to/C
 
 Suppose you want to check what happens when a page tries to make a request after the tab goes offline.
 Open a tab using [`browsingContext.create`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browsingContext/create), which returns its context ID in the `context` field.
-Use [`browsingContext.navigate`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browsingContext/navigate) to load a page from a server that also returns a successful response for the `/status` endpoint.
+Use [`browsingContext.navigate`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browsingContext/navigate) with `wait` set to `"complete"` to load a page from a server that also returns a successful response for the `/status` endpoint.
 
 Send the following message to simulate an offline connection for the tab.
 
@@ -126,8 +126,8 @@ The browser responds with an empty `result` object.
 
 ```json
 {
-  "type": "success",
   "id": 8,
+  "type": "success",
   "result": {}
 }
 ```
@@ -137,7 +137,7 @@ Then call `script.evaluate` again with `awaitPromise: true` to evaluate `fetch("
 The request to `/status` fails because the tab is offline.
 Check that `script.evaluate` returns an exception result.
 
-To remove the override, send the command again with [`networkConditions`](#networkconditions) set to `null` and the same [`contexts`](#contexts) array.
+To clear the override, send the command again with [`networkConditions`](#networkconditions) set to `null` and the same [`contexts`](#contexts) array.
 With the tab back online, evaluate the same expression again and check that it returns `true`.
 
 ## Specifications

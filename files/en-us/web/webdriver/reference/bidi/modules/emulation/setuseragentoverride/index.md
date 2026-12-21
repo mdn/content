@@ -53,13 +53,13 @@ The `params` field contains:
     This field cannot be used if [`userContexts`](#usercontexts) is also specified.
 - `userAgent`
   - : A string that specifies the user agent string to report.
-    Set this field to `null` to remove the override at the specified scope.
+    Set this field to `null` to clear the override at the specified scope.
 - `userContexts` {{optional_inline}}
   - : An array of one or more strings that contains the IDs of the [user contexts](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browser#user_contexts) to affect.
     User context IDs are returned by commands such as [`browser.createUserContext`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browser/createUserContext) or [`browser.getUserContexts`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browser/getUserContexts).
     This field cannot be used if [`contexts`](#contexts) is also specified.
 
-If neither `contexts` nor `userContexts` is specified, the command sets or removes the session-wide default.
+If neither `contexts` nor `userContexts` is specified, the command applies to the entire session.
 
 ### Return value
 
@@ -86,7 +86,7 @@ Use this command to test how a server responds to a different user agent string.
 Set the override before navigating so the page request sends the new string.
 
 A tab override takes precedence over a user-context override, which takes precedence over the session-wide default.
-When you remove a tab's override, the tab uses its user context's override if one is set.
+When you clear a tab's override, the tab uses its user context's override if one is set.
 If the user context has no override, the tab uses the session-wide default.
 If no override applies, the tab uses the browser's default user agent string.
 
@@ -116,17 +116,17 @@ The browser responds with an empty `result` object.
 
 ```json
 {
-  "type": "success",
   "id": 11,
+  "type": "success",
   "result": {}
 }
 ```
 
-After the command succeeds, use [`browsingContext.navigate`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browsingContext/navigate) to load a page from a server that displays the request's `User-Agent` header in the page.
+After the command succeeds, use [`browsingContext.navigate`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browsingContext/navigate) with `wait` set to `"complete"` to load a page from a server that displays the request's `User-Agent` header in the page.
 Check that the displayed string matches the override.
 Then use [`script.evaluate`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/script/evaluate) to read `navigator.userAgent` in the same page and check that it matches too.
 
-To remove the override, send the command again with [`userAgent`](#useragent) set to `null` and the same [`contexts`](#contexts) array.
+To clear the override, send the command again with [`userAgent`](#useragent) set to `null` and the same [`contexts`](#contexts) array.
 
 ## Specifications
 
