@@ -61,7 +61,7 @@ None (`undefined`).
 ### Exceptions
 
 - {{jsxref("TypeError")}}
-  - : Thrown if `usage` includes the `TRANSIENT_ATTACHMENT` bit.
+  - : Thrown if `format` is not a supported canvas format (`"bgra8unorm"`, `"rgba8unorm"`, or `"rgba16float"`), or if `usage` includes the `TRANSIENT_ATTACHMENT` bit.
 
 ## Examples
 
