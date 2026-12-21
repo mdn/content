@@ -28,12 +28,12 @@ _Inherits properties from its parent {{domxref("HTMLElement")}}._
 - {{domxref("HTMLAreaElement.hostname")}}
   - : A string containing the hostname in the referenced URL.
 - {{domxref("HTMLAreaElement.href")}}
-  - : A string containing that reflects the [`href`](/en-US/docs/Web/HTML/Reference/Elements/area#href) HTML attribute, containing a valid URL of a linked resource.
-- {{domxref("HTMLAreaElement.hreflang")}}
+  - : A string that reflects the [`href`](/en-US/docs/Web/HTML/Reference/Elements/area#href) HTML attribute, containing a valid URL of a linked resource.
+- {{domxref("HTMLAreaElement.hreflang")}} {{experimental_inline}}
   - : A string that reflects the [`hreflang`](/en-US/docs/Web/HTML/Reference/Elements/area#hreflang) HTML attribute, indicating the language of the linked resource.
 - {{domxref("HTMLAreaElement.interestForElement")}} {{experimental_inline}} {{non-standard_inline}}
   - : Gets or sets the target element of an interest invoker, in cases where the associated {{htmlelement("area")}} element is specified as an [interest invoker](/en-US/docs/Web/API/Popover_API/Using_interest_invokers#creating_an_interest_invoker).
-- {{domxref("HTMLAreaElement.noHref")}} {{deprecated_inline}}
+- `HTMLAreaElement.noHref` {{deprecated_inline}}
   - : A boolean flag indicating if the area is inactive (`true`) or active (`false`).
 - {{domxref("HTMLAreaElement.origin")}} {{ReadOnlyInline}}
   - : Returns a string containing the origin of the URL, that is its scheme, its domain and its port.
@@ -59,7 +59,7 @@ _Inherits properties from its parent {{domxref("HTMLElement")}}._
   - : A string that reflects the [`shape`](/en-US/docs/Web/HTML/Reference/Elements/area#shape) HTML attribute, indicating the shape of the hot-spot, limited to known values.
 - {{domxref("HTMLAreaElement.target")}}
   - : A string that reflects the [`target`](/en-US/docs/Web/HTML/Reference/Elements/area#target) HTML attribute, indicating the browsing context in which to open the linked resource.
-- {{domxref("HTMLAreaElement.type")}}
+- {{domxref("HTMLAreaElement.type")}} {{experimental_inline}}
   - : A string that reflects the [`type`](/en-US/docs/Web/HTML/Reference/Elements/area#type) HTML attribute, indicating the MIME type of the linked resource.
 - {{domxref("HTMLAreaElement.username")}}
   - : A string containing the username specified before the domain name.

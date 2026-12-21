@@ -48,6 +48,7 @@ pTag.textContent = anchorElement.type;
 
 ## See also
 
+- {{domxref("HTMLAreaElement.type")}} property
 - {{domxref("HTMLLinkElement.type")}} property
 - {{domxref("HTMLSourceElement.type")}} property
 - {{domxref("HTMLEmbedElement.type")}} property

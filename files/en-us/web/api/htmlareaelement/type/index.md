@@ -8,11 +8,11 @@ browser-compat: api.HTMLAreaElement.type
 
 {{ApiRef("HTML DOM")}}
 
-The **`type`** property of the {{domxref("HTMLAreaElement")}} interface is a string that indicates the MIME type of the linked resource.
+The **`type`** property of the {{domxref("HTMLAreaElement")}} interface is a string that indicates the {{Glossary("MIME type")}} of the linked resource.
 
 It reflects the [`type`](/en-US/docs/Web/HTML/Reference/Elements/area#type) attribute of the {{HTMLElement("area")}} element.
 
-This information is a hint for scripts and other tools. Browsers do not use it to determine the actual type of the linked resource.
+The value is only a hint, and browsers don't act on it. Scripts and other tools can read it to tell readers what kind of file the link opens, such as a PDF rather than an HTML page.
 
 Only set the `type` attribute if the `<area>` element also has an [`href`](/en-US/docs/Web/HTML/Reference/Elements/area#href) attribute.
 
@@ -20,77 +20,120 @@ Only set the `type` attribute if the `<area>` element also has an [`href`](/en-U
 
 A string containing the MIME type, or the empty string (`""`) if the attribute is not specified.
 
-## Example
+## Examples
 
-### Styling a link based on the area's type
+### Labeling PDF links in an image map's text links
 
-In this example, an image map contains an `<area>` element that links to a PDF. JavaScript reads the area's `type` property and uses it to style a visible link to the same resource differently.
+This example defines an infographic with clickable areas linking to the different areas of the MDN site, using an image and an image map.
+
+The clickable areas of an image map are invisible, so next to the infographic we build a set of text links from the {{HTMLElement("area")}} elements of the image map.
+To demonstrate the use of `type`, we check the value of the property and append "(PDF)" to the text links that open a PDF file.
 
 #### HTML
 
+The image map has an `<area>` element for each region of the infographic.
+The HTTP area links to a PDF file, so it has a `type` of `application/pdf`.
+
 ```html
-<map name="resource-map">
+<map name="topics">
   <area
-    id="pdf-area"
-    shape="default"
-    href="https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+    shape="poly"
+    coords="129,0,260,95,129,138"
+    href="https://www.rfc-editor.org/rfc/rfc9110.pdf"
     type="application/pdf"
-    alt="Open the PDF report" />
+    alt="HTTP specification" />
+  <area
+    shape="poly"
+    coords="260,96,209,249,130,138"
+    href="https://developer.mozilla.org/en-US/docs/Web/HTML"
+    alt="HTML" />
+  <area
+    shape="poly"
+    coords="209,249,49,249,130,139"
+    href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"
+    alt="JavaScript" />
+  <area
+    shape="poly"
+    coords="48,249,0,96,129,138"
+    href="https://developer.mozilla.org/en-US/docs/Web/API"
+    alt="Web APIs" />
+  <area
+    shape="poly"
+    coords="0,95,128,0,128,137"
+    href="https://developer.mozilla.org/en-US/docs/Web/CSS"
+    alt="CSS" />
 </map>
+```
 
-<img
-  usemap="#resource-map"
-  src="/shared-assets/images/examples/mdn-info.png"
-  width="260"
-  height="260"
-  alt="MDN infographic with a clickable area linking to a PDF" />
+The infographic image uses the image map through its `usemap` attribute.
+The script fills in the empty list next to it, and uses the paragraph to report when the browser doesn't support the `type` property.
 
-<p>
-  <a
-    id="resource-link"
-    href="https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf">
-    Open linked resource
-  </a>
-</p>
+```html
+<div class="container">
+  <img
+    usemap="#topics"
+    src="/shared-assets/images/examples/mdn-info.png"
+    width="260"
+    height="260"
+    alt="MDN infographic" />
+  <div>
+    <ul id="links"></ul>
+    <p id="support"></p>
+  </div>
+</div>
 ```
 
 #### CSS
 
 ```css
-#resource-link {
-  display: inline-block;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid currentColor;
-  border-radius: 0.25rem;
-}
-
-#resource-link.pdf {
-  border-color: #b45309;
-  background-color: #fef3c7;
-  color: #78350f;
-  font-weight: bold;
+.container {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
 }
 ```
 
 #### JavaScript
 
+The script first checks whether the browser supports the `type` property.
+If it doesn't, the script shows a note saying that PDF links won't be labeled.
+
 ```js
-const area = document.querySelector("#pdf-area");
-const resourceLink = document.querySelector("#resource-link");
+const support = document.querySelector("#support");
 
-resourceLink.href = area.href;
+if (!("type" in HTMLAreaElement.prototype)) {
+  support.textContent =
+    "HTMLAreaElement.type is not supported in this browser, so PDF links are not labeled.";
+}
+```
 
-if (area.type === "application/pdf") {
-  resourceLink.classList.add("pdf");
-  resourceLink.textContent = `Open PDF (${area.type})`;
+The script then creates a link for each area, using the area's `alt` text as the link text.
+If the area's `type` is `application/pdf`, it adds "(PDF)" to the link text.
+
+```js
+const map = document.querySelector('map[name="topics"]');
+const list = document.querySelector("#links");
+
+for (const area of map.areas) {
+  const link = document.createElement("a");
+  link.href = area.href;
+  link.textContent = area.alt;
+  if (area.type === "application/pdf") {
+    link.textContent += " (PDF)";
+  }
+
+  const item = document.createElement("li");
+  item.append(link);
+  list.append(item);
 }
 ```
 
 #### Result
 
-The image contains a clickable area that links to the PDF. The visible link below it is styled differently when the script detects the `application/pdf` value through the area's `type` property.
+The list shows one link for each area of the image map, and the link to the HTTP specification ends with "(PDF)".
+If your browser doesn't support the `type` property, the link isn't labeled, and a message says so.
 
-{{EmbedLiveSample("Styling a link based on the area's type")}}
+{{EmbedLiveSample("Labeling PDF links in an image map's text links", "", 300)}}
 
 ## Specifications
 
