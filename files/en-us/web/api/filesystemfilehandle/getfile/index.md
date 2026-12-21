@@ -9,11 +9,9 @@ browser-compat: api.FileSystemFileHandle.getFile
 {{securecontext_header}}{{APIRef("File System API")}}{{AvailableInWorkers}}
 
 The **`getFile()`** method of the
-{{domxref("FileSystemFileHandle")}} interface returns a {{jsxref('Promise')}} which resolves to a
-{{domxref('File')}} object representing the state on disk of the entry represented by the handle.
+{{domxref("FileSystemFileHandle")}} interface returns a {{jsxref('Promise')}} which resolves to a {{domxref('File')}} object representing the state on disk of the entry represented by the handle.
 
-If the file on disk changes or is removed after this method is called, the returned
-{{domxref('File')}} object will likely be no longer readable.
+If the file on disk changes or is removed after this method is called, the returned {{domxref('File')}} object will likely be no longer readable.
 
 ## Syntax
 
@@ -38,8 +36,7 @@ A {{jsxref('Promise')}} which resolves to a {{domxref('File')}} object.
 
 ## Examples
 
-The following asynchronous function presents a file picker and once a file is chosen,
-uses the `getFile()` method to retrieve the {{domxref('File')}} object.
+The following asynchronous function presents a file picker and once a file is chosen, uses the `getFile()` method to retrieve the {{domxref('File')}} object.
 
 ```js
 async function getTheFile() {
@@ -59,8 +56,8 @@ async function getTheFile() {
   // open file picker
   const [fileHandle] = await window.showOpenFilePicker(pickerOpts);
   // get the File object
-  const fileObject = await fileHandle.getFile();
-  return fileObject;
+  const file = await fileHandle.getFile();
+  return file;
 }
 ```
 
