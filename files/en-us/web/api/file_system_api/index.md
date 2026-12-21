@@ -117,7 +117,7 @@ async function getFile() {
 }
 ```
 
-The following asynchronous function presents a file picker and once a file is chosen, uses the `getFile()` method to retrieve the contents.
+The following asynchronous function presents a file picker that only offers image files, and once a file is chosen, uses the `getFile()` method to retrieve the {{domxref('File')}} object.
 
 ```js
 const pickerOpts = {
@@ -137,10 +137,13 @@ async function getTheFile() {
   // Open file picker and destructure the result the first handle
   const [fileHandle] = await window.showOpenFilePicker(pickerOpts);
 
-  // get file contents
-  const fileData = await fileHandle.getFile();
+  // get the File object
+  const file = await fileHandle.getFile();
+  return file;
 }
 ```
+
+You can then read the file's content using {{domxref('File')}}'s methods such as {{domxref('Blob.arrayBuffer()', 'arrayBuffer()')}}, {{domxref('Blob.text()', 'text()')}} or {{domxref('Blob.stream()', 'stream()')}}.
 
 ### Accessing directories
 
