@@ -21,7 +21,7 @@ The two available values are:
   `SourceBuffer` determines the order in which they are played. Segment
   timestamps are generated automatically for the segments that observe this order.
 
-The mode value is initially set when the `SourceBuffer` is created using `MediaSource.addSourceBuffer()`.
+The mode value is initially set when the `SourceBuffer` is created using {{domxref("MediaSource.addSourceBuffer()")}}.
 It depends on the [byte stream format](/en-US/docs/Web/API/Media_Source_Extensions_API#byte_stream_formats) of the media: it is `sequence` for formats in which the browser generates the timestamps (`audio/mpeg` and `audio/aac`), and `segments` for all other formats.
 
 For formats in which the browser generates the timestamps, the value can't be changed to `segments`.
