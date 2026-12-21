@@ -57,8 +57,8 @@ The `params` field contains:
     This field cannot be used if [`contexts`](#contexts) is also specified.
 - `viewportMeta`
   - : A value that controls how the browser handles the [`<meta name="viewport">` element](/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport) at the specified scope.
-    It can take one of the following values:
-    - `null`: The browser clears the viewport meta override.
+    Set this field to `null` to clear the viewport meta override.
+    It can take the following value:
     - `true`: The browser applies the viewport settings specified in the element.
 
 If neither `contexts` nor `userContexts` is specified, the command applies to the entire session.

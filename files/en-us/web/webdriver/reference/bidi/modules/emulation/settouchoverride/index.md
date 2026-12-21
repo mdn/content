@@ -54,9 +54,9 @@ The `params` field contains:
     This field cannot be used if [`userContexts`](#usercontexts) is also specified.
 - `maxTouchPoints`
   - : A value that controls the maximum number of simultaneous touch points reported by {{domxref("Navigator.maxTouchPoints", "navigator.maxTouchPoints")}} at the specified scope.
-    It can take one of the following values:
+    Set this field to `null` to clear the touch point override.
+    It can take the following value:
     - An integer from `1` to {{jsxref("Number.MAX_SAFE_INTEGER")}}, inclusive. Browsers may support a smaller range.
-    - `null`: The browser clears the touch point override.
 - `userContexts` {{optional_inline}}
   - : An array of one or more strings that contains the IDs of the [user contexts](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browser#user_contexts) to affect.
     User context IDs are returned by commands such as [`browser.createUserContext`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browser/createUserContext) or [`browser.getUserContexts`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browser/getUserContexts).

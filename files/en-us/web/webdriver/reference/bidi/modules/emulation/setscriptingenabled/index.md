@@ -45,9 +45,9 @@ The `params` field contains:
     This field cannot be used if [`userContexts`](#usercontexts) is also specified, but it is required if `userContexts` is omitted.
 - `enabled`
   - : A value that controls scripting at the specified scope.
-    It can take one of the following values:
+    Set this field to `null` to clear the scripting override.
+    It can take the following value:
     - `false`: The browser disables page scripts.
-    - `null`: The browser clears the scripting override.
 - `userContexts` {{optional_inline}}
   - : An array of one or more strings that contains the IDs of the [user contexts](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browser#user_contexts) to affect.
     User context IDs are returned by commands such as [`browser.createUserContext`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browser/createUserContext) or [`browser.getUserContexts`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/browser/getUserContexts).
