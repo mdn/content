@@ -85,9 +85,11 @@ The `emulation.setUserAgentOverride` command changes the user agent string the b
 Use this command to test how a server responds to a different user agent string.
 Set the override before navigating so the page request sends the new string.
 
-A tab override takes precedence over a user-context override, which takes precedence over the session-wide default.
+An override for a top-level context takes precedence over an override for its user context.
+A user context override takes precedence over a session-wide override.
+
 When you clear a tab's override, the tab uses its user context's override if one is set.
-If the user context has no override, the tab uses the session-wide default.
+If the user context has no override, the tab uses the session-wide override if one is set.
 If no override applies, the tab uses the browser's default user agent string.
 
 ## Examples

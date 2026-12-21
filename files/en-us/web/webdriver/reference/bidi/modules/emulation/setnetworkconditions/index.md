@@ -94,8 +94,12 @@ The `result` field in the response is an empty object (`{}`).
 The `emulation.setNetworkConditions` command lets you test how a page behaves when it loses its network connection.
 In an affected tab, {{domxref("Navigator.onLine")}} returns `false` and new requests that need the network fail.
 
-An override set for a tab takes precedence over an override set for its user context, which takes precedence over the session-wide override.
-When you clear a tab's override, the tab stays offline if its user context or the session still has an offline override.
+An override for a top-level context takes precedence over an override for its user context.
+A user context override takes precedence over a session-wide override.
+
+When you clear a tab's override, the tab uses its user context's override if one is set.
+If the user context has no override, the tab uses the session-wide override if one is set.
+If no override applies, the tab uses its actual network connection.
 
 ## Examples
 
