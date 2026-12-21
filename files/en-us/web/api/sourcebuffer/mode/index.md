@@ -8,18 +8,14 @@ browser-compat: api.SourceBuffer.mode
 
 {{APIRef("Media Source Extensions")}}{{AvailableInWorkers("window_and_dedicated")}}
 
-The **`mode`** property of the {{domxref("SourceBuffer")}}
-interface controls whether media segments can be appended to the
-`SourceBuffer` in any order, or in a strict sequence.
+The **`mode`** property of the {{domxref("SourceBuffer")}} interface controls whether media segments can be appended to the `SourceBuffer` in any order, or in a strict sequence.
 
 The two available values are:
 
-- `segments`: The media segment timestamps determine the order in which the
-  segments are played. The segments can be appended to the `SourceBuffer` in
-  any order.
-- `sequence`: The order in which the segments are appended to the
-  `SourceBuffer` determines the order in which they are played. Segment
-  timestamps are generated automatically for the segments that observe this order.
+- `segments`: The media segment timestamps determine the order in which the segments are played.
+  The segments can be appended to the `SourceBuffer` in any order.
+- `sequence`: The order in which the segments are appended to the `SourceBuffer` determines the order in which they are played.
+  Segment timestamps are generated automatically for the segments that observe this order.
 
 The mode value is initially set when the `SourceBuffer` is created using {{domxref("MediaSource.addSourceBuffer()")}}.
 It depends on the [byte stream format](/en-US/docs/Web/API/Media_Source_Extensions_API#byte_stream_formats) of the media: it is `sequence` for formats in which the browser generates the timestamps (`audio/mpeg` and `audio/aac`), and `segments` for all other formats.
@@ -28,9 +24,7 @@ For formats in which the browser generates the timestamps, the value can't be ch
 You can, however, change the value from `segments` to `sequence`.
 Segments appended after the change play in the order in which they are appended, and new timestamps are generated to reflect this order.
 
-This property cannot be changed during while the `SourceBuffer` is
-processing either an {{domxref("SourceBuffer.appendBuffer","appendBuffer()")}} or
-{{domxref("SourceBuffer.remove","remove()")}} call.
+This property cannot be changed during while the `SourceBuffer` is processing either an {{domxref("SourceBuffer.appendBuffer","appendBuffer()")}} or {{domxref("SourceBuffer.remove","remove()")}} call.
 
 ## Value
 
