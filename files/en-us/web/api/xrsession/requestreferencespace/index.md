@@ -39,7 +39,7 @@ returned promise with a {{domxref("DOMException")}} whose name is found in the l
 below:
 
 - `NotSupportedError` {{domxref("DOMException")}}
-  - : The requested reference space is not supported.
+  - : The requested reference space type is not supported by the device, or was not enabled as a feature when the session was created.
 
 ## Specifications
 
