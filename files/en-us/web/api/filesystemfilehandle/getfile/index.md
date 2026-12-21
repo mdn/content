@@ -64,6 +64,8 @@ async function getTheFile() {
 }
 ```
 
+You can then read the file's content using {{domxref('File')}}'s methods such as {{domxref('Blob.arrayBuffer()', 'arrayBuffer()')}}, {{domxref('Blob.text()', 'text()')}} or {{domxref('Blob.stream()', 'stream()')}}.
+
 ## Specifications
 
 {{Specifications}}
