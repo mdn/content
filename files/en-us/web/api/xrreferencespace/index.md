@@ -7,9 +7,7 @@ browser-compat: api.XRReferenceSpace
 
 {{APIRef("WebXR Device API")}}{{secureContext_header}}
 
-The WebXR Device API's **`XRReferenceSpace`** interface describes the coordinate system for a specific tracked entity or object within the virtual world using a specified tracking behavior. The tracking behavior is defined by the selected [reference space type](#reference_space_types). It expands upon the base class, {{domxref("XRSpace")}}, by adding support for several different tracking behaviors as well as to request a new reference space which describes the offset transform between the tracked object and another location in the world.
-
-All reference spaces—with the sole exception being bounded reference spaces—are described using the `XRReferenceSpace` type. Bounded spaces are implemented as {{domxref("XRBoundedReferenceSpace")}} objects. These are special spaces which let you establish a perimeter within which it's "safe" for the viewer to move. For XR systems that allow the user to physically move around, such as those that track movement with a real-world camera, this boundary establishes the edges of the area the user is able to move around in, whether due to physical obstacles or due to limitations of the XR hardware. See the article [Using bounded reference spaces to protect the viewer](/en-US/docs/Web/API/WebXR_Device_API/Bounded_reference_spaces) for more on using boundaries to keep the user from colliding with obstacles both physical and virtual.
+The WebXR Device API's **`XRReferenceSpace`** interface describes the coordinate system for a specific tracked entity or object within the virtual world using a specified tracking behavior. The tracking behavior is defined by the selected [reference space type](#reference_space_types).
 
 {{InheritanceDiagram}}
 
@@ -29,7 +27,13 @@ _`XRReferenceSpace` also inherits methods from {{domxref("EventTarget")}} in add
 - {{domxref("XRReferenceSpace.reset_event", "reset")}}
   - : The `reset` event is sent to an `XRReferenceSpace` object when the browser detects a discontinuity between the tracked object's origin and the user's environment or location. This can happen, for example, after the user recalibrates their XR device, or if the device automatically adjusts its origin after losing and regaining tracking.
 
-## Reference space types
+## Description
+
+`XRReferenceSpace` expands upon the base class, {{domxref("XRSpace")}}, by adding support for several different tracking behaviors as well as to request a new reference space which describes the offset transform between the tracked object and another location in the world.
+
+All reference spaces—with the sole exception being bounded reference spaces—are described using the `XRReferenceSpace` type. Bounded spaces are implemented as {{domxref("XRBoundedReferenceSpace")}} objects. These are special spaces which let you establish a perimeter within which it's "safe" for the viewer to move. For XR systems that allow the user to physically move around, such as those that track movement with a real-world camera, this boundary establishes the edges of the area the user is able to move around in, whether due to physical obstacles or due to limitations of the XR hardware. See the article [Using bounded reference spaces to protect the viewer](/en-US/docs/Web/API/WebXR_Device_API/Bounded_reference_spaces) for more on using boundaries to keep the user from colliding with obstacles both physical and virtual.
+
+### Reference space types
 
 The types of reference space are listed below, with brief information about their use cases and which interface is used to implement them.
 
@@ -43,8 +47,6 @@ The types of reference space are listed below, with brief information about thei
   - : An `XRReferenceSpace` for experiences where the user walks freely around their environment, possibly a long way from where they started, such as a campus tour or a preview of a home renovation. The origin is near the viewer's position when the session starts. There is no floor level, because the user may walk up or down stairs or hills. Tracking is optimized for stability around the user's current position, so the origin may drift away from its starting point in the real world over time. Content positioned in this space can therefore shift slightly relative to the real world, and no {{domxref("XRReferenceSpace.reset_event", "reset")}} event is fired when this happens. To keep content fixed to a real-world location, attach it to an {{domxref("XRAnchor")}}.
 - `viewer`
   - : An `XRReferenceSpace` tracking space whose native origin tracks the viewer's position and orientation. This is used for environments in which the user can physically move around, and is supported by all instances of {{domxref("XRSession")}}, both immersive and inline, though it's most useful for inline sessions. It's particularly useful when determining the distance between the viewer and an input, or when working with offset spaces. Otherwise, typically, one of the other reference space types will be used more often.
-
-## Usage notes
 
 ### Creating an XRReferenceSpace
 
