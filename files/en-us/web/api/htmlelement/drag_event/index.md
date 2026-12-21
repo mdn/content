@@ -36,13 +36,13 @@ A {{domxref("DragEvent")}}. Inherits from {{domxref("MouseEvent")}}, {{domxref("
 
 A `drag` event reports where the pointer is during the drag, in the coordinate properties that {{domxref("DragEvent")}} inherits from {{domxref("MouseEvent")}}, such as {{domxref("MouseEvent.clientX", "clientX")}}, {{domxref("MouseEvent.clientY", "clientY")}}, {{domxref("MouseEvent.pageX", "pageX")}}, and {{domxref("MouseEvent.screenX", "screenX")}}.
 
-How often the `drag` event fires depends on the browser, operating system, and pointer movement. The event can continue to fire while the pointer is stationary and can fire more frequently while it is moving. Do not rely on a fixed interval or expect an event for every pointer movement. The HTML specification says the event fires every 350 ms (±200 ms), but in practice browsers fire it based on the operating system's own drag-and-drop updates and timers, so this interval does not describe all browser behavior.
+How often the `drag` event fires depends on the browser, operating system, and pointer movement. The event can continue to fire while the pointer is stationary and can fire more frequently while it is moving. Do not rely on a fixed interval or expect an event for every pointer movement. The [HTML specification](https://html.spec.whatwg.org/multipage/dnd.html#drag-and-drop-processing-model) says the event fires every 350 ms (±200 ms), but in practice browsers fire it based on the operating system's own drag-and-drop updates and timers, so this interval does not describe all browser behavior.
 
 ## Examples
 
 ### Dragging an element into a drop zone
 
-This example shows how to drag an element into a drop zone. While you drag, the dragged element is made half transparent, and the drop zone is highlighted when the element is over it. When you drop the element, it's moved into the drop zone. The `drag` event handler also logs the pointer coordinates of each `drag` event.
+This example shows how to drag an element into a drop zone. While you drag, the dragged element is made half transparent, and the drop zone is highlighted when the element is over it. When you drop the element, it's moved into the drop zone. The `drag` event handler also logs the pointer coordinates from the latest `drag` event.
 
 #### HTML
 
