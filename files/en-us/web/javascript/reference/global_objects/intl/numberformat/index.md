@@ -95,7 +95,7 @@ console.log(new Intl.NumberFormat("de-DE").format(number));
 
 // Arabic in most Arabic speaking countries uses real Arabic digits
 console.log(new Intl.NumberFormat("ar-EG").format(number));
-// ١٢٣٤٥٦٫٧٨٩
+// ١٢٣٬٤٥٦٫٧٨٩
 
 // India uses thousands/lakh/crore separators
 console.log(new Intl.NumberFormat("en-IN").format(number));
