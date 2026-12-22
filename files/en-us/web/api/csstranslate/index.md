@@ -36,7 +36,7 @@ _Also inherits methods from its parent interface, {{domxref("CSSTransformCompone
 
 A `CSSTranslate` can represent any of the translation functions: {{cssxref("transform-function/translate", "translate()")}}, {{cssxref("transform-function/translateX", "translateX()")}}, {{cssxref("transform-function/translateY", "translateY()")}}, {{cssxref("transform-function/translateZ", "translateZ()")}}, or {{cssxref("transform-function/translate3d", "translate3d()")}}.
 These are some of the {{cssxref("transform-function")}}s that can make up the value of the `transform` property.
-A {{domxref("CSSTransformValue")}} represents the whole value, and contains a `CSSTranslate` for each translation function, along with objects for any other transform functions.
+A {{domxref("CSSTransformValue")}} represents the whole value and contains a `CSSTranslate` for each translation function, along with objects for any other transform functions.
 
 A translation moves an element by a vector, which is made up of the distances along each axis.
 The `x`, `y`, and `z` properties are the distances along the x-axis, y-axis, and z-axis.
@@ -115,7 +115,8 @@ First, we define the box and the button that moves it.
 #### CSS
 
 The following CSS styles the box.
-The box starts with `translate(20px)`, 20 pixels to the right of its normal position (so the JavaScript has an initial translation to read).
+The box starts with `translate(20px)`, 20 pixels to the right of its normal position.
+Setting a translation in the CSS gives the JavaScript an initial value to read.
 The `transition` property animates each change to the translation.
 
 ```css
