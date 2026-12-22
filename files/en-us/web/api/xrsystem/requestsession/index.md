@@ -75,12 +75,12 @@ following:
 
 ## Session features
 
-The following session features and reference spaces can be requested, either as `optionalFeatures` or `requiredFeatures`.
+The following session features and reference spaces can be requested, either as `optionalFeatures` or `requiredFeatures`. The reference space types are described in more detail in the [Reference space types](/en-US/docs/Web/API/XRReferenceSpace#reference_space_types) section of the {{domxref("XRReferenceSpace")}} page.
 
 - `anchors`
   - : Enable use of {{domxref("XRAnchor")}} objects.
 - `bounded-floor`
-  - : Similar to the `local` type, except the user is not expected to move outside a predetermined boundary, given by the {{domxref("XRBoundedReferenceSpace.boundsGeometry", "boundsGeometry")}} in the returned object.
+  - : Enable a reference space for room-scale experiences in which the user can walk around within a set area. Its origin is on the floor.
 - `depth-sensing`
   - : Enable the ability to obtain depth information using {{domxref("XRDepthInformation")}} objects.
 - `dom-overlay`
@@ -94,15 +94,15 @@ The following session features and reference spaces can be requested, either as 
 - `light-estimation`
   - : Enable the ability to estimate environmental lighting conditions using {{domxref("XRLightEstimate")}} objects.
 - `local`
-  - : Enable a tracking space whose native origin is located near the viewer's position at the time the session was created. The exact position depends on the underlying platform and implementation. The user isn't expected to move much if at all beyond their starting position, and tracking is optimized for this use case.
+  - : Enable a reference space for seated experiences in which the user must stay in one spot. This feature is always enabled for immersive sessions.
 - `local-floor`
-  - : Similar to the `local` type, except the starting position is placed in a safe location for the viewer to stand, where the value of the y axis is 0 at floor level. If that floor level isn't known, the {{Glossary("user agent")}} will estimate the floor level. If the estimated floor level is non-zero, the browser is expected to round it such a way as to avoid [fingerprinting](/en-US/docs/Glossary/Fingerprinting) (likely to the nearest centimeter).
+  - : Enable a reference space for standing experiences in which the user must stay in one spot. Its origin is on the floor.
 - `secondary-views`
   - : Enable {{domxref("XRView")}} objects to be secondary views. This can be used for first-person observer views used for video capture, or "quad views" where there are two views per eye, with differing resolution and fields of view.
 - `unbounded`
-  - : Enable a tracking space which allows the user total freedom of movement, possibly over extremely long distances from their origin point. The viewer isn't tracked at all; tracking is optimized for stability around the user's current position, so the native origin may drift as needed to accommodate that need.
+  - : Enable a reference space for experiences in which the user can walk freely around their environment.
 - `viewer`
-  - : Enable a tracking space whose native origin tracks the viewer's position and orientation.
+  - : Enable a reference space whose origin tracks the viewer's position and orientation. This feature is always enabled.
 
 ## Security
 
