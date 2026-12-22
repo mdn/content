@@ -138,6 +138,14 @@ A website that uses server-side rendering builds pages on the server, using a fr
 
 In both cases, the general approach to defense is the same, and we'll go into this in detail in the next section. However, the specific tools and APIs you'll use will be different.
 
+## Dangling markup injection
+
+Dangling markup injection can expose page content even when an attacker cannot execute JavaScript. If untrusted input is inserted into HTML without appropriate encoding, an attacker may be able to open an element attribute and leave its quoted value unterminated. The browser can then interpret subsequent page content as part of the attribute. If the attribute contains a resource URL, the browser may send that content to the destination when it requests the resource.
+
+To prevent this, use context-appropriate [output encoding](#output_encoding) when inserting untrusted data into HTML. Quote attribute values and validate URLs before using them as resource destinations. A content security policy that restricts resource destinations can provide an additional layer of protection.
+
+For more information, see [Dangling markup injection](https://portswigger.net/web-security/cross-site-scripting/dangling-markup) in PortSwigger's Web Security Academy.
+
 ## Defenses against XSS
 
 If you need to include external input in your site's pages, there are two main defenses against XSS:
