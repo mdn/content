@@ -28,7 +28,7 @@ for (const part of parts) {
 // Object { type: "hour", value: "10", source: "startRange" }
 // Object { type: "literal", value: ":", source: "startRange" }
 // Object { type: "minute", value: "00", source: "startRange" }
-// Object { type: "literal", value: " – ", source: "shared" }
+// Object { type: "literal", value: " – ", source: "shared" }
 // Object { type: "hour", value: "11", source: "endRange" }
 // Object { type: "literal", value: ":", source: "endRange" }
 // Object { type: "minute", value: "00", source: "endRange" }

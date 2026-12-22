@@ -7,7 +7,7 @@ sidebar: jssidebar
 
 {{PreviousNext("Web/JavaScript/Guide/Loops_and_iteration", "Web/JavaScript/Guide/Expressions_and_operators")}}
 
-Functions are one of the fundamental building blocks in JavaScript. A function in JavaScript is similar to a procedure—a set of statements that performs a task or calculates a value, but for a procedure to qualify as a function, it should take some input and return an output where there is some obvious relationship between the input and the output. To use a function, you must define it somewhere in the scope from which you wish to call it.
+Functions are one of the fundamental building blocks in JavaScript. In JavaScript, functions are a set of statements that calculates a value and/or performs a task (which, in some languages, would be called a "procedure" instead). A function can take zero or more arguments and can return a value to its caller.
 
 See also the [exhaustive reference chapter about JavaScript functions](/en-US/docs/Web/JavaScript/Reference/Functions) to get to know the details.
 
@@ -15,7 +15,7 @@ See also the [exhaustive reference chapter about JavaScript functions](/en-US/do
 
 ### Function declarations
 
-A **function definition** (also called a **function declaration**, or **function statement**) consists of the [`function`](/en-US/docs/Web/JavaScript/Reference/Statements/function) keyword, followed by:
+A **function declaration** consists of the [`function`](/en-US/docs/Web/JavaScript/Reference/Statements/function) keyword, followed by:
 
 - The name of the function.
 - A list of parameters to the function, enclosed in parentheses and separated by commas.
@@ -80,7 +80,7 @@ See [function scopes and closures](#function_scopes_and_closures) for more infor
 
 ### Function expressions
 
-While the function declaration above is syntactically a statement, functions can also be created by a [function expression](/en-US/docs/Web/JavaScript/Reference/Operators/function).
+You can also create a function with a [function expression](/en-US/docs/Web/JavaScript/Reference/Operators/function).
 
 Such a function can be **anonymous**; it does not have to have a name. For example, the function `square` could have been defined as:
 
@@ -102,7 +102,7 @@ const factorial = function fac(n) {
 console.log(factorial(3)); // 6
 ```
 
-Function expressions are convenient when passing a function as an argument to another function. The following example defines a `map` function that should receive a function as first argument and an array as second argument. Then, it is called with a function defined by a function expression:
+Function expressions are convenient when passing a function as an argument to another function. The following example defines a `map` function that should receive a function as its first argument and an array as its second argument. Then, it is called with a function defined by a function expression:
 
 ```js
 function map(f, a) {
@@ -137,7 +137,7 @@ A **method** is a function that is a property of an object. Read more about obje
 
 ## Calling functions
 
-_Defining_ a function does not _execute_ it. Defining it names the function and specifies what to do when the function is called.
+_Defining_ a function does not _execute_ it. The definition specifies what to do when the function is called.
 
 **Calling** the function actually performs the specified actions with the indicated parameters. For example, if you define the function `square`, you could call it as follows:
 
@@ -147,9 +147,9 @@ square(5);
 
 The preceding statement calls the function with an argument of `5`. The function executes its statements and returns the value `25`.
 
-Functions must be _in scope_ when they are called, but the function declaration can be [hoisted](#function_hoisting) (appear below the call in the code). The scope of a function declaration is the function in which it is declared (or the entire program, if it is declared at the top level).
+Functions must be _in scope_ when they are called, but the function declaration can be [hoisted](#function_hoisting), so it can appear below a call to the function in the same scope. Top-level function declarations are globally scoped (if in a script) or module-scoped (if in a module). Functions can additionally be scoped to other functions or, in strict mode, blocks.
 
-The arguments of a function are not limited to strings and numbers. You can pass whole objects to a function. The `showProps()` function (defined in [Working with objects](/en-US/docs/Web/JavaScript/Guide/Working_with_objects#objects_and_properties)) is an example of a function that takes an object as an argument.
+The arguments of a function are not limited to strings and numbers. You can pass whole objects to a function. The `showProps()` function (defined in [Working with objects](/en-US/docs/Web/JavaScript/Guide/Working_with_objects#enumerating_properties)) is an example of a function that takes an object as an argument.
 
 A function can call itself. For example, here is a function that computes factorials recursively:
 
@@ -172,7 +172,7 @@ console.log(factorial(4)); // 24
 console.log(factorial(5)); // 120
 ```
 
-There are other ways to call functions. There are often cases where a function needs to be called dynamically, or the number of arguments to a function vary, or in which the context of the function call needs to be set to a specific object determined at runtime.
+There are other ways to call functions. There are often cases where a function needs to be called dynamically, or the number of arguments to a function varies, or in which the context of the function call needs to be set to a specific object determined at runtime.
 
 It turns out that _functions are themselves objects_ — and in turn, these objects have methods. (See the {{jsxref("Function")}} object.) The [`call()`](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/call) and [`apply()`](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/apply) methods can be used to achieve this goal.
 
@@ -218,7 +218,7 @@ const foo = function bar() {
 };
 ```
 
-Within the function body, you can refer to the function itself either as `bar` or `foo`, and call itself using `bar()` or `foo()`.
+Within the function body, you can refer to the function itself either as `bar` or `foo`, and call it using `bar()` or `foo()`.
 
 A function that calls itself is called a _recursive function_. In some ways, recursion is analogous to a loop. Both execute the same code multiple times, and both require a condition (to avoid an infinite loop, or rather, infinite recursion in this case).
 
@@ -247,7 +247,7 @@ function loop(x) {
 loop(0);
 ```
 
-However, some algorithms cannot be simple iterative loops. For example, getting all the nodes of a tree structure (such as the [DOM](/en-US/docs/Web/API/Document_Object_Model)) is easier via recursion:
+Some algorithms are less straightforward to express as iterative loops. For example, getting all the nodes of a tree structure (such as the [DOM](/en-US/docs/Web/API/Document_Object_Model)) is easier via recursion:
 
 ```js
 function walkTree(node) {
@@ -261,9 +261,9 @@ function walkTree(node) {
 }
 ```
 
-Compared to the function `loop`, each recursive call itself makes many recursive calls here.
+Whereas `loop` makes at most one recursive call per invocation, `walkTree` makes as many recursive calls as there are child nodes.
 
-It is possible to convert any recursive algorithm to a non-recursive one, but the logic is often much more complex, and doing so requires the use of a stack.
+It is possible to convert any recursive algorithm to a non-recursive one, but the logic is often much more complex, and doing so may require an explicit stack.
 
 In fact, recursion itself uses a stack: the function stack. The stack-like behavior can be seen in the following example:
 
@@ -347,7 +347,7 @@ console.log(getScore()); // "Chamakh scored 5"
 
 We also refer to the function body as a _closure_. A closure is any piece of source code (most commonly, a function) that refers to some variables, and the closure "remembers" these variables even when the scope in which these variables were declared has exited.
 
-Closures are usually illustrated with nested functions to show that they remember variables beyond the lifetime of its parent scope; but in fact, nested functions are unnecessary. Technically speaking, all functions in JavaScript form closures—some just don't capture anything, and closures don't even have to be functions. The key ingredients for a _useful_ closure are the following:
+Closures are usually illustrated with nested functions to show that they remember variables beyond the lifetime of their parent scope; but in fact, nested functions are unnecessary. Technically speaking, all functions in JavaScript form closures—some just don't capture anything, and closures don't even have to be functions. The key ingredients for a _useful_ closure are the following:
 
 - A parent scope that defines some variables or functions. It should have a clear lifetime, which means it should finish execution at some point. Any scope that's not the global scope satisfies this requirement; this includes blocks, functions, modules, and more.
 - An inner scope defined within the parent scope, which refers to some variables or functions defined in the parent scope.
@@ -476,11 +476,11 @@ function outside() {
 console.log(outside()(10)); // 20 (instead of 10)
 ```
 
-The name conflict happens at the statement `return x * 2` and is between `inside`'s parameter `x` and `outside`'s variable `x`. The scope chain here is `inside` => `outside` => global object. Therefore, `inside`'s `x` takes precedences over `outside`'s `x`, and `20` (`inside`'s `x`) is returned instead of `10` (`outside`'s `x`).
+The name conflict happens at the statement `return x * 2` and is between `inside`'s parameter `x` and `outside`'s variable `x`. The scope chain here is `inside` => `outside` => global object. Therefore, `inside`'s `x` takes precedence over `outside`'s `x`, and `20` (`inside`'s `x`) is returned instead of `10` (`outside`'s `x`).
 
 ## Using the arguments object
 
-The arguments of a function are maintained in an array-like object. Within a function, you can address the arguments passed to it as follows:
+Within a non-arrow function, you can use the array-like [`arguments`](/en-US/docs/Web/JavaScript/Reference/Functions/arguments) object to access the arguments passed to it:
 
 ```js
 arguments[i];
@@ -488,7 +488,7 @@ arguments[i];
 
 where `i` is the ordinal number of the argument, starting at `0`. So, the first argument passed to a function would be `arguments[0]`. The total number of arguments is indicated by `arguments.length`.
 
-Using the `arguments` object, you can call a function with more arguments than it is formally declared to accept. This is often useful if you don't know in advance how many arguments will be passed to the function. You can use `arguments.length` to determine the number of arguments actually passed to the function, and then access each argument using the `arguments` object.
+Using the `arguments` object, you can define a function that can be called with more arguments than it is formally declared to accept. This is often useful if you don't know in advance how many arguments will be passed to the function. You can use `arguments.length` to determine the number of arguments actually passed to the function, and then access each argument using the `arguments` object.
 
 For example, consider a function that concatenates several strings. The only formal argument for the function is a string that specifies the characters that separate the items to concatenate. The function is defined as follows:
 

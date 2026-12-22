@@ -20,13 +20,13 @@ A developer can observe a stream of these objects to analyze the rendering behav
 
 This interface directly defines the following properties:
 
-- {{domxref("PerformanceContainerTiming.firstRenderTime")}} {{ReadOnlyInline}} {{Experimental_Inline}}
+- {{domxref("PerformanceContainerTiming.firstRenderTime")}} {{ReadOnlyInline}} {{Experimental_Inline}} {{deprecated_inline}}
   - : Returns a {{domxref("DOMHighResTimeStamp")}} representing the time of the first paint that contributed content to this container.
 - {{domxref("PerformanceContainerTiming.identifier")}} {{ReadOnlyInline}} {{Experimental_Inline}}
   - : Returns the value of the `containertiming` attribute on the container's root element.
-- {{domxref("PerformanceContainerTiming.intersectionRect")}} {{ReadOnlyInline}} {{Experimental_Inline}}
+- {{domxref("PerformanceContainerTiming.intersectionRect")}} {{ReadOnlyInline}} {{Experimental_Inline}} {{deprecated_inline}}
   - : Returns a {{domxref("DOMRectReadOnly")}} representing the bounding rectangle, within the viewport, of all the content painted in the container since it was registered as a container root.
-- {{domxref("PerformanceContainerTiming.lastPaintedElement")}} {{ReadOnlyInline}} {{Experimental_Inline}}
+- {{domxref("PerformanceContainerTiming.lastPaintedElement")}} {{ReadOnlyInline}} {{Experimental_Inline}} {{deprecated_inline}}
   - : Returns the {{domxref("HTMLElement")}} that contributed the largest newly painted area in the frame that generated this entry, or `null` if there is none.
 - {{domxref("PerformanceContainerTiming.paintTime")}} {{ReadOnlyInline}} {{Experimental_Inline}}
   - : Returns the {{domxref("DOMHighResTimeStamp","timestamp")}} when the rendering phase ended and the paint phase started.

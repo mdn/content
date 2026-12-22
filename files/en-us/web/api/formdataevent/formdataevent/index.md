@@ -21,7 +21,7 @@ new FormDataEvent(type, formEventInit)
 - `type`
   - : A string with the name of the event.
     It is case-sensitive and browsers always set it to `formdata`.
-- `options`
+- `formEventInit`
   - : An object that, _in addition of the properties defined in {{domxref("Event/Event", "Event()")}}_, can have the following properties:
     - `formData`
       - : A {{domxref("FormData")}} object to pre-populate the {{domxref("FormDataEvent")}} with.

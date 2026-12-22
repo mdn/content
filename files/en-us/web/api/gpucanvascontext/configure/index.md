@@ -61,7 +61,7 @@ None (`undefined`).
 ### Exceptions
 
 - {{jsxref("TypeError")}}
-  - : Thrown if `usage` includes the `TRANSIENT_ATTACHMENT` bit.
+  - : Thrown if [`format`](#format) is not one of the allowed values, if [`viewFormats`](#viewformats) includes a format that [requires a feature](/en-US/docs/Web/API/GPUDevice/createTexture#format) that isn't enabled on `device`, or if [`usage`](#usage) includes the `TRANSIENT_ATTACHMENT` bit.
 
 ## Examples
 

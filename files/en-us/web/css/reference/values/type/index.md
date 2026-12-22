@@ -3,13 +3,9 @@ title: "`type()` CSS function"
 short-title: type()
 slug: Web/CSS/Reference/Values/type
 page-type: css-function
-status:
-  - experimental
 browser-compat: css.types.type
 sidebar: cssref
 ---
-
-{{seecompattable}}
 
 The **`type()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) allows you to specify a particular data type, and is used by the following CSS features:
 

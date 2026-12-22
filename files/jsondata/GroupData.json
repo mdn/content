@@ -223,7 +223,13 @@
     },
     "CSS Custom Highlight API": {
       "overview": ["CSS Custom Highlight API"],
-      "interfaces": ["Highlight", "HighlightRegistry"],
+      "interfaces": [
+        "Highlight",
+        "HighlightRegistry",
+        "AbstractRange",
+        "Range",
+        "StaticRange"
+      ],
       "methods": [],
       "properties": ["CSS.highlights_static"],
       "events": []
@@ -1266,10 +1272,15 @@
         "PerformanceSoftNavigation",
         "PerformanceTiming",
         "TaskAttributionTiming",
-        "VisibilityStateEntry"
+        "VisibilityStateEntry",
+        "WorkletPerformance"
       ],
       "methods": [],
-      "properties": ["Window.performance", "WorkerGlobalScope.performance"],
+      "properties": [
+        "AudioWorkletGlobalScope.performance",
+        "Window.performance",
+        "WorkerGlobalScope.performance"
+      ],
       "events": []
     },
     "Periodic Background Sync": {

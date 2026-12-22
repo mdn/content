@@ -4,11 +4,12 @@ short-title: lastPaintedElement
 slug: Web/API/PerformanceContainerTiming/lastPaintedElement
 page-type: web-api-instance-property
 status:
-  - experimental
+  - deprecated
+  - non-standard
 browser-compat: api.PerformanceContainerTiming.lastPaintedElement
 ---
 
-{{APIRef("Performance API")}}{{SeeCompatTable}}
+{{APIRef("Performance API")}}{{non-standard_header}}
 
 The **`lastPaintedElement`** read-only property of the {{domxref("PerformanceContainerTiming")}} interface returns the element that contributed the largest newly painted area in the frame that generated this entry.
 

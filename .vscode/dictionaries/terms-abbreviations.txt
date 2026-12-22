@@ -630,6 +630,7 @@ selectedness
 semimajor
 semiminor
 semitrusted
+Serbo-Croatian
 serverside
 SESAC
 sessionless
@@ -835,6 +836,7 @@ underlyingly
 underover
 underscript
 underscripts
+underspecified
 unergonomic
 unergonomically
 unfiled
@@ -936,3 +938,4 @@ zoomable
 ZQSD
 ZWNBSP
 ZWSP
+Ålandic

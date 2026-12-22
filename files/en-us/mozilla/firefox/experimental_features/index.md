@@ -355,11 +355,12 @@ The {{cssxref("link-parameters")}} CSS property and {{cssxref("param")}} CSS fun
 
 ### Truncating content with `line-clamp`
 
-The {{cssxref("line-clamp")}} CSS property now works without the `-webkit-` vendor prefix, though at this stage it does not support the `no-ellipsis` and `<string>` values. ([Firefox bug 2042986](https://bugzil.la/2042986)).
+The {{cssxref("line-clamp")}} CSS property now works without the `-webkit-` vendor prefix. It limits a block's content to the specified number of lines, to the block's height limit (`auto`), or to the smaller of the two. Optionally, it also allows inserting an ellipsis, a custom `<string>`, or nothing (`no-ellipsis`) where the content is cut off. The prefixed `-webkit-line-clamp` property is now an alias of `line-clamp`.
+([Firefox bug 2042986](https://bugzil.la/2042986) and [Firefox bug 2092739](https://bugzil.la/2092739)).
 
 | Release channel   | Version added | Enabled by default? |
 | ----------------- | ------------- | ------------------- |
-| Nightly           | 154           | No                  |
+| Nightly           | 163           | Yes                 |
 | Developer Edition | 154           | No                  |
 | Beta              | 154           | No                  |
 | Release           | 154           | No                  |
@@ -589,23 +590,6 @@ This includes all the instance methods on `Intl.Locale` that are prefixed with "
 - `javascript.options.experimental.intl_locale_info`
   - : Set to `true` to enable on Nightly.
 
-### Buffer boundary assertions in regular expressions
-
-The [`\A`, `\z`, and `\Z` buffer boundary assertions](/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Buffer_boundary_assertion) are now supported.
-`\A` and `\z` allow you to match the start or end of the entire input, while `\Z` matches the end of the input, ignoring a line terminator.
-The assertions are unaffected by the [`m`](/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/multiline) flag (unlike `^` and `$`) and can only be used in [Unicode-aware mode](/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#unicode-aware_mode) (with `u` or `v` flag set).
-([Firefox bug 2047706](https://bugzil.la/2047706)).
-
-| Release channel   | Version added | Enabled by default? |
-| ----------------- | ------------- | ------------------- |
-| Nightly           | 155           | No                  |
-| Developer Edition | —             | —                   |
-| Beta              | —             | —                   |
-| Release           | —             | —                   |
-
-- `javascript.options.experimental.regexp_buffer_boundaries`
-  - : Set to `true` to enable on Nightly.
-
 ### TC39 export `*` default proposal
 
 The [TC39 export `*` default proposal](https://github.com/tc39/proposal-export-star-default) allows [`export * from`](/en-US/docs/Web/JavaScript/Reference/Statements/export#re-exporting_aggregating) declarations to re-export a module's default export along with its named exports. Without this, `export * from` skips a module's default export.
@@ -754,6 +738,20 @@ This adds the promise-based methods {{domxref("SourceBuffer.appendBufferAsync", 
 | Release           | 62            | No                  |
 
 - `media.mediasource.experimental.enabled`
+  - : Set to `true` to enable.
+
+#### MP3 audio in Media Source Extensions
+
+[Media Source Extensions](/en-US/docs/Web/API/Media_Source_Extensions_API) support MPEG audio, including MP3, using the `audio/mpeg` MIME type (without a `codecs` parameter). This lets you pass `audio/mpeg` to {{domxref("MediaSource.isTypeSupported_static", "MediaSource.isTypeSupported()")}} and {{domxref("MediaSource.addSourceBuffer()")}} and append raw MP3 data to a {{domxref("SourceBuffer")}}. {{domxref("MediaCapabilities.decodingInfo()")}} also accepts `audio/mpeg` for `media-source` configurations. ([Firefox bug 1169485](https://bugzil.la/1169485), [Firefox bug 2094470](https://bugzil.la/2094470)).
+
+| Release channel   | Version added | Enabled by default? |
+| ----------------- | ------------- | ------------------- |
+| Nightly           | 162           | Yes                 |
+| Developer Edition | 162           | No                  |
+| Beta              | 162           | No                  |
+| Release           | 162           | No                  |
+
+- `media.mediasource.mp3.enabled`
   - : Set to `true` to enable.
 
 #### AVIF compliance strictness
@@ -1055,6 +1053,25 @@ For more details see [Firefox bug 1617609](https://bugzil.la/1617609).
 
 - `network.cookie.sameSite.laxByDefault`
   - : Set to `true` to enable.
+
+### Cookie blocking for `file:` URLs
+
+Pages opened from local files (`file:` URLs) can no longer set or read cookies: {{domxref("Document.cookie")}} returns an empty string, and writes to it are ignored.
+This matches the HTML specification.
+
+If you test pages by opening them from disk, serve them from a local web server instead.
+Cookies that were already stored for `file:` URLs aren't deleted and become available again if the preference is set to `false`.
+([Firefox bug 2094146](https://bugzil.la/2094146)).
+
+| Release channel   | Version added | Enabled by default? |
+| ----------------- | ------------- | ------------------- |
+| Nightly           | 162           | Yes                 |
+| Developer Edition | 162           | No                  |
+| Beta              | 162           | No                  |
+| Release           | 162           | No                  |
+
+- `network.cookie.blockFileScheme`
+  - : Set to `true` to block cookies for `file:` URLs.
 
 ### Access-Control-Allow-Headers wildcard does not cover Authorization
 
