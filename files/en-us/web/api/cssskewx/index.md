@@ -30,7 +30,7 @@ _Also inherits methods from its parent interface, {{domxref("CSSTransformCompone
 ## Description
 
 A `CSSSkewX` represents a {{cssxref("transform-function/skewX", "skewX()")}} function, which is one of the {{cssxref("transform-function")}}s that can make up the value of the `transform` property.
-A {{domxref("CSSTransformValue")}} represents the whole value, and contains a `CSSSkewX` for each `skewX()` function, along with objects for any other transform functions.
+A {{domxref("CSSTransformValue")}} represents the whole value and contains a `CSSSkewX` for each `skewX()` function, along with objects for any other transform functions.
 
 A skew along the x-axis slants an element by sliding its points left or right, so that a rectangle becomes a parallelogram.
 The transform origin, which is set by the {{cssxref("transform-origin")}} property, stays in place.
@@ -91,7 +91,8 @@ First, we define the box and the button that skews it.
 
 The following CSS styles the box.
 The margin leaves room for the slanted corners.
-The box starts with `skewX(10deg)`, which tilts its vertical edges by 10 degrees (so the JavaScript has an initial skew to read).
+The box starts with `skewX(10deg)`, which tilts its vertical edges by 10 degrees.
+Setting a skew in the CSS gives the JavaScript an initial value to read.
 The `transition` property animates each change to the skew.
 
 ```css
