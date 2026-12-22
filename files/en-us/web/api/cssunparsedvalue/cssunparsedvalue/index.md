@@ -8,7 +8,7 @@ browser-compat: api.CSSUnparsedValue.CSSUnparsedValue
 
 {{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
-The **`CSSUnparsedValue()`** constructor creates a new {{domxref("CSSUnparsedValue")}} object, which represents a property value that can't be parsed into a more specific type — typically the value of a custom property.
+The **`CSSUnparsedValue()`** constructor creates a new {{domxref("CSSUnparsedValue")}} object, which represents a property value that the browser doesn't have enough information to parse into a more specific type.
 
 ## Syntax
 
@@ -19,36 +19,51 @@ new CSSUnparsedValue(members)
 ### Parameters
 
 - `members`
-  - : An array whose values must be either a string or a {{domxref("CSSVariableReferenceValue")}}.
+  - : An array of the items that make up the value, in order.
+    Each item is either a string or a {{domxref("CSSVariableReferenceValue")}}.
+    The array can be empty.
+
+### Return value
+
+A new {{domxref("CSSUnparsedValue")}} object.
+
+### Exceptions
+
+- {{jsxref("TypeError")}}
+  - : The value passed for `members` isn't an array or other iterable object.
 
 ## Examples
 
-### Basic usage
+### Creating a value from a string
+
+This example creates a `CSSUnparsedValue` for `1.5rem`.
+The string is passed in an array, even though it's the only item.
 
 ```js
-const value = new CSSUnparsedValue(["4deg"]);
-const values = new CSSUnparsedValue(["1em", "#445566", "-45px"]);
+const value = new CSSUnparsedValue(["1.5rem"]);
 
-console.log(value); // CSSUnparsedValue {0: "4deg", length: 1}
-console.log(values); // CSSUnparsedValue {0: "1em", 1: "#445566", 2: "-45px", length: 3}
+console.log(value.length); // 1
+console.log(value[0]); // "1.5rem"
 ```
 
-### `CSSUnparsedValue` with a variable reference
+### Creating a value with a variable reference
 
-A member can also be a {{domxref("CSSVariableReferenceValue")}}, representing a {{cssxref("var", "var()")}} reference embedded in the value.
-This example builds a `CSSUnparsedValue` for a declaration equivalent to `10px var(--bar, blue)`.
+This example creates a `CSSUnparsedValue` for `10px var(--gap, 5px)`.
+The {{cssxref("var", "var()")}} function is represented by a {{domxref("CSSVariableReferenceValue")}}.
 
 ```js
-const fallback = new CSSUnparsedValue(["blue"]);
-const varRef = new CSSVariableReferenceValue("--bar", fallback);
-
-const value = new CSSUnparsedValue(["10px ", varRef]);
+const fallback = new CSSUnparsedValue(["5px"]);
+const variableRef = new CSSVariableReferenceValue("--gap", fallback);
+const value = new CSSUnparsedValue(["10px ", variableRef]);
 
 console.log(value.length); // 2
 console.log(value[0]); // "10px "
-console.log(value[1].variable); // "--bar"
-console.log(value[1].fallback[0]); // "blue"
+console.log(value[1].variable); // "--gap"
+console.log(value[1].fallback[0]); // "5px"
 ```
+
+The items are joined without any space between them when the object is converted to CSS text, for example when you use it to set a property.
+The string `"10px "` therefore includes the space that separates it from the `var()` function.
 
 ## Specifications
 
@@ -60,11 +75,5 @@ console.log(value[1].fallback[0]); // "blue"
 
 ## See also
 
-- {{domxref("CSSVariableReferenceValue")}}
-- {{domxref("CSSUnparsedValue.entries()")}}
-- {{domxref("CSSUnparsedValue.forEach()")}}
-- {{domxref("CSSUnparsedValue.keys()")}}
-- {{domxref("CSSUnparsedValue.length")}}
-- {{domxref("CSSUnparsedValue.values()")}}
-- [Using the CSS Typed OM](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
-- [CSS Typed Object Model API](/en-US/docs/Web/API/CSS_Typed_OM_API)
+- [Using CSS custom properties (variables)](/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties)
+- [Using the CSS Typed Object Model](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
