@@ -8,7 +8,7 @@ browser-compat: api.CSSUnparsedValue.entries
 
 {{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
-The **`entries()`** method of the {{domxref("CSSUnparsedValue")}} interface returns a new _array iterator_ that yields `[index, value]` pairs for each item in the object.
+The **`entries()`** method of the {{domxref("CSSUnparsedValue")}} interface returns a new _array iterator_ that yields an `[index, value]` pair for each item in the object.
 
 ## Syntax
 
@@ -23,20 +23,25 @@ None.
 ### Return value
 
 A new [iterable iterator object](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator).
+The `value` in each pair is either a string or a {{domxref("CSSVariableReferenceValue")}}.
 
 ## Examples
 
 ### Iterating over index/value pairs
 
-```js
-const value = new CSSUnparsedValue(["1em", "#445566", "-45px"]);
+This example creates a `CSSUnparsedValue` for `10px var(--gap)`, then logs the index and value of each item.
 
-for (const [index, fragment] of value.entries()) {
-  console.log(index, fragment);
+```js
+const value = new CSSUnparsedValue([
+  "10px ",
+  new CSSVariableReferenceValue("--gap"),
+]);
+
+for (const [index, item] of value.entries()) {
+  console.log(index, item);
 }
-// 0 "1em"
-// 1 "#445566"
-// 2 "-45px"
+// 0 "10px "
+// 1 CSSVariableReferenceValue {variable: "--gap", fallback: null}
 ```
 
 ## Specifications
@@ -49,10 +54,5 @@ for (const [index, fragment] of value.entries()) {
 
 ## See also
 
-- {{domxref("CSSUnparsedValue.CSSUnparsedValue", "CSSUnparsedValue()")}}
-- {{domxref("CSSUnparsedValue.forEach()")}}
-- {{domxref("CSSUnparsedValue.keys()")}}
-- {{domxref("CSSUnparsedValue.length")}}
-- {{domxref("CSSUnparsedValue.values()")}}
-- [Using the CSS Typed OM](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
-- [CSS Typed Object Model API](/en-US/docs/Web/API/CSS_Typed_OM_API)
+- [Using CSS custom properties (variables)](/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties)
+- [Using the CSS Typed Object Model](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
