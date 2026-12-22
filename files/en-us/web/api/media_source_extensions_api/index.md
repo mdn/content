@@ -34,7 +34,7 @@ The [MSE Byte Stream Format Registry](https://w3c.github.io/mse-byte-stream-form
 - [MPEG-2 Transport Streams](https://w3c.github.io/mse-byte-stream-format-mp2t/): `audio/mp2t` and `video/mp2t`.
 - [MPEG audio](https://w3c.github.io/mse-byte-stream-format-mpeg-audio/): `audio/mpeg` for MP3 and the other MPEG-1, MPEG-2, and MPEG-2.5 audio layers, and `audio/aac` for AAC audio in ADTS frames.
 
-You can check whether a type (and its codecs) is supported on the current browser using {{domxref("MediaSource.isTypeSupported_static", "MediaSource.isTypeSupported()")}}, before passing it to {{domxref("MediaSource.addSourceBuffer()")}}.
+Browsers aren't required to support any particular format or codec. MP4 with H.264 video and AAC audio is widely supported, for example `video/mp4; codecs="avc1.42E01E, mp4a.40.2"`. You can check whether a type (and its codecs) is supported on the current browser using {{domxref("MediaSource.isTypeSupported_static", "MediaSource.isTypeSupported()")}}, before passing it to {{domxref("MediaSource.addSourceBuffer()")}}.
 
 The MPEG audio formats differ from the others in two ways:
 
