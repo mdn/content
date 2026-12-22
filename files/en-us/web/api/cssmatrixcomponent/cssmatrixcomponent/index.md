@@ -85,29 +85,6 @@ console.log(component.toMatrix().toString()); // "matrix(1, 0, 0, 1, 10, 20)"
 The matrix keeps the distance of `50` along the z-axis in `m43`.
 Because the object represents a 2D transform, {{domxref("CSSTransformComponent.toMatrix()", "toMatrix()")}} returns a 2D matrix without it.
 
-### Passing values of the wrong type
-
-This example passes values that aren't a `DOMMatrixReadOnly` or `DOMMatrix`.
-
-```js
-try {
-  new CSSMatrixComponent([2, 0, 0, 2, 20, 10]);
-} catch (e) {
-  console.log(e.name); // "TypeError"
-}
-
-try {
-  new CSSMatrixComponent("matrix(2, 0, 0, 2, 20, 10)");
-} catch (e) {
-  console.log(e.name); // "TypeError"
-}
-```
-
-The first call throws because the constructor doesn't create a matrix from an array of numbers.
-The second call throws because it doesn't create one from a CSS string either.
-To use either value, pass it to the {{domxref("DOMMatrix.DOMMatrix", "DOMMatrix()")}} constructor first.
-`DOMMatrix()` accepts a CSS string only in a window, not in a worker.
-
 ## Specifications
 
 {{Specifications}}
