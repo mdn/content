@@ -20,12 +20,12 @@ forEach(callbackFn, thisArg)
 ### Parameters
 
 - `callbackFn`
-  - : The function to execute for each element, taking three arguments:
+  - : The function to execute for each item. It's called with the following arguments:
     - `currentValue`
-      - : The item being processed.
-    - `index` {{optional_inline}}
-      - : The index of the current element being processed.
-    - `array` {{optional_inline}}
+      - : The item being processed, which is either a string or a {{domxref("CSSVariableReferenceValue")}}.
+    - `index`
+      - : The index of the item being processed.
+    - `array`
       - : The `CSSUnparsedValue` that `forEach()` is being called on.
 - `thisArg` {{optional_inline}}
   - : Value to use as `this` when executing `callbackFn`.
@@ -38,15 +38,19 @@ None ({{jsxref("undefined")}}).
 
 ### Iterating with forEach()
 
-```js
-const value = new CSSUnparsedValue(["1em", "#445566", "-45px"]);
+This example creates a `CSSUnparsedValue` for `10px var(--gap)`, then logs the index and value of each item.
 
-value.forEach((fragment, index) => {
-  console.log(index, fragment);
+```js
+const value = new CSSUnparsedValue([
+  "10px ",
+  new CSSVariableReferenceValue("--gap"),
+]);
+
+value.forEach((item, index) => {
+  console.log(index, item);
 });
-// 0 "1em"
-// 1 "#445566"
-// 2 "-45px"
+// 0 "10px "
+// 1 CSSVariableReferenceValue {variable: "--gap", fallback: null}
 ```
 
 ## Specifications
@@ -59,10 +63,5 @@ value.forEach((fragment, index) => {
 
 ## See also
 
-- {{domxref("CSSUnparsedValue.CSSUnparsedValue", "CSSUnparsedValue()")}}
-- {{domxref("CSSUnparsedValue.entries()")}}
-- {{domxref("CSSUnparsedValue.keys()")}}
-- {{domxref("CSSUnparsedValue.length")}}
-- {{domxref("CSSUnparsedValue.values()")}}
-- [Using the CSS Typed OM](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
-- [CSS Typed Object Model API](/en-US/docs/Web/API/CSS_Typed_OM_API)
+- [Using CSS custom properties (variables)](/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties)
+- [Using the CSS Typed Object Model](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
