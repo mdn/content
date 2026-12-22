@@ -20,6 +20,9 @@ Use the event name in {{domxref("EventTarget/addEventListener", "addEventListene
 addEventListener("compositionend", (event) => { })
 ```
 
+> [!NOTE]
+> There is no `compositionend` event handler property for this event.
+
 ## Event type
 
 A {{domxref("CompositionEvent")}}. Inherits from {{domxref("UIEvent")}} and {{domxref("Event")}}.
