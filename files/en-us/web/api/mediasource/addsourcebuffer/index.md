@@ -20,8 +20,9 @@ addSourceBuffer(mimeType)
 ### Parameters
 
 - `mimeType`
-  - : A string specifying the MIME type of the {{domxref("SourceBuffer")}} to create and add to the {{domxref("MediaSource")}}.
-    This is the {{Glossary("MIME type")}} of a [byte stream format](/en-US/docs/Web/API/Media_Source_Extensions_API#byte_stream_formats), optionally with a [`codecs` parameter](/en-US/docs/Web/Media/Guides/Formats/codecs_parameter).
+  - : A string specifying the {{Glossary("MIME type")}} of the data that will be appended to the new {{domxref("SourceBuffer")}}.
+    This must be the type of a supported [byte stream format](/en-US/docs/Web/API/Media_Source_Extensions_API#byte_stream_formats), optionally with a [`codecs` parameter](/en-US/docs/Web/Media/Guides/Formats/codecs_parameter).
+    For example, `video/mp4; codecs="avc1.42E01E, mp4a.40.2"` specifies MP4 with H.264 video and AAC audio, which is widely supported.
 
 ### Return value
 
