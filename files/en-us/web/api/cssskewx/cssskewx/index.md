@@ -46,28 +46,6 @@ console.log(skewX.toString()); // "skewX(0.1turn)"
 The new skew is 2D, like every skew, and its string form keeps the angle in turns.
 An angle of `0.1turn` is 36 degrees, a tenth of a full turn.
 
-### Passing values of the wrong type
-
-This example passes values that don't match the type the constructor accepts.
-
-```js
-try {
-  new CSSSkewX(CSS.px(10));
-} catch (e) {
-  console.log(e.name); // "TypeError"
-}
-
-try {
-  new CSSSkewX(CSS.number(0));
-} catch (e) {
-  console.log(e.name); // "TypeError"
-}
-```
-
-The first call throws because a length isn't an angle.
-The second call throws because a number isn't an angle, even when it's `0`.
-For an angle of zero, pass `CSS.deg(0)` instead.
-
 ## Specifications
 
 {{Specifications}}
