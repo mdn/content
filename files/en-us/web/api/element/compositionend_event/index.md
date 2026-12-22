@@ -21,7 +21,7 @@ addEventListener("compositionend", (event) => { })
 ```
 
 > [!NOTE]
-> There is no `compositionend` event handler property for this event.
+> There is no `oncompositionend` event handler property for this event.
 
 ## Event type
 

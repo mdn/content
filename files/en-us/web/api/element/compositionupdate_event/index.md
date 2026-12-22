@@ -21,7 +21,7 @@ addEventListener("compositionupdate", (event) => { })
 ```
 
 > [!NOTE]
-> There is no `compositionupdate` event handler property for this event.
+> There is no `oncompositionupdate` event handler property for this event.
 
 ## Event type
 
