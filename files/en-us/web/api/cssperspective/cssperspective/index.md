@@ -68,27 +68,6 @@ console.log(fromKeyword.toString()); // "perspective(none)"
 
 Both objects represent `perspective(none)`, which applies no perspective.
 
-### Passing values the constructor rejects
-
-This example passes a value that isn't a length, and a keyword other than `none`.
-
-```js
-try {
-  new CSSPerspective(CSS.percent(50));
-} catch (e) {
-  console.log(e.name); // "TypeError"
-}
-
-try {
-  new CSSPerspective("auto");
-} catch (e) {
-  console.log(e.name); // "TypeError"
-}
-```
-
-The first call throws because a percentage isn't a length.
-The second call throws because `none` is the only keyword the constructor accepts.
-
 ## Specifications
 
 {{Specifications}}
