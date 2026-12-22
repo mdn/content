@@ -68,28 +68,6 @@ console.log(scale.toString()); // "scale3d(2, 0.5, 3)"
 
 Because a `z` value was passed, the scale is 3D, and {{domxref("CSSTransformComponent.toString()", "toString()")}} returns a string in the `scale3d()` form.
 
-### Passing values of the wrong type
-
-This example passes values that don't match the types the constructor accepts.
-
-```js
-try {
-  new CSSScale(CSS.px(2), 1);
-} catch (e) {
-  console.log(e.name); // "TypeError"
-}
-
-try {
-  new CSSScale(1, 1, CSS.percent(50));
-} catch (e) {
-  console.log(e.name); // "TypeError"
-}
-```
-
-The first call throws because a length isn't a `<number>`.
-The second call throws because a percentage isn't a `<number>`.
-To represent `scale(50%)`, pass `0.5` instead of `CSS.percent(50)`.
-
 ## Specifications
 
 {{Specifications}}
