@@ -40,7 +40,7 @@ A new {{domxref("CSSMatrixComponent")}} object.
 
 ### Creating a 2D matrix component
 
-This example creates a `CSSMatrixComponent` from a 2D matrix and logs its `is2D` property and string form.
+This example creates a `CSSMatrixComponent` from a 2D matrix and logs the component's `is2D` property and string form.
 
 ```js
 const component = new CSSMatrixComponent(new DOMMatrix([2, 0, 0, 2, 20, 10]));
@@ -50,11 +50,12 @@ console.log(component.toString()); // "matrix(2, 0, 0, 2, 20, 10)"
 ```
 
 The matrix is 2D because it was created from six values, so the new object's `is2D` property is `true`.
-Its `a` and `d` values of `2` double the size of an element, and its `e` and `f` values move it 20 pixels along the x-axis and 10 pixels along the y-axis.
+The matrix's `a` and `d` values of `2` double the size of an element.
+Its `e` and `f` values move the element 20 pixels along the x-axis and 10 pixels along the y-axis.
 
 ### Creating a 3D matrix component
 
-This example creates a `CSSMatrixComponent` from a 3D matrix and logs its `is2D` property and string form.
+This example creates a `CSSMatrixComponent` from a 3D matrix and logs the component's `is2D` property and string form.
 
 ```js
 const component = new CSSMatrixComponent(new DOMMatrix().translate(0, 0, 50));
@@ -69,7 +70,7 @@ The new object's `is2D` property is `false`, and {{domxref("CSSTransformComponen
 
 ### Setting `is2D` with the `options` parameter
 
-This example creates a `CSSMatrixComponent` from a 3D matrix, but uses the `is2D` option to make it represent a 2D transform.
+This example creates a `CSSMatrixComponent` from a 3D matrix but uses the `is2D` option to make it represent a 2D transform.
 
 ```js
 const component = new CSSMatrixComponent(
