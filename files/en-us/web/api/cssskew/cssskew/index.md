@@ -60,28 +60,6 @@ console.log(skew.toString()); // "skew(0.1turn)"
 The string form leaves out `ay`, because its value is `0deg`.
 An angle of `0.1turn` is 36 degrees, a tenth of a full turn.
 
-### Passing values of the wrong type
-
-This example passes values that don't match the types the constructor accepts.
-
-```js
-try {
-  new CSSSkew(CSS.px(10), CSS.deg(0));
-} catch (e) {
-  console.log(e.name); // "TypeError"
-}
-
-try {
-  new CSSSkew(CSS.deg(20), CSS.number(0));
-} catch (e) {
-  console.log(e.name); // "TypeError"
-}
-```
-
-The first call throws because a length isn't an angle.
-The second call throws because a number isn't an angle, even when it's `0`.
-To skew only along the x-axis, pass `CSS.deg(0)` for `ay` instead.
-
 ## Specifications
 
 {{Specifications}}
