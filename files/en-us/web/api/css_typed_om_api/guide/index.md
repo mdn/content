@@ -234,7 +234,7 @@ There are other types available:
 - An {{cssxref("image")}} will return a {{domxref('CSSImageValue')}}.
 - A {{cssxref("&lt;color&gt;")}} would return a {{domxref('CSSStyleValue')}}.
 - A {{cssxref('transform')}} returns a `CSSTransformValue`.
-- A [custom property](/en-US/docs/Web/CSS/Reference/Properties/--*) returns a {{domxref('CSSUnparsedValue')}}.
+- A [custom property](/en-US/docs/Web/CSS/Reference/Properties/--*) usually returns a {{domxref('CSSUnparsedValue')}}.
 
 You can use a `CSSUnitValue` or `CSSKeywordValue` to create other objects.
 
@@ -256,7 +256,7 @@ Let's examine a CSS example with several custom properties, transforms, `calc()`
   --main-color: hsl(198 43% 42%);
   --black: hsl(0 0% 16%);
   --white: hsl(0 0% 97%);
-  --unit: 1.2rem;
+  --unit: 1.5rem;
 }
 
 button {
@@ -297,23 +297,23 @@ The following examples reference `allComputedStyles`:
 
 ### CSSUnparsedValue
 
-The {{domxref('CSSUnparsedValue')}} represents [custom properties](/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties):
+A {{domxref('CSSUnparsedValue')}} can represent the value of a [custom property](/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties):
 
 ```js
 // CSSUnparsedValue
 const unit = allComputedStyles.get("--unit");
 
-console.log(unit); // CSSUnparsedValue {0: " 1.2rem", length: 1}
-console.log(unit[0]); // " 1.2rem"
+console.log(unit); // CSSUnparsedValue {0: "1.5rem", length: 1}
+console.log(unit[0]); // "1.5rem"
 ```
 
-When we invoke `get()`, a custom property of type `CSSUnparsedValue` is returned. Note the space before the `1.2rem`. To get a unit and value, we need a `CSSUnitValue`, which we can retrieve using the `CSSStyleValue.parse()` method on the `CSSUnparsedValue`.
+When we call `get()` with the name of the custom property, it returns a `CSSUnparsedValue`. To get a unit and value, we need a `CSSUnitValue`, which we can create by passing the `CSSUnparsedValue` to {{domxref("CSSNumericValue/parse_static", "CSSNumericValue.parse()")}}.
 
 ```js
 const parsedUnit = CSSNumericValue.parse(unit);
-console.log(parsedUnit); // CSSUnitValue {value: 1.2, unit: "rem"}
+console.log(parsedUnit); // CSSUnitValue {value: 1.5, unit: "rem"}
 console.log(parsedUnit.unit); // "rem"
-console.log(parsedUnit.value); // 1.2
+console.log(parsedUnit.value); // 1.5
 ```
 
 ### CSSMathSum
