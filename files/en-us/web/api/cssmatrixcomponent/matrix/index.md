@@ -22,7 +22,7 @@ A {{domxref("DOMMatrix")}}.
 
 ## Description
 
-You can change the values of the `DOMMatrix` directly, or use its methods, such as {{domxref("DOMMatrix.rotateSelf", "rotateSelf()")}}, to add transforms to it.
+You can change the values of the `DOMMatrix` directly or use its methods, such as {{domxref("DOMMatrix.rotateSelf", "rotateSelf()")}}, to add transforms to it.
 To replace the matrix, set the property to a new `DOMMatrix`.
 To use the values of a `DOMMatrixReadOnly`, pass it to {{domxref("DOMMatrix.fromMatrix_static", "DOMMatrix.fromMatrix()")}}, which returns a `DOMMatrix` with the same values.
 
@@ -31,10 +31,10 @@ To use a 3D matrix on an object whose `is2D` property is `true`, change `is2D` t
 
 ## Examples
 
-### Changing and replacing the matrix
+### Updating the matrix
 
-This example creates a matrix component, then changes one value of its matrix and logs the component's string form.
-It then replaces the matrix with a new 2D matrix, and then with a 3D matrix, and sets the component's `is2D` to `false` so that the 3D matrix takes effect.
+This example updates the matrix in three ways: by changing one of its values, by replacing it with another 2D matrix, and by replacing it with a 3D matrix.
+It logs the component's string form each time.
 
 ```js
 const component = new CSSMatrixComponent(new DOMMatrix([1, 0, 0, 1, 0, 0]));
@@ -59,7 +59,7 @@ console.log(component.toString());
 
 Setting `e` to `50` would move an element 50 pixels along the x-axis.
 The `a` and `d` values of `2` in the second matrix would double the size of an element instead.
-The third matrix would move an element 50 pixels along the z-axis, but `is2D` stays `true` until it's set to `false`.
+The third matrix would move an element 50 pixels along the z-axis, but only after `is2D` is set to `false`.
 
 ## Specifications
 
