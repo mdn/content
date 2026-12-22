@@ -26,7 +26,7 @@ requestReferenceSpace(referenceSpaceType)
 
 - `type`
   - : A string specifying the type of reference space for which an instance is to be returned.
-    The string must be one of the [reference space types](/en-US/docs/Web/API/XRReferenceSpace#reference_space_types): `bounded-floor`, `local`, `local-floor`, `unbounded` or `viewer`.
+    The string must be one of the [reference space types](/en-US/docs/Web/API/XRReferenceSpace#reference_space_types): `bounded-floor`, `local`, `local-floor`, `unbounded`, or `viewer`.
 
 ### Return value
 
@@ -39,7 +39,7 @@ returned promise with a {{domxref("DOMException")}} whose name is found in the l
 below:
 
 - `NotSupportedError` {{domxref("DOMException")}}
-  - : The requested reference space type is not supported by the device, or was not enabled as a feature when the session was created.
+  - : The requested reference space type was not enabled as a feature when the session was created, or isn't available for this device or session mode.
 
 ## Specifications
 

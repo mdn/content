@@ -75,12 +75,12 @@ following:
 
 ## Session features
 
-The following session features and reference spaces can be requested, either as `optionalFeatures` or `requiredFeatures`. The reference space types are described in more detail in [Reference space types](/en-US/docs/Web/API/XRReferenceSpace#reference_space_types).
+The following session features and reference spaces can be requested, either as `optionalFeatures` or `requiredFeatures`. The reference space types are described in more detail in the [Reference space types](/en-US/docs/Web/API/XRReferenceSpace#reference_space_types) section of the {{domxref("XRReferenceSpace")}} page.
 
 - `anchors`
   - : Enable use of {{domxref("XRAnchor")}} objects.
 - `bounded-floor`
-  - : Enable a reference space for room-scale experiences, where the user walks around within a set area.
+  - : Enable a reference space for room-scale experiences in which the user can walk around within a set area. Its origin is on the floor.
 - `depth-sensing`
   - : Enable the ability to obtain depth information using {{domxref("XRDepthInformation")}} objects.
 - `dom-overlay`
@@ -94,13 +94,13 @@ The following session features and reference spaces can be requested, either as 
 - `light-estimation`
   - : Enable the ability to estimate environmental lighting conditions using {{domxref("XRLightEstimate")}} objects.
 - `local`
-  - : Enable a reference space for seated experiences, where the user stays in one spot. This feature is always enabled for immersive sessions.
+  - : Enable a reference space for seated experiences in which the user must stay in one spot. This feature is always enabled for immersive sessions.
 - `local-floor`
-  - : Enable a reference space for standing experiences, where the user stays in one spot and the origin is on the floor.
+  - : Enable a reference space for standing experiences in which the user must stay in one spot. Its origin is on the floor.
 - `secondary-views`
   - : Enable {{domxref("XRView")}} objects to be secondary views. This can be used for first-person observer views used for video capture, or "quad views" where there are two views per eye, with differing resolution and fields of view.
 - `unbounded`
-  - : Enable a reference space for experiences where the user walks freely around their environment, possibly a long way from where they started.
+  - : Enable a reference space for experiences in which the user can walk freely around their environment.
 - `viewer`
   - : Enable a reference space whose origin tracks the viewer's position and orientation. This feature is always enabled.
 
