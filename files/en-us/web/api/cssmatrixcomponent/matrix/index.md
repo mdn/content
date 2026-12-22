@@ -14,9 +14,17 @@ A single matrix can combine several transforms, such as a scale, a rotation, and
 ## Value
 
 A {{domxref("DOMMatrix")}}.
-You can change the values of this object directly, or use its methods, such as {{domxref("DOMMatrix.rotateSelf", "rotateSelf()")}}, to add transforms to it.
+
+### Exceptions
+
+- {{jsxref("TypeError")}}
+  - : The property is set to a value that isn't a {{domxref("DOMMatrix")}}, such as a {{domxref("DOMMatrixReadOnly")}}.
+
+## Description
+
+You can change the values of the `DOMMatrix` directly, or use its methods, such as {{domxref("DOMMatrix.rotateSelf", "rotateSelf()")}}, to add transforms to it.
 To replace the matrix, set the property to a new `DOMMatrix`.
-Setting it to any other type of value, including a {{domxref("DOMMatrixReadOnly")}}, throws a {{jsxref("TypeError")}}.
+To use the values of a `DOMMatrixReadOnly`, pass it to {{domxref("DOMMatrix.fromMatrix_static", "DOMMatrix.fromMatrix()")}}, which returns a `DOMMatrix` with the same values.
 
 Setting this property doesn't change the inherited {{domxref("CSSTransformComponent.is2D", "is2D")}} property.
 To use a 3D matrix on an object whose `is2D` property is `true`, change `is2D` to `false` as well, so that the 3D values take effect.
@@ -52,23 +60,6 @@ console.log(component.toString());
 Setting `e` to `50` would move an element 50 pixels along the x-axis.
 The `a` and `d` values of `2` in the second matrix would double the size of an element instead.
 The third matrix would move an element 50 pixels along the z-axis, but `is2D` stays `true` until it's set to `false`.
-
-### Setting a value of the wrong type
-
-This example tries to set the `matrix` property to a {{domxref("DOMMatrixReadOnly")}}.
-
-```js
-const component = new CSSMatrixComponent(new DOMMatrix());
-
-try {
-  component.matrix = new DOMMatrixReadOnly([2, 0, 0, 2, 0, 0]);
-} catch (e) {
-  console.log(e.name); // "TypeError"
-}
-```
-
-The assignment throws because the property accepts only a `DOMMatrix`.
-To use the values of a `DOMMatrixReadOnly`, pass it to {{domxref("DOMMatrix.fromMatrix_static", "DOMMatrix.fromMatrix()")}}, which returns a `DOMMatrix` with the same values.
 
 ## Specifications
 
