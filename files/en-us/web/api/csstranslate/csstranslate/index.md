@@ -66,27 +66,6 @@ console.log(translate.toString()); // "translate3d(10px, 20px, 30px)"
 
 Because a `z` value was passed, the translation is 3D, and {{domxref("CSSTransformComponent.toString()", "toString()")}} returns a string in the `translate3d()` form.
 
-### Passing values of the wrong type
-
-This example passes values that don't match the types the constructor accepts.
-
-```js
-try {
-  new CSSTranslate(CSS.deg(10), CSS.px(0));
-} catch (e) {
-  console.log(e.name); // "TypeError"
-}
-
-try {
-  new CSSTranslate(CSS.px(10), CSS.px(0), CSS.percent(5));
-} catch (e) {
-  console.log(e.name); // "TypeError"
-}
-```
-
-The first call throws because an angle isn't a length or percentage.
-The second call throws because `z` must be a length, and a percentage isn't one.
-
 ## Specifications
 
 {{Specifications}}
