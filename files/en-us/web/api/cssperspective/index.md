@@ -30,7 +30,7 @@ _Also inherits methods from its parent interface, {{domxref("CSSTransformCompone
 ## Description
 
 A `CSSPerspective` represents a {{cssxref("transform-function/perspective", "perspective()")}} function, which is one of the {{cssxref("transform-function")}}s that can make up the value of the `transform` property.
-A {{domxref("CSSTransformValue")}} represents the whole value, and contains a `CSSPerspective` for each `perspective()` function, along with objects for any other transform functions.
+A {{domxref("CSSTransformValue")}} represents the whole value and contains a `CSSPerspective` for each `perspective()` function, along with objects for any other transform functions.
 
 A perspective makes the parts of an element that are closer to the viewer look larger, and the parts that are farther away look smaller.
 The `length` property is the distance between the viewer and the z=0 plane, which is the flat surface where an element sits before any 3D transform moves it toward or away from the viewer.
@@ -101,7 +101,8 @@ First, we define the box and the button that changes its perspective.
 
 The following CSS styles the box.
 The margin leaves room for the parts of the box that look larger.
-The box starts with `perspective(200px) rotateY(45deg)`, which turns it 45 degrees around its vertical axis and shows it as if seen from 200 pixels away (so the JavaScript has an initial perspective to read).
+The box starts with `perspective(200px) rotateY(45deg)`, which turns it 45 degrees around its vertical axis and shows it as if seen from 200 pixels away.
+Setting a perspective in the CSS gives the JavaScript an initial value to read.
 The `transition` property animates each change to the perspective.
 
 ```css
