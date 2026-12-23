@@ -140,11 +140,25 @@ In both cases, the general approach to defense is the same, and we'll go into th
 
 ## Dangling markup injection
 
-Dangling markup injection can expose page content even when an attacker cannot execute JavaScript. If untrusted input is inserted into HTML without appropriate encoding, an attacker may be able to open an element attribute and leave its quoted value unterminated. The browser can then interpret subsequent page content as part of the attribute. If the attribute contains a resource URL, the browser may send that content to the destination when it requests the resource.
+Dangling markup injection can expose page content without executing JavaScript. Unlike an injection that adds a `script` element or an event handler, it can rely on the HTML parser treating subsequent content as part of an unterminated attribute.
 
-To prevent this, use context-appropriate [output encoding](#output_encoding) when inserting untrusted data into HTML. Quote attribute values and validate URLs before using them as resource destinations. A content security policy that restricts resource destinations can provide an additional layer of protection.
+For example, suppose a page inserts untrusted text into HTML and later displays a private message:
 
-For more information, see [Dangling markup injection](https://portswigger.net/web-security/cross-site-scripting/dangling-markup) in PortSwigger's Web Security Academy.
+```html
+<p>Search: USER_INPUT</p>
+<p>Private message: example message</p>
+```
+
+If the input is `<img src="/collect?data=`, the resulting markup is:
+
+```html
+<p>Search: <img src="/collect?data=</p>
+<p>Private message: example message</p>
+```
+
+The opening quote in `src` has no matching closing quote in this fragment. If a later quote closes the attribute, the browser can treat the intervening text as part of the image URL. A request to an attacker-controlled destination could then disclose that text. Whether a request is made depends on the surrounding markup and browser behavior. Other URL-bearing attributes can also be relevant.
+
+Prevent this by using context-appropriate [output encoding](#output_encoding) for untrusted input and avoiding HTML parsing when inserting plain text. Quote attribute values and validate URLs before using them as resource destinations. A content security policy that restricts resource destinations can provide additional protection.
 
 ## Defenses against XSS
 
