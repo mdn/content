@@ -102,6 +102,19 @@ Some common authentication schemes include:
 
 Schemes can differ in security strength and in their availability in client or server software.
 
+### DPoP
+
+With the `DPoP` scheme, an OAuth 2.0 access token is bound to a key pair held by the client.
+Every request carries a signed proof JWT in the {{HTTPHeader("DPoP")}} header next to the token in the {{HTTPHeader("Authorization")}} header:
+
+```http
+Authorization: DPoP <access-token>
+DPoP: <proof-jwt>
+```
+
+A server can require a nonce and send it in the {{HTTPHeader("DPoP-Nonce")}} response header; the client then includes it in its next proof.
+The `DPoP` scheme is defined in {{rfc(9449)}}.
+
 The "Basic" authentication scheme offers very poor security, but is widely supported and easy to set up.
 It is introduced in more detail below.
 
