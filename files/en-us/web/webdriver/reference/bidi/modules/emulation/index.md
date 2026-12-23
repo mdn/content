@@ -11,11 +11,14 @@ The **`emulation`** module contains commands for overriding the behavior of cert
 
 ## Commands
 
+- [`emulation.setForcedColorsModeThemeOverride`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/emulation/setForcedColorsModeThemeOverride)
 - [`emulation.setGeolocationOverride`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/emulation/setGeolocationOverride)
 - [`emulation.setLocaleOverride`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/emulation/setLocaleOverride)
 - [`emulation.setMediaFeaturesOverride`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/emulation/setMediaFeaturesOverride)
 - [`emulation.setScreenOrientationOverride`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/emulation/setScreenOrientationOverride)
 - [`emulation.setScreenSettingsOverride`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/emulation/setScreenSettingsOverride)
+- [`emulation.setScrollbarTypeOverride`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/emulation/setScrollbarTypeOverride)
+- [`emulation.setTextLayoutModeOverride`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/emulation/setTextLayoutModeOverride)
 - [`emulation.setTimezoneOverride`](/en-US/docs/Web/WebDriver/Reference/BiDi/Modules/emulation/setTimezoneOverride)
 
 ## Specifications
