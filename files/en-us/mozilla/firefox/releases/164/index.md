@@ -72,7 +72,9 @@ Firefox 164 is the current [Nightly version of Firefox](https://www.firefox.com/
 
 ## Changes for add-on developers
 
-<!-- ### Removals -->
+### Removals
+
+- The `urlClassification` property is no longer included in the `details` passed to {{WebExtAPIRef("webRequest")}} event listeners and {{WebExtAPIRef("proxy.onRequest")}} listeners, and `webRequest.UrlClassificationFlags` is no longer defined. Setting the `extensions.webRequest.urlClassification.enabled` preference to `true` temporarily restores them, but the preference will be removed in a future release. ([Firefox bug 2089613](https://bugzil.la/2089613))
 
 <!-- ### Other -->
 

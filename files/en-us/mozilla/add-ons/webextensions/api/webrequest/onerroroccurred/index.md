@@ -60,6 +60,18 @@ Events have three functions:
   - : `string`. URL of the document in which the resource will be loaded. For example, if the web page at "https\://example.com" contains an image or an iframe, then the `documentUrl` for the image or iframe will be "https\://example.com". For a top-level document, `documentUrl` is undefined.
 - `error`
   - : `string`. The error description. This string is an internal error string, may vary from one browser to another, and is not guaranteed to stay the same between releases.
+
+    In Firefox, if Tracking Protection blocks the request, `error` is one of these codes:
+    - `NS_ERROR_MALWARE_URI` indicating a malware URI.
+    - `NS_ERROR_PHISHING_URI` indicating a phishing URI.
+    - `NS_ERROR_TRACKING_URI` indicating a tracking URI.
+    - `NS_ERROR_UNWANTED_URI` indicating an unwanted URI.
+    - `NS_ERROR_BLOCKED_URI` indicating a blocked URI.
+    - `NS_ERROR_HARMFUL_URI` indicating a harmful URI.
+    - `NS_ERROR_FINGERPRINTING` indicating a fingerprinting URI.
+    - `NS_ERROR_CRYPTOMINING_URI` indicating a cryptomining URI.
+    - `NS_ERROR_SOCIALTRACKING_URI` indicating a social tracking URI.
+
 - `frameId`
   - : `integer`. Zero if the request happens in the main frame; a positive value is the ID of a subframe in which the request happens. If the document of a (sub-)frame is loaded (`type` is `main_frame` or `sub_frame`), `frameId` indicates the ID of this frame, not the ID of the outer frame. Frame IDs are unique within a tab.
 - `frameType`
@@ -115,36 +127,8 @@ Events have three functions:
   - : {{WebExtAPIRef('webRequest.ResourceType')}}. The type of resource being requested: for example, "image", "script", "stylesheet".
 - `url`
   - : `string`. Target of the request.
-- `urlClassification`
-  - : `object`. The type of tracking associated with the request, if the request is classified by [Firefox Tracking Protection](https://support.mozilla.org/en-US/kb/enhanced-tracking-protection-firefox-desktop). This is an object with these properties:
-    - `firstParty`
-      - : `array` of `string`. Classification flags for the request's first party.
-    - `thirdParty`
-      - : `array` of `string`. Classification flags for the request or its window hierarchy's third parties.
-
-    The classification flags include:
-    - `fingerprinting` and `fingerprinting_content`: indicates the request is involved in fingerprinting ("an origin found to fingerprint").
-      - `fingerprinting` indicates the domain is in the fingerprinting and tracking category. Examples of this type of domain include advertisers who want to associate a profile with the visiting user.
-      - `fingerprinting_content` indicates the domain is in the fingerprinting category but not the tracking category. Examples of this type of domain include payment providers who use fingerprinting techniques to identify the visiting user for anti-fraud purposes.
-    - `cryptomining` and `cryptomining_content`: similar to the fingerprinting category but for cryptomining resources.
-    - `tracking`, `tracking_ad`, `tracking_analytics`, `tracking_social`, and `tracking_content`: indicates the request is involved in tracking. `tracking` is any generic tracking request, the `ad`, `analytics`, `social`, and `content` suffixes identify the type of tracker.
-    - `emailtracking` and `emailtracking_content`: indicates the request is involved in tracking emails.
-    - `any_basic_tracking`: a meta flag that combines tracking and fingerprinting flags, excluding `tracking_content` and `fingerprinting_content`.
-    - `any_strict_tracking`: a meta flag that combines all tracking and fingerprinting flags.
-    - `any_social_tracking`: a meta flag that combines all social tracking flags.
-
-    You can find more information on tracker types on the [disconnect.me](https://disconnect.me/trackerprotection#categories_of_trackers) website. The `content` suffix indicates trackers that track and serve content. Blocking them protects users but can lead to sites breaking or elements not being displayed.
-
-    **Note** If Firefox Tracking Protection blocks the request an empty object is returned and `error` returns one of these codes:
-    - `NS_ERROR_MALWARE_URI` indicating a malware URI.
-    - `NS_ERROR_PHISHING_URI` indicating a phishing URI.
-    - `NS_ERROR_TRACKING_URI` indicating a tracking URI.
-    - `NS_ERROR_UNWANTED_URI` indicating an unwanted URI.
-    - `NS_ERROR_BLOCKED_URI` indicating a blocked URI.
-    - `NS_ERROR_HARMFUL_URI` indicating a harmful URI.
-    - `NS_ERROR_FINGERPRINTING` indicating a fingerprinting URI.
-    - `NS_ERROR_CRYPTOMINING_URI` indicating a cryptomining URI.
-    - `NS_ERROR_SOCIALTRACKING_URI` indicating a social tracking URI.
+- `urlClassification` {{deprecated_inline}}
+  - : `object`. The type of tracking associated with the request, if the request is classified by [Firefox Tracking Protection](https://support.mozilla.org/en-US/kb/enhanced-tracking-protection-firefox-desktop). An object with `firstParty` and `thirdParty` properties, each an array of classification flag strings. This property is considered removed from Firefox 164, but can be enabled by setting the `extensions.webRequest.urlClassification.enabled` preference to `true`. This preference will be removed in a future release. See [Firefox bug 2106427](https://bugzil.la/2106427) for more information.
 
 ## Examples
 

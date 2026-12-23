@@ -137,25 +137,8 @@ Events have three functions:
   - : {{WebExtAPIRef('webRequest.ResourceType')}}. The type of resource being requested: for example, "image", "script", "stylesheet".
 - `url`
   - : `string`. Target of the request.
-- `urlClassification`
-  - : `object`. The type of tracking associated with the request, if the request is classified by [Firefox Tracking Protection](https://support.mozilla.org/en-US/kb/enhanced-tracking-protection-firefox-desktop). This is an object with these properties:
-    - `firstParty`
-      - : `array` of `string`. Classification flags for the request's first party.
-    - `thirdParty`
-      - : `array` of `string`. Classification flags for the request or its window hierarchy's third parties.
-
-    The classification flags include:
-    - `fingerprinting` and `fingerprinting_content`: indicates the request is involved in fingerprinting ("an origin found to fingerprint").
-      - `fingerprinting` indicates the domain is in the fingerprinting and tracking category. Examples of this type of domain include advertisers who want to associate a profile with the visiting user.
-      - `fingerprinting_content` indicates the domain is in the fingerprinting category but not the tracking category. Examples of this type of domain include payment providers who use fingerprinting techniques to identify the visiting user for anti-fraud purposes.
-    - `cryptomining` and `cryptomining_content`: similar to the fingerprinting category but for cryptomining resources.
-    - `tracking`, `tracking_ad`, `tracking_analytics`, `tracking_social`, and `tracking_content`: indicates the request is involved in tracking. `tracking` is any generic tracking request, the `ad`, `analytics`, `social`, and `content` suffixes identify the type of tracker.
-    - `emailtracking` and `emailtracking_content`: indicates the request is involved in tracking emails.
-    - `any_basic_tracking`: a meta flag that combines tracking and fingerprinting flags, excluding `tracking_content` and `fingerprinting_content`.
-    - `any_strict_tracking`: a meta flag that combines all tracking and fingerprinting flags.
-    - `any_social_tracking`: a meta flag that combines all social tracking flags.
-
-    You can find more information on tracker types on the [disconnect.me](https://disconnect.me/trackerprotection#categories_of_trackers) website. The `content` suffix indicates trackers that track and serve content. Blocking them protects users but can lead to sites breaking or elements not being displayed.
+- `urlClassification` {{deprecated_inline}}
+  - : `object`. The type of tracking associated with the request, if the request is classified by [Firefox Tracking Protection](https://support.mozilla.org/en-US/kb/enhanced-tracking-protection-firefox-desktop). An object with `firstParty` and `thirdParty` properties, each an array of classification flag strings. This property is considered removed from Firefox 164, but can be enabled by setting the `extensions.webRequest.urlClassification.enabled` preference to `true`. This preference will be removed in a future release. See [Firefox bug 2106427](https://bugzil.la/2106427) for more information.
 
 ## Examples
 
