@@ -4,7 +4,6 @@ short-title: setScrollbarTypeOverride
 slug: Web/WebDriver/Reference/BiDi/Modules/emulation/setScrollbarTypeOverride
 page-type: webdriver-command
 browser-compat: webdriver.bidi.emulation.setScrollbarTypeOverride
-spec-urls: https://w3c.github.io/webdriver-bidi/#command-emulation-setScrollbarTypeOverride
 sidebar: webdriver
 ---
 
