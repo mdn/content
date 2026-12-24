@@ -8,33 +8,23 @@ browser-compat: api.SourceBuffer.mode
 
 {{APIRef("Media Source Extensions")}}{{AvailableInWorkers("window_and_dedicated")}}
 
-The **`mode`** property of the {{domxref("SourceBuffer")}}
-interface controls whether media segments can be appended to the
-`SourceBuffer` in any order, or in a strict sequence.
+The **`mode`** property of the {{domxref("SourceBuffer")}} interface controls whether media segments can be appended to the `SourceBuffer` in any order, or in a strict sequence.
 
 The two available values are:
 
-- `segments`: The media segment timestamps determine the order in which the
-  segments are played. The segments can be appended to the `SourceBuffer` in
-  any order.
-- `sequence`: The order in which the segments are appended to the
-  `SourceBuffer` determines the order in which they are played. Segment
-  timestamps are generated automatically for the segments that observe this order.
+- `segments`: The media segment timestamps determine the order in which the segments are played.
+  The segments can be appended to the `SourceBuffer` in any order.
+- `sequence`: The order in which the segments are appended to the `SourceBuffer` determines the order in which they are played.
+  Segment timestamps are generated automatically for the segments that observe this order.
 
-The mode value is initially set when the `SourceBuffer` is created using
-`MediaSource.addSourceBuffer()`. If timestamps already exist for the media
-segments, then the value will be set to `segments`; if they don't, then the
-value will be set to `sequence`.
+The mode value is initially set when the `SourceBuffer` is created using {{domxref("MediaSource.addSourceBuffer()")}}.
+It depends on the [byte stream format](/en-US/docs/Web/API/Media_Source_Extensions_API#byte_stream_formats) of the media: it is `sequence` for formats in which the browser generates the timestamps (`audio/mpeg` and `audio/aac`), and `segments` for all other formats.
 
-If you try to set the `mode` property value to `segments` when
-the initial value is `sequence`, an exception will be thrown. The existing
-segment order must be maintained in `sequence` mode. You can, however, change
-the value from `segments` to `sequence`. It just means the play
-order will be fixed, and new timestamps generated to reflect this.
+For formats in which the browser generates the timestamps, the value can't be changed to `segments`.
+You can, however, change the value from `segments` to `sequence`.
+Segments appended after the change play in the order in which they are appended, and new timestamps are generated to reflect this order.
 
-This property cannot be changed during while the `SourceBuffer` is
-processing either an {{domxref("SourceBuffer.appendBuffer","appendBuffer()")}} or
-{{domxref("SourceBuffer.remove","remove()")}} call.
+This property cannot be changed during while the `SourceBuffer` is processing either an {{domxref("SourceBuffer.appendBuffer","appendBuffer()")}} or {{domxref("SourceBuffer.remove","remove()")}} call.
 
 ## Value
 
@@ -44,9 +34,6 @@ A string.
 
 The following exceptions may be thrown when setting a new value for this property:
 
-- `InvalidAccessError` {{domxref("DOMException")}}
-  - : Thrown if an attempt was made to set the value to `segments` when the
-    initial value is `sequence`.
 - `InvalidStateError` {{domxref("DOMException")}}
   - : Thrown if the {{domxref("SourceBuffer")}} object is being updated (i.e.,
     its {{domxref("SourceBuffer.updating")}} property is
@@ -54,6 +41,8 @@ The following exceptions may be thrown when setting a new value for this propert
     `SourceBuffer` is incomplete, or this
     `SourceBuffer` has been removed from the
     {{domxref("MediaSource")}}.
+- {{jsxref("TypeError")}}
+  - : Thrown if an attempt was made to set the value to `segments` for a [byte stream format](/en-US/docs/Web/API/Media_Source_Extensions_API#byte_stream_formats) in which the browser generates the timestamps, such as `audio/mpeg` or `audio/aac`.
 
 ## Examples
 

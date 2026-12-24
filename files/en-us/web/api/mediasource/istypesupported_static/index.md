@@ -8,7 +8,7 @@ browser-compat: api.MediaSource.isTypeSupported_static
 
 {{APIRef("Media Source Extensions")}}{{AvailableInWorkers("window_and_dedicated")}}
 
-The **`MediaSource.isTypeSupported()`** static method returns a boolean value which is `true` if the given MIME type and (optional) codec are _likely_ to be supported by the current {{Glossary("user agent")}}.
+The **`isTypeSupported()`** static method of the {{domxref("MediaSource")}} interface returns a boolean value which is `true` if the given MIME type and (optional) codec are _likely_ to be supported by the current {{Glossary("user agent")}}.
 
 That is, if it can successfully create {{domxref("SourceBuffer")}} objects for that media type.
 If the returned value is `false`, then the user agent is certain that it _cannot_ access media of the specified format.
@@ -22,7 +22,7 @@ MediaSource.isTypeSupported(type)
 ### Parameters
 
 - `type`
-  - : A string specifying the MIME type of the media and (optionally) a [`codecs` parameter](/en-US/docs/Web/Media/Guides/Formats/codecs_parameter) containing a comma-separated list of the supported codecs.
+  - : A string specifying the MIME type of a [byte stream format](/en-US/docs/Web/API/Media_Source_Extensions_API#byte_stream_formats) and (optionally) a [`codecs` parameter](/en-US/docs/Web/Media/Guides/Formats/codecs_parameter) containing a comma-separated list of the supported codecs.
 
 ### Return value
 
