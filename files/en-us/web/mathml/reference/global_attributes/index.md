@@ -18,9 +18,9 @@ In addition to the basic MathML global attributes, the following global attribut
 
 ## List of global attributes
 
-- [`autofocus`](/en-US/docs/Web/MathML/Reference/Global_attributes/autofocus)
+- [`autofocus`](#global_attributes_shared_with_html)
   - : A boolean attribute that indicates that the element should be focused on page load.
-- [`class`](/en-US/docs/Web/MathML/Reference/Global_attributes/class)
+- [`class`](#global_attributes_shared_with_html)
   - : A space-separated list of the classes of the element. Classes allow CSS and JavaScript to select and access specific elements via the [class selectors](/en-US/docs/Web/CSS/Reference/Selectors/Class_selectors) or functions like the method {{DOMxRef("Document.getElementsByClassName()")}}.
 - [`data-*`](/en-US/docs/Web/MathML/Reference/Global_attributes/data-*)
   - : Forms a class of attributes, called custom data attributes, that allow proprietary information to be exchanged between the [MathML](/en-US/docs/Web/MathML) and its {{glossary("DOM")}} representation that may be used by scripts. All such custom data are available via the {{DOMxRef("MathMLElement")}} interface of the element the attribute is set on. The {{DOMxRef("MathMLElement.dataset")}} property gives access to them.
@@ -32,7 +32,7 @@ In addition to the basic MathML global attributes, the following global attribut
   - : A boolean setting the [math-style](/en-US/docs/Web/CSS/Reference/Properties/math-style) for the element.
     - `true`, which means `normal`.
     - `false`, which means `compact`.
-- [`id`](/en-US/docs/Web/MathML/Reference/Global_attributes/id)
+- [`id`](#global_attributes_shared_with_html)
   - : Defines a unique identifier (ID) which must be unique in the whole document. Its purpose is to identify the element when linking (using a fragment identifier), scripting, or styling (with CSS).
 - [`mathbackground`](/en-US/docs/Web/MathML/Reference/Global_attributes/mathbackground)
   - : A [background-color](/en-US/docs/Web/CSS/Reference/Properties/background-color) for the element.
@@ -40,17 +40,21 @@ In addition to the basic MathML global attributes, the following global attribut
   - : A [color](/en-US/docs/Web/CSS/Reference/Properties/color) for the element.
 - [`mathsize`](/en-US/docs/Web/MathML/Reference/Global_attributes/mathsize)
   - : A {{cssxref("length-percentage")}} used as a [font-size](/en-US/docs/Web/CSS/Reference/Properties/font-size) for the element.
-- [`nonce`](/en-US/docs/Web/MathML/Reference/Global_attributes/nonce)
+- [`nonce`](#global_attributes_shared_with_html)
   - : A cryptographic {{Glossary("Nonce", "nonce")}} ("number used once") which can be used by [Content Security Policy](/en-US/docs/Web/HTTP/Guides/CSP) to determine whether a given fetch will be allowed to proceed.
 - [`scriptlevel`](/en-US/docs/Web/MathML/Reference/Global_attributes/scriptlevel)
   - : Specifies a [math-depth](/en-US/docs/Web/CSS/Reference/Properties/math-depth) for the element. See the [scriptlevel page](/en-US/docs/Web/MathML/Reference/Global_attributes/scriptlevel#values) for accepted values and mapping.
-- [`style`](/en-US/docs/Web/MathML/Reference/Global_attributes/style)
+- [`style`](#global_attributes_shared_with_html)
   - : Contains [CSS](/en-US/docs/Web/CSS) styling declarations to be applied to the element. Note that it is recommended for styles to be defined in a separate file or files. This attribute and the {{HTMLElement("style")}} element have mainly the purpose of allowing for quick styling, for example for testing purposes.
-- [`tabindex`](/en-US/docs/Web/MathML/Reference/Global_attributes/tabindex)
+- [`tabindex`](#global_attributes_shared_with_html)
   - : An integer attribute indicating if the element can take input focus (is _focusable_), if it should participate to sequential keyboard navigation, and if so, at what position. It can take several values:
     - a _negative value_ means that the element should be focusable, but should not be reachable via sequential keyboard navigation;
     - `0` means that the element should be focusable and reachable via sequential keyboard navigation, but its relative order is defined by the platform convention;
     - a _positive value_ means that the element should be focusable and reachable via sequential keyboard navigation; the order in which the elements are focused is the increasing value of the `tabindex`. If several elements share the same tabindex, their relative order follows their relative positions in the document.
+
+## Global attributes shared with HTML
+
+The [`autofocus`](/en-US/docs/Web/HTML/Reference/Global_attributes/autofocus), [`class`](/en-US/docs/Web/HTML/Reference/Global_attributes/class), [`data-*`](/en-US/docs/Web/HTML/Reference/Global_attributes/data-*), [`id`](/en-US/docs/Web/HTML/Reference/Global_attributes/id), [`nonce`](/en-US/docs/Web/HTML/Reference/Global_attributes/nonce), [`style`](/en-US/docs/Web/HTML/Reference/Global_attributes/style), and [`tabindex`](/en-US/docs/Web/HTML/Reference/Global_attributes/tabindex) attributes have the same syntax and semantics on MathML elements as they do on HTML elements.
 
 ## Specifications
 
