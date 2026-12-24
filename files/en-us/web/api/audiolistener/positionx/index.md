@@ -19,7 +19,16 @@ An {{domxref("AudioParam")}}. Its default value is 0, and it can range between p
 
 ## Examples
 
-See [`BaseAudioContext.createPanner()`](/en-US/docs/Web/API/BaseAudioContext/createPanner#examples) for example code.
+`positionX` returns an {{domxref("AudioParam")}}, not a number. Set the parameter's `value` to move the listener along the x-axis without changing its other coordinates.
+
+```js
+const context = new AudioContext();
+const { listener } = context;
+
+const x = listener.positionX;
+x.value = 2;
+console.log(x.value); // 2
+```
 
 ## Specifications
 
@@ -31,4 +40,5 @@ See [`BaseAudioContext.createPanner()`](/en-US/docs/Web/API/BaseAudioContext/cre
 
 ## See also
 
+- [`BaseAudioContext.createPanner()` example](/en-US/docs/Web/API/BaseAudioContext/createPanner#examples)
 - [Using the Web Audio API](/en-US/docs/Web/API/Web_Audio_API/Using_Web_Audio_API)
