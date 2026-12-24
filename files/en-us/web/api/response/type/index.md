@@ -24,6 +24,8 @@ A string, which may be any of the following values:
 
 - `cors`
   - : The request was cross-origin and was successfully processed using [CORS](/en-US/docs/Web/HTTP/Guides/CORS). With this type, only {{glossary("CORS-safelisted response header", "CORS-safelisted response headers")}} are exposed.
+- `default`
+  - : The response was created by script, for example with the {{domxref("Response.Response", "Response()")}} constructor or the {{domxref("Response.redirect_static", "Response.redirect()")}} static method. This is the type of a response that was not obtained through {{domxref("Window.fetch", "fetch()")}}.
 - `error`
   - : A network error occurred. The {{domxref("Response.status", "status")}} property is set to `0`, {{domxref("Response.body", "body")}} is `null`, headers are empty and immutable.
 
