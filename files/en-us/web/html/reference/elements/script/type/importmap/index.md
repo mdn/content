@@ -284,6 +284,26 @@ Are equivalent to the following single import map:
 
 The `/app/helper/` rule was dropped from the second map.
 
+### Dynamically inserting an import map
+
+You can create and insert an import map `<script>` element programmatically using JavaScript, for example to build mappings dynamically at runtime:
+
+```js
+const importMap = {
+  imports: {
+    square: "./modules/shapes/square.js",
+  },
+};
+
+const script = document.createElement("script");
+script.type = "importmap";
+script.textContent = JSON.stringify(importMap);
+document.head.appendChild(script);
+```
+
+> [!NOTE]
+> Run the script that inserts the `<script type="importmap">` element before any module load or preload that uses its specifiers starts (for example, from an inline classic `<script>` placed before module scripts). In [browser versions](#browser_compatibility) that only support a single import map per document, inserting an import map after a module load or preload has started—or after another import map—is ignored.
+
 > [!NOTE]
 > In non-supporting browsers (check the [compatibility data](#browser_compatibility)), a [polyfill](https://github.com/guybedford/es-module-shims) can be used to avoid issues related to module resolution.
 
