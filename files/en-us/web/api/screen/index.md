@@ -33,10 +33,6 @@ _Also inherits properties from its parent {{domxref("EventTarget")}}_.
   - : Gets the bit depth of the screen.
 - {{DOMxRef("Screen.width")}} {{ReadOnlyInline}}
   - : Returns the width of the screen.
-- {{DOMxRef("Screen.mozEnabled")}} {{Non-standard_Inline}} {{Deprecated_Inline}}
-  - : Boolean. Setting to false will turn off the device's screen.
-- {{DOMxRef("Screen.mozBrightness")}} {{Non-standard_Inline}} {{Deprecated_Inline}}
-  - : Controls the brightness of a device's screen. A double between 0 and 1.0 is expected.
 
 ## Non-standard properties
 
