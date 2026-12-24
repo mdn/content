@@ -196,12 +196,11 @@ Then we'll set a rule that highlights one of the tabs when [`aria-selected`](/en
 
 The next job is to style our panels. Let's get going!
 
-First, of all, add the following rule to style the `.panels` {{htmlelement("div")}} container. Here we set a fixed {{cssxref("height")}} to make sure the panels fit snugly inside the info-box, {{cssxref("position")}} `relative` to set the {{htmlelement("div")}} as the positioning context, so you can then place positioned child elements relative to it and not the initial viewport, and finally we {{cssxref("clear")}} the float set in the CSS above so that it doesn't interfere with the remainder of the layout.
+First, add the following rule to style the `.panels` {{htmlelement("div")}} container. The fixed {{cssxref("height")}} makes the panels fit inside the info-box. Setting {{cssxref("position")}} to `relative` lets you position the panels relative to this container.
 
 ```css
 .info-box .panels {
   height: 352px;
-  clear: both;
   position: relative;
 }
 ```
@@ -429,7 +428,7 @@ There is one final bit of CSS to add — put the following at the bottom of your
 
 The rule states that when the info-panel has `.open` class set on it, set the {{cssxref("right")}} property of the `<aside>` to `0px`, which causes the panel to appear on the screen again (smoothly due to the transition). Removing the `.open` class hides the panel again.
 
-To add/remove the `.open` class from the info-panel with a click of the button we need to use some JavaScript. Add the following code in between {{htmlelement("script")}} tags:
+To toggle the `.open` class when the button is clicked, add the following code inside {{htmlelement("script")}} tags just before the closing `</body>` tag. This places the script after the button and panel so it can find both elements:
 
 ```js
 const button = document.querySelector("#menu-button");
