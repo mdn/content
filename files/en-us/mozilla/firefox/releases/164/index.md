@@ -72,6 +72,9 @@ Firefox 164 is the current [Nightly version of Firefox](https://www.firefox.com/
 
 ## Changes for add-on developers
 
+- The [`theme`](/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/theme) manifest key's `ntp_text` color now applies to the text in the new tab page search box. ([Firefox bug 2092605](https://bugzil.la/2092605))
+- The [`theme`](/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/theme) manifest key's `sidebar_highlight` and `sidebar_highlight_text` colors now apply in the sidebar. They style the selected row in panels that list pages or tabs, such as History. `sidebar_highlight` also styles hovered and pressed rows. ([Firefox bug 2048674](https://bugzil.la/2048674))
+
 <!-- ### Removals -->
 
 <!-- ### Other -->
