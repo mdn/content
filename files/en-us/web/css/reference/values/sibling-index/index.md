@@ -178,3 +178,4 @@ li {
 
 - {{cssxref("sibling-count()")}}
 - {{cssxref("counter()")}}
+- {{cssxref("ident_function", "ident()")}}

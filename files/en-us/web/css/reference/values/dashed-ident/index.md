@@ -107,3 +107,4 @@ _As this type is not a real type but a convenience type used to simplify the def
 
 - {{cssxref("ident")}}
 - {{cssxref("custom-ident")}}
+- {{cssxref("ident_function", "ident()")}}
