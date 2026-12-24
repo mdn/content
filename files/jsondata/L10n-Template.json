@@ -148,7 +148,10 @@
     "fr": "Cette fonctionnalité est uniquement disponible dans des <a href='/fr/docs/Web/Security/Defenses/Secure_Contexts'>contextes sécurisés</a> (HTTPS), pour certains <a href='#compatibilité_des_navigateurs'>navigateurs qui la prennent en charge</a>.",
     "ja": "この機能は一部またはすべての<a href='#ブラウザーの互換性'>対応しているブラウザー</a>において、<a href='/ja/docs/Web/Security/Defenses/Secure_Contexts'>安全なコンテキスト</a> (HTTPS) でのみ利用できます。",
     "ko": "이 기능은 일부 또는 모든 <a href='#브라우저_호환성'>지원 브라우저</a>의 <a href='/ko/docs/Web/Security/Defenses/Secure_Contexts'>보안 컨텍스트</a> (HTTPS)에서만 사용할 수 있습니다.",
-    "zh-CN": "此特性仅在一些<a href='#浏览器兼容性'>支持的浏览器</a>的<a href='/zh-CN/docs/Web/Security/Defenses/Secure_Contexts'>安全上下文</a>（HTTPS）中可用。"
+    "pt-BR": "Este recurso está disponível apenas em <a href='/en-US/docs/Web/Security/Defenses/Secure_Contexts'>contextos seguros</a> (HTTPS), em alguns ou todos os <a href='#compatibilidade_com_navegadores'>navegadores compatíveis</a>.",
+    "ru": "Эта возможность доступна только в <a href='/en-US/docs/Web/Security/Defenses/Secure_Contexts'>безопасных контекстах</a> (HTTPS), в некоторых или во всех <a href='#совместимость_с_браузерами'>поддерживающих её браузерах</a>.",
+    "zh-CN": "此特性仅在一些<a href='#浏览器兼容性'>支持的浏览器</a>的<a href='/zh-CN/docs/Web/Security/Defenses/Secure_Contexts'>安全上下文</a>（HTTPS）中可用。",
+    "zh-TW": "此功能僅在部分或所有<a href='#瀏覽器相容性'>支援的瀏覽器</a>的<a href='/en-US/docs/Web/Security/Defenses/Secure_Contexts'>安全情境</a>（HTTPS）中可用。"
   },
 
   "interactive_example_cta": {
