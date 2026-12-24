@@ -43,6 +43,9 @@ When listening for `auxclick` events originating on elements that do not support
 
 Additionally, you may need to avoid opening a system context menu after a right click. Due to timing differences between operating systems, this too is not a preventable default behavior of `auxclick`. Instead, this can be done by preventing the default behavior of the {{domxref("Element/contextmenu_event", "contextmenu")}} event.
 
+Many mice also have back and forward buttons (with {{domxref("MouseEvent.button", "button")}} values `3` and `4`) that are used to navigate the browser page back or forward in the history.
+While `auxclick` is fired when these buttons are released, you cannot use `preventDefault()` in its handler to prevent the navigation (use the {{domxref("Element/mouseup_event", "mouseup")}} event handler instead).
+
 ## Examples
 
 In this example we define functions for two event handlers — {{domxref("Element.click_event", "onclick")}} and `onauxclick`. The former changes the color of the button background, while the latter changes the button foreground (text) color. You also can see the two functions in action by trying the demo out with a multi-button mouse ([see it live on GitHub](https://mdn.github.io/dom-examples/auxclick/); also [see the source code](https://github.com/mdn/dom-examples/blob/main/auxclick/index.html)).
