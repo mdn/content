@@ -11,7 +11,7 @@ browser-compat: api.Document.requestStorageAccessFor
 
 {{APIRef("Storage Access API")}}{{non-standard_header}}
 
-The **`requestStorageAccessFor()`** method of the {{domxref("Document")}} interface allows top-level sites to request third-party cookie access on behalf of embedded content originating from another site in the same [related website set](https://privacysandbox.google.com/cookies/related-website-sets-integration). It returns a {{jsxref("Promise")}} that resolves if the access was granted, and rejects if access was denied.
+The **`requestStorageAccessFor()`** method of the {{domxref("Document")}} interface allowed top-level sites to request third-party cookie access on behalf of embedded content from another site in the same [related website set](https://privacysandbox.google.com/cookies/related-website-sets-integration). It was disabled by default in Chrome 153 and removed in Chrome 158.
 
 ## Syntax
 
@@ -52,13 +52,11 @@ A {{jsxref("Promise")}} that fulfills with `undefined` if the access to third-pa
 
 ## Description
 
-The `requestStorageAccessFor()` method addresses challenges in adopting the Storage Access API on top-level sites that use cross-site images or scripts requiring cookies. It is relevant to user agents that by default block access to [third-party](/en-US/docs/Web/Privacy/Guides/Third-party_cookies), [unpartitioned](/en-US/docs/Web/API/Storage_Access_API#unpartitioned_versus_partitioned_cookies) cookies to improve privacy (e.g., to prevent tracking), and is a proposed extension of the [Storage Access API](/en-US/docs/Web/API/Storage_Access_API).
+`requestStorageAccessFor()` was a Chrome-only extension to the [Storage Access API](/en-US/docs/Web/API/Storage_Access_API) that enabled [third-party](/en-US/docs/Web/Privacy/Guides/Third-party_cookies), [unpartitioned](/en-US/docs/Web/API/Storage_Access_API#unpartitioned_versus_partitioned_cookies) cookie access for passive cross-site resources (such as {{htmlelement("img")}} or {{htmlelement("script")}} elements) embedded directly in a top-level site.
 
-`requestStorageAccessFor()` can enable third-party cookie access for cross-site resources directly embedded into a top-level site that are unable to request storage access themselves, for example {{htmlelement("img")}} elements. Cross-site content embedded in `<iframe>`s that has its own logic and resources and needs third-party cookie access should request storage access via {{domxref("Document.requestStorageAccess()")}}.
+To activate previously granted storage access for passive embedded resources, use [storage access headers](/en-US/docs/Web/API/Storage_Access_API#storage_access_headers) instead. Cross-site content embedded in `<iframe>`s should request storage access via {{domxref("Document.requestStorageAccess()")}}.
 
-To check whether permission to access third-party cookies has already been granted via `requestStorageAccessFor()`, you can call {{domxref("Permissions.query()")}}, specifying the feature name `"top-level-storage-access"`. This is different from the feature name used for the regular {{domxref("Document.requestStorageAccess()")}} method, which is `"storage-access"`.
-
-The `Permissions.query()` call must specify the embedded origin; for example:
+To check whether access had already been granted, callers queried {{domxref("Permissions.query()")}} with `"top-level-storage-access"` and the embedded origin:
 
 ```js
 navigator.permissions.query({
@@ -104,9 +102,6 @@ function checkCookie() {
     });
 }
 ```
-
-> [!NOTE]
-> See [Using the Storage Access API](/en-US/docs/Web/API/Storage_Access_API/Using) for a more complete example.
 
 ## Specifications
 

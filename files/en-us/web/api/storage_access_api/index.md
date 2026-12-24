@@ -67,7 +67,6 @@ Third-party content embedded in an {{htmlelement("iframe")}} that needs to acces
    - Safari shows prompts for all embedded content that has not previously received storage access.
    - Firefox only prompts users after an origin has requested storage access on more than a threshold number of sites.
    - Chrome shows prompts for all embedded content that has not previously received storage access.
-     It will however automatically grant access and skip prompts if the embedded content and embedding site are part of the same [related website set](https://privacysandbox.google.com/cookies/related-website-sets-integration).
 
 3. Permission is granted or denied based on whether the content meets all the security requirements — see [Security considerations](#security_considerations) for general requirements, and [Browser-specific variations](#browser-specific_variations) for some browser-specific security requirements.
    The {{jsxref("Promise")}}-based nature of `requestStorageAccess()` allows you to run code to handle success and failure cases.
@@ -285,7 +284,7 @@ Although the API surface is the same, websites using the Storage Access API shou
 
 - Cookies must have [`SameSite=None`](/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie#samesitesamesite-value) explicitly set on them, because the default value for Chrome is `SameSite=Lax` (`SameSite=None` is the default in Firefox and Safari).
 - Cookies must have the [`Secure`](/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie#secure) attribute set on them.
-- The storage access grants are phased out after 30 days of browser usage passed without user interaction. Interaction with the embedded content extends this limit by another 30 days. This doesn't occur when {{domxref("Document.requestStorageAccessFor()")}} is called because the user is already on the page.
+- The storage access grants are phased out after 30 days of browser usage passed without user interaction. Interaction with the embedded content extends this limit by another 30 days.
 
 ### Firefox
 
@@ -311,8 +310,8 @@ Documentation for Firefox's new storage access policy for blocking tracking cook
   - : New name for {{domxref("Document.hasStorageAccess()")}}.
 - {{domxref("Document.requestStorageAccess()")}}
   - : Allows content loaded in a third-party context (i.e., embedded in an {{htmlelement("iframe")}}) to request access to third-party cookies and unpartitioned state; returns a {{jsxref("Promise")}} that resolves if the access was granted, and rejects if access was denied.
-- {{domxref("Document.requestStorageAccessFor()")}} {{deprecated_inline}}
-  - : A non-standard deprecated extension to the Storage Access API that allows top-level sites to request third-party cookie access on behalf of embedded content originating from another site in the same [related website set](https://privacysandbox.google.com/cookies/related-website-sets-integration). Returns a {{jsxref("Promise")}} that resolves if the access was granted, and rejects if access was denied.
+- {{domxref("Document.requestStorageAccessFor()")}} {{deprecated_inline}} {{non-standard_inline}}
+  - : Allowed top-level sites to request third-party cookie access on behalf of embedded content in the same related website set. Removed in Chrome.
 
 > [!NOTE]
 > User interaction propagates to the promise returned by these methods, allowing the callers to take actions requiring user interaction without requiring a second click. For example, a caller could open a pop-up window from the resolved promise without triggering Firefox's pop-up blocker.
@@ -321,8 +320,8 @@ Documentation for Firefox's new storage access policy for blocking tracking cook
 
 - {{domxref("Permissions.query()")}}, the `"storage-access"` feature name
   - : In supporting browsers, this can query whether third-party cookie access has been granted in general, that is, to another same-site embed. If so, you can call `requestStorageAccess()` without user interaction, and the promise will resolve automatically.
-- `Permissions.query()`, the `"top-level-storage-access"` feature name {{experimental_inline}}
-  - : A separate feature name used to query whether permission to access third-party cookies has already been granted via `requestStorageAccessFor()`. If so, you don't need to call `requestStorageAccessFor()` again.
+- `Permissions.query()`, the `"top-level-storage-access"` feature name {{deprecated_inline}} {{non-standard_inline}}
+  - : Queried whether cookie access had been granted via {{domxref("Document.requestStorageAccessFor()")}}. Removed in Chrome.
 
 ### Additions to HTTP
 
