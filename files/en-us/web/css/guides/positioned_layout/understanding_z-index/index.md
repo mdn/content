@@ -37,7 +37,7 @@ Consider the following three elements:
 
 Without any positioning properties applied, these elements flow normally in document order, one after another, without overlapping.
 
-```css live-sample___example1 live-sample___example2 live-sample___example3 live-sample___example4
+```css live-sample___example1 live-sample___example2 live-sample___example3
 div {
   height: 100px;
   width: 100px;
@@ -68,7 +68,7 @@ div {
 To stack the elements, we can [position](/en-US/docs/Web/CSS/Reference/Properties/position#types_of_positioning) them.
 If we use absolute positioning to place them in (almost) the same spot, the default stacking order follows the source order: the first element in the HTML appears at the bottom layer and the last element appears at the top layer.
 
-```css live-sample___example2 live-sample___example3 live-sample___example4
+```css live-sample___example2 live-sample___example3
 div {
   position: absolute;
 }
@@ -97,7 +97,7 @@ We can use the CSS {{cssxref("z-index")}} property to position each element alon
 
 By adding `z-index` values, we change the default layer order:
 
-```css live-sample___example3 live-sample___example4
+```css live-sample___example3
 #div1 {
   z-index: 5;
 }
@@ -130,6 +130,59 @@ If the elements are not siblings, the stacking behavior can become more complica
 ```
 
 ```css live-sample___example4
+div {
+  height: 100px;
+  width: 100px;
+  outline: 1px dotted;
+  line-height: 100px;
+  font-size: 40px;
+  text-align: center;
+  font-family: "Helvetica", "Arial", sans-serif;
+}
+
+#div1 {
+  background-color: lightpink;
+}
+
+#div2 {
+  background-color: lightyellow;
+}
+
+#div3 {
+  background-color: lightgreen;
+}
+
+div {
+  position: absolute;
+}
+
+#div1 {
+  top: 0;
+  left: 0;
+}
+
+#div2 {
+  top: 10px;
+  left: 10px;
+}
+
+#div3 {
+  top: 20px;
+  left: 20px;
+}
+
+#div1 {
+  z-index: 5;
+}
+
+#div2 {
+  z-index: -9;
+}
+
+#div3 {
+  z-index: 0;
+}
+
 section {
   position: absolute;
   z-index: 2;
