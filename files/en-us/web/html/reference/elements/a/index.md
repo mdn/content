@@ -448,10 +448,6 @@ document
   );
 ```
 
-##### Result
-
-{{EmbedLiveSample('Example_painting_app_with_save_link', '100%', '400')}}
-
 ## Security and privacy
 
 `<a>` elements can have consequences for the security and privacy of users. See [`Referer` header: privacy and security concerns](/en-US/docs/Web/Privacy/Guides/Referer_header:_privacy_and_security_concerns) for information.
