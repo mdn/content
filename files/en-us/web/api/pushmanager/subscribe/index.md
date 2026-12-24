@@ -13,7 +13,9 @@ interface subscribes to a push service.
 
 It returns a {{jsxref("Promise")}} that resolves to a {{domxref("PushSubscription")}}
 object containing details of a push subscription. A new push subscription is created if
-the current service worker does not have an existing subscription.
+the current service worker registration does not have an existing subscription.
+
+When called through {{domxref("Window.pushManager")}}, the subscription belongs to the root of the page's origin instead of a service worker registration. Push messages sent to it are shown as notifications when they're [declarative push messages](/en-US/docs/Web/API/Push_API#declarative_push_messages).
 
 ## Syntax
 
