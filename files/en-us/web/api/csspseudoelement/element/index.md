@@ -22,7 +22,15 @@ An {{DOMxRef("Element")}} representing the pseudo-element's ultimate originating
 
 ### Basic usage
 
-The example below demonstrates the relationship between `CSSPseudoElement.element` and {{DOMxRef("Element.pseudo()")}}:
+The example below demonstrates the relationship between `CSSPseudoElement.element` and {{DOMxRef("Element.pseudo()")}}.
+
+Given the following HTML:
+
+```html
+<p>This paragraph is <q>Great</q>.</p>
+```
+
+The following script gets references to the {{htmlelement("q")}} element, the `CSSPseudoElement` object returned by invoking `pseudo("::after")` on the `<q>` element, and the object contained by the `CSSPseudoElement` object's `element` property. Comparing the `<q>` element object with the `element` property shows that they are equal — the `<q>` element _is_ the `CSSPseudoElement`'s originating element.
 
 ```js
 const myElement = document.querySelector("q");
@@ -30,11 +38,6 @@ const cssPseudoElement = myElement.pseudo("::after");
 const originatingElement = cssPseudoElement.element;
 
 console.log(myElement === originatingElement); // Outputs true
-console.log(myElement.parentElement === originatingElement); // Outputs false
-console.log(myElement.lastElementChild === cssPseudoElement); // Outputs false
-console.log(myElement.lastChild === cssPseudoElement); // Outputs false
-console.log(myElement.nextElementSibling === cssPseudoElement); // Outputs false
-console.log(myElement.nextSibling === cssPseudoElement); // Outputs false
 ```
 
 ## Specifications
