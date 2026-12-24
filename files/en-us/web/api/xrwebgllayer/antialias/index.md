@@ -22,7 +22,7 @@ the website or web app.
 A Boolean value which is `true` if the WebGL rendering layer's frame buffer
 is configured to support anti-aliasing. Otherwise, this property is `false`.
 
-When the [WebXR compositor](/en-US/docs/Web/API/WebXR_Device_API/Fundamentals#the_webxr_compositor) is enabled, this value corresponds to the value of the
+When the [WebXR compositor](https://immersive-web.github.io/webxr/#xr-compositor) is enabled, this value corresponds to the value of the
 `antialias` property on the object returned by the WebGL context's
 {{domxref("WebGLRenderingContext.getContextAttributes", "getContentAttributes()")}}
 method.
