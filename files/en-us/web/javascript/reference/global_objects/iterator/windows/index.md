@@ -40,9 +40,9 @@ Afterwards, each time, the yielded array consists of the previous array, the lef
 ### Exceptions
 
 - {{jsxref("TypeError")}}
-  - : Thrown if `limit` is not an integer, or if `underSized` is not one of the allowed values.
+  - : Thrown if `windowSize` is not an integer, or if `underSized` is not one of the allowed values.
 - {{jsxref("RangeError")}}
-  - : Thrown if `limit` is less than 1 or greater than 2<sup>32</sup>－1.
+  - : Thrown if `windowSize` is less than 1 or greater than 2<sup>32</sup>－1.
 
 ## Examples
 
