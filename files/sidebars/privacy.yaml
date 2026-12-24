@@ -26,8 +26,9 @@ sidebar:
     link: /Web/Privacy/Guides/Third-party_cookies
     details: closed
   - link: /Web/Privacy/Threat_modeling
-  - {}
-  - link: /Web/Privacy/Tracking
+  - type: listSubPages
+    path: /Web/Privacy/Tracking
+    link: /Web/Privacy/Tracking
   - type: listSubPages
     path: /Web/Privacy/Regulations
     depth: 2
