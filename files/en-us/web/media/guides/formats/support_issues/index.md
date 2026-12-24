@@ -8,7 +8,7 @@ sidebar: mediasidebar
 
 One of the realities of working with audio and video presentation and manipulation on the web is that there are a number of media formats available, of varying degrees of popularity and with a variety of capabilities. The availability of choices is good for the user, in that they can choose the format that suits their needs best. There is a drawback, however: because there are so many to choose from, with so many different kinds of licenses and design principles involved, each web browser developer is left to its own devices when deciding which media file types and codecs to support.
 
-This places a small, but reasonably easily overcome, burden on the web developer: to properly handle the situation when the user's browser can't handle a particular type of media. This guide covers techniques you can use to develop web content that meets your media needs while providing the most broadly compatible experience possible. Topics we will examine fallbacks, baseline media formats, and error handling practices that will let your content work in as many situations as possible.
+To handle differences in browser support, you can offer several encodings of the same media, check format support before choosing a file in JavaScript, and provide an alternative if playback fails.
 
 ## Using poster frames
 
@@ -18,9 +18,9 @@ A good poster frame is one which is either a representative of the video's conte
 
 A similar concept can be applied to still images; if an image you wish to present is very large and may take time to download (especially for slower devices or connections), you can offer a lower-resolution or alternate version that will be displayed until the full-quality version is available to be displayed.
 
-We'll look at both of these scenarios and how to implement them.
-
 ### Poster frames for video
+
+Set the {{HTMLElement("video")}} element's `poster` attribute to the URL of the image you want to show before playback. The poster gives users a preview while the video is loading or waiting to play.
 
 ### Progressive images
 
@@ -41,12 +41,45 @@ When using a progressive image, the data is stored in such a way that the browse
 
 ## Specifying multiple sources
 
+Provide one {{HTMLElement("source")}} element per encoding, in order of preference. Give each source a `type` so the browser can skip formats it already knows it cannot play without requesting the file. If you provide child sources, omit the `src` attribute on the video element itself.
+
+```html
+<video controls preload="metadata" poster="workshop-poster.jpg">
+  <source src="workshop.webm" type="video/webm" />
+  <source src="workshop.mp4" type="video/mp4" />
+  Your browser does not support embedded video.
+</video>
+<p><a href="workshop-transcript.html">Read the workshop transcript</a></p>
+```
+
+Place text alternatives outside the video element so they stay available when the browser supports the element but cannot play any of its sources. See the [video codec guide](/en-US/docs/Web/Media/Guides/Formats/Video_codecs) for guidance on choosing encodings.
+
 ## Checking compatibility in JavaScript
 
-{{domxref("HTMLMediaElement.canPlayType")}} and {{domxref("MediaSource.isTypeSupported_static", "MediaSource.isTypeSupported()")}}…
+If your application needs to choose a source before loading it, pass its [MIME type](/en-US/docs/Web/HTTP/Guides/MIME_types) to {{domxref("HTMLMediaElement.canPlayType()")}}. Include a `codecs` parameter when you know the file's codecs. An empty string means the browser cannot play that type. The values `"maybe"` and `"probably"` still leave open the possibility that loading or decoding the actual file will fail.
+
+For applications that use the [Media Source Extensions API](/en-US/docs/Web/API/Media_Source_Extensions_API) to append media segments, use {{domxref("MediaSource.isTypeSupported_static", "MediaSource.isTypeSupported()")}} to check support for the type you intend to pass to `addSourceBuffer()`.
 
 ## Detecting playback errors
 
-## Adapting presentation with CSS
+If your application assigns a single URL to the video element's `src`, listen for the {{domxref("HTMLMediaElement.error_event", "error")}} event on the video element. Its {{domxref("HTMLMediaElement.error", "error")}} property can help you distinguish format or decoding errors from network errors. Give users an alternative instead of assuming every error means the format is unsupported.
 
-## Memory management
+```html
+<video id="workshop-video" controls preload="metadata"></video>
+<p id="workshop-status" role="status"></p>
+<p><a href="workshop-transcript.html">Read the workshop transcript</a></p>
+```
+
+```js
+const video = document.querySelector("#workshop-video");
+const status = document.querySelector("#workshop-status");
+
+video.addEventListener("error", () => {
+  status.textContent =
+    "The video could not be loaded. You can read the transcript below.";
+});
+
+video.src = "workshop.mp4";
+```
+
+When you use child `<source>` elements, listen on the individual source elements to diagnose failed candidates. One failed candidate does not mean the video is unavailable, because the browser can try the next source.
