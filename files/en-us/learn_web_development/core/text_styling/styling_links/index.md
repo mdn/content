@@ -259,7 +259,7 @@ First, some simple HTML to style:
   For more information on the weather, visit our <a href="#">weather page</a>,
   look at <a href="https://en.wikipedia.org/">weather on Wikipedia</a>, or check
   out
-  <a href="https://www.nationalgeographic.org/topics/resource-library-weather/">
+  <a href="https://education.nationalgeographic.org/resource/resource-library-weather/">
     weather on National Geographic</a>.
 </p>
 ```
