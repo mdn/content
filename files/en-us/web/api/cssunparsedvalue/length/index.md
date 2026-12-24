@@ -16,14 +16,17 @@ An integer.
 
 ## Examples
 
-### Basic usage
+### Getting the number of items
 
-In this example, we use the {{domxref("CSSUnparsedValue.CSSUnparsedValue", "CSSUnparsedValue()")}} constructor, then query the length:
+This example creates a `CSSUnparsedValue` for `10px var(--gap)`, then logs its length.
 
 ```js
-const value = new CSSUnparsedValue(["1em", "#445566", "-45px"]);
+const value = new CSSUnparsedValue([
+  "10px ",
+  new CSSVariableReferenceValue("--gap"),
+]);
 
-console.log(value.length); // 3
+console.log(value.length); // 2
 ```
 
 ## Specifications
@@ -36,10 +39,5 @@ console.log(value.length); // 3
 
 ## See also
 
-- {{domxref("CSSUnparsedValue.CSSUnparsedValue", "CSSUnparsedValue()")}}
-- {{domxref("CSSUnparsedValue.entries()")}}
-- {{domxref("CSSUnparsedValue.forEach()")}}
-- {{domxref("CSSUnparsedValue.keys()")}}
-- {{domxref("CSSUnparsedValue.values()")}}
-- [Using the CSS Typed OM](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
-- [CSS Typed Object Model API](/en-US/docs/Web/API/CSS_Typed_OM_API)
+- [Using CSS custom properties (variables)](/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties)
+- [Using the CSS Typed Object Model](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
