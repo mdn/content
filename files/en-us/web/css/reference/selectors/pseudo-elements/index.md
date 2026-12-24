@@ -182,6 +182,7 @@ V
 - {{cssxref("::view-transition")}}
 - {{cssxref("::view-transition-image-pair()")}}
 - {{cssxref("::view-transition-group()")}}
+- {{cssxref("::view-transition-group-children()")}}
 - {{cssxref("::view-transition-new()")}}
 - {{cssxref("::view-transition-old()")}}
 
