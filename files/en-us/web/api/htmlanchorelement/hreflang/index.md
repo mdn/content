@@ -54,4 +54,5 @@ pTag.textContent = anchorElement.hreflang;
 
 ## See also
 
+- {{domxref("HTMLAreaElement.hreflang")}} property
 - {{domxref("HTMLLinkElement.hreflang")}} property
