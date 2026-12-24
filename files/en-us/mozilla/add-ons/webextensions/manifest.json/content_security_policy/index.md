@@ -58,6 +58,9 @@ There are restrictions on the policy you can specify with this manifest key:
 
 In Manifest V3, all CSP sources that refer to external or non-static content are forbidden in CSP directives covering script content. The only permitted values are `'none'`, `'self'`, and `'wasm-unsafe-eval'`. There is an exception for scripts from localhost during development; see [Scripts from localhost](/en-US/docs/Mozilla/Add-ons/WebExtensions/Content_Security_Policy#scripts_from_localhost) in Content Security Policy for more information.
 
+> [!CALLOUT]
+> If you are migrating an extension from Manifest V2, see the [Manifest V3 migration guide](https://extensionworkshop.com/documentation/develop/manifest-v3-migration-guide) on Extension Workshop.
+
 In Manifest V2, a source for a script directive is considered secure if it meets these criteria:
 
 - Wildcard hosts are not permitted, such as `"script-src 'self' *"`.
