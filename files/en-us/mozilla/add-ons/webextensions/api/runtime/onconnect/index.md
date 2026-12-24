@@ -8,6 +8,9 @@ sidebar: addonsidebar
 
 Fired when a connection is made with either an extension process or a content script.
 
+> [!WARNING]
+> Treat messages received from content scripts as untrusted. An attacker may find a browser, operating system, or hardware vulnerability that lets them compromise the process a content script runs in and send messages that appear to come from your content script. See [Content script security](/en-US/docs/Mozilla/Add-ons/WebExtensions/Content_scripts#content_script_security).
+
 ## Syntax
 
 ```js-nolint

@@ -513,6 +513,19 @@ For a complete working example of this, [visit the demo page on GitHub](https://
 >
 > Now the page script can run any code with all the privileges of the content script.
 
+## Content script security
+
+Content scripts run in the same process as the web page they're injected into. The browser isolates content scripts from page scripts. However, an attacker may find a vulnerability in the browser, operating system, or hardware that they can exploit to take control of that process. This is known as a _compromised content process_. An attacker who controls the process can run code with the same privileges as your content script. For example, they can send messages to your extension's background scripts that appear to come from your content script.
+
+Browsers work to limit what a compromised content process can do. Make sure your extension doesn't give that process capabilities the browser withholds from web pages. Treat messages received from content scripts with a high degree of suspicion:
+
+- Expose only the functionality a content script needs. For example, accept an item ID and construct the URL to fetch in the background script, rather than accepting any URL to fetch.
+- Validate the type and value of every property of a message before using it.
+- Don't run code or call privileged APIs using values taken directly from a message.
+- Use the `sender` argument the browser passes to your listener, rather than information in the message, to determine which tab and frame sent the message.
+
+For more information on the threats browsers protect against, see the Mozilla [Compromised Content Process Threat Model](https://wiki.mozilla.org/Security_Threat_Model#Compromised_Content_Process_Threat_Model) and the Chromium [compromised renderers](https://github.com/chromium/chromium/blob/main/docs/security/compromised-renderers.md) documentation.
+
 ## Using `eval()` in content scripts
 
 > [!NOTE]
