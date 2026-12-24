@@ -2,7 +2,9 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import childProcess from "node:child_process";
 
-export const IMG_RX = /(\.png|\.jpg|\.svg|\.gif)$/gim;
+// No 'g' flag: this regex is used with .test() repeatedly, and a global
+// regex keeps lastIndex between calls, skipping every other match.
+export const IMG_RX = /(\.png|\.jpg|\.svg|\.gif)$/im;
 export const SLUG_RX = /(?<=\nslug: ).*?$/gm;
 
 export async function* walkSync(dir) {
@@ -67,7 +69,8 @@ export function getLocations(content, searchValue) {
   lineLengths.forEach((lineLength, index) => {
     lineLength += 1; // add '\n'
     for (const match of matches) {
-      if (currentPosition < match && currentPosition + lineLength > match) {
+      // '<=' so a match at the first column of a line is not missed.
+      if (currentPosition <= match && currentPosition + lineLength > match) {
         positions.push({
           line: index + 1,
           column: match - currentPosition + 1,
