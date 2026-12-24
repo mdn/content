@@ -133,7 +133,7 @@ const date = new Date(Date.UTC(2012, 11, 20, 3, 0, 0));
 // An application may want to use UTC and make that visible
 const options = { timeZone: "UTC", timeZoneName: "short" };
 console.log(date.toLocaleTimeString("en-US", options));
-// "3:00:00 AM GMT"
+// "3:00:00 AM UTC"
 
 // Sometimes even the US needs 24-hour time
 console.log(date.toLocaleTimeString("en-US", { hour12: false }));

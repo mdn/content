@@ -105,7 +105,7 @@ console.log(number.toLocaleString("de-DE"));
 
 // Arabic in most Arabic speaking countries uses Eastern Arabic digits
 console.log(number.toLocaleString("ar-EG"));
-// ١٢٣٤٥٦٫٧٨٩
+// ١٢٣٬٤٥٦٫٧٨٩
 
 // India uses thousands/lakh/crore separators
 console.log(number.toLocaleString("en-IN"));
