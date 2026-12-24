@@ -23,16 +23,26 @@ The **`::scroll-marker-group`** [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-
 
 ## Description
 
-A scroll container's **`::scroll-marker-group`** pseudo-element represents a **scroll marker group container**. This is a container that automatically contains any {{cssxref("::scroll-marker")}} pseudo-elements generated on itself or its descendants. This allows them to be positioned and styled as a group. This pseudo-element is typically used when creating a CSS carousel to provide a scroll position indicator. The individual scroll markers can be used to navigate to their associated content items.
+A scroll container's **`::scroll-marker-group`** pseudo-element represents a **scroll marker group container**. This is a container that automatically contains any {{cssxref("::scroll-marker")}} pseudo-elements generated on itself or its descendants. This allows them to be positioned and styled as a group. This pseudo-element is typically used when creating a [CSS carousel](/en-US/docs/Web/CSS/Guides/Overflow/Carousels) to provide a scroll position indicator. The individual scroll markers can be used to navigate to their associated content items.
 
-The scroll container must have its {{cssxref("scroll-marker-group")}} property set to a non-`none` value for the `::scroll-marker-group` pseudo-element to be generated. The {{cssxref("scroll-marker-group")}} value determines where the scroll marker group container appears in the carousel's tab order and layout box order (but not DOM structure) — `before` puts it at the start, while `after` puts it at the end.
+The scroll container must have its {{cssxref("scroll-marker-group")}} property set to a non-`none` value for the `::scroll-marker-group` pseudo-element to be generated. The {{cssxref("scroll-marker-group")}} value's first keyword determines where the scroll marker group container appears in the carousel's layout box order (but not DOM structure or tab order) — `before` puts it at the start, while `after` puts it at the end:
+
+```css
+scroll-marker-group: before;
+scroll-marker-group: after;
+```
 
 > [!NOTE]
 > Alternatively, a scroll marker group container can be created from an existing element containing a set of {{htmlelement("a")}} elements using {{cssxref("scroll-target-group")}}.
 
 As an accessibility best practice, match the visual rendering position of the scroll marker group container with the tab order. When positioning the group at the start of the content, put it at the beginning of the tab order using `before`. When positioning the group at the end of the content, put it at the end of the tab order using `after`.
 
-When a scroll marker group container is created on a scroll container using the `scroll-marker-group` property, the scroll container is rendered with [`tablist`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/tablist_role)/[`tab`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/tab_role) semantics. You can <kbd>Tab</kbd> to it with the keyboard, then move between the different "pages" using the left and right (or up and down) cursor keys, which also changes the state of the associated scroll markers and scroll buttons as expected. The scroll markers can also be tabbed between normally, as expected.
+The `scroll-marker-group` property can also accept a second (space-separated) keyword, specifying the mode (or behavior) of the generated `::scroll-marker-group`. The default `links` value causes it to behave like a navigation menu, whereas the `tabs` value causes it to behave like a `tablist`. See the `scroll-marker-group` property reference page for more [details](/en-US/docs/Web/CSS/Reference/Properties/scroll-marker-group#links_2) of the two behaviors, and an [example](/en-US/docs/Web/CSS/Reference/Properties/scroll-marker-group#comparison_of_different_mode_values) illustrating the differences.
+
+```css
+scroll-marker-group: before links;
+scroll-marker-group: before tabs;
+```
 
 ## Examples
 

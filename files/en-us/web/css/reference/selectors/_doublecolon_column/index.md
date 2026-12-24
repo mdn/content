@@ -177,11 +177,11 @@ Expanding on the previous example, we will create scroll markers to enable direc
 
 #### CSS
 
-We create a scroll marker group with the {{cssxref("scroll-marker-group")}} property, placing the group after all the content:
+We create a scroll marker group with the {{cssxref("scroll-marker-group")}} property, placing the group `after` all the content and specifying a second `tabs` keyword to make the carousel behave like a [tablist](/en-US/docs/Web/CSS/Reference/Properties/scroll-marker-group#tabs_2):
 
 ```css live-sample___carousel-example
 ul {
-  scroll-marker-group: after;
+  scroll-marker-group: after tabs;
 }
 ```
 
