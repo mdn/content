@@ -39,6 +39,17 @@ _This interface has no parent, and doesn't inherit or implement other properties
   - : Returns the X coordinate of the touch point relative to the left edge of the document. Unlike `clientX`, this value includes the horizontal scroll offset, if any.
 - {{domxref("Touch.pageY")}} {{ReadOnlyInline}}
   - : Returns the Y coordinate of the touch point relative to the top of the document. Unlike `clientY`, this value includes the vertical scroll offset, if any.
+
+> [!NOTE]
+> These six properties differ in more than where their coordinate origin is.
+> {{domxref("Touch.clientX", "clientX")}}/{{domxref("Touch.clientY", "clientY")}} and {{domxref("Touch.pageX", "pageX")}}/{{domxref("Touch.pageY", "pageY")}} are measured in CSS pixels, the same units that CSS layout uses.
+> {{domxref("Touch.screenX", "screenX")}}/{{domxref("Touch.screenY", "screenY")}} are measured relative to the screen instead.
+> When the page is not zoomed, one screen pixel matches one CSS pixel.
+> After the user zooms in with a pinch gesture, though, screen pixels are smaller than CSS pixels: dragging a finger across an element that is 1 CSS pixel wide still changes `clientX`/`clientY` and `pageX`/`pageY` by 1, but changes `screenX`/`screenY` by more than 1.
+> This behavior has been observed in Chrome on Android.
+> The [Touch Events specification](https://w3c.github.io/touch-events/) does not define how these coordinates respond to pinch zoom, and other mobile browsers have not been confirmed to behave the same way.
+> See [Coordinate systems](/en-US/docs/Web/API/CSSOM_view_API/Coordinate_systems) for an overview of the coordinate systems involved.
+
 - {{domxref("Touch.target")}} {{ReadOnlyInline}}
   - : Returns the {{ domxref("Element")}} on which the touch point started when it was first placed on the surface, even if the touch point has since moved outside the interactive area of that element or even been removed from the document.
 
