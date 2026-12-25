@@ -202,7 +202,7 @@ Foo.name; // "Foo"
 
 ### Symbol as function name
 
-If a {{jsxref("Symbol")}} is used a function name and the symbol has a description, the method's name is the description in square brackets.
+If a {{jsxref("Symbol")}} is used as a function name and the symbol has a description, the method's name is the description in square brackets. If the symbol has no description, the name is an empty string.
 
 ```js
 const sym1 = Symbol("foo");
@@ -214,7 +214,7 @@ const o = {
 };
 
 o[sym1].name; // "[foo]"
-o[sym2].name; // "[]"
+o[sym2].name; // ""
 ```
 
 ### Private fields and methods
