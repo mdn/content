@@ -105,7 +105,8 @@ Schemes can differ in security strength and in their availability in client or s
 ### DPoP
 
 With the `DPoP` scheme, an OAuth 2.0 access token is bound to a key pair held by the client.
-Every request carries a signed proof JWT in the {{HTTPHeader("DPoP")}} header next to the token in the {{HTTPHeader("Authorization")}} header:
+The client sends a signed proof JWT in the {{HTTPHeader("DPoP")}} header on token requests to the authorization server and on requests that use the access token.
+On protected resource requests, the proof is sent next to the token in the {{HTTPHeader("Authorization")}} header:
 
 ```http
 Authorization: DPoP <access-token>

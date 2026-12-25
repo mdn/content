@@ -9,11 +9,12 @@ sidebar: http
 
 The HTTP **`DPoP`** {{Glossary("request header")}} carries a DPoP proof JWT for OAuth 2.0 Demonstrating Proof of Possession (DPoP).
 DPoP binds an access token to a private key held by the client, so a stolen token is useless without that key.
-The header is sent together with an access token in the {{HTTPHeader("Authorization")}} header using the `DPoP` authentication scheme: `Authorization: DPoP <access-token>`.
+The client sends the header on token requests to the authorization server, before an access token exists, and on requests that use the access token.
+On protected resource requests, the header is sent together with the access token in the {{HTTPHeader("Authorization")}} header using the `DPoP` authentication scheme: `Authorization: DPoP <access-token>`.
 
 A DPoP proof is a JSON Web Token (JWT) that the client signs with its private key.
 The matching public key is embedded in the proof, and the server checks that it matches the key the access token is bound to (see {{rfc("9449")}}).
-Every HTTP request needs a new, unique proof.
+Each request that uses DPoP needs a new, unique proof.
 
 The proof JWT has the media type `application/dpop+jwt` and the JOSE `typ` header `dpop+jwt`.
 Server challenges use the {{HTTPHeader("WWW-Authenticate")}} header with the `DPoP` scheme, for example `WWW-Authenticate: DPoP algs="ES256 PS256"`.
@@ -87,14 +88,7 @@ An example proof used with an access token on a resource request, shown decoded 
 GET /protectedresource HTTP/1.1
 Host: resource.example.org
 Authorization: DPoP Kz~8mXK1EalYznwH-LC-1fBAo.4Ljp~zsPE_NeO.gxU
-DPoP: eyJ0eXAiOiJkcG9wK2p3dCIsImFsZyI6IkVTMjU2IiwiandrIjp7Imt0eSI6Ik\
- VDIiwieCI6Imw4dEZyaHgtMzR0VjNoUklDUkRZOXpDa0RscEJoRjQyVVFVZldWQVdCR\
- nMiLCJ5IjoiOVZFNGpmX09rX282NHpiVFRsY3VOSmFqSG10NnY5VERWclUwQ2R2R1JE\
- QSIsImNydiI6IlAtMjU2In19.eyJqdGkiOiJlMWozVl9iS2ljOC1MQUVCIiwiaHRtIj\
- oiR0VUIiwiaHR1IjoiaHR0cHM6Ly9yZXNvdXJjZS5leGFtcGxlLm9yZy9wcm90ZWN0Z\
- WRyZXNvdXJjZSIsImlhdCI6MTU2MjI2MjYxOCwiYXRoIjoiZlVIeU8ycjJaM0RaNTNF\
- c05yV0JiMHhXWG9hTnk1OUlpS0NBcWtzbVFFbyJ9.2oW9RP35yRqzhrtNP86L-Ey71E\
- OptxRimPPToA1plemAgR6pxHF8y6-yqyVnmcw6Fy1dqd-jfxSYoMxhAJpLjA
+DPoP: eyJ0eXAiOiJkcG9wK2p3dCIsImFsZyI6IkVTMjU2IiwiandrIjp7Imt0eSI6IkVDIiwieCI6Imw4dEZyaHgtMzR0VjNoUklDUkRZOXpDa0RscEJoRjQyVVFVZldWQVdCRnMiLCJ5IjoiOVZFNGpmX09rX282NHpiVFRsY3VOSmFqSG10NnY5VERWclUwQ2R2R1JEQSIsImNydiI6IlAtMjU2In19.eyJqdGkiOiJlMWozVl9iS2ljOC1MQUVCIiwiaHRtIjoiR0VUIiwiaHR1IjoiaHR0cHM6Ly9yZXNvdXJjZS5leGFtcGxlLm9yZy9wcm90ZWN0ZWRyZXNvdXJjZSIsImlhdCI6MTU2MjI2MjYxOCwiYXRoIjoiZlVIeU8ycjJaM0RaNTNFc05yV0JiMHhXWG9hTnk1OUlpS0NBcWtzbVFFbyJ9.2oW9RP35yRqzhrtNP86L-Ey71EOptxRimPPToA1plemAgR6pxHF8y6-yqyVnmcw6Fy1dqd-jfxSYoMxhAJpLjA
 ```
 
 ## Specifications
