@@ -24,7 +24,7 @@ Note that the `byobRequest` is only created in "BYOB mode" when there is a reque
 It is also enabled when using a default reader and [`autoAllocateChunkSize`](/en-US/docs/Web/API/ReadableStream/ReadableStream#autoallocatechunksize) is specified in the [`ReadableStream()` constructor](/en-US/docs/Web/API/ReadableStream/ReadableStream).
 
 An underlying byte source can also use the controller to [`close()`](/en-US/docs/Web/API/ReadableByteStreamController/close) the stream when all the data has been sent and report errors from the underlying source using [`error()`](/en-US/docs/Web/API/ReadableByteStreamController/error).
-The controller's [`desiredSize`](/en-US/docs/Web/API/ReadableByteStreamController/desiredSize) property is used to apply "backpressure", informing the underlying source of the size of the internal queue (small values indicate that the queue is filling up, hinting to the underlying source that it is be desirable to pause or throttle the inflow).
+The controller's [`desiredSize`](/en-US/docs/Web/API/ReadableByteStreamController/desiredSize) property is used to apply "backpressure", informing the underlying source of the size of the internal queue (small values indicate that the queue is filling up, hinting to the underlying source that it is desirable to pause or throttle the inflow).
 
 Note that even though the controller is primarily used by the underlying byte source, there is no reason it cannot be stored used by other parts of the system to signal the stream.
 
