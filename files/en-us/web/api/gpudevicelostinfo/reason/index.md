@@ -8,7 +8,6 @@ browser-compat: api.GPUDeviceLostInfo.reason
 
 {{APIRef("WebGPU API")}}{{SecureContext_Header}}{{AvailableInWorkers}}
 
-The **`reason`** read-only property of the
 The **`reason`** read-only property of the {{domxref("GPUDeviceLostInfo")}} interface returns a string that indicates why the device was lost.
 
 ## Value
