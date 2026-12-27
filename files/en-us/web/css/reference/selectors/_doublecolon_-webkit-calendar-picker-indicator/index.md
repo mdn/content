@@ -11,7 +11,7 @@ sidebar: cssref
 
 {{Non-standard_header}}
 
-The **`::-webkit-calendar-picker-indicator`** [CSS](/en-US/docs/Web/CSS) pseudo-element targets the indicator that opens the date or time picker in supported browsers. The native picker interface itself remains controlled by the browser.
+The **`::-webkit-calendar-picker-indicator`** [CSS](/en-US/docs/Web/CSS) pseudo-element targets the indicator that opens the date or time picker in supported browsers. It can be styled without changing the input's value or the browser's native picker interface.
 
 ## Syntax
 
@@ -23,7 +23,7 @@ The **`::-webkit-calendar-picker-indicator`** [CSS](/en-US/docs/Web/CSS) pseudo-
 
 ## Examples
 
-These examples work in browsers based on Blink and WebKit. The indicator's appearance and availability can vary between browsers and platforms.
+These examples target the indicator where the browser exposes it. This non-standard pseudo-element does not change the appearance of the browser's native picker popup; availability can vary by browser and platform.
 
 ### Changing the cursor over the indicator
 
