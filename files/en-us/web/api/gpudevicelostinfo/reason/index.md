@@ -9,7 +9,7 @@ browser-compat: api.GPUDeviceLostInfo.reason
 {{APIRef("WebGPU API")}}{{SecureContext_Header}}{{AvailableInWorkers}}
 
 The **`reason`** read-only property of the
-{{domxref("GPUDeviceLostInfo")}} interface defines the reason the device was lost in a machine-readable way.
+The **`reason`** read-only property of the {{domxref("GPUDeviceLostInfo")}} interface returns a string that indicates why the device was lost.
 
 ## Value
 
@@ -18,7 +18,7 @@ An enumerated value, which can be one of the following:
 - `"destroyed"`
   - : The device was destroyed by a call to {{domxref("GPUDevice.destroy()")}}.
 - `"unknown"`
-  - : The device was lost for any other reason, including when {{domxref("GPUAdapter.requestDevice()")}} returns a device that is already lost.
+  - : The device was lost for any other reason, including when the promise returned by {{domxref("GPUAdapter.requestDevice()")}} resolves to a device that is already lost.
 
 ## Examples
 
