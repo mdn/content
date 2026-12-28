@@ -60,7 +60,7 @@ The promise is rejected when one of the following exceptions is encountered:
 - `InvalidAccessError` {{domxref("DOMException")}}
   - : The key being exported is non-extractable.
 - `NotSupportedError` {{domxref("DOMException")}}
-  - : Raised when the key's algorithm doesn't support the given `format`: for example, `raw-secret` with an ECDSA key, or `raw-public` with an AES key.
+  - : The key's algorithm doesn't support the given `format`: for example, `raw-secret` with an ECDSA key, or `raw-public` with an AES key.
 - {{jsxref("TypeError")}}
   - : The specified format is invalid.
 
