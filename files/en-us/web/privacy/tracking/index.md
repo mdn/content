@@ -192,11 +192,11 @@ A less aggressive alternative to blocking storage API access is _partitioned sto
 
 Recall that an embedded third-party tracker can store and retrieve the user's identifier when it is embedded in different websites, because access to its storage area is determined only by its own {{glossary("origin")}}. That is, a tracker from `tracker.com` can access the same storage whether it is embedded in `example.co.uk` or `example.ca`.
 
-![Diagram showing how a tracker can correlate data scross sites using unpartitioned storage.](unpartitioned-storage.svg)
+![Diagram showing how a tracker can correlate data across sites using unpartitioned storage.](unpartitioned-storage.svg)
 
 Partitioned storage makes access to a particular storage area dependent not only on the embedded resource's origin, but also on the top-level document's site. That means that a tracker from `tracker.com` will access a different storage area, depending on the page in which it is embedded. This in turn means that the tracker can't correlate these two instances.
 
-![Diagram showing how a tracker can't correlate data scross sites when it is using partitioned storage.](partitioned-storage.svg)
+![Diagram showing how a tracker can't correlate data across sites when it is using partitioned storage.](partitioned-storage.svg)
 
 This is also referred to as _double-keying_: the storage for the embedded content is keyed (accessed) on the combination of the embedded content's origin and the top-level document's site.
 
