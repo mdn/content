@@ -41,6 +41,27 @@ This confidence measure is useful for developers when trying to determine whethe
 
 The {{domxref("PerformanceNavigationTiming")}} interface provides additional properties such as {{domxref("PerformanceNavigationTiming.redirectCount","redirectCount")}} returning the number of redirects and {{domxref("PerformanceNavigationTiming.type","type")}} indicating the type of navigation.
 
+## Cross-origin redirects
+
+If the navigation to the current document involved HTTP redirects, {{domxref("PerformanceNavigationTiming.redirectCount","redirectCount")}} returns the number of redirects.
+If none of the redirects lead to a different origin, the count is always exposed.
+If the redirect chain includes a cross-origin redirect, `redirectCount` returns `0` by default, so that the destination document can't learn about redirects that other origins haven't agreed to reveal.
+
+Servers that send redirect responses can opt in to exposing the redirect count by including the {{HTTPHeader("Timing-Allow-Origin")}} header in those responses.
+The actual count is only exposed if every redirect response in the chain includes a `Timing-Allow-Origin` header whose value is `*` or lists the origin of the destination document.
+The destination document is the one that observes the navigation timing entry, so it's the destination's origin, not the origin of the page that started the navigation, that must be listed.
+
+The page that starts the navigation can also prevent the redirect count from being exposed by not sending a referrer, for example by using [`rel="noreferrer"`](/en-US/docs/Web/HTML/Reference/Attributes/rel/noreferrer) on a link, or a {{HTTPHeader("Referrer-Policy")}} of `no-referrer`.
+
+For example, suppose a link on `https://example.com/` points to `https://go.example.net/docs`, which redirects to `https://example.org/docs`.
+For `redirectCount` to return `1` instead of `0` in the `https://example.org/docs` document, the redirect response must include a `Timing-Allow-Origin` header that allows `https://example.org`:
+
+```http
+HTTP/1.1 302 Found
+Location: https://example.org/docs
+Timing-Allow-Origin: https://example.org
+```
+
 ## Example
 
 The `domContentLoadedEventEnd` and `domContentLoadedEventStart` timestamps can be used to measure how long it takes to process the [`DOMContentLoaded`](/en-US/docs/Web/API/Document/DOMContentLoaded_event) event handler.

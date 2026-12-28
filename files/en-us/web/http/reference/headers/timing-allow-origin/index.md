@@ -17,6 +17,10 @@ This header is independent of [CORS](/en-US/docs/Web/HTTP/Guides/CORS).
 Passing the CORS check doesn't grant access to detailed timing information.
 Conversely, `Timing-Allow-Origin` doesn't expose properties that describe the response itself, such as its body size, content type, or status code.
 
+For navigations, this header also controls whether the number of redirects is exposed to the destination document through {{domxref("PerformanceNavigationTiming.redirectCount")}}.
+If a navigation goes through a cross-origin redirect, `redirectCount` returns `0` unless every redirect response in the chain includes `Timing-Allow-Origin` with a value of `*` or a list that includes the origin of the destination document.
+See [Cross-origin redirects](/en-US/docs/Web/API/Performance_API/Navigation_timing#cross-origin_redirects) in the Navigation timing guide for more information.
+
 <table class="properties">
   <tbody>
     <tr>
@@ -56,6 +60,17 @@ To allow `https://developer.mozilla.org` to see timing resources, you can specif
 Timing-Allow-Origin: https://developer.mozilla.org
 ```
 
+### Exposing the redirect count of a navigation
+
+Suppose a link on `https://example.com/` points to `https://go.example.net/docs`, which redirects to `https://example.org/docs`.
+To allow the destination document to see the redirect in {{domxref("PerformanceNavigationTiming.redirectCount")}}, the redirect response must allow the origin of the destination document, `https://example.org`:
+
+```http
+HTTP/1.1 302 Found
+Location: https://example.org/docs
+Timing-Allow-Origin: https://example.org
+```
+
 ## Specifications
 
 {{Specifications}}
@@ -68,5 +83,7 @@ Timing-Allow-Origin: https://developer.mozilla.org
 
 - {{domxref("PerformanceResourceTiming")}}
 - [Resource Timing API](/en-US/docs/Web/API/Performance_API/Resource_timing)
+- {{domxref("PerformanceNavigationTiming")}}
+- [Navigation timing](/en-US/docs/Web/API/Performance_API/Navigation_timing)
 - {{HTTPHeader("Server-Timing")}} header
 - {{HTTPHeader("Vary")}} header
