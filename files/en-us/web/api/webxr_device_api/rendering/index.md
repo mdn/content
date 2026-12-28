@@ -118,6 +118,18 @@ After rendering the scene twice—once into the left half of the framebuffer and
 
 You can learn more about how 3D is represented by WebXR in [Representing 3D with WebXR](/en-US/docs/Web/API/WebXR_Device_API/Cameras#representing_3d_with_webxr).
 
+### The WebXR compositor
+
+In an immersive session, your code doesn't draw directly to the XR device. The browser passes each frame you render to the **WebXR compositor** (also called the **XR compositor**), which presents it on the device and manages frame timing.
+
+You don't call the compositor yourself. Instead, your frame rendering callback draws the scene into the {{domxref("XRWebGLLayer.framebuffer", "framebuffer")}} of the session's {{domxref("XRWebGLLayer")}}. After the callback returns, the compositor takes the contents of that framebuffer and displays them. It can also draw browser or device interface elements, such as a system menu, on top of your scene.
+
+The compositor runs separately from your page's code. This lets it keep presenting images to the user at the device's frame rate, even when your page takes too long to render a frame.
+
+By default, the compositor can also use the layer's depth buffer. On some platforms, this improves the quality and comfort of the experience. For example, it can help the compositor adjust an already rendered frame to match the latest position of the user's head. If your depth buffer doesn't accurately represent the scene, set the `ignoreDepthValues` option to `true` when calling the {{domxref("XRWebGLLayer.XRWebGLLayer", "XRWebGLLayer()")}} constructor.
+
+Inline sessions don't use the compositor. In that case, the layer's `framebuffer` property is `null`, and you draw into the default framebuffer of the WebGL context's {{HTMLElement("canvas")}}.
+
 ## Drawing the scene
 
 When the time comes to prepare the framebuffer so the browser can paint the next frame of your scene, the function you provided to `requestAnimationFrame()` is invoked. It receives as input the time at which the frame being drawn and an {{domxref("XRFrame")}} object providing details about the state of the scene for the frame you need to render.
