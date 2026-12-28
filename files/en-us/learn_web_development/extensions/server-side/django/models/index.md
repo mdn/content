@@ -35,6 +35,10 @@ Django web applications access and manage data through Python objects referred t
 
 This tutorial shows how to define and access the models for the [LocalLibrary website](/en-US/docs/Learn_web_development/Extensions/Server-side/Django/Tutorial_local_library_website) example.
 
+> [!NOTE]
+> This tutorial uses Django's built-in `User` model (introduced in [Part 8: User authentication and permissions](/en-US/docs/Learn_web_development/Extensions/Server-side/Django/Authentication)) to keep the example simple.
+> For your own projects, Django strongly recommends setting up a [custom user model](https://docs.djangoproject.com/en/6.1/topics/auth/customizing/#using-a-custom-user-model-when-starting-a-project) before running your first database migration, as changing the user model later is significantly more difficult.
+
 ## Designing the LocalLibrary models
 
 Before you jump in and start coding the models, it's worth taking a few minutes to think about what data we need to store and the relationships between the different objects.
