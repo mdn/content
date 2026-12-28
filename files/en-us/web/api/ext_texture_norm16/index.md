@@ -40,7 +40,7 @@ Components in the unsigned normalized formats represent values from 0.0 to 1.0, 
 For example, in the unsigned formats, the integer 0 is read as 0.0, 65535 (the largest 16-bit value) is read as 1.0, and 32768 is read as about 0.5.
 
 All of these formats are texture-filterable, so they support linear filtering.
-With linear filtering, reading a texture at a point between texels (texture pixels) gives a blend of the nearest texels' values, rather than the value of the single nearest one.
+With linear filtering, reading a texture at a point between {{Glossary("Texel", "texels")}} gives a blend of the nearest texels' values, rather than the value of the single nearest one.
 
 When this extension is enabled:
 

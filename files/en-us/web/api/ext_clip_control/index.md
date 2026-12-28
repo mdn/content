@@ -28,11 +28,11 @@ The **`EXT_clip_control`** extension is part of the [WebGL API](/en-US/docs/Web/
 - `ext.CLIP_ORIGIN_EXT`
   - : Parameter name for {{domxref("WebGLRenderingContext.getParameter()")}} that returns the current clip origin.
 - `ext.CLIP_DEPTH_MODE_EXT`
-  - : Parameter name for {{domxref("WebGLRenderingContext.getParameter()")}} that returns the current clip depth mode.
+  - : Parameter name for `getParameter()` that returns the current clip depth mode.
 
 ## Instance methods
 
-- {{domxref("EXT_clip_control.clipControlEXT()")}}
+- {{domxref("EXT_clip_control.clipControlEXT()", "ext.clipControlEXT()")}}
   - : Sets the clip origin and the clip depth mode.
 
 ## Description
@@ -55,8 +55,8 @@ This extension provides the {{domxref("EXT_clip_control.clipControlEXT()", "clip
     In the default mode, a depth value that ends up close to 0 started out close to -1, where that precision isn't available.
     In the zero-to-one mode, it stays close to 0 throughout.
 
-    The _reversed-Z_ technique maps the near plane (the closest distance the camera can see) to a depth of 1 and the far plane to 0, the opposite of the usual arrangement.
-    A perspective projection gives most of the objects in a scene depth values very close to the far plane's value.
+    The _reversed-Z_ technique maps the [near plane](/en-US/docs/Web/API/WebGL_API/WebGL_model_view_projection#the_viewing_frustum) (the closest distance the camera can see) to a depth of 1 and the far plane to 0, the opposite of the usual arrangement.
+    A [perspective projection](/en-US/docs/Web/API/WebGL_API/WebGL_model_view_projection#perspective_projection_matrix) gives most of the objects in a scene depth values very close to the far plane's value.
     Normally these are crowded together near 1, where floating-point precision is lowest, and distant surfaces can flicker through each other.
     Reversed-Z moves them close to 0, where precision is highest, so with a floating-point depth buffer, precision is much more even across the scene.
     Reversed-Z needs the zero-to-one mode, because the default mode loses the precision near 0 that it relies on.

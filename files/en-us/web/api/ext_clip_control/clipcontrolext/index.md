@@ -10,9 +10,9 @@ browser-compat: api.EXT_clip_control.clipControlEXT
 
 The **`clipControlEXT()`** method of the {{domxref("EXT_clip_control")}} WebGL extension sets the clip origin and the clip depth mode, which control how [clip-space](/en-US/docs/Web/API/WebGL_API/WebGL_model_view_projection#clip_space) coordinates are mapped to window coordinates.
 
-The clip origin and depth determine whether the image is drawn right way up or upside down, and how depth values are calculated.
+The clip origin determines whether the image is drawn right side up or upside down, and the clip depth mode determines how depth values are calculated.
 You can use them to match the conventions of graphics APIs such as Direct3D and WebGPU, or to improve depth precision.
-See {{domxref("EXT_clip_control")}} for details.
+See the [description of `EXT_clip_control`](/en-US/docs/Web/API/EXT_clip_control#description) for details.
 
 ## Syntax
 

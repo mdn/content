@@ -18,7 +18,8 @@ This mode shows a mirror image of the texture once, and beyond that uses the col
 ## Constants
 
 - `ext.MIRROR_CLAMP_TO_EDGE_EXT`
-  - : Texture wrapping mode that mirrors the texture for coordinates from -1 to 0, and uses the texels (texture pixels) at the edge where the coordinate is 1 for coordinates less than -1 or greater than 1.
+  - : Texture wrapping mode that mirrors the texture once, for coordinates from -1 to 0.
+    For coordinates less than -1 or greater than 1, it uses the {{Glossary("Texel", "texels")}} at the edge of the texture where the coordinate is 1.
 
 ## Description
 
