@@ -12,12 +12,12 @@ The **`unwrapKey()`** method of the {{domxref("SubtleCrypto")}} interface "unwra
 This means that it takes as its input a key that has been exported and then encrypted (also called "wrapped").
 It decrypts the key and then imports it, returning a {{domxref("CryptoKey")}} object that can be used in the [Web Crypto API](/en-US/docs/Web/API/Web_Crypto_API).
 
-As with [`SubtleCrypto.importKey()`](/en-US/docs/Web/API/SubtleCrypto/importKey), you specify the key's [import format](/en-US/docs/Web/API/SubtleCrypto/importKey#supported_formats) and other attributes of the key to import details such as whether it is extractable, and which operations it can be used for.
+As with [`SubtleCrypto.importKey()`](/en-US/docs/Web/API/SubtleCrypto/importKey), you specify the key's [import format](/en-US/docs/Web/API/SubtleCrypto/importKey#supported_formats) and other attributes of the key to import, such as whether it is extractable and which operations it can be used for.
 
 But because `unwrapKey()` also decrypts the key to be imported, you also need to pass in the key that must be used to decrypt it.
 This is sometimes called the "unwrapping key".
 
-The inverse of `unwrapKey()` is {{domxref("SubtleCrypto.wrapKey()")}}: while `unwrapKey` is composed of decrypt + import, `wrapKey` is composed of encrypt + export.
+The inverse of `unwrapKey()` is {{domxref("SubtleCrypto.wrapKey()")}}: while `unwrapKey()` decrypts the key and then imports it, `wrapKey()` exports the key and then encrypts it.
 
 ## Syntax
 
@@ -51,7 +51,7 @@ unwrapKey(format, wrappedKey, unwrappingKey, unwrapAlgo, unwrappedKeyAlgo, extra
     - To use [AES-GCM](/en-US/docs/Web/API/SubtleCrypto/encrypt#aes-gcm),
       pass an [`AesGcmParams`](/en-US/docs/Web/API/AesGcmParams) object.
     - To use [AES-KW](/en-US/docs/Web/API/SubtleCrypto/wrapKey#aes-kw),
-      pass the string `"AES-KW"` or an object of the form `{ "name": "AES-KW }`.
+      pass the string `"AES-KW"` or an object of the form `{ name: "AES-KW" }`.
 - `unwrappedKeyAlgo`
   - : An object defining the type of key to unwrap and providing extra algorithm-specific parameters as required.
     - For [RSASSA-PKCS1-v1_5](/en-US/docs/Web/API/SubtleCrypto/sign#rsassa-pkcs1-v1_5), [RSA-PSS](/en-US/docs/Web/API/SubtleCrypto/sign#rsa-pss),
@@ -63,9 +63,9 @@ unwrapKey(format, wrappedKey, unwrappingKey, unwrapAlgo, unwrappedKeyAlgo, extra
       [`HmacImportParams`](/en-US/docs/Web/API/HmacImportParams) object.
     - For [AES-CTR](/en-US/docs/Web/API/SubtleCrypto/encrypt#aes-ctr), [AES-CBC](/en-US/docs/Web/API/SubtleCrypto/encrypt#aes-cbc),
       [AES-GCM](/en-US/docs/Web/API/SubtleCrypto/encrypt#aes-gcm), or [AES-KW](/en-US/docs/Web/API/SubtleCrypto/wrapKey#aes-kw):
-      Pass the string identifying the algorithm or an object of the form `{ "name": ALGORITHM }`, where `ALGORITHM` is the name of the algorithm.
-    - For [Ed25519](/en-US/docs/Web/API/SubtleCrypto/sign#ed25519): Pass an object of the form `{ "name": "Ed25519" }`.
-    - For [X25519](/en-US/docs/Web/API/SubtleCrypto/deriveKey#x25519): Pass an object of the form: `{name: 'X25519'}`.
+      Pass the string identifying the algorithm or an object of the form `{ name: ALGORITHM }`, where `ALGORITHM` is the name of the algorithm.
+    - For [Ed25519](/en-US/docs/Web/API/SubtleCrypto/sign#ed25519): Pass an object of the form `{ name: "Ed25519" }`.
+    - For [X25519](/en-US/docs/Web/API/SubtleCrypto/deriveKey#x25519): Pass an object of the form `{ name: "X25519" }`.
 - `extractable`
   - : A boolean indicating whether it will be possible to export the key
     using [`SubtleCrypto.exportKey()`](/en-US/docs/Web/API/SubtleCrypto/exportKey) or [`SubtleCrypto.wrapKey()`](/en-US/docs/Web/API/SubtleCrypto/wrapKey).
@@ -89,13 +89,13 @@ A [`Promise`](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) that 
 The promise is rejected when one of the following exceptions is encountered:
 
 - `InvalidAccessError` {{domxref("DOMException")}}
-  - : Raised when the unwrapping key is not a key for the requested unwrap algorithm or if the `keyUsages` value of that key doesn't contain `unwrap`.
+  - : The `unwrappingKey` doesn't have the `unwrapKey` usage set, or is not valid for the algorithm specified in `unwrapAlgo`.
 - `NotSupportedError` {{domxref("DOMException")}}
-  - : Raised when trying to use an algorithm that is either unknown or isn't suitable for encryption or wrapping, or when `unwrappedKeyAlgo` doesn't support the given `format`: for example, `raw-secret` with an ECDSA key.
+  - : The `unwrapAlgo` algorithm is unknown or isn't suitable for decryption or unwrapping, or the `unwrappedKeyAlgo` algorithm is unknown or doesn't support the given `format`: for example, `raw-secret` with an ECDSA key.
 - `SyntaxError` {{domxref("DOMException")}}
-  - : Raised when `keyUsages` is empty but the unwrapped key is of type `secret` or `private`.
+  - : `keyUsages` is empty but the unwrapped key is of type `secret` or `private`.
 - {{jsxref("TypeError")}}
-  - : Raised when trying to use an invalid format.
+  - : The specified `format` is invalid.
 
 ## Supported algorithms
 
@@ -382,9 +382,8 @@ async function getUnwrappingKey() {
 }
 
 /*
-Unwrap an RSA-PSS private signing key from an ArrayBuffer containing
-the raw bytes.
-Takes an array containing the bytes, and returns a Promise
+Unwrap an RSA-PSS private signing key that was exported in "pkcs8" format.
+Takes an array containing the wrapped key bytes, and returns a Promise
 that will resolve to a CryptoKey representing the private key.
 */
 async function unwrapPrivateKey(wrappedKey) {

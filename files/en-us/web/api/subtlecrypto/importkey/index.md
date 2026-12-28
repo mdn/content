@@ -74,7 +74,7 @@ The promise is rejected when one of the following exceptions is encountered:
 - `SyntaxError` {{domxref("DOMException")}}
   - : `keyUsages` is empty but the imported key is of type `secret` or `private`.
 - {{jsxref("TypeError")}}
-  - : The format is invalid or the `keyData` is not suited for the specified format.
+  - : The specified `format` is invalid, or the `keyData` is not suited for that format.
 
 ## Supported formats
 
@@ -160,7 +160,7 @@ See the [Examples](#examples) section for more concrete guidance.
 
 You can use this format to import or export RSA or Elliptic Curve public keys.
 
-`SubjectPublicKey` is defined in [RFC 5280, Section 4.1](https://datatracker.ietf.org/doc/html/rfc5280#section-4.1) using the [ASN.1 notation](https://en.wikipedia.org/wiki/ASN.1):
+`SubjectPublicKeyInfo` is defined in [RFC 5280, Section 4.1](https://datatracker.ietf.org/doc/html/rfc5280#section-4.1) using the [ASN.1 notation](https://en.wikipedia.org/wiki/ASN.1):
 
 ```plain
 SubjectPublicKeyInfo  ::=  SEQUENCE  {

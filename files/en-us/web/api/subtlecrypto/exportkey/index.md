@@ -62,7 +62,7 @@ The promise is rejected when one of the following exceptions is encountered:
 - `NotSupportedError` {{domxref("DOMException")}}
   - : The key's algorithm doesn't support the given `format`: for example, `raw-secret` with an ECDSA key, or `raw-public` with an AES key.
 - {{jsxref("TypeError")}}
-  - : The specified format is invalid.
+  - : The specified `format` is invalid.
 
 ## Examples
 
@@ -254,8 +254,8 @@ window.crypto.subtle
 
 ## See also
 
-- [`SubtleCrypto.importKey()`](/en-US/docs/Web/API/SubtleCrypto/importKey)
-- [`SubtleCrypto.wrapKey()`](/en-US/docs/Web/API/SubtleCrypto/importKey)
+- {{domxref("SubtleCrypto.importKey()")}}
+- {{domxref("SubtleCrypto.wrapKey()")}}
 - [PKCS #8 format](https://datatracker.ietf.org/doc/html/rfc5208).
 - [SubjectPublicKeyInfo format](https://datatracker.ietf.org/doc/html/rfc5280#section-4.1).
 - [JSON Web Key format](https://datatracker.ietf.org/doc/html/rfc7517).
