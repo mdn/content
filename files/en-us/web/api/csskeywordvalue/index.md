@@ -38,7 +38,8 @@ A `CSSKeywordValue` can represent any of the following:
 - A [CSS-wide keyword](/en-US/docs/Web/CSS/Reference/Values/Data_types#css-wide_keywords), such as `inherit`.
 - An identifier that you choose, such as the name of an animation in the {{cssxref("animation-name")}} property.
 
-If you parse or read a color name, such as `red`, you get a plain {{domxref("CSSStyleValue")}} instead.
+Color names, such as `red`, are treated as colors instead of keywords.
+Colors don't have a more specific type, so if you parse or read one, you get a plain {{domxref("CSSStyleValue")}}.
 
 You can get a `CSSKeywordValue` in the following ways:
 
