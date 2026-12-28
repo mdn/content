@@ -562,6 +562,7 @@ readback
 rearrangeable
 reauthenticated
 reauthentication
+recenters
 redirections
 redisplaying
 refbox
@@ -752,6 +753,7 @@ summands
 sundried
 sunsetting
 supercookie
+supercookies
 superdomain
 superpowered
 superscaling
