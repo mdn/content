@@ -196,7 +196,11 @@ list("u", "One", "Two", "Three");
 The {{jsxref("Operators/typeof", "typeof")}} operator returns `'object'` when used with `arguments`:
 
 ```js
-console.log(typeof arguments); // 'object'
+function func() {
+  console.log(typeof arguments); // 'object'
+}
+
+func();
 ```
 
 The type of individual arguments can be determined by indexing `arguments`:
