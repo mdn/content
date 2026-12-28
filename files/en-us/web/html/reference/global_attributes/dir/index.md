@@ -75,6 +75,31 @@ Chrome and Safari provide a directionality option in the contextual menu of inpu
 Firefox uses <kbd>Ctrl</kbd> (Windows)/<kbd>Cmd</kbd> (macOS) + <kbd>Shift</kbd> + <kbd>X</kbd> inside a `<textarea>` to toggle text direction.
 These features toggle the `dir` attribute value between `ltr` and `rtl`.
 
+### Unicode directional marks
+
+In addition to HTML markup, Unicode provides invisible formatting characters that hint at text direction for the Unicode Bidirectional Algorithm:
+
+- **Left-to-Right Mark (LRM)**: `U+200E` (`&lrm;` in HTML)
+- **Right-to-Left Mark (RLM)**: `U+200F` (`&rlm;` in HTML)
+
+These marks act like zero-width characters with strong LTR or RTL directionality.
+They can help position neutral characters (such as punctuation, spaces, or parentheses) that sit next to mixed-direction text.
+
+In general, **prefer HTML markup** (`dir`, {{HTMLElement("bdi")}}, or {{HTMLElement("bdo")}}) over Unicode directional marks whenever markup is available:
+
+| Mechanism | Purpose | Best used when |
+| --- | --- | --- |
+| `dir` attribute | Sets base direction and isolates content | Marking up elements or known-direction phrases in HTML |
+| {{HTMLElement("bdi")}} | Isolates inline text and infers direction (`dir="auto"`) | Embedding inline user-generated or dynamic text with unknown direction |
+| {{HTMLElement("bdo")}} | Overrides characters' intrinsic directionality | Rare cases where characters must be laid out in strict visual order |
+| LRM (`U+200E`) / RLM (`U+200F`) | Zero-width strong directional character | Plain-text contexts where HTML markup is unavailable (for example, `<title>`, `alt` or `title` attributes, or plain-text strings) |
+
+Keep these caveats in mind before inserting LRM or RLM:
+
+- **Maintainability:** Because the marks are invisible in most editors, they are easy to overlook, duplicate, or accidentally delete during editing and translation. If you must use them in HTML source, HTML character references (`&lrm;` and `&rlm;`) make them visible to authors.
+- **Accessibility and copy/paste:** Screen readers generally ignore LRM/RLM characters rather than announcing them, so they do not replace proper [`lang`](/en-US/docs/Web/HTML/Reference/Global_attributes/lang) or `dir` markup for language switching. Invisible marks also travel with copied text and can cause unexpected results in search, string matching, or form validation.
+- **No isolation:** Unlike `dir` and `<bdi>`, LRM and RLM do not isolate a phrase from its surroundings, so they are more fragile for complex mixed-direction sentences.
+
 ## Examples
 
 ### Setting document-level direction
