@@ -24,7 +24,7 @@ For formats in which the browser generates the timestamps, the value can't be ch
 You can, however, change the value from `segments` to `sequence`.
 Segments appended after the change play in the order in which they are appended, and new timestamps are generated to reflect this order.
 
-This property cannot be changed during while the `SourceBuffer` is processing either an {{domxref("SourceBuffer.appendBuffer","appendBuffer()")}} or {{domxref("SourceBuffer.remove","remove()")}} call.
+This property cannot be changed while the `SourceBuffer` is processing either an {{domxref("SourceBuffer.appendBuffer","appendBuffer()")}} or {{domxref("SourceBuffer.remove","remove()")}} call.
 
 ## Value
 
