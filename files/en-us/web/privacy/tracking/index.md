@@ -174,7 +174,7 @@ There are two main methods browsers employ to identify trackers:
 
 - **Lists of known trackers**: Browsers sometimes identify trackers using a list of domains that are known to host trackers. Trackers may be classified according to the purpose of the tracking and/or the techniques they use. When processing requests for resources, browsers consult the list and decide whether to block the resource load entirely or to limit its capabilities. The main disadvantage of a list is that it requires constant maintenance.
 
-- **Behavioral analysis**: Browsers sometimes identify likely trackers by analysing their behavior: for example, how often a domain appears as a third-party, appears in iframes, or triggers redirects.
+- **Behavioral analysis**: Browsers sometimes identify likely trackers by analyzing their behavior: for example, how often a domain appears as a third-party, appears in iframes, or triggers redirects.
 
 #### Blocking known trackers
 
