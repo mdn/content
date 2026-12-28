@@ -16,6 +16,11 @@ The Web MIDI API connects to and interacts with Musical Instrument Digital Inter
 The interfaces deal with the practical aspects of sending and receiving MIDI messages.
 Therefore, the API can be used for musical and non-musical uses, with any MIDI device connected to your computer.
 
+## Guides
+
+- [Using the Web MIDI API](/en-US/docs/Web/API/Web_MIDI_API/Using_Web_MIDI_API)
+  - : Step-by-step guide covering requesting MIDI access, listing devices, handling connection changes, receiving messages, and sending output messages.
+
 ## Interfaces
 
 - {{domxref("MIDIInputMap")}}
