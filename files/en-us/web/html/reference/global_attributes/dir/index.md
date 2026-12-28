@@ -87,12 +87,12 @@ They can help position neutral characters (such as punctuation, spaces, or paren
 
 In general, **prefer HTML markup** (`dir`, {{HTMLElement("bdi")}}, or {{HTMLElement("bdo")}}) over Unicode directional marks whenever markup is available:
 
-| Mechanism | Purpose | Best used when |
-| --- | --- | --- |
-| `dir` attribute | Sets base direction and isolates content | Marking up elements or known-direction phrases in HTML |
-| {{HTMLElement("bdi")}} | Isolates inline text and infers direction (`dir="auto"`) | Embedding inline user-generated or dynamic text with unknown direction |
-| {{HTMLElement("bdo")}} | Overrides characters' intrinsic directionality | Rare cases where characters must be laid out in strict visual order |
-| LRM (`U+200E`) / RLM (`U+200F`) | Zero-width strong directional character | Plain-text contexts where HTML markup is unavailable (for example, `<title>`, `alt` or `title` attributes, or plain-text strings) |
+| Mechanism                       | Purpose                                                  | Best used when                                                                                                                    |
+| ------------------------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `dir` attribute                 | Sets base direction and isolates content                 | Marking up elements or known-direction phrases in HTML                                                                            |
+| {{HTMLElement("bdi")}}          | Isolates inline text and infers direction (`dir="auto"`) | Embedding inline user-generated or dynamic text with unknown direction                                                            |
+| {{HTMLElement("bdo")}}          | Overrides characters' intrinsic directionality           | Rare cases where characters must be laid out in strict visual order                                                               |
+| LRM (`U+200E`) / RLM (`U+200F`) | Zero-width strong directional character                  | Plain-text contexts where HTML markup is unavailable (for example, `<title>`, `alt` or `title` attributes, or plain-text strings) |
 
 Keep these caveats in mind before inserting LRM or RLM:
 
