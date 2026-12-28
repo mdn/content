@@ -26,33 +26,39 @@ A string.
 
 ## Description
 
-The exact serialization of the object to a string depends on how the `CSSStyleValue` object was obtained:
+The returned string is generated from the value that the object represents.
+It can differ from the text that the value was created from, because details such as spacing, letter case, and the way numbers are written can change.
+For example, if you parse `"42.0px"`, the method returns `"42px"`.
+Don't rely on this method to return the original text.
 
-- If the object was created by parsing a CSS string, such as with {{domxref("CSSStyleValue.parse_static", "CSSStyleValue.parse()")}}, the method returns the original string that was parsed.
-- If the object was constructed directly, such as with a [`CSS` factory function](/en-US/docs/Web/API/CSS/factory_functions_static) or a subclass constructor, the returned string is generated according to serialization rules specific to that subclass.
-- If the object was read from the CSSOM, such as with {{domxref("Element.computedStyleMap()")}} or {{domxref("HTMLElement.attributeStyleMap")}}, the returned string follows the CSSOM serialization rules.
+If you read the value from {{domxref("Element.computedStyleMap()")}}, the string represents the [computed value](/en-US/docs/Web/CSS/Guides/Cascade/Property_value_processing#computed_value) of the property.
+For example, the color `red` is returned as `"rgb(255, 0, 0)"`.
 
-For more information about serialization rules see [When and how values are serialized](/en-US/docs/Web/API/CSS_Object_Model/CSS_value_serialization#when_and_how_values_are_serialized) in _CSS value serialization_.
+For more information about how CSS values are converted to strings, see [When and how values are serialized](/en-US/docs/Web/API/CSS_Object_Model/CSS_value_serialization#when_and_how_values_are_serialized) in _CSS value serialization_.
 
 ## Examples
 
-### Basic usage
+### Converting values from different sources to strings
+
+This example gets a value of 42 pixels in three ways and converts each one to a string.
 
 ```js
-// Parsed from a string: returns the original string
-const length1 = CSSStyleValue.parse("42.0px");
-length1.toString(); // "42.0px"
+// Parse a string
+const parsedLength = CSSStyleValue.parse("width", "42.0px");
+console.log(parsedLength.toString()); // "42px"
 
-// Constructed directly with a CSS factory function: subclass-specific serialization
-const length2 = CSS.px(42.0);
-length2.toString(); // "42px"
+// Use a CSS factory function
+const createdLength = CSS.px(42.0);
+console.log(createdLength.toString()); // "42px"
 
-// Read from the CSSOM: follows CSSOM serialization rules
+// Read an element's inline style
 const element = document.createElement("div");
 element.style.width = "42.0px";
-const length3 = element.attributeStyleMap.get("width");
-length3.toString(); // "42px"
+const inlineLength = element.attributeStyleMap.get("width");
+console.log(inlineLength.toString()); // "42px"
 ```
+
+The result is the same each time, because all three objects represent the same value.
 
 ## Specifications
 
@@ -64,6 +70,7 @@ length3.toString(); // "42px"
 
 ## See also
 
-- [Using the CSS Typed OM](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
-- {{domxref("CSSStyleValue.parse_static", "CSSStyleValue.parse()")}}
-- {{domxref("CSSStyleValue.parseAll_static", "CSSStyleValue.parseAll()")}}
+- {{domxref("CSSStyleValue/parse_static", "CSSStyleValue.parse()")}}
+- {{domxref("CSSStyleValue/parseAll_static", "CSSStyleValue.parseAll()")}}
+- [CSS numeric factory functions](/en-US/docs/Web/API/CSS/factory_functions_static)
+- [Using the CSS Typed Object Model](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
