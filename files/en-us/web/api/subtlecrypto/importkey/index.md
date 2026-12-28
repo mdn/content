@@ -72,7 +72,7 @@ The promise is rejected when one of the following exceptions is encountered:
 - `NotSupportedError` {{domxref("DOMException")}}
   - : The algorithm doesn't support the given `format`: for example, `raw-secret` with an ECDSA key, or `raw-public` with an AES key.
 - `SyntaxError` {{domxref("DOMException")}}
-  - : `keyUsages` is empty but the unwrapped key is of type `secret` or `private`.
+  - : `keyUsages` is empty but the imported key is of type `secret` or `private`.
 - {{jsxref("TypeError")}}
   - : The format is invalid or the `keyData` is not suited for the specified format.
 
