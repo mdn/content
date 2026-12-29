@@ -8,7 +8,7 @@ browser-compat: api.StylePropertyMapReadOnly.has
 
 {{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
-The **`has()`** method of the {{domxref("StylePropertyMapReadOnly")}} interface indicates whether the specified property is in the `StylePropertyMapReadOnly` object.
+The **`has()`** method of the {{domxref("StylePropertyMapReadOnly")}} interface indicates whether a CSS property is in the map.
 
 ## Syntax
 
@@ -19,31 +19,31 @@ has(property)
 ### Parameters
 
 - `property`
-  - : The name of a property.
+  - : A string containing the name of a CSS property, such as `"width"`.
+    This can also be the name of a [custom property](/en-US/docs/Web/CSS/Reference/Properties/--*), such as `"--main-color"`.
+    Names are not case-sensitive, except for the names of custom properties.
 
 ### Return value
 
-A boolean value.
+`true` if the property is in the map, and `false` otherwise.
 
 ### Exceptions
 
 - {{jsxref("TypeError")}}
-  - : Thrown if `property` is not a valid CSS property name.
+  - : The `property` isn't the name of a CSS property.
 
 ## Examples
 
-### Basic usage
+### Checking for an inline style
 
-Here we use the `has()` method to see if the `padding-top` property is present within the button elements style attribute.
+This example sets the {{cssxref("width")}} property in an element's [`style`](/en-US/docs/Web/HTML/Reference/Global_attributes/style) attribute, then checks for two properties.
 
 ```js
-// get the button element
-const buttonEl = document.querySelector(".example");
+const box = document.createElement("div");
+box.style.width = "100px";
 
-// find what's in the style attribute with attributeStyleMap and has()
-const hasPadTop = buttonEl.attributeStyleMap.has("padding-top");
-
-console.log(hasPadTop); // logs true if padding-top is present in style attribute
+console.log(box.attributeStyleMap.has("width")); // true
+console.log(box.attributeStyleMap.has("height")); // false
 ```
 
 ## Specifications
@@ -56,8 +56,4 @@ console.log(hasPadTop); // logs true if padding-top is present in style attribut
 
 ## See also
 
-- {{domxref("StylePropertyMapReadOnly.entries()")}}
-- {{domxref("StylePropertyMapReadOnly.get()")}}
-- {{domxref("StylePropertyMapReadOnly.getAll()")}}
-- [Using the CSS Typed OM](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
-- [CSS Typed Object Model API](/en-US/docs/Web/API/CSS_Typed_OM_API)
+- [Using the CSS Typed Object Model](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
