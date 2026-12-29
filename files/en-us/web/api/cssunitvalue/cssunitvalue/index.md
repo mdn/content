@@ -20,7 +20,7 @@ new CSSUnitValue(value, unit)
 ### Parameters
 
 - `value`
-  - : A number, such as `42`, that is the number part of the CSS value.
+  - : The number part of the CSS value, such as the `42` in `42px`.
 - `unit`
   - : A string that represents the unit part of the CSS value.
     This can be the name of any [CSS unit](/en-US/docs/Web/CSS/Guides/Values_and_units#units), such as `"px"`, or one of the following:
