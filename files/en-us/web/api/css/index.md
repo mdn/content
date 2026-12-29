@@ -30,8 +30,8 @@ _No inherited static methods_.
   - : Returns a boolean value indicating if the pair _property-value_, or the condition, given in parameter is supported.
 - {{DOMxRef("CSS/escape_static", "CSS.escape()")}}
   - : Can be used to escape a string mostly for use as part of a CSS selector.
-- [CSS factory functions](/en-US/docs/Web/API/CSS/factory_functions_static)
-  - : Can be used to return a new [`CSSUnitValue`](/en-US/docs/Web/API/CSSUnitValue) with a value of the parameter number of the units of the name of the factory function method used.
+- [CSS numeric factory functions](/en-US/docs/Web/API/CSS/factory_functions_static)
+  - : Return a [`CSSUnitValue`](/en-US/docs/Web/API/CSSUnitValue) with the given number, and the unit that the method is named after.
 
     ```js
     CSS.em(3); // CSSUnitValue {value: 3, unit: "em"}
