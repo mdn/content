@@ -32,7 +32,8 @@ _In addition to the properties listed below, this interface inherits the propert
 - {{domxref("StorageEvent.oldValue", "oldValue")}} {{ReadOnlyInline}}
   - : Returns a string with the original value of the storage item that was changed.
     This value is `null` when the storage item has been newly added
-    and therefore doesn't have any previous value.
+    and therefore doesn't have any previous value,
+    or when the storage area has been cleared using {{domxref("Storage.clear()")}}.
 - {{domxref("StorageEvent.storageArea", "storageArea")}} {{ReadOnlyInline}}
   - : Returns a {{DOMxRef("Storage")}} object that represents the storage object that was affected.
 - {{domxref("StorageEvent.url", "url")}} {{ReadOnlyInline}}
