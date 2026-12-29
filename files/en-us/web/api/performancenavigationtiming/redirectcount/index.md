@@ -21,7 +21,7 @@ Note that client-side redirects, such as `<meta http-equiv="refresh" content="0;
 The `redirectCount` property can have the following values:
 
 - A number representing the number of redirects since the last non-redirect navigation in the current browsing context.
-- `0` if any redirect in the chain is cross-origin, unless every redirect response opts in to the destination origin via the {{HTTPHeader("Timing-Allow-Origin")}} header (and the request's referrer is not suppressed with `no-referrer` when initiated from a document). See [Cross-origin redirects and Timing-Allow-Origin](/en-US/docs/Web/API/PerformanceNavigationTiming#cross-origin_redirects_and_timing-allow-origin) for more information.
+- `0` if there were no redirects, or if the navigation chain included a cross-origin redirect and the redirect information is not exposed to the current document. See [Cross-origin redirects](/en-US/docs/Web/API/PerformanceNavigationTiming#cross-origin_redirects) for more information.
 
 ## Examples
 

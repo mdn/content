@@ -76,20 +76,23 @@ The interface also supports the following properties:
 
 A navigation entry describes how the current document was loaded. The timestamps inherited from {{domxref("PerformanceResourceTiming")}} cover fetching the document, including any redirects. The properties defined on this interface add information that is specific to navigations, such as the type of navigation, the number of redirects, and when the document was processed.
 
-### Cross-origin redirects and Timing-Allow-Origin
+### Cross-origin redirects
 
-By default, cross-origin redirects in a navigation chain are hidden from Navigation Timing ({{domxref("PerformanceNavigationTiming.redirectCount", "redirectCount")}} returns `0`) to prevent leaking cross-origin navigation details.
+A navigation's `PerformanceNavigationTiming` entry is read by the document that is finally loaded after any redirects. By default, if the navigation chain includes a cross-origin redirect, the {{domxref("PerformanceNavigationTiming.redirectCount", "redirectCount")}}, {{domxref("PerformanceResourceTiming.redirectStart", "redirectStart")}}, and {{domxref("PerformanceResourceTiming.redirectEnd", "redirectEnd")}} properties all return `0`, to prevent leaking cross-origin navigation details.
 
-Unlike subresource fetches, where the {{HTTPHeader("Timing-Allow-Origin")}} header grants timing access to the origin that initiated the request, a navigation's `PerformanceNavigationTiming` entry is read by the document at the **destination** origin. For cross-origin navigation redirects, each redirect response in the chain can opt in to exposing `redirectCount` to the destination document by sending a `Timing-Allow-Origin` header containing either `*` or the destination origin.
+The actual values are exposed only if every server that redirects the navigation opts in, by including a {{HTTPHeader("Timing-Allow-Origin")}} header in its redirect response. The header must contain either `*` or the origin of the final document (the _destination origin_). If any redirect response in the chain doesn't allow the destination origin, all three properties remain `0`.
 
-The browser exposes the actual `redirectCount` for a navigation with cross-origin redirects only when both of the following conditions are met:
+The properties also remain `0` if the navigation was started by a document that doesn't send a referrer, even if every server opts in. This might happen if the user follows a link with [`rel="noreferrer"`](/en-US/docs/Web/HTML/Reference/Attributes/rel/noreferrer), or if the document that contains the link has a {{HTTPHeader("Referrer-Policy")}} of `no-referrer`. Navigations that aren't started by a document, such as when the user enters a URL in the address bar, are not affected.
 
-- Every redirect response in the navigation redirect chain passes the `Timing-Allow-Origin` check for the destination origin (its `Timing-Allow-Origin` header includes `*` or the serialized destination origin).
-- Either the navigation has no initiating document (for example, a direct navigation from the address bar), or the navigation request's referrer is not suppressed (`no-referrer`).
+For example, suppose a link on `https://example.com/` points to `https://go.example.net/docs`, which redirects to `https://example.org/docs`. To expose the redirect to the final document, the response from `go.example.net` must allow the `https://example.org` origin:
 
-If any redirect response in the chain omits the destination origin from `Timing-Allow-Origin`, or if a document-initiated navigation uses `no-referrer`, `redirectCount` remains `0`.
+```http
+HTTP/1.1 302 Found
+Location: https://example.org/docs
+Timing-Allow-Origin: https://example.org
+```
 
-The inherited {{domxref("PerformanceResourceTiming.redirectStart", "redirectStart")}} and {{domxref("PerformanceResourceTiming.redirectEnd", "redirectEnd")}} properties are exposed under the same conditions, and return `0` if `redirectCount` is `0`.
+In the final document, `redirectCount` then returns `1`, and `redirectStart` and `redirectEnd` return the redirect's timestamps.
 
 ## Specifications
 

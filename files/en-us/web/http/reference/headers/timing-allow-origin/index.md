@@ -13,10 +13,9 @@ For the list of affected properties, see [Cross-origin restrictions](/en-US/docs
 
 The browser checks this header on cross-origin responses: same-origin resources expose full timing information without it.
 
-For cross-origin navigation redirects in [Navigation Timing](/en-US/docs/Web/API/Performance_API/Navigation_timing), the check applies in the forward direction toward the **destination** origin rather than the initiating origin.
-When every redirect response in a navigation redirect chain sends a `Timing-Allow-Origin` header allowing `*` or the destination origin (and the request's referrer is not suppressed with `no-referrer` for document-initiated navigations), the destination document can read the actual {{domxref("PerformanceNavigationTiming.redirectCount")}} value instead of `0`.
-The {{domxref("PerformanceResourceTiming.redirectStart", "redirectStart")}} and {{domxref("PerformanceResourceTiming.redirectEnd", "redirectEnd")}} properties of the navigation entry are exposed under the same conditions.
-For more information, see [Cross-origin redirects and Timing-Allow-Origin](/en-US/docs/Web/API/PerformanceNavigationTiming#cross-origin_redirects_and_timing-allow-origin) in the {{domxref("PerformanceNavigationTiming")}} reference.
+For [navigations](/en-US/docs/Web/API/Performance_API/Navigation_timing), this header controls whether the final document can see information about intermediate cross-origin redirects, such as the number of redirects.
+The information is exposed only if every redirect response in the chain includes the header, with a value that is `*` or includes the origin of the final document (the _destination origin_).
+For the affected properties and other conditions, see [Cross-origin redirects](/en-US/docs/Web/API/PerformanceNavigationTiming#cross-origin_redirects) in the {{domxref("PerformanceNavigationTiming")}} reference.
 
 This header is independent of [CORS](/en-US/docs/Web/HTTP/Guides/CORS).
 Passing the CORS check doesn't grant access to detailed timing information.

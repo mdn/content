@@ -12,7 +12,7 @@ The **`redirectStart`** read-only property returns a {{domxref("DOMHighResTimeSt
 
 If there are HTTP redirects when fetching the resource and if any of the redirects are not from the same origin as the current document, but the timing allow check algorithm passes for each redirected resource, this property returns the starting time of the fetch that initiates the redirect; otherwise, zero is returned.
 
-For {{domxref("PerformanceNavigationTiming")}} entries, the time of a cross-origin redirect is exposed only if every redirect response allows the origin of the current document. See [Cross-origin redirects and Timing-Allow-Origin](/en-US/docs/Web/API/PerformanceNavigationTiming#cross-origin_redirects_and_timing-allow-origin) for more information.
+For {{domxref("PerformanceNavigationTiming")}} entries, the time of a cross-origin redirect is exposed only if every redirect response allows the origin of the current document. See [Cross-origin redirects](/en-US/docs/Web/API/PerformanceNavigationTiming#cross-origin_redirects) for more information.
 
 To get the number of redirects, use {{domxref("PerformanceNavigationTiming.redirectCount")}}.
 
