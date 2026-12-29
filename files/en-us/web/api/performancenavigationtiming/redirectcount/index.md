@@ -10,18 +10,20 @@ browser-compat: api.PerformanceNavigationTiming.redirectCount
 
 The **`redirectCount`** read-only property returns a number representing the number of redirects since the last non-redirect navigation in the current browsing context.
 
-The higher the number of redirects on a page, the longer the page load time. To improve the performance of your web page, avoid multiple redirects.
-
-The {{domxref("PerformanceResourceTiming.redirectStart", "redirectStart")}} and {{domxref("PerformanceResourceTiming.redirectEnd", "redirectEnd")}} properties can be used to measure redirection time. Note that they return `0` if `redirectCount` is `0`.
-
-Note that client-side redirects, such as `<meta http-equiv="refresh" content="0; url=https://example.com/">` are not considered here.
-
 ## Value
 
 The `redirectCount` property can have the following values:
 
 - A number representing the number of redirects since the last non-redirect navigation in the current browsing context.
 - `0` if there were no redirects, or if the navigation chain included a cross-origin redirect and the redirect information is not exposed to the current document. See [Cross-origin redirects](/en-US/docs/Web/API/PerformanceNavigationTiming#cross-origin_redirects) for more information.
+
+## Description
+
+Only HTTP redirects are counted. Client-side redirects, such as `<meta http-equiv="refresh" content="0; url=https://example.com/">`, are not included.
+
+Each redirect adds to the time it takes to load the page. To improve performance, avoid multiple redirects.
+
+The {{domxref("PerformanceResourceTiming.redirectStart", "redirectStart")}} and {{domxref("PerformanceResourceTiming.redirectEnd", "redirectEnd")}} properties can be used to measure redirection time. They return `0` if `redirectCount` is `0`.
 
 ## Examples
 

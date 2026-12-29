@@ -45,7 +45,7 @@ The {{domxref("PerformanceNavigationTiming")}} interface provides additional pro
 
 By default, cross-origin redirects in a navigation chain are hidden from Navigation Timing ({{domxref("PerformanceNavigationTiming.redirectCount", "redirectCount")}} returns `0`) to prevent leaking cross-origin navigation details.
 
-The redirect information is exposed only if every server that redirects the navigation includes the {{HTTPHeader("Timing-Allow-Origin")}} HTTP response header in its redirect response. For the affected properties and the conditions for exposing them, see [Cross-origin redirects](/en-US/docs/Web/API/PerformanceNavigationTiming#cross-origin_redirects) in the reference page for the {{domxref("PerformanceNavigationTiming")}} interface.
+The redirect information is exposed only if every server that redirects the navigation includes the {{HTTPHeader("Timing-Allow-Origin")}} HTTP response header in its redirect response. For the affected properties and the conditions for exposing them, see [Cross-origin redirects](/en-US/docs/Web/API/PerformanceNavigationTiming#cross-origin_redirects) in {{domxref("PerformanceNavigationTiming")}}.
 
 ## Example
 

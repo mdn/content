@@ -131,6 +131,9 @@ For example, to allow `https://developer.mozilla.org` to see resource timing inf
 Timing-Allow-Origin: https://developer.mozilla.org
 ```
 
+If the resource is redirected, the first cross-origin response and every response after it must include a `Timing-Allow-Origin` header that allows the origin of the document or worker that requested the resource.
+If a cross-origin server redirects to an origin other than its own, the responses after that redirect must set the header to `*`.
+
 Other properties describe the response itself rather than its timing, and depend on the CORS check instead of the `Timing-Allow-Origin` check.
 The `contentType`, `encodedBodySize`, `decodedBodySize`, and `responseStatus` properties return `0` or an empty string for cross-origin resources unless the resource was requested in `cors` [mode](/en-US/docs/Web/API/Request/mode) and passed the CORS check.
 Frame navigations, such as an {{HTMLElement("iframe")}} loading its document, don't use CORS, so their body sizes are exposed only for same-origin frames loaded without cross-origin redirects.
