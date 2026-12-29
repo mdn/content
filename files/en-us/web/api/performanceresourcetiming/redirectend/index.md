@@ -12,7 +12,9 @@ The **`redirectEnd`** read-only property returns a {{domxref("DOMHighResTimeStam
 
 When fetching a resource, if there are multiple HTTP redirects, and any of the redirects have an origin that is different from the current document, and the timing allow check algorithm passes for each redirected resource, this property returns the time immediately after receiving the last byte of the response of the last redirect; otherwise, zero is returned.
 
-To get the amount of redirects, see also {{domxref("PerformanceNavigationTiming.redirectCount")}}.
+For {{domxref("PerformanceNavigationTiming")}} entries, the time of a cross-origin redirect is exposed only if every redirect response allows the origin of the current document. See [Cross-origin redirects and Timing-Allow-Origin](/en-US/docs/Web/API/PerformanceNavigationTiming#cross-origin_redirects_and_timing-allow-origin) for more information.
+
+To get the number of redirects, use {{domxref("PerformanceNavigationTiming.redirectCount")}}.
 
 ## Value
 

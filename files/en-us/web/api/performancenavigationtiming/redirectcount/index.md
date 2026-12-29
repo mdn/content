@@ -12,7 +12,7 @@ The **`redirectCount`** read-only property returns a number representing the num
 
 The higher the number of redirects on a page, the longer the page load time. To improve the performance of your web page, avoid multiple redirects.
 
-The {{domxref("PerformanceResourceTiming.redirectStart", "redirectStart")}} and {{domxref("PerformanceResourceTiming.redirectEnd", "redirectEnd")}} properties can be used to measure redirection time. Note that they will return `0` for cross-origin redirects.
+The {{domxref("PerformanceResourceTiming.redirectStart", "redirectStart")}} and {{domxref("PerformanceResourceTiming.redirectEnd", "redirectEnd")}} properties can be used to measure redirection time. Note that they return `0` if `redirectCount` is `0`.
 
 Note that client-side redirects, such as `<meta http-equiv="refresh" content="0; url=https://example.com/">` are not considered here.
 
@@ -21,7 +21,7 @@ Note that client-side redirects, such as `<meta http-equiv="refresh" content="0;
 The `redirectCount` property can have the following values:
 
 - A number representing the number of redirects since the last non-redirect navigation in the current browsing context.
-- `0` if any redirect in the chain is cross-origin, unless every redirect response opts in to the destination origin via the {{HTTPHeader("Timing-Allow-Origin")}} header (and the request's referrer is not suppressed with `no-referrer` when initiated from a document).
+- `0` if any redirect in the chain is cross-origin, unless every redirect response opts in to the destination origin via the {{HTTPHeader("Timing-Allow-Origin")}} header (and the request's referrer is not suppressed with `no-referrer` when initiated from a document). See [Cross-origin redirects and Timing-Allow-Origin](/en-US/docs/Web/API/PerformanceNavigationTiming#cross-origin_redirects_and_timing-allow-origin) for more information.
 
 ## Examples
 

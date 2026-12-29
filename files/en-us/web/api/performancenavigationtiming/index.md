@@ -72,6 +72,25 @@ The interface also supports the following properties:
 - {{domxref("PerformanceNavigationTiming.toJSON()")}}
   - : Returns a JSON-serializable plain object representing the `PerformanceNavigationTiming` object. Automatically called by {{jsxref("JSON.stringify()")}}.
 
+## Description
+
+A navigation entry describes how the current document was loaded. The timestamps inherited from {{domxref("PerformanceResourceTiming")}} cover fetching the document, including any redirects. The properties defined on this interface add information that is specific to navigations, such as the type of navigation, the number of redirects, and when the document was processed.
+
+### Cross-origin redirects and Timing-Allow-Origin
+
+By default, cross-origin redirects in a navigation chain are hidden from Navigation Timing ({{domxref("PerformanceNavigationTiming.redirectCount", "redirectCount")}} returns `0`) to prevent leaking cross-origin navigation details.
+
+Unlike subresource fetches, where the {{HTTPHeader("Timing-Allow-Origin")}} header grants timing access to the origin that initiated the request, a navigation's `PerformanceNavigationTiming` entry is read by the document at the **destination** origin. For cross-origin navigation redirects, each redirect response in the chain can opt in to exposing `redirectCount` to the destination document by sending a `Timing-Allow-Origin` header containing either `*` or the destination origin.
+
+The browser exposes the actual `redirectCount` for a navigation with cross-origin redirects only when both of the following conditions are met:
+
+- Every redirect response in the navigation redirect chain passes the `Timing-Allow-Origin` check for the destination origin (its `Timing-Allow-Origin` header includes `*` or the serialized destination origin).
+- Either the navigation has no initiating document (for example, a direct navigation from the address bar), or the navigation request's referrer is not suppressed (`no-referrer`).
+
+If any redirect response in the chain omits the destination origin from `Timing-Allow-Origin`, or if a document-initiated navigation uses `no-referrer`, `redirectCount` remains `0`.
+
+The inherited {{domxref("PerformanceResourceTiming.redirectStart", "redirectStart")}} and {{domxref("PerformanceResourceTiming.redirectEnd", "redirectEnd")}} properties are exposed under the same conditions, and return `0` if `redirectCount` is `0`.
+
 ## Specifications
 
 {{Specifications}}
@@ -84,3 +103,5 @@ The interface also supports the following properties:
 
 - {{domxref("Performance.navigation")}}
 - {{domxref("PerformanceNavigation")}}
+- {{HTTPHeader("Timing-Allow-Origin")}} header
+- [Navigation timing](/en-US/docs/Web/API/Performance_API/Navigation_timing)

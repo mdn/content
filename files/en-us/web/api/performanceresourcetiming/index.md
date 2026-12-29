@@ -140,6 +140,9 @@ If the document in a cross-origin {{HTMLElement("iframe")}} fails the `Timing-Al
 In this entry, `responseEnd` is the time at which the iframe finished loading, including its subresources.
 See [Cross-origin iframes](/en-US/docs/Web/API/PerformanceResourceTiming/responseEnd#cross-origin_iframes) for more information.
 
+{{domxref("PerformanceNavigationTiming")}} entries inherit `redirectStart` and `redirectEnd`, but expose them under different conditions.
+See [Cross-origin redirects and Timing-Allow-Origin](/en-US/docs/Web/API/PerformanceNavigationTiming#cross-origin_redirects_and_timing-allow-origin) for more information.
+
 ## Examples
 
 ### Logging resource timing information
