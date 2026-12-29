@@ -58,7 +58,7 @@ If you read `--spacing` from an element's {{domxref("HTMLElement.attributeStyleM
 - The string `"10px "`.
 - A `CSSVariableReferenceValue` that represents `var(--gap, 5px)`. Its {{domxref("CSSVariableReferenceValue.variable", "variable")}} is `"--gap"`, and its {{domxref("CSSVariableReferenceValue.fallback", "fallback")}} is another `CSSUnparsedValue`, which represents `5px`.
 
-If you read it from the map returned by {{domxref("Element.computedStyleMap", "computedStyleMap()")}}, the browser has already replaced the `var()` function.
+If you read it from {{domxref("Element.computedStyleMap", "computedStyleMap()")}}, the browser has already replaced the `var()` function.
 The `CSSUnparsedValue` then has one item, which is a string such as `"10px 5px"`.
 
 You can get and set items by index, such as `unparsedValue[0]`.
