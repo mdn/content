@@ -10,8 +10,8 @@ browser-compat: api.Window.storage_event
 
 The **`storage`** event of the {{domxref("Window")}} interface fires when another document that shares the same storage area (either {{domxref("Window/localStorage", "localStorage")}} or {{domxref("Window/sessionStorage", "sessionStorage")}}) as the current window updates that storage area. The event is _not_ fired on the window that made the change.
 
-- For `localStorage`, the event is fired in all other {{Glossary("browsing context", "browsing contexts")}} that are in the same origin as the initiating document. This includes other tabs with the same origin.
-- For `sessionStorage`, the event is fired in all other {{Glossary("browsing context", "browsing contexts")}} that are in the same origin and the same top-level browsing context as the initiating document. This only includes embedded iframes, if any, in the same tab, and not other tabs.
+- For `localStorage`, the event is fired in all other {{Glossary("browsing context", "browsing contexts")}} that share the same storage area as the initiating document. This usually includes other tabs with the same origin. A document in a cross-site iframe gets a separate storage area for each top-level site.
+- For `sessionStorage`, the event is fired in all other {{Glossary("browsing context", "browsing contexts")}} that are in the same origin and the same top-level browsing context as the initiating document. This only includes embedded iframes, if any, in the same tab, and not other tabs. A cross-site iframe receives events only for its own storage area.
 
 This event is not cancelable and does not bubble.
 
@@ -78,3 +78,4 @@ window.onstorage = () => {
 - {{domxref("Web Storage API", "", "", "nocode")}}
 - [Using the Web Storage API](/en-US/docs/Web/API/Web_Storage_API/Using_the_Web_Storage_API)
 - [Responding to storage changes with the StorageEvent](/en-US/docs/Web/API/Web_Storage_API/Using_the_Web_Storage_API#responding_to_storage_changes_with_the_storageevent)
+
