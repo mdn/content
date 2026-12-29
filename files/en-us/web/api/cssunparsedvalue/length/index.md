@@ -12,7 +12,7 @@ The **`length`** read-only property of the {{domxref("CSSUnparsedValue")}} inter
 
 ## Value
 
-An integer.
+A non-negative integer.
 
 ## Examples
 
