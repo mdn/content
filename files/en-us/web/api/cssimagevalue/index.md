@@ -40,6 +40,9 @@ In a style sheet file, relative URLs are resolved using the location of the file
 In `<style>` elements and inline styles, they are resolved using the document's base URL.
 A URL that is only a fragment, such as `url("#icon")`, always stays as it was written.
 
+If you set a value with a relative URL somewhere else, such as in an inline style or in another document, the URL is resolved again and can point to a different image.
+A value read from `computedStyleMap()` has an absolute URL, so it points to the same image wherever you set it.
+
 A `CSSImageValue` doesn't have any properties that describe the image, such as its size or URL.
 To get the CSS text of the value, including the URL, call {{domxref("CSSStyleValue.toString()", "toString()")}}.
 
