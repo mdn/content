@@ -118,7 +118,6 @@ function handlePinchZoom(ev) {
 ```
 
 Note that we didn't use {{domxref("TouchEvent.changedTouches", "changedTouches")}} to get the touches, because it only includes fingers that have moved since the last event (and so might not include both touches).
-  
 ### Touch start handler
 
 The {{domxref("Element/touchstart_event", "touchstart")}} event handler caches touch points to support 2-touch gestures. It also calls {{domxref("Event.preventDefault","preventDefault()")}} to keep the browser from applying further event handling (for example, mouse event emulation).
