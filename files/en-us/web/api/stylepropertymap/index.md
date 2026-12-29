@@ -7,12 +7,7 @@ browser-compat: api.StylePropertyMap
 
 {{APIRef("CSS Typed Object Model API")}}
 
-The **`StylePropertyMap`** interface of the [CSS Typed Object Model API](/en-US/docs/Web/API/CSS_Typed_OM_API) provides a representation of a CSS declaration block that can be read and modified.
-
-This exposes each value as a typed {{domxref("CSSStyleValue")}} object (such as a {{domxref("CSSUnitValue")}} with a numeric `value` and a `unit`), so it can be read and set without parsing or serializing strings.
-It can be obtained from an element's inline style using {{domxref("HTMLElement.attributeStyleMap")}}.
-
-Note that this is the writable counterpart to {{domxref("StylePropertyMapReadOnly")}}, which it inherits from and which is used for read-only styles (such as computed styles) — and, like its parent, an alternative to {{domxref("CSSStyleDeclaration")}}, which represents every value as a string (e.g., `"10px"`).
+The **`StylePropertyMap`** interface of the [CSS Typed Object Model API](/en-US/docs/Web/API/CSS_Typed_OM_API) represents a [CSS declaration block](/en-US/docs/Web/CSS/Guides/Syntax/Introduction#css_declaration_blocks) that can be read and changed, such as the styles in a CSS rule or an element's `style` attribute.
 
 {{InheritanceDiagram}}
 
@@ -29,19 +24,35 @@ _Also inherits properties from its parent interface, {{DOMxRef("StylePropertyMap
 _Also inherits methods from its parent interface, {{DOMxRef("StylePropertyMapReadOnly")}}._
 
 - {{DOMxRef("StylePropertyMap.append()")}}
-  - : Adds a new CSS declaration to the `StylePropertyMap` with the given property and value.
+  - : Adds one or more values to the end of a CSS property's list of values.
 - {{DOMxRef("StylePropertyMap.clear()")}}
-  - : Removes all declarations in the `StylePropertyMap`.
+  - : Removes all properties from the map.
 - {{DOMxRef("StylePropertyMap.delete()")}}
-  - : Removes the CSS declaration with the given property.
+  - : Removes a CSS property from the map.
 - {{DOMxRef("StylePropertyMap.set()")}}
-  - : Changes the CSS declaration with the given property.
+  - : Sets the value of a CSS property.
+
+## Description
+
+You can get a `StylePropertyMap` in the following ways:
+
+- For an element's inline styles, use its {{domxref("HTMLElement.attributeStyleMap", "attributeStyleMap")}} property.
+  This is also available on {{domxref("SVGElement.attributeStyleMap", "SVG", "", "nocode")}} and {{domxref("MathMLElement.attributeStyleMap", "MathML", "", "nocode")}} elements.
+- For a rule in a stylesheet, use the {{domxref("CSSStyleRule.styleMap", "styleMap")}} property of the {{domxref("CSSStyleRule")}}.
+
+The map contains only the properties that are set in the `style` attribute or the rule.
+Changing the map changes the inline styles or the rule.
+
+When you set a value, you can pass a {{domxref("CSSStyleValue")}} (or derived) object or a string.
+When you read the value, you get an object, even if you set it with a string.
 
 ## Examples
 
-### Basic usage
+### Changing inline styles
 
-This example gets a `StylePropertyMap` for a button's [style attribute](/en-US/docs/Web/HTML/Reference/Global_attributes/style) via {{domxref("HTMLElement.attributeStyleMap")}}, then uses `set()`, `append()`, `has()`, and `delete()` to modify it.
+This example uses a `StylePropertyMap` to change the styles in a button's [`style`](/en-US/docs/Web/HTML/Reference/Global_attributes/style) attribute.
+It sets two properties, then adds a background image and removes it.
+It uses `has()` to check whether the background image is in the map.
 
 ```html
 <button>Styled button</button>
@@ -73,11 +84,11 @@ const styleMap = buttonEl.attributeStyleMap;
 
 log(`styleMap type: ${styleMap.constructor.name}`);
 
-// set some declarations
+// Set two properties
 styleMap.set("padding-top", CSS.px(10));
 styleMap.set("background-color", "gold");
 
-// add an extra background image on top of the background color
+// Add a background image, which is drawn on top of the background color
 styleMap.append(
   "background-image",
   "linear-gradient(180deg, transparent, rgb(0 0 0 / 20%))",
@@ -85,13 +96,13 @@ styleMap.append(
 
 log(`Has background-image: ${styleMap.has("background-image")}`);
 
-// remove the background image again
+// Remove the background image
 styleMap.delete("background-image");
 
 log(`Has background-image after delete: ${styleMap.has("background-image")}`);
 ```
 
-{{EmbedLiveSample("Basic usage", 120, 220)}}
+{{EmbedLiveSample("Changing inline styles", 120, 220)}}
 
 ## Specifications
 
@@ -103,7 +114,4 @@ log(`Has background-image after delete: ${styleMap.has("background-image")}`);
 
 ## See also
 
-- {{domxref("StylePropertyMapReadOnly")}}
-- {{domxref("HTMLElement.attributeStyleMap")}}
-- [Using the CSS Typed OM](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
-- [CSS Typed Object Model API](/en-US/docs/Web/API/CSS_Typed_OM_API)
+- [Using the CSS Typed Object Model](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
