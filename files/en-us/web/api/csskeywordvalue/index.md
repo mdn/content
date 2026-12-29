@@ -45,7 +45,7 @@ You can get a `CSSKeywordValue` in the following ways:
 
 - Use the {{domxref("CSSKeywordValue.CSSKeywordValue", "CSSKeywordValue()")}} constructor.
 - Parse a string, such as `"auto"`, with {{domxref("CSSStyleValue/parse_static", "CSSStyleValue.parse()")}}.
-- Read a property that has a value such as `auto` from an element's {{domxref("HTMLElement.attributeStyleMap", "attributeStyleMap")}} or from the map returned by {{domxref("Element.computedStyleMap", "computedStyleMap()")}}.
+- Read a property that has a value such as `auto` from an element's {{domxref("HTMLElement.attributeStyleMap", "attributeStyleMap")}} or {{domxref("Element.computedStyleMap", "computedStyleMap()")}}.
 
 To set a CSS property using a `CSSKeywordValue`, pass it to {{domxref("StylePropertyMap.set()")}}.
 This throws a {{jsxref("TypeError")}} if the keyword isn't valid for the property.
