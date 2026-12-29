@@ -80,7 +80,7 @@ function init() {
 
 This function provides very basic support for 2-touch horizontal move/pinch/zoom handling. The code does not include error handling, or vertical moving. Note that the _threshold_ for pinch and zoom movement detection is application specific (and device dependent).
 
-Each finger's movement can arrive in a separate `touchmove` event. The handler reads both fingers' current positions from {{domxref("TouchEvent.targetTouches", "targetTouches")}} and compares them with their starting positions. A finger that did not move in the current event can be absent from {{domxref("TouchEvent.changedTouches", "changedTouches")}}.
+The function gets the two touches on the target element from {{domxref("TouchEvent.targetTouches", "targetTouches")}}, and compares their current positions with the positions cached when the second finger touched the element. If both fingers have moved horizontally by at least the threshold, the element's  background is set to green.
 
 ```js
 // This is a very basic 2-touch move/pinch/zoom handler that does not include
@@ -117,6 +117,8 @@ function handlePinchZoom(ev) {
 }
 ```
 
+Note that we didn't use {{domxref("TouchEvent.changedTouches", "changedTouches")}} to get the touches, because it only includes fingers that have moved since the last event (and so might not include both touches).
+  
 ### Touch start handler
 
 The {{domxref("Element/touchstart_event", "touchstart")}} event handler caches touch points to support 2-touch gestures. It also calls {{domxref("Event.preventDefault","preventDefault()")}} to keep the browser from applying further event handling (for example, mouse event emulation).
