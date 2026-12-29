@@ -8,7 +8,7 @@ browser-compat: api.StylePropertyMap.clear
 
 {{APIRef("CSS Typed Object Model API")}}
 
-The **`clear()`** method of the {{domxref("StylePropertyMap")}} interface removes all declarations in the `StylePropertyMap`.
+The **`clear()`** method of the {{domxref("StylePropertyMap")}} interface removes all properties from the map.
 
 ## Syntax
 
@@ -26,16 +26,17 @@ None ({{jsxref("undefined")}}).
 
 ## Examples
 
-### Basic usage
+### Removing all inline styles
 
-The following example removes all styles within the elements [style attribute](/en-US/docs/Web/HTML/Reference/Global_attributes/style).
+This example uses `clear()` to remove all of the styles in an element's [`style`](/en-US/docs/Web/HTML/Reference/Global_attributes/style) attribute.
 
 ```js
-// get the button element
-const buttonEl = document.querySelector(".example");
+const box = document.createElement("div");
+box.style.cssText = "width: 100px; color: red";
+console.log(box.attributeStyleMap.size); // 2
 
-// remove all styles from the style attribute
-buttonEl.attributeStyleMap.clear();
+box.attributeStyleMap.clear();
+console.log(box.attributeStyleMap.size); // 0
 ```
 
 ## Specifications
@@ -48,8 +49,4 @@ buttonEl.attributeStyleMap.clear();
 
 ## See also
 
-- {{domxref("StylePropertyMap.set()")}}
-- {{domxref("StylePropertyMap.append()")}}
-- {{domxref("StylePropertyMap.delete()")}}
-- [Using the CSS Typed OM](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
-- [CSS Typed Object Model API](/en-US/docs/Web/API/CSS_Typed_OM_API)
+- [Using the CSS Typed Object Model](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
