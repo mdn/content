@@ -8,7 +8,7 @@ browser-compat: api.StylePropertyMapReadOnly.keys
 
 {{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
-The **`keys()`** method of the {{domxref("StylePropertyMapReadOnly")}} interface returns a new iterator that yields the CSS property name of each declaration in the object.
+The **`keys()`** method of the {{domxref("StylePropertyMapReadOnly")}} interface returns a new iterator that yields the name of each CSS property in the map.
 
 ## Syntax
 
@@ -22,24 +22,23 @@ None.
 
 ### Return value
 
-A new [iterable iterator](/en-US/docs/Web/JavaScript/Reference/Iteration_protocols).
+A new [iterable iterator object](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator).
 
 ## Examples
 
-### Basic usage
+### Iterating over property names
 
-In this example, we use the `keys()` method to access the properties within the {{domxref('Element.computedStyleMap()')}}.
+This example sets two inline styles on an element, then logs the name of each property.
 
 ```js
-// get a button element
-const buttonEl = document.querySelector("button");
+const box = document.createElement("div");
+box.style.cssText = "width: 100px; transition-duration: 1s, 2s";
 
-// we can retrieve all computed styles with `computedStyleMap`
-const allComputedStyles = buttonEl.computedStyleMap();
-
-// keys returns an iterator of property names
-const props = allComputedStyles.keys();
-console.log(props.next().value); // returns align-content
+for (const property of box.attributeStyleMap.keys()) {
+  console.log(property);
+}
+// "width"
+// "transition-duration"
 ```
 
 ## Specifications
@@ -52,12 +51,4 @@ console.log(props.next().value); // returns align-content
 
 ## See also
 
-- {{domxref("StylePropertyMapReadOnly.entries()")}}
-- {{domxref("StylePropertyMapReadOnly.forEach()")}}
-- {{domxref("StylePropertyMapReadOnly.get()")}}
-- {{domxref("StylePropertyMapReadOnly.getAll()")}}
-- {{domxref("StylePropertyMapReadOnly.has()")}}
-- {{domxref("StylePropertyMapReadOnly.size")}}
-- {{domxref("StylePropertyMapReadOnly.values()")}}
-- [Using the CSS Typed OM](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
-- [CSS Typed Object Model API](/en-US/docs/Web/API/CSS_Typed_OM_API)
+- [Using the CSS Typed Object Model](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
