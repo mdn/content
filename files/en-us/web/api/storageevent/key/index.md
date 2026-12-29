@@ -12,7 +12,7 @@ The **`key`** property of the {{domxref("StorageEvent")}} interface returns the 
 
 ## Value
 
-A string containing the key for the storage item that was changed.
+A string containing the key for the storage item that was changed, or `null` if the storage area was cleared using {{domxref("Storage.clear()")}}.
 
 ## Specifications
 
