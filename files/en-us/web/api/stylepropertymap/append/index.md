@@ -8,14 +8,12 @@ browser-compat: api.StylePropertyMap.append
 
 {{APIRef("CSS Typed Object Model API")}}
 
-The **`append()`** method of the {{domxref("StylePropertyMap")}} interface adds one or more values to the end of a list-valued CSS property's value list.
-
-A list-valued CSS property is one whose value is a comma-separated list of terms, such as {{cssxref("background-image")}} or {{cssxref("animation")}}.
+The **`append()`** method of the {{domxref("StylePropertyMap")}} interface adds one or more values to the end of a CSS property's list of values.
+If the property isn't in the map, the method adds it with the given values.
 
 ## Syntax
 
 ```js-nolint
-append(property)
 append(property, value1)
 append(property, value1, value2)
 append(property, value1, value2, /* …, */ valueN)
@@ -24,9 +22,13 @@ append(property, value1, value2, /* …, */ valueN)
 ### Parameters
 
 - `property`
-  - : An identifier indicating the stylistic feature (e.g., font, width, background color) to add.
+  - : A string containing the name of a CSS property that can be appended to, such as `"background-image"`.
+    The property must accept a comma-separated list of values.
+    It can't be a [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properties), such as {{cssxref("animation")}}, or a [custom property](/en-US/docs/Web/CSS/Reference/Properties/--*).
+    Names are not case-sensitive.
 - `value1`, …, `valueN`
-  - : One or more values to add to the end of `property`'s value list, in the order given.
+  - : The values to add, in order.
+    Each one is a {{domxref("CSSStyleValue")}} (or derived) object or a string that is valid for the property.
 
 ### Return value
 
@@ -35,27 +37,26 @@ None ({{jsxref("undefined")}}).
 ### Exceptions
 
 - {{jsxref("TypeError")}}
-  - : Thrown if:
-    - `property` is not a valid CSS list-valued property.
-    - Any of `value1`, …, `valueN` is already associated with a different property (for example, a value read from one property's entry in a `StylePropertyMap`, then passed to `append()` for another property).
-    - Any of `value1`, …, `valueN` is a {{domxref("CSSUnparsedValue")}} or {{domxref("CSSVariableReferenceValue")}} object.
-    - `property`'s current value contains a {{cssxref("var")}} reference.
+  - : Any of the following is true:
+    - The `property` isn't the name of a CSS property that can be appended to.
+    - A value isn't valid for the property.
+    - A value is a `CSSStyleValue` (not a derived object) that was read from or parsed for a different property.
+    - A value contains a {{cssxref("var", "var()")}} function or is a {{domxref("CSSUnparsedValue")}}.
+    - The property's current value contains a `var()` function.
+    - The property's current value is a [CSS-wide keyword](/en-US/docs/Web/CSS/Reference/Values/Data_types#css-wide_keywords), such as `inherit`.
 
 ## Examples
 
-### Basic usage
+### Adding values to a list
 
-This example shows an extra background image value being added to the {{cssxref('background-image')}} property of the element, using {{domxref('HTMLElement.attributeStyleMap')}}.
+This example sets one value for the {{cssxref("transition-duration")}} property on an element, then uses `append()` to add two more.
 
 ```js
-// get the button element
-const buttonEl = document.querySelector("button");
+const box = document.createElement("div");
+box.attributeStyleMap.set("transition-duration", CSS.s(1));
 
-// append another value to the background-image property set on the attribute
-buttonEl.attributeStyleMap.append(
-  "background-image",
-  "linear-gradient(180deg, blue, black)",
-);
+box.attributeStyleMap.append("transition-duration", CSS.s(2), "3s");
+console.log(box.style.transitionDuration); // "1s, 2s, 3s"
 ```
 
 ## Specifications
@@ -68,8 +69,4 @@ buttonEl.attributeStyleMap.append(
 
 ## See also
 
-- {{domxref("StylePropertyMap.set()")}}
-- {{domxref("StylePropertyMap.delete()")}}
-- {{domxref("StylePropertyMap.clear()")}}
-- [Using the CSS Typed OM](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
-- [CSS Typed Object Model API](/en-US/docs/Web/API/CSS_Typed_OM_API)
+- [Using the CSS Typed Object Model](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
