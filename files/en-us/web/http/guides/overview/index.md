@@ -18,7 +18,7 @@ The messages sent by the client are called _requests_ and the messages sent by t
 
 Designed in the early 1990s, HTTP is an extensible protocol which has evolved over time.
 It is an application layer protocol that is sent over {{Glossary("TCP")}}, or over a {{Glossary("TLS")}}-encrypted TCP connection.
-{{glossary("HTTP 3", "HTTP/3")}} instead uses {{glossary("QUIC")}}, a transport protocol built on {{glossary("UDP")}} that provides reliability and encryption.
+{{glossary("HTTP_3", "HTTP/3")}} instead uses {{glossary("QUIC")}}, a transport protocol built on {{glossary("UDP")}} that provides reliability and encryption.
 Due to its extensibility, it is used to not only fetch hypertext documents, but also images and videos or to post content to servers, like with HTML form results.
 HTTP can also be used to fetch parts of documents to update Web pages on demand.
 
