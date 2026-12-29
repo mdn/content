@@ -8,7 +8,7 @@ browser-compat: api.StylePropertyMapReadOnly.size
 
 {{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
-The **`size`** read-only property of the {{domxref("StylePropertyMapReadOnly")}} interface returns a non-negative integer containing the number of declarations in the `StylePropertyMapReadOnly` object.
+The **`size`** read-only property of the {{domxref("StylePropertyMapReadOnly")}} interface returns the number of CSS properties in the map.
 
 ## Value
 
@@ -16,21 +16,19 @@ A non-negative integer.
 
 ## Examples
 
-### Basic usage
+### Getting the number of properties
 
-Here we use the size property to return the total entries within the button elements {{domxref('Element.computedStyleMap()','computedStyleMap')}}.
+This example sets the {{cssxref("width")}} and {{cssxref("margin")}} of an element, then logs the size of the map.
 
 ```js
-// grab our element
-const buttonEl = document.querySelector("button");
+const box = document.createElement("div");
+box.style.cssText = "width: 100px; margin: 10px";
 
-// we can retrieve all computed styles with `computedStyleMap`
-const allComputedStyles = buttonEl.computedStyleMap();
-
-// use size to get the total styles within the map
-const amountStyles = allComputedStyles.size;
-console.log(amountStyles); // logs 338
+console.log(box.attributeStyleMap.size); // 5
 ```
+
+The size is 5 because `margin` is a [shorthand property](/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properties) that sets four other properties, such as {{cssxref("margin-top")}}.
+The map contains those four properties and `width`.
 
 ## Specifications
 
@@ -42,12 +40,4 @@ console.log(amountStyles); // logs 338
 
 ## See also
 
-- {{domxref("StylePropertyMapReadOnly.entries()")}}
-- {{domxref("StylePropertyMapReadOnly.forEach()")}}
-- {{domxref("StylePropertyMapReadOnly.get()")}}
-- {{domxref("StylePropertyMapReadOnly.getAll()")}}
-- {{domxref("StylePropertyMapReadOnly.has()")}}
-- {{domxref("StylePropertyMapReadOnly.keys()")}}
-- {{domxref("StylePropertyMapReadOnly.values()")}}
-- [Using the CSS Typed OM](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
-- [CSS Typed Object Model API](/en-US/docs/Web/API/CSS_Typed_OM_API)
+- [Using the CSS Typed Object Model](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
