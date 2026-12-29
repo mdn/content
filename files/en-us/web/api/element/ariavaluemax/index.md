@@ -20,6 +20,7 @@ In this example the [`aria-valuemax`](/en-US/docs/Web/Accessibility/ARIA/Referen
 
 ```html
 <div
+  id="slider"
   role="slider"
   aria-valuenow="1"
   aria-valuemin="1"
