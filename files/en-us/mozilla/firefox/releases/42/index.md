@@ -57,7 +57,7 @@ Highlights:
 
 - `Request.context` has been removed ([Firefox bug 1188062](https://bugzil.la/1188062)).
 - The [Push API](/en-US/docs/Web/API/Push_API) has been activated by default on Firefox for Desktop ([Firefox bug 1153499](https://bugzil.la/1153499)), but only on the Nightly/Dev Edition/Beta channels. It is being deactivated by default in the Release channel until consumer UX and debugging features have been properly implemented ([Firefox bug 1207875](https://bugzil.la/1207875).) You can still activate it by enabling the `dom.push.enabled` pref in `about:config`.
-- The {{domxref("PushManager.hasPermission()")}} method has been deprecated in the spec, and replaced with the {{domxref("PushManager.permissionState()")}} method. Firefox has updated its implementation to reflect this ([Firefox bug 1183853](https://bugzil.la/1183853).)
+- The `PushManager.hasPermission()` method has been deprecated in the spec, and replaced with the {{domxref("PushManager.permissionState()")}} method. Firefox has updated its implementation to reflect this ([Firefox bug 1183853](https://bugzil.la/1183853).)
 - Service-worker-related additions to the [Notifications API](/en-US/docs/Web/API/Notifications_API) have been implemented ([Firefox bug 1114554](https://bugzil.la/1114554)), but are disabled in this release.
 
 #### Web Animations API

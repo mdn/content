@@ -50,6 +50,8 @@ For most document structure roles, semantic HTML equivalent elements are availab
 - [`row`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/row_role) (use the {{HTMLElement('tr')}} with {{HTMLElement('table')}})
 - [`rowgroup`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/rowgroup_role) (use {{HTMLElement('thead')}}, {{HTMLElement('tfoot')}} and {{HTMLElement('tbody')}})
 - [`rowheader`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/rowheader_role) (use `{{HTMLElement('th','&lt;th scope="row">')}}`)
+- [`sectionfooter`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/sectionfooter_role) (use {{HTMLElement('footer')}} inside a section)
+- [`sectionheader`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/sectionheader_role) (use {{HTMLElement('header')}} inside a section)
 - [`separator`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/separator_role) (use {{HTMLElement('hr')}} if it doesn't have focus)
 - [`table`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/table_role) (use {{HTMLElement('table')}})
 - [`term`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/term_role) (use {{HTMLElement('dfn')}})

@@ -23,6 +23,7 @@ class ClassWithStaticMethod {
   }
   static {
     console.log("Class static initialization block called");
+    // Expected output: "Class static initialization block called"
   }
 }
 

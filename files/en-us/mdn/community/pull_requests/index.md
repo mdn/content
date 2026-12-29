@@ -131,7 +131,7 @@ When you are reviewing a pull request, you should:
 - **Close pull requests with unrelated changes** if it is too complex or contains multiple unrelated changes.
   In such cases, ask the pull request author to submit their changes in smaller chunks.
 - **Request load balancing** if your plate is full and you don't have bandwidth for the review.
-  Tag the `@core-yari-content` team and ask if someone else can step in.
+  Tag the `@content-reviewers` team and ask if someone else can step in.
 - **Don't merge unless 'depends on'** pull requests are merged first.
 - **Don't merge pull requests that have failing tests.**
   It is good [open source etiquette](/en-US/docs/MDN/Community/Open_source_etiquette) to keep the `main` branch stable to avoid disruption for contributors, maintainers, and for automated processes.

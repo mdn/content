@@ -4,11 +4,12 @@ short-title: firstRenderTime
 slug: Web/API/PerformanceContainerTiming/firstRenderTime
 page-type: web-api-instance-property
 status:
-  - experimental
+  - deprecated
+  - non-standard
 browser-compat: api.PerformanceContainerTiming.firstRenderTime
 ---
 
-{{APIRef("Performance API")}}{{SeeCompatTable}}
+{{APIRef("Performance API")}}{{non-standard_header}}
 
 The **`firstRenderTime`** read-only property of the {{domxref("PerformanceContainerTiming")}} interface returns the time at which the rendering update ended for the first paint that contributed content to this container.
 

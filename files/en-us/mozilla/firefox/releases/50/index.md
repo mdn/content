@@ -118,7 +118,7 @@ Firefox 50 was released on November 15, 2016. This article lists key changes tha
 ### Audio/Video
 
 - The `AlignSetting` enum (representing possible values for {{domxref("VTTCue.align")}}) incorrectly previously included the value `"middle"` instead of `"center"`. This has been corrected ([Firefox bug 1276130](https://bugzil.la/1276130)).
-- The non-standard and experimental method {{domxref("HTMLMediaElement.seekToNextFrame()")}} now seeks to the next frame in the media asynchronously, rather than synchronously, and returns a {{jsxref("Promise")}} which resolves once the seek is complete.
+- The non-standard and experimental method `HTMLMediaElement.seekToNextFrame()` now seeks to the next frame in the media asynchronously, rather than synchronously, and returns a {{jsxref("Promise")}} which resolves once the seek is complete.
 - The implementation of {{domxref("HTMLTrackElement")}} has been corrected to allow {{HTMLElement("track")}} elements to load resources even if not in a document ([Firefox bug 871747](https://bugzil.la/871747)).
 
 ### Battery API

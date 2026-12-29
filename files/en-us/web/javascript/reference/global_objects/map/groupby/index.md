@@ -31,7 +31,7 @@ const result = Map.groupBy(inventory, ({ quantity }) =>
   quantity < 6 ? restock : sufficient,
 );
 console.log(result.get(restock));
-// [{ name: "bananas", type: "fruit", quantity: 5 }]
+// Expected output: Array [Object { name: "bananas", type: "fruit", quantity: 5 }]
 ```
 
 ## Syntax

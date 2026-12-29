@@ -2,6 +2,8 @@
 title: set:has-same-node()
 slug: Web/XML/EXSLT/Reference/set/has-same-node
 page-type: exslt-function
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

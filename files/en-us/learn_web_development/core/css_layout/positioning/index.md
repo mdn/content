@@ -567,7 +567,7 @@ p:nth-of-type(1) {
 
 ## Sticky positioning
 
-There is another position value available called `position: sticky`, which is somewhat newer than the others. This is basically a hybrid between relative and fixed position. It allows a positioned element to act like it's relatively positioned until it scrolls to a certain threshold (e.g., 10px from the top of the viewport), after which it becomes fixed.
+An element with `position: sticky` starts in its normal position and scrolls with the surrounding content. When it reaches an inset threshold (for example, 10px from the top of the viewport), it sticks at that offset as you continue scrolling. The element can only shift within its [containing block](/en-US/docs/Web/CSS/Guides/Display/Containing_block). Once it reaches the opposite edge of that block, it scrolls away with the block.
 
 ### Basic example
 
@@ -667,6 +667,11 @@ An interesting and common use of `position: sticky` is to create a scrolling ind
   <dd>Dime</dd>
   <dd>Dipstick</dd>
   <dd>Drone</dd>
+</dl>
+
+<p>Index continued below.</p>
+
+<dl>
   <dt>E</dt>
   <dd>Egg</dd>
   <dd>Elephant</dd>
@@ -674,7 +679,7 @@ An interesting and common use of `position: sticky` is to create a scrolling ind
 </dl>
 ```
 
-The CSS would look as follows. In normal flow the {{htmlelement("dt")}} elements will scroll with the content. When we add `position: sticky` to the {{htmlelement("dt")}} element, along with a {{cssxref("top")}} value of `0`, the headings will stick to the top of the viewport as they reach it. Each subsequent header will then replace the previous one as it scrolls up to that position.
+With `position: sticky` and a {{cssxref("top")}} value of `0`, each {{htmlelement("dt")}} sticks to the top of the viewport as it reaches it. Within the first list, each heading covers the previous one as it reaches the top. When the bottom of the first {{htmlelement("dl")}} reaches the bottom of the `D` heading, the heading scrolls away. The paragraph between the lists lets you see `D` leave the viewport before `E` sticks.
 
 ```css live-sample___sticky-scrolling-index
 dt {
@@ -691,8 +696,12 @@ dt {
 ```css hidden live-sample___sticky-scrolling-index
 body {
   width: 500px;
-  height: 880px;
   margin: 0 auto;
+  padding-bottom: 100vh;
+}
+
+p {
+  margin-block: 3em;
 }
 ```
 

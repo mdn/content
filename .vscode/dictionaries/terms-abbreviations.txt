@@ -281,6 +281,7 @@ HOBA
 holodeck
 homescreen
 homothetic
+hostless
 hotlinking
 HOTP
 hotspot
@@ -561,6 +562,7 @@ readback
 rearrangeable
 reauthenticated
 reauthentication
+recenters
 redirections
 redisplaying
 refbox
@@ -629,6 +631,7 @@ selectedness
 semimajor
 semiminor
 semitrusted
+Serbo-Croatian
 serverside
 SESAC
 sessionless
@@ -750,6 +753,7 @@ summands
 sundried
 sunsetting
 supercookie
+supercookies
 superdomain
 superpowered
 superscaling
@@ -834,6 +838,7 @@ underlyingly
 underover
 underscript
 underscripts
+underspecified
 unergonomic
 unergonomically
 unfiled
@@ -935,3 +940,4 @@ zoomable
 ZQSD
 ZWNBSP
 ZWSP
+Ålandic

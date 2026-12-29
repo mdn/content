@@ -13,7 +13,7 @@ The **`CSSMathProduct`** interface of the [CSS Typed Object Model API](/en-US/do
 
 ## Constructor
 
-- {{domxref("CSSMathProduct.CSSMathProduct", "CSSMathProduct()")}} {{Experimental_Inline}}
+- {{domxref("CSSMathProduct.CSSMathProduct", "CSSMathProduct()")}}
   - : Creates a new `CSSMathProduct` object.
 
 ## Instance properties

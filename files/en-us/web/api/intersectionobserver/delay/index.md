@@ -3,12 +3,10 @@ title: "IntersectionObserver: delay property"
 short-title: delay
 slug: Web/API/IntersectionObserver/delay
 page-type: web-api-instance-property
-status:
-  - experimental
 browser-compat: api.IntersectionObserver.delay
 ---
 
-{{APIRef("Intersection Observer API")}}{{SeeCompatTable}}
+{{APIRef("Intersection Observer API")}}
 
 The **`delay`** read-only property of the {{domxref("IntersectionObserver")}} interface indicates the minimum delay between notifications from this observer.
 

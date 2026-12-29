@@ -2,6 +2,8 @@
 title: <xsl:apply-templates>
 slug: Web/XML/XSLT/Reference/Element/apply-templates
 page-type: xslt-element
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

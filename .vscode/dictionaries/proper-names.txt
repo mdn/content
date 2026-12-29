@@ -137,6 +137,7 @@ Dahlkemper
 Dailymotion
 Danilo
 Dannaway
+Dara
 Datumizer
 davbrito
 Dedalium
@@ -578,6 +579,7 @@ Stratford
 Stylo
 sunhpark42
 Supabase
+Susnet
 SVGOMG
 Swooop
 Symfony

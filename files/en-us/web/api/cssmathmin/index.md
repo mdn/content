@@ -13,7 +13,7 @@ The **`CSSMathMin`** interface of the [CSS Typed Object Model API](/en-US/docs/W
 
 ## Constructor
 
-- {{domxref("CSSMathMin.CSSMathMin", "CSSMathMin()")}} {{Experimental_Inline}}
+- {{domxref("CSSMathMin.CSSMathMin", "CSSMathMin()")}}
   - : Creates a new `CSSMathMin` object.
 
 ## Instance properties

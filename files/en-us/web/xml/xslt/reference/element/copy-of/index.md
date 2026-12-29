@@ -2,6 +2,8 @@
 title: <xsl:copy-of>
 slug: Web/XML/XSLT/Reference/Element/copy-of
 page-type: xslt-element
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

@@ -33,7 +33,6 @@ This article shows the syntax required to make a link, and discusses link best p
           <li>The <code>href</code> attribute.</li>
           <li>Absolute and relative paths, and when to use them.</li>
           <li>Path syntax in detail — slashes, single dot, and double dot.</li>
-          <li>Link states and why they are important — <code>:hover</code>, <code>:focus</code>, <code>:visited</code>, and <code>:active</code>.</li>
           <li>Inline and block-level links.</li>
           <li>Understanding the benefits of writing good link text, such as better accessibility for screen reader users, and potential positive SEO effects.</li>
         </ul>

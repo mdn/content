@@ -7,9 +7,7 @@ browser-compat: api.StaticRange
 
 {{APIRef("DOM")}}
 
-The [DOM](/en-US/docs/Web/API/Document_Object_Model) **`StaticRange`** interface extends {{domxref("AbstractRange")}} to provide a method to specify a range of content in the DOM whose contents don't update to reflect changes which occur within the DOM tree.
-
-This interface offers the same set of properties and methods as `AbstractRange`.
+The **`StaticRange`** interface of the [DOM](/en-US/docs/Web/API/Document_Object_Model) represents a fixed range of content in a document: its start and end stay the same, even if the document changes.
 
 `AbstractRange` and `StaticRange` are not available from [web workers](/en-US/docs/Web/API/Web_Workers_API).
 
@@ -24,9 +22,23 @@ This interface offers the same set of properties and methods as `AbstractRange`.
 
 _Inherits properties from its parent interface, {{domxref("AbstractRange")}}._
 
-## Usage notes
+## Description
 
-A DOM range specifies a span of content in a document, potentially beginning inside one node (or element) and ending inside another one. Unlike a {{domxref("Range")}}, a `StaticRange` represents a range which is fixed in time; it does not change to try to keep the same content within it as the document changes. If any changes are made to the DOM, the actual data contained within the range specified by a `StaticRange` may change. This lets the {{Glossary("user agent")}} avoid a lot of work that is unnecessary if the web app or site doesn't need a live-updating range.
+Because a static range's start and end don't move, after the DOM changes it might cover different content than before (for example, if text is inserted earlier in the same text node), or it might no longer be valid.
+
+A static range is valid only if all of the following are true:
+
+- Its start and end are in the same tree of nodes.
+- Each offset is no larger than the length of its node. For text and comment nodes, the length is the number of characters in their text; for other nodes, such as elements, it's the number of child nodes.
+- Its start isn't after its end.
+
+The {{domxref("StaticRange.StaticRange", "StaticRange()")}} constructor doesn't check this, so you can create a static range that isn't valid without getting an error.
+
+If the DOM might change while you're using static ranges, watch for changes (for example, with a {{domxref("MutationObserver")}}) and replace the ranges after each change.
+
+Using static ranges instead of {{domxref("Range")}} objects can make DOM changes faster, because the browser doesn't have to update static ranges when the DOM changes.
+
+Static ranges are returned by {{domxref("InputEvent.getTargetRanges()")}} and {{domxref("Selection.getComposedRanges()")}}. You can also add them to {{domxref("Highlight")}} objects in the [CSS Custom Highlight API](/en-US/docs/Web/API/CSS_Custom_Highlight_API). A `Highlight` ignores static ranges that aren't valid.
 
 ## Specifications
 
@@ -40,3 +52,4 @@ A DOM range specifies a span of content in a document, potentially beginning ins
 
 - Live updating range of content within the DOM: {{domxref("Range")}}
 - {{domxref("AbstractRange")}}, the abstract interface from which all ranges are derived
+- [CSS Custom Highlight API](/en-US/docs/Web/API/CSS_Custom_Highlight_API)

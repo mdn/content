@@ -3,13 +3,9 @@ title: "`superellipse()` CSS function"
 short-title: superellipse()
 slug: Web/CSS/Reference/Values/superellipse
 page-type: css-function
-status:
-  - experimental
 browser-compat: css.types.superellipse
 sidebar: cssref
 ---
-
-{{SeeCompatTable}}
 
 The **`superellipse()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) defines the curvature of an ellipse, and is used to specify [corner shapes](/en-US/docs/Web/CSS/Reference/Properties/corner-shape) either directly, or via {{cssxref("&lt;corner-shape-value>")}} keywords.
 

@@ -21,7 +21,7 @@ console.log(
     sentence.includes(word) ? "is" : "is not"
   } in the sentence`,
 );
-// Expected output: "The word "fox" is in the sentence"
+// Expected output: 'The word "fox" is in the sentence'
 ```
 
 ## Syntax

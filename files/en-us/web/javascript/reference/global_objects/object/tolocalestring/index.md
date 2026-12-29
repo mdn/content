@@ -15,7 +15,7 @@ The **`toLocaleString()`** method of {{jsxref("Object")}} instances returns a st
 const date = new Date(Date.UTC(2012, 11, 20, 3, 0, 0));
 
 console.log(date.toLocaleString("ar-EG"));
-// Expected output: "٢٠‏/١٢‏/٢٠١٢ ٤:٠٠:٠٠ ص"
+// Expected output (in UTC): "٢٠‏/١٢‏/٢٠١٢، ٣:٠٠:٠٠ ص"
 
 const number = 123456.789;
 

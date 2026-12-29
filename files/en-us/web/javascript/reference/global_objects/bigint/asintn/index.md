@@ -23,7 +23,7 @@ console.log(BigInt.asIntN(64, I64_CEIL + 1n));
 console.log(BigInt.asIntN(64, I64_CEIL * 2n));
 // 0n (wrapped around to zero)
 console.log(BigInt.asIntN(64, -I64_CEIL * -42n));
-// 0n (also wraps on negative multiples)
+// 0n (also wraps on larger multiples of 2n ** 64n)
 ```
 
 ## Syntax

@@ -17,10 +17,10 @@ const string = "Que ma joie demeure";
 const iterator = segmenterFr.segment(string)[Symbol.iterator]();
 
 console.log(iterator.next().value.segment);
-// Expected output: 'Que'
+// Expected output: "Que"
 
 console.log(iterator.next().value.segment);
-// Expected output: ' '
+// Expected output: " "
 ```
 
 ## Constructor

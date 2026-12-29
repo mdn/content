@@ -53,7 +53,7 @@ These methods provide easier access to the {{domxref("CharacterData.data", "data
 
 Processing instructions, as the name suggests, specify how to process a document. They can include stylesheets for XML documents, placeholders for HTML documents, or other processing instructions.
 
-Processing instructions are {{domxref("Node", "Nodes")}} rather than {{domxref("Element", "Elements")}}. They don't have children or cause nesting (as demonstrated in our [Patching example](#usage_with_template_for_patching), and therefore don't change the shape of the [Document Object Model (DOM)](/en-US/docs/Web/API/Document_Object_Model).
+Processing instructions are {{domxref("Node", "Nodes")}} rather than {{domxref("Element", "Elements")}}. They don't have children or cause nesting (as demonstrated in our [Patching example](#usage_with_template_for_patching)), and therefore don't change the shape of the [Document Object Model (DOM)](/en-US/docs/Web/API/Document_Object_Model).
 
 Initially, `ProcessingInstruction` nodes were only supported in XML documents, not HTML documents. In non-supporting browsers, processing instructions will be interpreted as comments and represented as {{domxref("Comment")}} objects in the DOM tree.
 

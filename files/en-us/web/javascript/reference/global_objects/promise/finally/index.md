@@ -27,12 +27,15 @@ function checkMail() {
 checkMail()
   .then((mail) => {
     console.log(mail);
+    // Expected output (if fulfilled): "Mail has arrived"
   })
   .catch((err) => {
     console.error(err);
+    // Expected output (if rejected): Error: Failed to arrive
   })
   .finally(() => {
     console.log("Experiment completed");
+    // Expected output: "Experiment completed"
   });
 ```
 

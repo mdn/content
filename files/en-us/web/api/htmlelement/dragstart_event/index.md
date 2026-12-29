@@ -8,7 +8,7 @@ browser-compat: api.HTMLElement.dragstart_event
 
 {{APIRef("HTML Drag and Drop API")}}
 
-The `dragstart` event is fired when the user starts dragging an element or text selection.
+The `dragstart` event of the {{domxref("HTMLElement")}} interface is fired when the user starts dragging an element or a text selection. It is fired at the element being dragged, or for a text selection, at the text node where the drag started.
 
 This event is cancelable and may bubble up to the {{domxref("Document")}} and {{domxref("Window")}} objects.
 
@@ -28,7 +28,7 @@ ondragstart = (event) => { }
 
 ## Event type
 
-A {{domxref("DragEvent")}}. Inherits from {{domxref("Event")}}.
+A {{domxref("DragEvent")}}. Inherits from {{domxref("MouseEvent")}}, {{domxref("UIEvent")}}, and {{domxref("Event")}}.
 
 {{InheritanceDiagram("DragEvent")}}
 

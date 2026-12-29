@@ -2,6 +2,8 @@
 title: <xsl:if>
 slug: Web/XML/XSLT/Reference/Element/if
 page-type: xslt-element
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

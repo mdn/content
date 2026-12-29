@@ -2,6 +2,8 @@
 title: EXSLT
 slug: Web/XML/EXSLT
 page-type: landing-page
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

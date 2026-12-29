@@ -2,6 +2,8 @@
 title: set:distinct()
 slug: Web/XML/EXSLT/Reference/set/distinct
 page-type: exslt-function
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

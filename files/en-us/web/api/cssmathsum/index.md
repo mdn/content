@@ -13,7 +13,7 @@ The **`CSSMathSum`** interface of the [CSS Typed Object Model API](/en-US/docs/W
 
 ## Constructor
 
-- {{domxref("CSSMathSum.CSSMathSum", "CSSMathSum()")}} {{Experimental_Inline}}
+- {{domxref("CSSMathSum.CSSMathSum", "CSSMathSum()")}}
   - : Creates a new `CSSMathSum` object.
 
 ## Instance properties

@@ -14,13 +14,13 @@ The **`Boolean()`** constructor creates {{jsxref("Boolean")}} objects. When call
 ```js interactive-example
 const flag = new Boolean();
 console.log(typeof flag);
-// Expected output: object
+// Expected output: "object"
 console.log(flag === false);
 // Expected output: false
 
 const flag2 = Boolean();
 console.log(typeof flag2);
-// Expected output: boolean
+// Expected output: "boolean"
 console.log(flag2 === false);
 // Expected output: true
 ```

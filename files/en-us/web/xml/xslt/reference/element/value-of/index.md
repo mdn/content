@@ -2,6 +2,8 @@
 title: <xsl:value-of>
 slug: Web/XML/XSLT/Reference/Element/value-of
 page-type: xslt-element
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

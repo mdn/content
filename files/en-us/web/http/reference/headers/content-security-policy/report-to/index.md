@@ -7,10 +7,13 @@ browser-compat: http.headers.Content-Security-Policy.report-to
 sidebar: http
 ---
 
-The `Content-Security-Policy` **`report-to`** directive indicates the name of the endpoint that the browser should use for reporting CSP violations.
+The `Content-Security-Policy` **`report-to`** directive indicates the name of the endpoint that the browser should use for reporting CSP violations and [script hashes](/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy#report-hash_algorithm).
 
 If a CSP violation occurs, a report is generated that contains a serialized {{domxref("CSPViolationReport")}} object instance.
 This report is sent to the URL that corresponds to the endpoint name, using the generic mechanisms defined in the [Reporting API](/en-US/docs/Web/API/Reporting_API).
+
+If the policy includes one of the `'report-sha256'`, `'report-sha384'`, or `'report-sha512'` keywords, the browser also sends a hash report for each script the document loads, to the same endpoint.
+For more information, see [Monitoring scripts with hash reporting](/en-US/docs/Web/HTTP/Guides/CSP#monitoring_scripts_with_hash_reporting) in the CSP guide.
 
 The server must separately provide the mapping between endpoint names and their corresponding URLs in the {{HTTPHeader("Reporting-Endpoints")}} HTTP response header.
 
@@ -72,8 +75,9 @@ The JSON for a single report might look like this:
 
 ## Usage notes
 
-The `report-to` directive is intended to replace `report-uri`, and browsers that support `report-to` ignore the `report-uri` directive.
-However, until `report-to` is broadly supported you can specify both directives as shown:
+The `report-to` directive is intended to replace `report-uri`.
+If a policy contains both directives, browsers that support `report-to` ignore `report-uri`.
+You can specify both directives as shown:
 
 ```http
 Content-Security-Policy: …; report-uri https://endpoint.example.com; report-to endpoint_name

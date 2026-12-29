@@ -57,7 +57,7 @@ A {{jsxref("Promise")}} that fulfills with a `Translator` object instance.
   - : Thrown if:
     - The language tags specified in `sourceLanguage` or `targetLanguage` are invalid, or not supported. This is the case if the specified `sourceLanguage` and `targetLanguage` are the same.
     - An AI model to support the specified combination of `sourceLanguage` and `targetLanguage` is not available.
-    - The current device can't run the API, for example, because of insufficient hardware resources or storage space, or limits on concurrent usage or network conditions.
+    - The current device can't run the API, for example, because of insufficient hardware resources or storage space, limits on concurrent usage, or a data saver setting on a metered connection.
 - `OperationError` {{domxref("DOMException")}}
   - : General-purpose exception thrown if `Translator` creation failed for any other reason.
 

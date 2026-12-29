@@ -22,7 +22,7 @@ writeValue(buffer)
 
 ### Parameters
 
-- `value`
+- `buffer`
   - : An {{jsxref("ArrayBuffer")}}, {{jsxref("TypedArray")}}, or {{jsxref("DataView")}}.
 
 ### Return value

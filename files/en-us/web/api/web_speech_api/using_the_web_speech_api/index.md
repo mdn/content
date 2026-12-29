@@ -257,6 +257,9 @@ When run, this method returns a {{jsxref("Promise")}} that resolves with an enum
 We then call the `install()` method with the same options.
 It starts downloading the language packs for the languages listed in `langs`, and returns a {{jsxref("Promise")}} that resolves with `true` if the language packs were downloaded and installed successfully, or `false` if not.
 
+> [!NOTE]
+> Always set `processLocally` to `true` when calling `install()`, because [some browsers](/en-US/docs/Web/API/SpeechRecognition/install_static#browser_compatibility) don't install anything otherwise.
+
 For this demo, we print a diagnostic message to indicate the success and failure cases. In a more complete app, you'd probably disable the controls during the download process and enable them again after the promise resolves.
 
 ### Permissions-policy integration

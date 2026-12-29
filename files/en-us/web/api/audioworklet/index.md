@@ -19,7 +19,7 @@ Access the audio context's instance of `AudioWorklet` through the {{domxref("Bas
 
 _This interface also inherits properties defined on its parent interface, {{domxref("Worklet")}}._
 
-- {{domxref("AudioWorklet.port", "port")}} {{ReadOnlyInline}} {{experimental_inline}}
+- {{domxref("AudioWorklet.port", "port")}} {{ReadOnlyInline}}
   - : Returns a {{domxref("MessagePort")}} for custom, asynchronous communication between code in the main thread and the global scope of an audio worklet.
     This allows for custom messages, such as sending and receiving control data or global settings.
 
@@ -48,4 +48,4 @@ See {{domxref("AudioWorkletNode")}} for complete examples of custom audio node c
 - {{domxref("AudioWorkletGlobalScope")}} — the global execution context of an `AudioWorklet`
 - [Web Audio API](/en-US/docs/Web/API/Web_Audio_API)
 - [Using the Web Audio API](/en-US/docs/Web/API/Web_Audio_API/Using_Web_Audio_API)
-- [Using AudioWorklet](/en-US/docs/Web/API/Web_Audio_API/Using_AudioWorklet)
+- [Background audio processing using AudioWorklet](/en-US/docs/Web/API/Web_Audio_API/Using_AudioWorklet)

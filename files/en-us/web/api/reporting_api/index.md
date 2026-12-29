@@ -43,13 +43,15 @@ Reports sent to reporting endpoints are essentially the same.
 The only difference is that server reports are JSON serializations of the objects that have additional `user_agent` and `age` fields.
 
 The following table lists the documented report types, their corresponding report dictionaries, and notes on the violation.
-Note that, except for `crash` reports, which can't be observed in JavaScript (because the observing page has crashed), all the listed reports are visible in observers and can be sent to server endpoints.
+Note that, except for `crash` and `csp-hash` reports, all the listed reports are visible in observers and can be sent to server endpoints.
+`crash` reports can't be observed in JavaScript because the observing page has crashed, and `csp-hash` reports are only sent to server endpoints.
 
 | Type                           | Report object                                   | Notes                                                                                      |
 | ------------------------------ | ----------------------------------------------- | ------------------------------------------------------------------------------------------ |
 | `coep`                         | {{domxref("COEPViolationReport")}}              | {{httpheader("Cross-Origin-Embedder-Policy")}} (COEP) violations                           |
 | `coop`                         | `COOPViolationReport`                           | {{httpheader("Cross-Origin-Opener-Policy")}} (COOP) violations                             |
 | `crash`                        | {{domxref("CrashReport")}}                      | Browser crash reports                                                                      |
+| `csp-hash`                     | None (server only)                              | [CSP hash reports](/en-US/docs/Web/HTTP/Guides/CSP#monitoring_scripts_with_hash_reporting) |
 | `csp-violation`                | {{domxref("CSPViolationReport")}}               | [Content Security Policy (CSP)](/en-US/docs/Web/HTTP/Guides/CSP) violations                |
 | `deprecation`                  | {{domxref("DeprecationReport")}}                | Deprecated features used by the site.                                                      |
 | `integrity-violation`          | {{domxref("IntegrityViolationReport")}}         | {{httpheader("Integrity-Policy")}} violations                                              |
@@ -73,8 +75,9 @@ Methods are then available on the observer to start collecting reports ({{domxre
 ### Reporting server endpoints
 
 Reports can also be sent to remote _server endpoints_ by the user agent in a `POST` operation with a {{HTTPHeader("Content-Type")}} of `application/reports+json`.
-They are serializations of the corresponding dictionary for each [report type](#report_types).
+Most are serializations of the corresponding dictionary for each [report type](#report_types).
 For example, CSP violation reports are a serialization of a {{domxref("CSPViolationReport")}} object.
+The exception is `csp-hash` reports, which have no corresponding dictionary: their format is described in [Monitoring scripts with hash reporting](/en-US/docs/Web/HTTP/Guides/CSP#monitoring_scripts_with_hash_reporting).
 
 Reports sent to endpoints can be retrieved independently of the running of the websites they relate to, which is useful — a crash for example could bring down a website and stop anything running, but a report could still be obtained to give the developer some clues as to why it happened.
 
@@ -94,6 +97,10 @@ The mechanisms to specify server endpoints for each report type are listed below
 `csp-violation`
 
 - {{CSP("report-to")}} directive on {{HTTPHeader("Content-Security-Policy")}} or {{HTTPHeader("Content-Security-Policy-Report-Only")}}.
+
+`csp-hash`
+
+- {{CSP("report-to")}} directive on {{HTTPHeader("Content-Security-Policy")}} or {{HTTPHeader("Content-Security-Policy-Report-Only")}}, when the policy includes a [`'report-sha256'`, `'report-sha384'`, or `'report-sha512'`](/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy#report-hash_algorithm) keyword.
 
 `integrity-violation`
 

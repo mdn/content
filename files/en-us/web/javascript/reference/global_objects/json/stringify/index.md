@@ -24,7 +24,7 @@ console.log(JSON.stringify({ x: [10, undefined, function () {}, Symbol("")] }));
 // Expected output: '{"x":[10,null,null,null]}'
 
 console.log(JSON.stringify(new Date(2006, 0, 2, 15, 4, 5)));
-// Expected output: '"2006-01-02T15:04:05.000Z"'
+// Expected output (in UTC): '"2006-01-02T15:04:05.000Z"'
 ```
 
 ## Syntax

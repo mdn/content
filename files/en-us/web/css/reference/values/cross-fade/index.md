@@ -78,15 +78,15 @@ The original syntax, which has been implemented in some browsers, only allowed f
 The original syntax is supported in Safari and supported with the `-webkit-` prefix in Chrome, Opera, and other blink-based browsers.
 
 ```css
-cross-fade(url("white.png"), url("black.png"), 0%);   /* fully black */
-cross-fade(url("white.png"), url("black.png"), 25%);  /* 25% white, 75% black */
+cross-fade(url("white.png"), url("black.png"), 0%);   /* fully white */
+cross-fade(url("white.png"), url("black.png"), 25%);  /* 75% white, 25% black */
 cross-fade(url("white.png"), url("black.png"), 50%);  /* 50% white, 50% black */
-cross-fade(url("white.png"), url("black.png"), 75%);  /* 75% white, 25% black */
-cross-fade(url("white.png"), url("black.png"), 100%); /* fully white */
+cross-fade(url("white.png"), url("black.png"), 75%);  /* 25% white, 75% black */
+cross-fade(url("white.png"), url("black.png"), 100%); /* fully black */
 ```
 
 In the implemented syntax, the two comma-separated images are declared first, followed by a comma and required percent value. Omitting the comma or percent invalidates the value.
-The percent is the opacity of the first declared image. The included percentage is subtracted from 100%, with the difference being the opacity of the second image.
+The percent is the opacity of the second declared image. The included percentage is subtracted from 100%, with the difference being the opacity of the first image.
 
 The green/red example (with the percentages totaling 150%) and the yellow/red/blue example (with three images) from the specification syntax section, are not possible in this implementation.
 

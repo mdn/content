@@ -2,6 +2,8 @@
 title: Math (math)
 slug: Web/XML/EXSLT/Reference/math
 page-type: landing-page
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

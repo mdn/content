@@ -96,6 +96,7 @@ setembro
 shān
 sont
 Speisekarte
+Standort
 studiorum
 SUIS
 Tipos
@@ -107,6 +108,7 @@ Trouvez
 tslí
 uisce
 Umgebung
+verwenden
 warum
 wchodzić
 wechseln

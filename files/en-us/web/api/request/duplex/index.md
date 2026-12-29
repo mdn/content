@@ -6,11 +6,11 @@ page-type: web-api-instance-property
 browser-compat: api.Request.duplex
 ---
 
-{{APIRef("Fetch API")}}
+{{APIRef("Fetch API")}}{{AvailableInWorkers}}
 
-The **`duplex`** read-only property of the {{domxref("Request")}} interface returns the duplex mode of the request, which determines whether the browser must send the entire request before processing the response.
+The **`duplex`** read-only property of the {{domxref("Request")}} interface returns the duplex mode of the request.
 
-Although `duplex` can be passed as an option when constructing a `Request`, it is not currently exposed as a readable property on the resulting `Request` object in all browsers.
+The specification allows only half-duplex requests, which means that the browser must send the entire request before processing the response.
 
 ## Value
 
@@ -47,4 +47,4 @@ console.log(request.duplex); // "half"
 - [Fetch API](/en-US/docs/Web/API/Fetch_API)
 - {{domxref("Request.Request", "Request()")}} constructor
 - [`RequestInit.duplex`](/en-US/docs/Web/API/RequestInit#duplex) in request options
-- [Consuming a fetch as a stream](/en-US/docs/Web/API/Streams_API/Using_readable_streams#consuming_a_fetch_as_a_stream)
+- [Streaming the request body](/en-US/docs/Web/API/Fetch_API/Using_Fetch#streaming_the_request_body)

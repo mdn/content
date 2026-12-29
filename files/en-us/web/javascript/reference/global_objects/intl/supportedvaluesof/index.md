@@ -20,18 +20,23 @@ This method is locale-unaware: it is possible that certain identifiers are only 
 
 ```js interactive-example
 console.log(Intl.supportedValuesOf("calendar"));
+// Expected output: Array ["buddhist", "chinese", …]
 console.log(Intl.supportedValuesOf("collation"));
+// Expected output: Array ["compat", "dict", …]
 console.log(Intl.supportedValuesOf("currency"));
+// Expected output: Array ["AED", "AFN", …]
 console.log(Intl.supportedValuesOf("numberingSystem"));
+// Expected output: Array ["adlm", "ahom", …]
 console.log(Intl.supportedValuesOf("timeZone"));
+// Expected output: Array ["Africa/Abidjan", "Africa/Accra", …]
 console.log(Intl.supportedValuesOf("unit"));
-// Expected output: Array ['key'] (for each key)
+// Expected output: Array ["acre", "bit", …]
 
 try {
   Intl.supportedValuesOf("someInvalidKey");
 } catch (err) {
   console.log(err.toString());
-  // Expected output: RangeError: invalid key: "someInvalidKey"
+  // Expected output (Firefox): 'RangeError: invalid key: "someInvalidKey"'
 }
 ```
 

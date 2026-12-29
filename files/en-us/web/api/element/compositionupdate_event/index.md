@@ -20,11 +20,8 @@ Use the event name in {{domxref("EventTarget/addEventListener", "addEventListene
 addEventListener("compositionupdate", (event) => { })
 ```
 
-Alternatively, assign to the [event handler property](/en-US/docs/Web/API/Document_Object_Model/Events#using_onevent_properties) of the interface:
-
-```js-nolint
-oncompositionupdate = (event) => { }
-```
+> [!NOTE]
+> There is no `oncompositionupdate` event handler property for this event.
 
 ## Event type
 
