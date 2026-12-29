@@ -17,7 +17,8 @@ The messages sent by the client are called _requests_ and the messages sent by t
 ![HTTP as an application layer protocol, on top of TCP (transport layer) and IP (network layer) and below the presentation layer.](https://mdn.github.io/shared-assets/images/diagrams/http/overview/http-layers.svg)
 
 Designed in the early 1990s, HTTP is an extensible protocol which has evolved over time.
-It is an application layer protocol that is sent over {{Glossary("TCP")}}, or over a {{Glossary("TLS")}}-encrypted TCP connection, though any reliable transport protocol could theoretically be used.
+It is an application layer protocol that is sent over {{Glossary("TCP")}}, or over a {{Glossary("TLS")}}-encrypted TCP connection.
+{{glossary("HTTP 3", "HTTP/3")}} instead uses {{glossary("QUIC")}}, a transport protocol built on {{glossary("UDP")}} that provides reliability and encryption.
 Due to its extensibility, it is used to not only fetch hypertext documents, but also images and videos or to post content to servers, like with HTML form results.
 HTTP can also be used to fetch parts of documents to update Web pages on demand.
 
@@ -108,8 +109,8 @@ This is less efficient than sharing a single TCP connection when multiple reques
 In order to mitigate this flaw, HTTP/1.1 introduced _pipelining_ (which proved difficult to implement) and _persistent connections_: the underlying TCP connection can be partially controlled using the {{HTTPHeader("Connection")}} header.
 HTTP/2 went a step further by multiplexing messages over a single connection, helping keep the connection warm and more efficient.
 
-Experiments are in progress to design a better transport protocol more suited to HTTP.
-For example, Google is experimenting with [QUIC](https://en.wikipedia.org/wiki/QUIC) which builds on UDP to provide a more reliable and efficient transport protocol.
+HTTP/3 goes a step further by using QUIC as its transport protocol.
+QUIC is built on UDP and provides reliable, multiplexed streams with integrated TLS encryption, reducing connection setup latency and avoiding head-of-line blocking between streams.
 
 ## What can be controlled by HTTP
 
@@ -145,8 +146,9 @@ Here is a list of common features controllable with HTTP:
 
 When a client wants to communicate with a server, either the final server or an intermediate proxy, it performs the following steps:
 
-1. Open a TCP connection: The TCP connection is used to send a request, or several, and receive an answer.
-   The client may open a new connection, reuse an existing connection, or open several TCP connections to the servers.
+1. Open a connection: The connection is used to send a request, or several, and receive an answer.
+   For HTTP/1.1 and HTTP/2, this is a TCP connection; for HTTP/3, it is a QUIC connection.
+   The client may open a new connection, reuse an existing connection, or open several connections to the servers.
 
 2. Send an HTTP message: HTTP messages (before HTTP/2) are human-readable.
    With HTTP/2, these messages are encapsulated in frames, making them impossible to read directly, but the principle remains the same.
@@ -239,4 +241,5 @@ Session flow remains basic, allowing it to be investigated and debugged with an 
 - Glossary terms:
   - {{glossary('HTTP')}}
   - {{glossary('HTTP_2', 'HTTP/2')}}
+  - {{glossary('HTTP_3', 'HTTP/3')}}
   - {{glossary('QUIC')}}
