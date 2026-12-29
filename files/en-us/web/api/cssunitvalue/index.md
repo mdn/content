@@ -48,7 +48,7 @@ You can get a `CSSUnitValue` in the following ways:
 - Call a [CSS numeric factory function](/en-US/docs/Web/API/CSS/factory_functions_static), such as `CSS.px(42)`.
 - Use the {{domxref("CSSUnitValue.CSSUnitValue", "CSSUnitValue()")}} constructor, which is useful if the unit is stored in a variable.
 - Parse a string, such as `"42px"`, with {{domxref("CSSNumericValue/parse_static", "CSSNumericValue.parse()")}}.
-- Read a property that has a value such as `42px` from an element's {{domxref("HTMLElement.attributeStyleMap", "attributeStyleMap")}} or from the map returned by {{domxref("Element.computedStyleMap", "computedStyleMap()")}}.
+- Read a property that has a value such as `42px` from an element's {{domxref("HTMLElement.attributeStyleMap", "attributeStyleMap")}} or {{domxref("Element.computedStyleMap", "computedStyleMap()")}}.
 
 To set a CSS property using a `CSSUnitValue`, pass it to {{domxref("StylePropertyMap.set()")}}.
 If you change the object later, the CSS property doesn't change until you call `set()` again.
