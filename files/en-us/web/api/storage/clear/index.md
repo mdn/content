@@ -11,6 +11,8 @@ browser-compat: api.Storage.clear
 The **`clear()`** method of the {{domxref("Storage")}}
 interface clears all keys stored in a given `Storage` object.
 
+If clearing removes any items, the {{domxref("Window/storage_event", "storage")}} event fires in other documents that share the same storage area. In that {{domxref("StorageEvent")}}, the `key`, `oldValue`, and `newValue` properties are all `null`.
+
 ## Syntax
 
 ```js-nolint
@@ -38,6 +40,18 @@ function populateStorage() {
 
   localStorage.clear();
 }
+```
+
+If another page from the same origin is open, it can listen for the `storage` event to find out that the storage was cleared:
+
+```js
+window.addEventListener("storage", (event) => {
+  if (event.storageArea === localStorage && event.key === null) {
+    console.log("Storage was cleared");
+    console.log(event.oldValue); // null
+    console.log(event.newValue); // null
+  }
+});
 ```
 
 > [!NOTE]
