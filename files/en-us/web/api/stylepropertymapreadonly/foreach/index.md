@@ -8,7 +8,7 @@ browser-compat: api.StylePropertyMapReadOnly.forEach
 
 {{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
-The **`forEach()`** method of the {{domxref("StylePropertyMapReadOnly")}} interface executes a provided function once for each declaration in the object.
+The **`forEach()`** method of the {{domxref("StylePropertyMapReadOnly")}} interface executes a provided function once for each CSS property in the map.
 
 ## Syntax
 
@@ -20,15 +20,16 @@ forEach(callbackFn, thisArg)
 ### Parameters
 
 - `callbackFn`
-  - : The function to execute for each declaration, taking three arguments:
-    - `currentValue`
-      - : The value of the current declaration being processed — an array of {{domxref("CSSStyleValue")}} objects, as returned by {{domxref("StylePropertyMapReadOnly.getAll", "getAll()")}} for that property.
-    - `key` {{optional_inline}}
-      - : The CSS property name of the current declaration being processed.
-    - `map` {{optional_inline}}
+  - : The function to execute for each property.
+    It's called with the following parameters:
+    - `values`
+      - : An array of {{domxref("CSSStyleValue")}} objects that represent the property's values.
+    - `property`
+      - : The name of the property.
+    - `map`
       - : The `StylePropertyMapReadOnly` that `forEach()` is being called on.
 - `thisArg` {{optional_inline}}
-  - : Value to use as **`this`** when executing `callbackFn`.
+  - : Value to use as `this` when executing `callbackFn`.
 
 ### Return value
 
@@ -36,21 +37,19 @@ None ({{jsxref("undefined")}}).
 
 ## Examples
 
-### Basic usage
+### Iterating over properties and their values
 
-The following code is an example of using `forEach()` on a retrieved {{domxref('Element.computedStyleMap()')}}.
+This example sets two inline styles on an element, then logs the name and values of each property.
 
 ```js
-// get a button element
-const buttonEl = document.querySelector(".example");
+const box = document.createElement("div");
+box.style.cssText = "width: 100px; transition-duration: 1s, 2s";
 
-// we can retrieve all computed styles with `computedStyleMap`
-const allComputedStyles = buttonEl.computedStyleMap();
-
-// forEach will allow us to run code over each property/values pair
-allComputedStyles.forEach((values, property, map) => {
-  // code to run for each declaration
+box.attributeStyleMap.forEach((values, property) => {
+  console.log(`${property}: ${values.join(", ")}`);
 });
+// "width: 100px"
+// "transition-duration: 1s, 2s"
 ```
 
 ## Specifications
@@ -63,12 +62,4 @@ allComputedStyles.forEach((values, property, map) => {
 
 ## See also
 
-- {{domxref("StylePropertyMapReadOnly.entries()")}}
-- {{domxref("StylePropertyMapReadOnly.get()")}}
-- {{domxref("StylePropertyMapReadOnly.getAll()")}}
-- {{domxref("StylePropertyMapReadOnly.has()")}}
-- {{domxref("StylePropertyMapReadOnly.keys()")}}
-- {{domxref("StylePropertyMapReadOnly.size")}}
-- {{domxref("StylePropertyMapReadOnly.values()")}}
-- [Using the CSS Typed OM](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
-- [CSS Typed Object Model API](/en-US/docs/Web/API/CSS_Typed_OM_API)
+- [Using the CSS Typed Object Model](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
