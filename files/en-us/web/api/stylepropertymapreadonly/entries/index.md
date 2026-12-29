@@ -8,7 +8,7 @@ browser-compat: api.StylePropertyMapReadOnly.entries
 
 {{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
-The **`entries()`** method of the {{domxref("StylePropertyMapReadOnly")}} interface returns a new iterator that yields `[property, values]` pairs for each declaration in the object.
+The **`entries()`** method of the {{domxref("StylePropertyMapReadOnly")}} interface returns a new iterator that yields a `[property, values]` pair for each CSS property in the map.
 
 ## Syntax
 
@@ -22,27 +22,24 @@ None.
 
 ### Return value
 
-A new [iterable iterator](/en-US/docs/Web/JavaScript/Reference/Iteration_protocols).
-Each item yielded is a two-element array of `[property, values]`, where `property` is a CSS property name and `values` is an array of {{domxref("CSSStyleValue")}} objects, as returned by {{domxref("StylePropertyMapReadOnly.getAll", "getAll()")}} for that property.
+A new [iterable iterator object](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator).
+In each pair, `property` is the name of the property, and `values` is an array of {{domxref("CSSStyleValue")}} objects.
 
 ## Examples
 
-### Basic usage
+### Iterating over properties and their values
 
-The following code shows an example of using the `entries()` method on an element's computed styles.
+This example sets two inline styles on an element, then logs the name and values of each property.
 
 ```js
-// grab a DOM element
-const buttonEl = document.querySelector("button");
+const box = document.createElement("div");
+box.style.cssText = "width: 100px; transition-duration: 1s, 2s";
 
-// we can retrieve all computed styles with `computedStyleMap`
-const allComputedStyles = buttonEl.computedStyleMap();
-
-// entries returns an iterator of [property, values] pairs
-const iterableStyles = allComputedStyles.entries();
-
-// returns a two item array: "align-content" as the property, and an array of CSSStyleValue objects as the values
-console.log(iterableStyles.next().value);
+for (const [property, values] of box.attributeStyleMap.entries()) {
+  console.log(`${property}: ${values.join(", ")}`);
+}
+// "width: 100px"
+// "transition-duration: 1s, 2s"
 ```
 
 ## Specifications
@@ -55,12 +52,4 @@ console.log(iterableStyles.next().value);
 
 ## See also
 
-- {{domxref("StylePropertyMapReadOnly.forEach()")}}
-- {{domxref("StylePropertyMapReadOnly.get()")}}
-- {{domxref("StylePropertyMapReadOnly.getAll()")}}
-- {{domxref("StylePropertyMapReadOnly.has()")}}
-- {{domxref("StylePropertyMapReadOnly.keys()")}}
-- {{domxref("StylePropertyMapReadOnly.size")}}
-- {{domxref("StylePropertyMapReadOnly.values()")}}
-- [Using the CSS Typed OM](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
-- [CSS Typed Object Model API](/en-US/docs/Web/API/CSS_Typed_OM_API)
+- [Using the CSS Typed Object Model](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
