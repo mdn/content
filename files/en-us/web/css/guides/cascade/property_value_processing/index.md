@@ -167,6 +167,37 @@ The computation needed to reach a property's computed value typically involves c
 
 However, for some properties (those where percentages are relative to something that may require layout to determine, such as `width`, `margin-right`, `text-indent`, and `top`), percentage-specified values turn into percentage-computed values. Additionally, unitless numbers specified on the `line-height` property become the computed value, as specified. The relative values that remain in the computed value become absolute when the [used value](#used_value) is determined.
 
+#### Invalid at computed-value time
+
+A declaration can be syntactically valid when the browser parses it, yet still end up with a value the property cannot use. This happens when the value depends on something that is only resolved while the [computed value](#computed_value) is being calculated, such as the result of a substitution function. The declaration is then said to be **invalid at computed-value time**, often shortened to **IACVT**.
+
+This is different from an invalid declaration. A declaration with a value of the wrong type, such as `background-color: 20px`, is filtered out during parsing, so the cascade can fall back to another declaration for the same property. A declaration that becomes invalid at computed-value time has already won the cascade by then, so there is nothing to fall back to. Instead, the property behaves as if it had been set to {{cssxref("unset")}}: an inherited property takes its parent's computed value, and a non-inherited property takes its [initial value](#initial_value). If the declaration is for a custom property itself, for example one whose value depends on a cyclic reference, a non-registered custom property (or one registered with the universal syntax) takes the {{Glossary("guaranteed_invalid_value", "guaranteed-invalid value")}} as its computed value instead.
+
+For example:
+
+```css example-bad
+:root {
+  --not-a-color: 20px;
+}
+
+p {
+  background-color: red;
+  background-color: var(--not-a-color);
+}
+```
+
+The `background-color: var(--not-a-color)` declaration is valid when parsed, and it wins the cascade over `background-color: red`. But when the browser substitutes the custom property at computed-value time, the value becomes `20px`, which is not a valid `<color>`. The declaration is invalid at computed-value time, so the paragraph's background is `transparent` — the initial value of `background-color` — not red. Had the stylesheet said `background-color: 20px` directly, that declaration would have been discarded during parsing and the paragraph would have stayed red.
+
+A declaration can become invalid at computed-value time when:
+
+- {{cssxref("var")}} substitutes a custom property whose value is the wrong type for the property, holds the {{Glossary("guaranteed_invalid_value", "guaranteed-invalid value")}}, or depends on a cyclic reference between custom properties.
+- {{cssxref("env")}} substitutes a value that is not valid for the property, and no valid fallback is provided.
+- {{cssxref("attr")}} produces a value of the wrong type for the property, or an `attr()`-tainted value is used where a `<url>` is required.
+- {{cssxref("random-item")}} chooses an item that is not a valid value for the property.
+- A custom function declared with {{cssxref("@function")}} is called with an argument of the wrong type.
+
+Providing a valid fallback avoids the problem: for example, `var(--not-a-color, red)` uses `red` when the custom property cannot be used. The [CSS Custom Properties for Cascading Variables Module Level 1](https://drafts.csswg.org/css-variables/#invalid-at-computed-value-time) specification defines when a declaration is invalid at computed-value time.
+
 ### Used value
 
 The **used value** is the property's value after all calculations have been performed on the [computed value](#computed_value) and it has been refined with layout-specific details (e.g., percentages resolved to actual pixel values).
@@ -274,5 +305,6 @@ CSS 2.0 defined _computed value_ as the last step in a property's calculation. C
 ## See also
 
 - CSS values for controlling inheritance: {{cssxref("inherit")}}, {{cssxref("initial")}}, {{cssxref("revert")}}, {{cssxref("revert-layer")}}, and {{cssxref("unset")}}
+- [Invalid custom properties](/en-US/docs/Web/CSS/Guides/Syntax/Error_handling#invalid_custom_properties)
 - [CSS cascading and inheritance](/en-US/docs/Web/CSS/Guides/Cascade) module
 - [CSS syntax](/en-US/docs/Web/CSS/Guides/Syntax) module

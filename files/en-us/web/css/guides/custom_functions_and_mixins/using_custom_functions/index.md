@@ -130,7 +130,7 @@ section {
 }
 ```
 
-then the value will become invalid at computed-value time (since `50%` is not a `<number>` but a `<percentage>`) and the `background-color` will end up being set to `transparent`.
+then the value will become [invalid at computed-value time](/en-US/docs/Web/CSS/Guides/Cascade/Property_value_processing#invalid_at_computed-value_time) (since `50%` is not a `<number>` but a `<percentage>`) and the `background-color` will end up being set to `transparent`.
 
 ### Specifying multiple permitted types
 

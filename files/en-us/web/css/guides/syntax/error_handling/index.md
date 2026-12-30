@@ -196,6 +196,8 @@ To better control the way custom properties fall back, use the {{cssxref("@prope
 }
 ```
 
+For a general explanation of declarations that only turn out to be invalid once their values are computed, see [Invalid at computed-value time](/en-US/docs/Web/CSS/Guides/Cascade/Property_value_processing#invalid_at_computed-value_time).
+
 ## See also
 
 - [CSS syntax](/en-US/docs/Web/CSS/Guides/Syntax) module
