@@ -111,7 +111,7 @@ The `page_action` key is an object that may have any of three properties, all op
 - `default_popup` {{optional_inline}}
   - : `String`. The path to an HTML file containing the specification of the popup. The HTML file may include CSS and JavaScript files using `<link>` and `<script>` elements, just like a normal web page.
 
-    However, don't use `<script>` with embedded code, because you'll get a Content Violation Policy error. Instead, `<script>` must use the `src` attribute to load a separate script file.
+    However, don't use `<script>` with embedded code, because you'll get a Content Security Policy error. Instead, `<script>` must use the `src` attribute to load a separate script file.
 
     Unlike a normal web page, JavaScript running in the popup can access all the [WebExtension APIs](/en-US/docs/Mozilla/Add-ons/WebExtensions/API) (subject to the extension having the appropriate [permissions](/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/permissions)). This is a [localizable property](/en-US/docs/Mozilla/Add-ons/WebExtensions/Internationalization#internationalizing_manifest.json).
 
@@ -119,7 +119,7 @@ The `page_action` key is an object that may have any of three properties, all op
   - : `String`. Tooltip for the icon, displayed when the user moves their mouse over it. This is a [localizable property](/en-US/docs/Mozilla/Add-ons/WebExtensions/Internationalization#internationalizing_manifest.json).
 
 - `hide_matches` {{optional_inline}}
-  - : `Array` of `MatchPattern` except `<all_urls>`. Hide the page action by default for pages whose URLs match any of the given [match patterns](/en-US/docs/Mozilla/Add-ons/WebExtensions/Match_patterns).
+  - : `Array` of `string`. Hide the page action by default for pages whose URLs match any of the given [match patterns](/en-US/docs/Mozilla/Add-ons/WebExtensions/Match_patterns), except `<all_urls>`.
 
     Note that page actions are always hidden by default unless `show_matches` is given. Therefore, it only makes sense to include this property if `show_matches` is also given, and will override the patterns in `show_matches`.
 
@@ -135,7 +135,7 @@ The `page_action` key is an object that may have any of three properties, all op
     This shows the page action by default for all HTTPS URLs under the `"mozilla.org"` domain, except for pages under `"developer.mozilla.org"`.
 
 - `show_matches` {{optional_inline}}
-  - : `Array` of `MatchPattern`. Show the page action by default for pages whose URLs match any of the given patterns. See also `hide_matches`.
+  - : `Array` of `string`. Show the page action by default for pages whose URLs match any of the given [match patterns](/en-US/docs/Mozilla/Add-ons/WebExtensions/Match_patterns). See also `hide_matches`.
 
 - `pinned` {{optional_inline}} {{deprecated_inline}}
   - : `Boolean`. Optional. Defaults to `true`. Controls whether or not the page action should appear in the location bar by default when the user installs the extension. This property is no longer supported since Firefox 89.

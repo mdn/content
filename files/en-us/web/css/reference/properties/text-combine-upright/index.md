@@ -56,6 +56,8 @@ text-combine-upright: unset;
 
 ### Values
 
+This property is specified as one of the following keyword values:
+
 - `none`
   - : There is no special processing.
 - `all`
@@ -103,7 +105,7 @@ html {
 
 #### Results
 
-{{EmbedLiveSample('Example using "all"', 250, 200)}}
+{{EmbedLiveSample('using_all_with_horizontal_text', 250, 200)}}
 
 ## Specifications
 

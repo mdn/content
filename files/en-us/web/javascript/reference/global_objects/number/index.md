@@ -51,7 +51,7 @@ The mantissa (also called _significand_) is the part of the number representing 
 </math>
 <!-- prettier-ignore-end -->
 
-The mantissa is stored with 52 bits, interpreted as digits after `1.…` in a binary fractional number. Therefore, the mantissa's precision is 2<sup>-52</sup> (obtainable via {{jsxref("Number.EPSILON")}}), or about 15 to 17 decimal places; arithmetic above that level of precision is subject to [rounding](https://en.wikipedia.org/wiki/Floating-point_arithmetic#Representable_numbers,_conversion_and_rounding).
+The mantissa is stored with 52 bits, interpreted as digits after `1.…` in a binary fractional number. Therefore, the mantissa's precision is 2<sup>-52</sup> (obtainable via {{jsxref("Number.EPSILON")}}), or about 15 to 17 significant decimal digits; arithmetic above that level of precision is subject to [rounding](https://en.wikipedia.org/wiki/Floating-point_arithmetic#Representable_numbers,_conversion_and_rounding).
 
 The largest value a number can hold is 2<sup>1023</sup> × (2 - 2<sup>-52</sup>) (with the exponent being 1023 and the mantissa being 0.1111… in base 2), which is obtainable via {{jsxref("Number.MAX_VALUE")}}. Values higher than that are replaced with the special number constant {{jsxref("Infinity")}}.
 
@@ -110,6 +110,15 @@ new Uint8Array([257, -257]); // Uint8Array(2) [ 1, 255 ]
 // -257 = 1110 1111 1111
 //      =      1111 1111 (mod 2^8)
 //      = 255 (as unsigned integer)
+```
+
+### The Number.prototype object
+
+For legacy reasons, `Number.prototype` is a `Number` object that wraps the value `0`.
+
+```js
+console.log(Number.prototype.valueOf()); // 0 (expected to throw error)
+console.log(Number(Number.prototype)); // 0 (expected NaN for plain objects)
 ```
 
 ## Constructor
@@ -241,7 +250,7 @@ Number("-Infinity"); // -Infinity
 
 ## See also
 
-- [Polyfill of modern `Number` behavior (with support binary and octal literals) in `core-js`](https://github.com/zloirock/core-js#ecmascript-number)
+- [Polyfill of modern `Number` behavior (with support binary and octal literals) in `core-js`](https://core-js.io/docs/features/ecmascript/number)
 - {{jsxref("NaN")}}
 - [Arithmetic operators](/en-US/docs/Web/JavaScript/Reference/Operators#arithmetic_operators)
 - {{jsxref("Math")}}

@@ -60,6 +60,7 @@ A non-exhaustive list of permission-aware APIs includes:
 - [Media Capture and Streams API](/en-US/docs/Web/API/Media_Capture_and_Streams_API): `microphone`, `camera`
 - [Notifications API](/en-US/docs/Web/API/Notifications_API): `notifications`
 - [Web-based Payment Handler API](/en-US/docs/Web/API/Web-Based_Payment_Handler_API): `payment-handler`
+- [Progressive web app (PWA)](/en-US/docs/Glossary/Progressive_web_apps) installation API ({{domxref("Navigator.install()")}}): `web-app-installation`
 - [Push API](/en-US/docs/Web/API/Push_API): `push`
 - [Screen Capture API](/en-US/docs/Web/API/Screen_Capture_API): `captured-surface-control`, `display-capture`
 - [Screen Wake Lock API](/en-US/docs/Web/API/Screen_Wake_Lock_API): `screen-wake-lock`
@@ -68,6 +69,7 @@ A non-exhaustive list of permission-aware APIs includes:
 - [Storage API](/en-US/docs/Web/API/Storage_API): `persistent-storage`
 - [Web Bluetooth API](/en-US/docs/Web/API/Web_Bluetooth_API): `bluetooth`
 - [Web MIDI API](/en-US/docs/Web/API/Web_MIDI_API): `midi`
+- [Web Periodic Background Synchronization API](/en-US/docs/Web/API/Web_Periodic_Background_Synchronization_API): `periodic-background-sync`
 - [Window Management API](/en-US/docs/Web/API/Window_Management_API): `window-management`
 
 ## Interfaces

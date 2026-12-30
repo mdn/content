@@ -77,7 +77,7 @@ The HTML features a {{htmlelement("select")}} element that allows you to choose 
 
 #### JavaScript
 
-In the JavaScript, we first grab references to the `<canvas>` element, its `CanvasRenderingContext2D`, and the `<select>` element, then load the language-dependant font using the [CSS Font Loading API](/en-US/docs/Web/API/CSS_Font_Loading_API). Once the font is loaded, we run an `init()` function. This function defines another function — `drawText()`, which draws some text to the canvas context that uses the loaded font, adds a [`change`](/en-US/docs/Web/API/HTMLElement/change_event) [event listener](/en-US/docs/Web/API/EventTarget/addEventListener) to the `<select>` element, then calls `drawText()` so that the text is immediately drawn to the canvas when the page first loads.
+In the JavaScript, we first grab references to the `<canvas>` element, its `CanvasRenderingContext2D`, and the `<select>` element, then load the language-dependent font using the [CSS Font Loading API](/en-US/docs/Web/API/CSS_Font_Loading_API). Once the font is loaded, we run an `init()` function. This function defines another function — `drawText()`, which draws some text to the canvas context that uses the loaded font, adds a [`change`](/en-US/docs/Web/API/HTMLElement/change_event) [event listener](/en-US/docs/Web/API/EventTarget/addEventListener) to the `<select>` element, then calls `drawText()` so that the text is immediately drawn to the canvas when the page first loads.
 
 ```js live-example___canvas-l10n
 const canvasElem = document.querySelector("canvas");
@@ -122,7 +122,7 @@ When the `<select>` value is changed, the `change` event handler function fires,
 
 The example is rendered as follows:
 
-{{ EmbedLiveSample('canvas-l10n', "100%", 220) }}
+{{ EmbedLiveSample('demonstrating_canvas_context_localization_support', "100%", 220) }}
 
 Try changing the document language using the `<select>` element. When the language is set to English, the font will be rendered with the "fi" ligature. However, when it is set to Turkish, the font will be rendered without the "fi" ligature, because that locale doesn't include it.
 
@@ -197,7 +197,7 @@ function init() {
 
 The example is rendered as follows:
 
-{{ EmbedLiveSample('offscreen-l10n', "100%", 220) }}
+{{ EmbedLiveSample('language_support_for_offscreen_canvases', "100%", 220) }}
 
 ## Specifications
 

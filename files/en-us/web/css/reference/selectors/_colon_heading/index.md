@@ -3,13 +3,9 @@ title: "`:heading` CSS pseudo-class"
 short-title: :heading
 slug: Web/CSS/Reference/Selectors/:heading
 page-type: css-pseudo-class
-status:
-  - experimental
 browser-compat: css.selectors.heading
 sidebar: cssref
 ---
-
-{{SeeCompatTable}}
 
 The **`:heading`** [CSS](/en-US/docs/Web/CSS) [pseudo-class](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) matches all [heading elements](/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements) in a document.
 

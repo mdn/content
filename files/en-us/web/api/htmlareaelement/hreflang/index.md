@@ -51,3 +51,5 @@ console.log(areaElement.hreflang); // Output: "en-IN"
 
 - {{domxref("HTMLAnchorElement.hreflang")}} property
 - {{domxref("HTMLLinkElement.hreflang")}} property
+- {{HTMLElement("area")}}
+

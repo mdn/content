@@ -17,7 +17,7 @@ The allowed values of its properties depend on the associated attribute.
 - {{domxref("SVGAnimatedEnumeration.baseVal", "baseVal")}}
   - : An integer that is the base value of the given attribute before applying any animations.
 - {{domxref("SVGAnimatedEnumeration.animVal", "animVal")}} {{ReadOnlyInline}}
-  - : This is the same as [`baseVal`](#baseval) in SVG 2.
+  - : This is the same as [`baseVal`](/en-US/docs/Web/API/SVGAnimatedEnumeration/baseVal) in SVG 2.
 
 ## Instance methods
 
@@ -25,7 +25,7 @@ The `SVGAnimatedEnumeration` interface does not provide any specific methods.
 
 ## Examples
 
-## Basic usage
+### Basic usage
 
 Consider this snippet with a {{SVGElement("clipPath")}} element: Its {{SVGAttr("clipPathUnits")}} is associated with a `SVGAnimatedEnumeration` object.
 

@@ -63,7 +63,7 @@ _`Element` inherits properties from its parent interface, {{DOMxRef("Node")}}, a
   - : An `Element`, the element immediately following the given one in the tree, or `null` if there's no sibling node.
 - {{DOMxRef("Element.outerHTML")}}
   - : A string representing the markup of the element including its content. When used as a setter, replaces the element with nodes parsed from the given string.
-- {{DOMxRef("Element.part")}}
+- {{DOMxRef("Element.part")}} {{ReadOnlyInline}}
   - : Represents the part identifier(s) of the element (i.e., set using the `part` attribute), returned as a {{domxref("DOMTokenList")}}.
 - {{DOMxRef("Element.prefix")}} {{ReadOnlyInline}}
   - : A string representing the namespace prefix of the element, or `null` if no prefix is specified.
@@ -109,7 +109,7 @@ _The `Element` interface also includes the following properties._
 - {{domxref("Element.ariaColIndex")}}
   - : A string reflecting the [`aria-colindex`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-colindex) attribute, which defines an element's column index or position with respect to the total number of columns within a table, grid, or treegrid.
 - {{domxref("Element.ariaColIndexText")}}
-  - : A string reflecting the [`aria-colindextext`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-colindextext) attribute, which defines a human readable text alternative of aria-colindex.
+  - : A string reflecting the [`aria-colindextext`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-colindextext) attribute, which defines a human-readable text alternative of aria-colindex.
 - {{domxref("Element.ariaColSpan")}}
   - : A string reflecting the [`aria-colspan`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-colspan) attribute, which defines the number of columns spanned by a cell or gridcell within a table, grid, or treegrid.
 - {{domxref("Element.ariaCurrent")}}
@@ -136,7 +136,7 @@ _The `Element` interface also includes the following properties._
   - : A string reflecting the [`aria-live`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-live) attribute, which indicates that an element will be updated, and describes the types of updates the user agents, assistive technologies, and user can expect from the live region.
 - {{domxref("Element.ariaModal")}}
   - : A string reflecting the [`aria-modal`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-modal) attribute, which indicates whether an element is modal when displayed.
-- {{domxref("Element.ariaMultiline")}}
+- {{domxref("Element.ariaMultiLine")}}
   - : A string reflecting the [`aria-multiline`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-multiline) attribute, which indicates whether a text box accepts multiple lines of input or only a single line.
 - {{domxref("Element.ariaMultiSelectable")}}
   - : A string reflecting the [`aria-multiselectable`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-multiselectable) attribute, which indicates that the user may select more than one item from the current selectable descendants.
@@ -161,7 +161,7 @@ _The `Element` interface also includes the following properties._
 - {{domxref("Element.ariaRowIndex")}}
   - : A string reflecting the [`aria-rowindex`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-rowindex) attribute, which defines an element's row index or position with respect to the total number of rows within a table, grid, or treegrid.
 - {{domxref("Element.ariaRowIndexText")}}
-  - : A string reflecting the [`aria-rowindextext`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-rowindextext) attribute, which defines a human readable text alternative of aria-rowindex.
+  - : A string reflecting the [`aria-rowindextext`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-rowindextext) attribute, which defines a human-readable text alternative of aria-rowindex.
 - {{domxref("Element.ariaRowSpan")}}
   - : A string reflecting the [`aria-rowspan`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-rowspan) attribute, which defines the number of rows spanned by a cell or gridcell within a table, grid, or treegrid.
 - {{domxref("Element.ariaSelected")}}
@@ -217,8 +217,16 @@ _`Element` inherits methods from its parents {{DOMxRef("Node")}}, and its own pa
 
 - {{DOMxRef("Element.after()")}}
   - : Inserts a set of {{domxref("Node")}} objects or strings in the children list of the `Element`'s parent, just after the `Element`.
+- {{DOMxRef("Element.afterHTML()")}} {{Experimental_Inline}}
+  - : Parses and [sanitizes](/en-US/docs/Web/API/HTML_Sanitizer_API) a string of HTML into a document fragment, which is then inserted into the children list of the `Element`'s parent, just after the `Element`.
+- {{DOMxRef("Element.afterHTMLUnsafe()")}} {{Experimental_Inline}}
+  - : Parses a string of HTML into a document fragment which is then inserted into the children list of the `Element`'s parent, just after the `Element`. The method may optionally [sanitize](/en-US/docs/Web/API/HTML_Sanitizer_API) the input while parsing it.
 - {{DOMxRef("Element.animate()")}}
   - : A shortcut method to create and run an animation on an element. Returns the created Animation object instance.
+- {{DOMxRef("Element.appendHTML()")}} {{Experimental_Inline}}
+  - : Parses and [sanitizes](/en-US/docs/Web/API/HTML_Sanitizer_API) a string of HTML into a document fragment, which is then inserted into the element after the last child of the element.
+- {{DOMxRef("Element.appendHTMLUnsafe()")}} {{Experimental_Inline}}
+  - : Parses a string of HTML into a document fragment which is then inserted into the element after the last child of the element. The method may optionally [sanitize](/en-US/docs/Web/API/HTML_Sanitizer_API) the input while parsing it.
 - {{DOMxRef("Element.ariaNotify()")}}
   - : Specifies that a given string of text should be announced by a screen reader.
 - {{DOMxRef("Element.append()")}}
@@ -227,6 +235,10 @@ _`Element` inherits methods from its parents {{DOMxRef("Node")}}, and its own pa
   - : Attaches a shadow DOM tree to the specified element and returns a reference to its {{DOMxRef("ShadowRoot")}}.
 - {{DOMxRef("Element.before()")}}
   - : Inserts a set of {{domxref("Node")}} objects or strings in the children list of the `Element`'s parent, just before the `Element`.
+- {{DOMxRef("Element.beforeHTML()")}} {{Experimental_Inline}}
+  - : Parses and [sanitizes](/en-US/docs/Web/API/HTML_Sanitizer_API) a string of HTML into a document fragment, which is then inserted into the children list of the `Element`'s parent, just before the `Element`.
+- {{DOMxRef("Element.beforeHTMLUnsafe()")}} {{Experimental_Inline}}
+  - : Parses a string of HTML into a document fragment which is then inserted into the children list of the `Element`'s parent, just before the `Element`. The method may optionally [sanitize](/en-US/docs/Web/API/HTML_Sanitizer_API) the input while parsing it.
 - {{DOMxRef("Element.checkVisibility()")}}
   - : Returns whether an element is expected to be visible or not based on configurable checks.
 - {{DOMxRef("Element.closest()")}}
@@ -279,6 +291,10 @@ _`Element` inherits methods from its parents {{DOMxRef("Node")}}, and its own pa
   - : Moves a given {{domxref("Node")}} inside the invoking node as a direct child, before a given reference node, without removing and then inserting the node.
 - {{DOMxRef("Element.prepend()")}}
   - : Inserts a set of {{domxref("Node")}} objects or strings before the first child of the element.
+- {{DOMxRef("Element.prependHTML()")}} {{Experimental_Inline}}
+  - : Parses and [sanitizes](/en-US/docs/Web/API/HTML_Sanitizer_API) a string of HTML into a document fragment, which is then inserted into the element before the first child of the element.
+- {{DOMxRef("Element.prependHTMLUnsafe()")}} {{Experimental_Inline}}
+  - : Parses a string of HTML into a document fragment which is then inserted into the element before the first child of the element. The method may optionally [sanitize](/en-US/docs/Web/API/HTML_Sanitizer_API) the input while parsing it.
 - {{DOMxRef("Element.pseudo()")}} {{experimental_inline}}
   - : Returns a {{domxref("CSSPseudoElement")}} object representing the [CSS](/en-US/docs/Web/CSS) [pseudo-element](/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-elements) of the specified type associated with the element.
 - {{DOMxRef("Element.querySelector()")}}
@@ -299,10 +315,14 @@ _`Element` inherits methods from its parents {{DOMxRef("Node")}}, and its own pa
   - : Replaces the existing children of a {{domxref("Node")}} with a specified new set of children.
 - {{DOMxRef("Element.replaceWith()")}}
   - : Replaces the element in the children list of its parent with a set of {{domxref("Node")}} objects or strings.
+- {{DOMxRef("Element.replaceWithHTML()")}} {{Experimental_Inline}}
+  - : Parses and [sanitizes](/en-US/docs/Web/API/HTML_Sanitizer_API) a string of HTML into a document fragment, which then replaces the element in the DOM.
+- {{DOMxRef("Element.replaceWithHTMLUnsafe()")}} {{Experimental_Inline}}
+  - : Parses a string of HTML into a document fragment which then replaces the element in the DOM. The method may optionally [sanitize](/en-US/docs/Web/API/HTML_Sanitizer_API) the input while parsing it.
 - {{DOMxRef("Element.requestFullscreen()")}}
   - : Asynchronously asks the browser to make the element fullscreen.
 - {{DOMxRef("Element.requestPointerLock()")}}
-  - : Allows to asynchronously ask for the pointer to be locked on the given element.
+  - : Allows you to asynchronously ask for the pointer to be locked on the given element.
 - {{domxref("Element.scroll()")}}
   - : Scrolls to a particular set of coordinates inside a given element.
 - {{domxref("Element.scrollBy()")}}
@@ -323,10 +343,10 @@ _`Element` inherits methods from its parents {{DOMxRef("Node")}}, and its own pa
   - : Sets the value of the attribute with the specified name and namespace, from the current node.
 - {{DOMxRef("Element.setCapture()")}} {{Non-standard_Inline}} {{Deprecated_Inline}}
   - : Sets up mouse event capture, redirecting all mouse events to this element.
-- {{DOMxRef("Element.setHTML()")}} {{SecureContext_Inline}}
+- {{DOMxRef("Element.setHTML()")}}
   - : Parses and [sanitizes](/en-US/docs/Web/API/HTML_Sanitizer_API) a string of HTML into a document fragment, which then replaces the element's original subtree in the DOM.
 - {{DOMxRef("Element.setHTMLUnsafe()")}}
-  - : Parses a string of HTML into a document fragment, without sanitization, which then replaces the element's original subtree in the DOM. The HTML string may include declarative shadow roots, which would be parsed as template elements if the HTML was set using [`Element.innerHTML`](/en-US/docs/Web/API/Element/innerHTML).
+  - : Parses a string of HTML into a document fragment which then replaces the element's original subtree in the DOM. The method may optionally [sanitize](/en-US/docs/Web/API/HTML_Sanitizer_API) the input while parsing it.
 - {{DOMxRef("Element.setPointerCapture()")}}
   - : Designates a specific element as the capture target of future [pointer events](/en-US/docs/Web/API/Pointer_events).
 - {{DOMxRef("Element.startViewTransition()")}} {{experimental_inline}}
@@ -510,7 +530,7 @@ Listen to these events using `addEventListener()` or by assigning an event liste
 ### Transition events
 
 - {{domxref("Element/transitioncancel_event", "transitioncancel")}}
-  - : An {{domxref("Event")}} fired when a [CSS transition](/en-US/docs/Web/CSS/Guides/Transitions) has been cancelled.
+  - : An {{domxref("Event")}} fired when a [CSS transition](/en-US/docs/Web/CSS/Guides/Transitions) has been canceled.
 - {{domxref("Element/transitionend_event", "transitionend")}}
   - : An {{domxref("Event")}} fired when a [CSS transition](/en-US/docs/Web/CSS/Guides/Transitions) has finished playing.
 - {{domxref("Element/transitionrun_event", "transitionrun")}}

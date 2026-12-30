@@ -22,7 +22,7 @@ object[Symbol.unscopables] = {
 
 with (object) {
   console.log(foo);
-  // Expected output: Error: foo is not defined
+  // Expected output: ReferenceError: foo is not defined
 }
 ```
 

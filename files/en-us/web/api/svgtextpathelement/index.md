@@ -11,28 +11,6 @@ The **`SVGTextPathElement`** interface corresponds to the {{SVGElement("textPath
 
 {{InheritanceDiagram}}
 
-## Instance properties
-
-_This interface also inherits properties from its parent interface, {{domxref("SVGTextContentElement")}}._
-
-- {{domxref("SVGTextPathElement.href")}} {{ReadOnlyInline}}
-  - : An {{domxref("SVGAnimatedString")}} corresponding to the {{SVGAttr("href")}} or {{SVGAttr("xlink:href")}} attribute of the given element.
-- {{domxref("SVGTextPathElement.side")}} {{ReadOnlyInline}}
-  - : An {{domxref("SVGAnimatedEnumeration")}} corresponding to the {{SVGAttr("side")}} attribute of the given element.
-    Allowed values are specified by the [`TEXTPATH_SIDETYPE_*`](#textpath_sidetype_unknown) constants defined on this interface.
-- {{domxref("SVGTextPathElement.startOffset")}} {{ReadOnlyInline}}
-  - : An {{domxref("SVGAnimatedLength")}} corresponding to the X component of the {{SVGAttr("startOffset")}} attribute of the given element.
-- {{domxref("SVGTextPathElement.method")}} {{ReadOnlyInline}}
-  - : An {{domxref("SVGAnimatedEnumeration")}} corresponding to the {{SVGAttr("method")}} attribute of the given element.
-    Allowed values are specified by the [`TEXTPATH_METHODTYPE_*`](#textpath_methodtype_unknown) constants defined on this interface.
-- {{domxref("SVGTextPathElement.spacing")}} {{ReadOnlyInline}}
-  - : An {{domxref("SVGAnimatedEnumeration")}} corresponding to the {{SVGAttr("spacing")}} attribute of the given element.
-    Allowed values are specified by the [`TEXTPATH_SPACINGTYPE_*`](#textpath_spacingtype_unknown) constants defined on this interface.
-
-## Instance methods
-
-_This interface does not provide any specific methods, but implements those of its parent, {{domxref("SVGTextContentElement")}}._
-
 ## Static properties
 
 - `TEXTPATH_METHODTYPE_UNKNOWN` (0)
@@ -56,6 +34,28 @@ _This interface does not provide any specific methods, but implements those of i
   - : Corresponds to the value `left`.
 - `TEXTPATH_SIDETYPE_RIGHT` (2)
   - : Corresponds to the value `right`.
+
+## Instance properties
+
+_This interface also inherits properties from its parent interface, {{domxref("SVGTextContentElement")}}._
+
+- {{domxref("SVGTextPathElement.href")}} {{ReadOnlyInline}}
+  - : An {{domxref("SVGAnimatedString")}} corresponding to the {{SVGAttr("href")}} or {{SVGAttr("xlink:href")}} attribute of the given element.
+- {{domxref("SVGTextPathElement.side")}} {{ReadOnlyInline}} {{non-standard_inline}}
+  - : An {{domxref("SVGAnimatedEnumeration")}} corresponding to the {{SVGAttr("side")}} attribute of the given element.
+    Allowed values are specified by the [`TEXTPATH_SIDETYPE_*`](#textpath_sidetype_unknown) constants defined on this interface.
+- {{domxref("SVGTextPathElement.startOffset")}} {{ReadOnlyInline}}
+  - : An {{domxref("SVGAnimatedLength")}} corresponding to the X component of the {{SVGAttr("startOffset")}} attribute of the given element.
+- {{domxref("SVGTextPathElement.method")}} {{ReadOnlyInline}}
+  - : An {{domxref("SVGAnimatedEnumeration")}} corresponding to the {{SVGAttr("method")}} attribute of the given element.
+    Allowed values are specified by the [`TEXTPATH_METHODTYPE_*`](#textpath_methodtype_unknown) constants defined on this interface.
+- {{domxref("SVGTextPathElement.spacing")}} {{ReadOnlyInline}}
+  - : An {{domxref("SVGAnimatedEnumeration")}} corresponding to the {{SVGAttr("spacing")}} attribute of the given element.
+    Allowed values are specified by the [`TEXTPATH_SPACINGTYPE_*`](#textpath_spacingtype_unknown) constants defined on this interface.
+
+## Instance methods
+
+_This interface does not provide any specific methods, but implements those of its parent, {{domxref("SVGTextContentElement")}}._
 
 ## Examples
 
@@ -124,7 +124,7 @@ function log(text) {
 
 The code below toggles the `side.baseVal` property on the `textPath`, causing the text to swap sides.
 
-First we define a function to log each of the properties of the the path element, and call it to log the initial state on load.
+First we define a function to log each of the properties of the path element, and call it to log the initial state on load.
 The `side.baseVale` property is logged first, and demonstrates how the enumerated constants may be read and interpreted (this is done in a `try...catch` block, because `side` is not supported in all browsers).
 The other properties of the text path are also logged, but as raw values of their associated `baseVal` property.
 

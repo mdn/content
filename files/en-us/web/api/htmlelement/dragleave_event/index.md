@@ -8,32 +8,29 @@ browser-compat: api.HTMLElement.dragleave_event
 
 {{APIRef("HTML Drag and Drop API")}}
 
-The `dragleave` event is fired when a dragged element or text selection leaves a valid drop target.
+The `dragleave` event of the {{domxref("HTMLElement")}} interface is fired when a dragged element or a text selection leaves a valid drop target. It is fired at the drop target that is being left.
 
 This event is not cancelable and may bubble up to the {{domxref("Document")}} and {{domxref("Window")}} objects.
 
 ## Syntax
 
-Use the event name in methods like {{domxref("EventTarget.addEventListener", "addEventListener()")}}, or set an event handler property.
+Use the event name in {{domxref("EventTarget/addEventListener", "addEventListener()")}}:
 
 ```js-nolint
 addEventListener("dragleave", (event) => { })
+```
 
+Alternatively, assign to the [event handler property](/en-US/docs/Web/API/Document_Object_Model/Events#using_onevent_properties) of the interface:
+
+```js-nolint
 ondragleave = (event) => { }
 ```
 
 ## Event type
 
-A {{domxref("DragEvent")}}. Inherits from {{domxref("Event")}}.
+A {{domxref("DragEvent")}}. Inherits from {{domxref("MouseEvent")}}, {{domxref("UIEvent")}}, and {{domxref("Event")}}.
 
 {{InheritanceDiagram("DragEvent")}}
-
-## Event properties
-
-_In addition to the properties listed below, properties from the parent interface, {{domxref("Event")}}, are available._
-
-- {{domxref('DragEvent.dataTransfer')}} {{ReadOnlyInline}}
-  - : The data that is transferred during a drag-and-drop interaction.
 
 ## Examples
 

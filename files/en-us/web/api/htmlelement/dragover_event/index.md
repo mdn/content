@@ -8,32 +8,31 @@ browser-compat: api.HTMLElement.dragover_event
 
 {{APIRef("HTML Drag and Drop API")}}
 
-The `dragover` event is fired when an element or text selection is being dragged over a valid drop target (every few hundred milliseconds).
+The `dragover` event of the {{domxref("HTMLElement")}} interface is fired repeatedly when an element or a text selection is being dragged over a potential drop target. It is fired at that drop target.
+
+How often the `dragover` event fires depends on the browser, operating system, and pointer movement. The event can continue to fire while the pointer is stationary and can fire more frequently while it is moving. Do not rely on a fixed interval or expect an event for every pointer movement. The [HTML specification](https://html.spec.whatwg.org/multipage/dnd.html#drag-and-drop-processing-model) says the event fires every 350 ms (±200 ms), but in practice browsers fire it based on the operating system's own drag-and-drop updates and timers, so this interval does not describe all browser behavior.
 
 This event is cancelable and may bubble up to the {{domxref("Document")}} and {{domxref("Window")}} objects.
 
 ## Syntax
 
-Use the event name in methods like {{domxref("EventTarget.addEventListener", "addEventListener()")}}, or set an event handler property.
+Use the event name in {{domxref("EventTarget/addEventListener", "addEventListener()")}}:
 
 ```js-nolint
 addEventListener("dragover", (event) => { })
+```
 
+Alternatively, assign to the [event handler property](/en-US/docs/Web/API/Document_Object_Model/Events#using_onevent_properties) of the interface:
+
+```js-nolint
 ondragover = (event) => { }
 ```
 
 ## Event type
 
-A {{domxref("DragEvent")}}. Inherits from {{domxref("Event")}}.
+A {{domxref("DragEvent")}}. Inherits from {{domxref("MouseEvent")}}, {{domxref("UIEvent")}}, and {{domxref("Event")}}.
 
 {{InheritanceDiagram("DragEvent")}}
-
-## Event properties
-
-_In addition to the properties listed below, properties from the parent interface, {{domxref("Event")}}, are available._
-
-- {{domxref('DragEvent.dataTransfer')}} {{ReadOnlyInline}}
-  - : The data that is transferred during a drag-and-drop interaction.
 
 ## Examples
 
@@ -101,7 +100,7 @@ target.addEventListener("drop", (event) => {
   // prevent default action (open as link for some elements)
   event.preventDefault();
   // move dragged element to the selected drop target
-  if (event.target.className === "dropzone") {
+  if (dragged && event.target.className === "dropzone") {
     dragged.parentNode.removeChild(dragged);
     event.target.appendChild(dragged);
   }
@@ -110,7 +109,7 @@ target.addEventListener("drop", (event) => {
 
 #### Result
 
-{{EmbedLiveSample('A minimal drag and drop example')}}
+{{EmbedLiveSample('a_minimal_drag-and-drop_example')}}
 
 ## Specifications
 

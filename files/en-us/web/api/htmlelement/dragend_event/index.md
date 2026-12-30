@@ -8,32 +8,29 @@ browser-compat: api.HTMLElement.dragend_event
 
 {{APIRef("HTML Drag and Drop API")}}
 
-The `dragend` event is fired when a drag operation ends (by releasing a mouse button or hitting the escape key).
+The `dragend` event of the {{domxref("HTMLElement")}} interface is fired when a drag operation ends (by releasing a mouse button or hitting the escape key). It is fired at the element being dragged, or for a text selection, at the text node where the drag started.
 
-This event is cancelable and may bubble up to the {{domxref("Document")}} and {{domxref("Window")}} objects.
+This event is not cancelable and may bubble up to the {{domxref("Document")}} and {{domxref("Window")}} objects.
 
 ## Syntax
 
-Use the event name in methods like {{domxref("EventTarget.addEventListener", "addEventListener()")}}, or set an event handler property.
+Use the event name in {{domxref("EventTarget/addEventListener", "addEventListener()")}}:
 
 ```js-nolint
 addEventListener("dragend", (event) => { })
+```
 
+Alternatively, assign to the [event handler property](/en-US/docs/Web/API/Document_Object_Model/Events#using_onevent_properties) of the interface:
+
+```js-nolint
 ondragend = (event) => { }
 ```
 
 ## Event type
 
-A {{domxref("DragEvent")}}. Inherits from {{domxref("Event")}}.
+A {{domxref("DragEvent")}}. Inherits from {{domxref("MouseEvent")}}, {{domxref("UIEvent")}}, and {{domxref("Event")}}.
 
 {{InheritanceDiagram("DragEvent")}}
-
-## Event properties
-
-_In addition to the properties listed below, properties from the parent interface, {{domxref("Event")}}, are available._
-
-- {{domxref('DragEvent.dataTransfer')}} {{ReadOnlyInline}}
-  - : The data that is transferred during a drag-and-drop interaction.
 
 ## Examples
 
@@ -96,7 +93,7 @@ source.addEventListener("dragend", (event) => {
 
 #### Result
 
-{{EmbedLiveSample('Resetting opacity on drag end')}}
+{{EmbedLiveSample('resetting_opacity_on_dragend')}}
 
 ## Specifications
 

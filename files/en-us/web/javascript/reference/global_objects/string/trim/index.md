@@ -17,10 +17,10 @@ To return a new string with whitespace trimmed from just one end, use {{jsxref("
 const greeting = "   Hello world!   ";
 
 console.log(greeting);
-// Expected output: "   Hello world!   ";
+// Expected output: "   Hello world!   "
 
 console.log(greeting.trim());
-// Expected output: "Hello world!";
+// Expected output: "Hello world!"
 ```
 
 ## Syntax
@@ -37,7 +37,7 @@ None.
 
 A new string representing `str` stripped of whitespace from both its beginning and end. Whitespace is defined as [white space](/en-US/docs/Web/JavaScript/Reference/Lexical_grammar#white_space) characters plus [line terminators](/en-US/docs/Web/JavaScript/Reference/Lexical_grammar#line_terminators).
 
-If neither the beginning or end of `str` has any whitespace, a new string is still returned (essentially a copy of `str`).
+If neither the beginning nor the end of `str` has any whitespace, a new string is still returned (essentially a copy of `str`).
 
 ## Examples
 

@@ -2,6 +2,8 @@
 title: <xsl:attribute>
 slug: Web/XML/XSLT/Reference/Element/attribute
 page-type: xslt-element
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

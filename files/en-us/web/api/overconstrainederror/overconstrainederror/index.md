@@ -8,17 +8,14 @@ browser-compat: api.OverconstrainedError.OverconstrainedError
 
 {{APIRef("Media Capture and Streams")}}
 
-The **`OverconstrainedError()`** constructor
-creates a new {{domxref("OverconstrainedError")}} object which indicates that the set of
-desired capabilities for the current {{domxref("MediaStreamTrack")}} cannot currently be
-met. When this event is thrown on a `MediaStreamTrack`, it is muted until
-either the current constraints can be established or until satisfiable constraints are
-applied.
+The **`OverconstrainedError()`** constructor creates a new {{domxref("OverconstrainedError")}} object which indicates that the set of desired capabilities for the current {{domxref("MediaStreamTrack")}} cannot currently be met.
+When this event is thrown on a `MediaStreamTrack`, it is muted until either the current constraints can be established or until satisfiable constraints are applied.
 
 ## Syntax
 
 ```js-nolint
-new OverconstrainedError()
+new OverconstrainedError(constraint)
+new OverconstrainedError(constraint, message)
 ```
 
 ### Parameters

@@ -19,6 +19,10 @@ It serves as a getter and setter for the actual values of the cookies.
 A string containing a semicolon-separated list of all cookies (i.e., `key=value` pairs).
 Note that each _key_ and _value_ may be surrounded by whitespace (space and tab characters): in fact, {{RFC(6265)}} mandates a single space after each semicolon, but some user agents may not abide by this.
 
+If the document wasn't loaded over HTTP or HTTPS, such as a page opened from a local file with a `file:` URL, the value is always an empty string, and assigning to it does nothing.
+The same applies to a document that isn't displayed in a window or frame, such as one created with {{domxref("DOMImplementation.createHTMLDocument()")}}.
+To test pages that use cookies on your own computer, serve them from a [local testing server](/en-US/docs/Learn_web_development/Howto/Tools_and_setup/set_up_a_local_testing_server).
+
 You can also assign to this property a string of the form `"key=value"`, specifying the cookie to set/update. Note that you can only set/update a single cookie at a time using this method. Consider also that:
 
 - Any of the following cookie attribute values can optionally follow the key-value pair, each preceded by a semicolon separator:

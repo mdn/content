@@ -2,6 +2,8 @@
 title: math:min()
 slug: Web/XML/EXSLT/Reference/math/min
 page-type: exslt-function
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

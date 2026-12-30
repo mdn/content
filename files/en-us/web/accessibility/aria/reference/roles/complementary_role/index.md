@@ -25,26 +25,7 @@ This is a sidebar containing links to project sponsors.
 The `complementary` role is [a landmark](/en-US/docs/Web/Accessibility/ARIA/Guides/Techniques#landmark_roles) role. Landmarks can be used by assistive technology to quickly identify and navigate to large sections of the document. Content listed within a container with the `complementary` landmark role should make sense if separated from the main content of the document.
 
 > [!NOTE]
-> Using the {{HTMLElement('aside')}} element will automatically communicate a section has a role of `complementary`. Developers should always prefer using the correct semantic HTML element over using ARIA.
-
-## Examples
-
-```html
-<div role="complementary">
-  <h2>Trending articles</h2>
-  <ul>
-    <li><a href="#">18 tweets that will make you feel all the feels</a></li>
-    <li>
-      <a href="#">Stop searching! I've found the perfect lunch containers.</a>
-    </li>
-    <li>
-      <a href="#">The time has come to decide how to call these foods</a>
-    </li>
-    <li><a href="#">17 really good posts we saw on Tumblr this week</a></li>
-    <li><a href="#">10 parent hacks we know work because we tried them</a></li>
-  </ul>
-</div>
-```
+> The {{HTMLElement('aside')}} element has an implicit role of `complementary`, unless it has no {{glossary("accessible name")}} and is nested in [sectioning content](/en-US/docs/Web/HTML/Guides/Content_categories#sectioning_content). Developers should always prefer using the correct semantic HTML element over using ARIA.
 
 ## Accessibility concerns
 
@@ -54,7 +35,7 @@ The `complementary` role is [a landmark](/en-US/docs/Web/Accessibility/ARIA/Guid
 
 ### Prefer HTML
 
-Using the {{HTMLElement('aside')}} element will automatically communicate that the element has a role of `complementary`. If possible, prefer using the semantic `<aside>` element instead of the `complementary` role.
+The {{HTMLElement('aside')}} element has an implicit role of `complementary`, unless it has no {{glossary("accessible name")}} and is nested in [sectioning content](/en-US/docs/Web/HTML/Guides/Content_categories#sectioning_content). If possible, prefer using the semantic `<aside>` element instead of the `complementary` role.
 
 ### Labeling landmarks
 
@@ -76,13 +57,32 @@ If there is more than one `complementary` landmark role or {{HTMLElement('aside'
 
 #### Redundant descriptions
 
-Screen readers will announce the type of role the landmark is. Because of this, you do not need to describe what the landmark is in its label. For example, a declaration of `role="complementary"` with an of `aria-label="Sidebar"` may be announced redundantly as, "complementary sidebar".
+Screen readers will announce the type of role the landmark is. Because of this, you do not need to describe what the landmark is in its label. For example, a declaration of `role="complementary"` with an `aria-label="Sidebar"` may be announced redundantly as, "complementary sidebar".
 
 ### Added benefits
 
 Certain technologies such as browser extensions can generate lists of all landmark roles present on a page, allowing non-screen reader users to also quickly identify and navigate to large sections of the document.
 
 - [Landmarks browser extension](https://matatk.agrip.org.uk/landmarks/)
+
+## Examples
+
+```html
+<div role="complementary">
+  <h2>Trending articles</h2>
+  <ul>
+    <li><a href="#">18 tweets that will make you feel all the feels</a></li>
+    <li>
+      <a href="#">Stop searching! I've found the perfect lunch containers.</a>
+    </li>
+    <li>
+      <a href="#">The time has come to decide how to call these foods</a>
+    </li>
+    <li><a href="#">17 really good posts we saw on Tumblr this week</a></li>
+    <li><a href="#">10 parent hacks we know work because we tried them</a></li>
+  </ul>
+</div>
+```
 
 ## Specifications
 

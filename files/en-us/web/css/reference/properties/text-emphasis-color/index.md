@@ -65,6 +65,8 @@ text-emphasis-color: unset;
 
 ### Values
 
+This property is specified as one `<color>` value:
+
 - `<color>`
   - : Defines the color of the emphasis marks. If no color is present, it defaults to `currentColor`.
 
@@ -80,6 +82,14 @@ text-emphasis-color: unset;
 
 ### Emphasis with a color and custom character
 
+#### HTML
+
+```html
+<p>Here's an example:</p>
+
+<em>This has emphasis marks!</em>
+```
+
 #### CSS
 
 ```css
@@ -87,14 +97,6 @@ em {
   text-emphasis-color: green;
   text-emphasis-style: "*";
 }
-```
-
-#### HTML
-
-```html
-<p>Here's an example:</p>
-
-<em>This has emphasis marks!</em>
 ```
 
 #### Result

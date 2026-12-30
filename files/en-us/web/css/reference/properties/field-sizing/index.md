@@ -28,6 +28,8 @@ field-sizing: unset;
 
 ### Values
 
+This property is specified as one of the following keyword values:
+
 - `content`
   - : Allows the element to adjust its size to fit its contents.
 - `fixed`
@@ -141,7 +143,7 @@ label {
 
 Try entering and removing text in the fields below to explore the effects of `field-sizing: content` alongside other sizing properties.
 
-{{ EmbedLiveSample('Growing/shrinking text fields', '100%', '200') }}
+{{ EmbedLiveSample('growing_and_shrinking_text_fields', '100%', '200') }}
 
 ### Controlling `<select>` element display
 

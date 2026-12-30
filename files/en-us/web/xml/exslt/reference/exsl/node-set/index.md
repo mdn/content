@@ -2,6 +2,8 @@
 title: exsl:node-set()
 slug: Web/XML/EXSLT/Reference/exsl/node-set
 page-type: exslt-function
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

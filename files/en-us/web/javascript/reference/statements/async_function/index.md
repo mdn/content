@@ -23,6 +23,7 @@ function resolveAfter2Seconds() {
 
 async function asyncCall() {
   console.log("calling");
+  // Expected output: "calling"
   const result = await resolveAfter2Seconds();
   console.log(result);
   // Expected output: "resolved"
@@ -192,7 +193,7 @@ async function foo() {
 foo().catch(() => {}); // Attempt to swallow all errors...
 ```
 
-`async function` declarations behave similar to {{jsxref("Statements/function", "function")}} declarations — they are [hoisted](/en-US/docs/Glossary/Hoisting) to the top of their scope and can be called anywhere in their scope, and they can be redeclared only in certain contexts.
+`async function` declarations behave similarly to {{jsxref("Statements/function", "function")}} declarations — they are [hoisted](/en-US/docs/Glossary/Hoisting) to the top of their scope and can be called anywhere in their scope, and they can be redeclared only in certain contexts.
 
 ## Examples
 

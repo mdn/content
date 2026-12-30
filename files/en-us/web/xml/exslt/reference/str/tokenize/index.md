@@ -2,6 +2,8 @@
 title: str:tokenize()
 slug: Web/XML/EXSLT/Reference/str/tokenize
 page-type: exslt-function
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

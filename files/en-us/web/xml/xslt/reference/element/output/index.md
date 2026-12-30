@@ -2,6 +2,8 @@
 title: <xsl:output>
 slug: Web/XML/XSLT/Reference/Element/output
 page-type: xslt-element
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 
@@ -52,7 +54,7 @@ None.
 
 ### Type
 
-Top-level, must be the child `<xsl:stylesheet>` or `<xsl:transform>`.
+Top-level, must be the child of `<xsl:stylesheet>` or `<xsl:transform>`.
 
 ## Specifications
 

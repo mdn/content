@@ -2,6 +2,8 @@
 title: math:max()
 slug: Web/XML/EXSLT/Reference/math/max
 page-type: exslt-function
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

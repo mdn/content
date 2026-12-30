@@ -18,7 +18,7 @@ Background scripts or a page are:
 > - persistent background scripts running at the time of the crash are reloaded automatically.
 > - non-persistent background scripts (also known as "Event Pages") running at the time of the crash are not reloaded. However, they are restarted automatically when Firefox calls one of their WebExtensions API events listeners.
 > - extension pages loaded in tabs at the time of the crash are not automatically restored. A warning message in each tab informs the user the page has crashed and enables the user to close or restore the tab.
->   ![Browser window displaying the user message indicating that a page has crashed with the options to close or restart the tab](your-tab-crashed-screenshot.png)
+>   ![Firefox displaying the message that a tab has crashed with the options to close or restore the tab](your-tab-crashed-screenshot.png)
 >   You can test this condition by opening a new tab and navigating to `about:crashextensions`, which silently triggers a crash of the extension process.
 
 In Manifest V2, background scripts or a page can be persistent or non-persistent. Non-persistent background scripts are recommended as they reduce the resource cost of your extension. In Manifest V3, only non-persistent background scripts or a page are supported.
@@ -95,6 +95,8 @@ However, if you need certain content in the background page, you can specify one
 
 You cannot specify background scripts and a background page.
 
+To support background scripts on browsers that use service workers (such as Chrome) and those that use event pages, specify both `scripts` and `service_worker` in the `background` key. The [script-on-click](https://github.com/mdn/webextensions-examples/tree/main/script-on-click) example demonstrates this cross-browser pattern.
+
 ### Initialize the extension
 
 Listen to {{WebExtAPIRef("runtime.onInstalled")}} to initialize an extension on installation. Use this event to set a state or for one-time initialization.
@@ -164,7 +166,9 @@ browser.runtime.onMessage.addListener(
 
 ### Filter events
 
-Use APIs that support event filters to restrict listeners to the cases the extension cares about. If an extension is listening for {{WebExtAPIRef("tabs.onUpdated")}}, use the {{WebExtAPIRef("webNavigation.onCompleted")}} event with filters instead, as the tabs API does not support filters.
+When your extension only needs to act on a subset of events, such as when a web page is opened from a specific domain, use event filters where they are available.
+
+For example, you can add a filter to the {{WebExtAPIRef("webNavigation.onCompleted")}} event to start your background script when certain URLs load, like this:
 
 ```js
 browser.webNavigation.onCompleted.addListener(
@@ -174,6 +178,8 @@ browser.webNavigation.onCompleted.addListener(
   { url: [{ urlMatches: "https://www.mozilla.org/" }] },
 );
 ```
+
+When targeting Firefox desktop only, you can also add filters to {{WebExtAPIRef("tabs.onUpdated")}} to achieve a similar outcome.
 
 ### React to listeners
 
@@ -304,8 +310,8 @@ browser.runtime.onMessage.addListener(async (message, sender) => {
 });
 ```
 
-The preceding example [sends an asynchronous response using a promise](/en-US/docs/Mozilla/Add-ons/WebExtensions/API/runtime/onMessage#sending_an_asynchronous_response_using_a_promise), which is not supported in Chrome until [Chrome bug 1185241](https://crbug.com/1185241) is resolved.
-A cross-browser alternative is to [return true and use `sendResponse`](/en-US/docs/Mozilla/Add-ons/WebExtensions/API/runtime/onMessage#sending_an_asynchronous_response_using_sendresponse).
+The preceding example [sends an asynchronous response using a promise](/en-US/docs/Mozilla/Add-ons/WebExtensions/API/runtime/onMessage#sending_an_asynchronous_response_using_a_promise), which Chrome supports starting with Chrome 148, or Chrome 152 for extensions that include a DevTools page.
+For earlier versions of Chrome, [return true and use `sendResponse`](/en-US/docs/Mozilla/Add-ons/WebExtensions/API/runtime/onMessage#sending_an_asynchronous_response_using_sendresponse).
 
 ```js
 browser.runtime.onMessage.addListener((message, sender, sendResponse) => {

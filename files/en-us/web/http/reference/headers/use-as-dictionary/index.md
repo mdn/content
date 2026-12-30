@@ -3,15 +3,13 @@ title: Use-As-Dictionary header
 short-title: Use-As-Dictionary
 slug: Web/HTTP/Reference/Headers/Use-As-Dictionary
 page-type: http-header
-status:
-  - experimental
 browser-compat: http.headers.Use-As-Dictionary
 sidebar: http
 ---
 
-{{SeeCompatTable}}
-
 The HTTP **`Use-As-Dictionary`** response header lists the matching criteria that the {{glossary("Compression Dictionary Transport")}} dictionary can be used for, for future requests.
+
+The browser uses the dictionary only while the response that carries this header is [fresh](/en-US/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age), or while `stale-while-revalidate` still allows that response to be served stale. A response sent with `no-cache` or `no-store` is never used as a dictionary, and one sent with `must-revalidate` is used only until its `max-age` runs out. See [Dictionary freshness](/en-US/docs/Web/HTTP/Guides/Compression_dictionary_transport#dictionary_freshness) for more details.
 
 See the [Compression Dictionary Transport guide](/en-US/docs/Web/HTTP/Guides/Compression_dictionary_transport) for more information.
 
@@ -24,7 +22,7 @@ Use-As-Dictionary: id="<string-identifier>"
 Use-As-Dictionary: type="raw"
 
 // Multiple, in any order
-Content-Encoding: match="<url-pattern>", match-dest=("<destination1>")
+Use-As-Dictionary: match="<url-pattern>", match-dest=("<destination1>")
 ```
 
 ## Directives

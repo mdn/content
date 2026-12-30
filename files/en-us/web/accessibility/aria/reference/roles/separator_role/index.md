@@ -64,7 +64,7 @@ An accessible name, with [`aria-label`](/en-US/docs/Web/Accessibility/ARIA/Refer
 
 ### All descendants are presentational
 
-There are some types of user interface components that, when represented in a platform accessibility API, can only contain text. Accessibility APIs do not have a way of representing semantic elements contained in a `separator`. To deal with this limitation, browsers, automatically apply role [`presentation`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/presentation_role) to all descendant elements of any `separator` element as it is a role that does not support semantic children.
+There are some types of user interface components that, when represented in a platform accessibility API, can only contain text. Accessibility APIs do not have a way of representing semantic elements contained in a `separator`. To deal with this limitation, browsers automatically apply role [`presentation`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/presentation_role) to all descendant elements of any `separator` element as it is a role that does not support semantic children.
 
 For example, consider the following `separator` element, which contains a heading.
 
@@ -106,13 +106,14 @@ From the assistive technology user's perspective, the heading does not exist sin
 
 ### Required JavaScript features
 
-## Examples
-
 ## Accessibility concerns
 
 ## Best Practices
 
-### Prefer HTML -->
+### Prefer HTML
+
+## Examples
+-->
 
 ## Specifications
 

@@ -8,7 +8,7 @@ status:
 browser-compat: api.BluetoothRemoteGATTCharacteristic.writeValue
 ---
 
-{{APIRef("Bluetooth API")}}{{Deprecated_header}}{{SecureContext_Header}}
+{{APIRef("Bluetooth API")}}{{SecureContext_Header}}
 
 Use {{DOMxRef("BluetoothRemoteGATTCharacteristic.writeValueWithResponse()")}} and {{DOMxRef("BluetoothRemoteGATTCharacteristic.writeValueWithoutResponse()")}} instead.
 
@@ -22,7 +22,7 @@ writeValue(buffer)
 
 ### Parameters
 
-- `value`
+- `buffer`
   - : An {{jsxref("ArrayBuffer")}}, {{jsxref("TypedArray")}}, or {{jsxref("DataView")}}.
 
 ### Return value

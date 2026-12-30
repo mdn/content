@@ -3,9 +3,13 @@ title: "`column-rule-visibility-items` CSS property"
 short-title: column-rule-visibility-items
 slug: Web/CSS/Reference/Properties/column-rule-visibility-items
 page-type: css-property
+status:
+  - experimental
 browser-compat: css.properties.column-rule-visibility-items
 sidebar: cssref
 ---
+
+{{SeeCompatTable}}
 
 The **`column-rule-visibility-items`** [CSS](/en-US/docs/Web/CSS) property defines whether a column-rule segment is painted in gaps adjacent to empty areas.
 
@@ -34,7 +38,7 @@ column-rule-visibility-items: normal;
     <p>Two fish</p>
     <p>Red fish</p>
     <p>Blue fish</p>
-    <cite>-- Dr. Seuss<cite>
+    <cite>-- Dr. Seuss</cite>
   </section>
 </section>
 ```
@@ -56,7 +60,7 @@ cite {
 ## Syntax
 
 ```css
-/* Keywords */
+/* Keyword values */
 column-rule-visibility-items: all;
 column-rule-visibility-items: around;
 column-rule-visibility-items: between;
@@ -72,11 +76,13 @@ column-rule-visibility-items: unset;
 
 ### Values
 
+This property is specified as one of the following keyword values:
+
 - `all`
   - : The column rule should be painted in all gap segments, regardless of whether adjacent areas contain an item.
 
 - `around`
-  - : The column rule should be painted in a gap segment if at least one of the two adjacent areas is occupied by a item.
+  - : The column rule should be painted in a gap segment if at least one of the two adjacent areas is occupied by an item.
 
 - `between`
   - : The column rule should be painted in a gap segment if both adjacent areas are occupied by items.
@@ -160,7 +166,7 @@ li {
 
 #### Result
 
-{{EmbedLiveSample("Basic", "", "230")}}
+{{EmbedLiveSample("basic_example", "", "230")}}
 
 ## Specifications
 
@@ -176,4 +182,5 @@ li {
 - {{cssxref("row-rule-visibility-items")}}
 - {{cssxref("column-rule")}} shorthand
 - {{cssxref("rule")}} shorthand
+- [Defining rule insets](/en-US/docs/Web/CSS/Guides/Gaps/Rule_insets) guide
 - [CSS gaps](/en-US/docs/Web/CSS/Guides/Gaps) module

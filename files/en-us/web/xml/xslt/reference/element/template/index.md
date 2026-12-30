@@ -2,6 +2,8 @@
 title: <xsl:template>
 slug: Web/XML/XSLT/Reference/Element/template
 page-type: xslt-element
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

@@ -186,7 +186,7 @@ Below is a list of all of the attributes available in SVG, along with links to r
 
 - {{SVGAttr("r")}}
 - {{SVGAttr("radius")}}
-- {{SVGAttr("referrerPolicy")}}
+- {{SVGAttr("referrerpolicy")}}
 - {{SVGAttr("refX")}}
 - {{SVGAttr("refY")}}
 - {{SVGAttr("rel")}}
@@ -240,6 +240,7 @@ Below is a list of all of the attributes available in SVG, along with links to r
 - {{SVGAttr("text-overflow")}}
 - {{SVGAttr("text-rendering")}}
 - {{SVGAttr("textLength")}}
+- {{SVGAttr("title")}}
 - {{SVGAttr("to")}}
 - {{SVGAttr("transform")}}
 - {{SVGAttr("transform-origin")}}
@@ -272,8 +273,8 @@ Below is a list of all of the attributes available in SVG, along with links to r
 - {{SVGAttr("xChannelSelector")}}
 - {{SVGAttr("xlink:actuate")}}
 - {{SVGAttr("xlink:arcrole")}}
-- {{SVGAttr("xlink:href")}}{{deprecated_inline}}
-- {{SVGAttr("xlink:role")}}
+- {{SVGAttr("xlink:href")}} {{deprecated_inline}}
+- `xlink:role`
 - {{SVGAttr("xlink:show")}}
 - {{SVGAttr("xlink:title")}}
 - {{SVGAttr("xlink:type")}}
@@ -296,16 +297,29 @@ Below is a list of all of the attributes available in SVG, along with links to r
 
 ### Core attributes
 
-The core attributes are global attributes.
+The core attributes are global attributes, and can be used on any SVG element:
 
 - {{SVGAttr("autofocus")}}
-- {{SVGAttr("id")}}
 - {{SVGAttr("class")}}
-- {{SVGAttr("style")}}
+- {{SVGAttr("data-*")}}
+- {{SVGAttr("id")}}
 - {{SVGAttr("lang")}}
+- {{SVGAttr("style")}}
 - {{SVGAttr("tabindex")}}
-- {{SVGAttr("xml:lang")}}
 - {{SVGAttr("xml:space")}}
+
+The {{SVGAttr("xml:lang")}} attribute can also be used on SVG elements in XML documents. If both `lang` and `xml:lang` are set on an element, their values must match (ignoring ASCII letter case).
+
+### ARIA attributes
+
+ARIA attributes are the `role` attribute and the `aria-*` states and properties defined in WAI-ARIA.
+
+The following SVG elements accept ARIA attributes: `a`, `circle`, `ellipse`, `foreignObject`, `g`, `image`, `line`, `path`, `polygon`, `polyline`, `rect`, `svg`, `switch`, `symbol`, `text`, `textPath`, `tspan`, `use`, and `view`.
+The `switch` and `view` elements accept `aria-*` attributes, but the `role` attribute can't be used on them.
+
+ARIA attributes have no effect on other SVG elements, because those elements are never drawn and so are not included in the accessibility tree.
+
+See the [ARIA attributes reference](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes) and [ARIA roles reference](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles) for more information.
 
 ### Conditional processing attributes
 
@@ -321,7 +335,7 @@ The XLink attributes can reference resources.
 
 - {{SVGAttr("xlink:href")}} {{deprecated_inline}}
 - {{SVGAttr("xlink:type")}} {{deprecated_inline}}
-- {{SVGAttr("xlink:role")}} {{deprecated_inline}}
+- `xlink:role` {{deprecated_inline}}
 - {{SVGAttr("xlink:arcrole")}} {{deprecated_inline}}
 - {{SVGAttr("xlink:title")}} {{deprecated_inline}}
 - {{SVGAttr("xlink:show")}} {{deprecated_inline}}
@@ -378,6 +392,7 @@ Most presentation attributes inherit when used as CSS properties (for example, {
 - {{SVGAttr("mask-type")}}
 - {{SVGAttr("opacity")}}
 - {{SVGAttr("overflow")}}
+- {{SVGAttr("pathLength")}}
 - {{SVGAttr("pointer-events")}}
 - {{SVGAttr("r")}}
 - {{SVGAttr("rx")}}
@@ -412,7 +427,7 @@ Most presentation attributes inherit when used as CSS properties (for example, {
 #### Geometry properties
 
 Geometry properties describe the position and dimensions of SVG shapes.
-In [SVG 2](https://www.w3.org/TR/SVG2/#GeometryProperties), they are a defined subset of presentation attributes whose CSS counterparts do not inherit.
+In [SVG 2](https://svgwg.org/svg2-draft/geometry.html), they are a defined subset of presentation attributes whose CSS counterparts do not inherit.
 
 Each geometry property applies as a presentation attribute only on certain elements.
 For example, {{SVGAttr("r")}} defines the radius of a {{SVGElement("circle")}}, but has no effect on elements such as {{SVGElement("rect")}}.
@@ -458,7 +473,7 @@ All HTML and SVG elements support event handler attributes defined on the [`Glob
 
 While event handler attributes, like {{domxref("Element/blur_event", "onblur")}} and {{domxref("Element/auxclick_event", "onauxclick")}}, apply to all elements, they may not have any effect. For example, the {{domxref("HTMLTrackElement/cuechange_event", "oncuechange")}} attribute can be applied to any element, but it is only relevant to the {{htmlelement("track")}} element.
 
-Event handler attributes are discouraged, considered unsafe, and may be blocked by [content security policies (CSP)](/en-US/docs/Web/Security/Practical_implementation_guides/CSP). Use the event name withing an {{domxref("EventTarget.addEventListener", "addEventListener()")}} method instead.
+Event handler attributes are discouraged, considered unsafe, and may be blocked by [content security policies (CSP)](/en-US/docs/Web/Security/Practical_implementation_guides/CSP). Use the event name within an {{domxref("EventTarget.addEventListener", "addEventListener()")}} method instead.
 
 ## See also
 
