@@ -510,10 +510,10 @@ Browsers work to limit what a compromised content process can do. Make sure your
 
 - Expose only the functionality a content script needs. For example, accept an item ID and construct the URL to fetch in the background script, rather than accepting any URL to fetch.
 - Validate the type and value of every property of a message before using it.
-- Don't run code or call privileged APIs using values taken directly from a message.
+- Don't run code or call privileged APIs using values taken directly from a message, unless sanitized.
 - Use the `sender` argument the browser passes to your listener, rather than information in the message, to determine which tab and frame sent the message.
 
-For more information on the threats browsers protect against, see the Mozilla [Compromised Content Process Threat Model](https://wiki.mozilla.org/Security_Threat_Model#Compromised_Content_Process_Threat_Model) and the Chromium [compromised renderers](https://github.com/chromium/chromium/blob/main/docs/security/compromised-renderers.md) documentation.
+For more information on the threats browsers protect against, see the Mozilla [Compromised Content Process Threat Model](https://wiki.mozilla.org/Security_Threat_Model#Compromised_Content_Process_Threat_Model) and the Chromium [compromised renderers](https://chromium.googlesource.com/chromium/src/+/master/docs/security/compromised-renderers.md) documentation.
 
 ## Using `eval()` in content scripts
 

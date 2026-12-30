@@ -128,16 +128,13 @@ Consider an example where an extension performs a cross-origin request so a cont
 In the background script:
 
 ```js example-bad
-browser.runtime.onMessage.addListener(function (request, sender, sendResponse) {
+browser.runtime.onMessage.addListener(function (request, sender) {
   if (request.contentScriptQuery == "fetchUrl") {
     // WARNING: SECURITY PROBLEM - a malicious web page may abuse
     // the message handler to get access to arbitrary cross-origin
     // resources.
-    fetch(request.url)
-      .then((response) => response.text())
-      .then((text) => sendResponse(text))
-      .catch((error) => console.error(error));
-    return true; // Responds asynchronously.
+    return fetch(request.url)
+      .then((response) => response.text());
   }
 });
 ```
