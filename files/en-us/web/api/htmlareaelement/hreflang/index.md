@@ -36,7 +36,7 @@ A string that contains a language tag, or the empty string (`""`) if there is no
 
 ```js
 const areaElement = document.getElementById("exampleArea");
-console.log(areaElement.hreflang); // Output: "en-IN"
+console.log(areaElement.hreflang); // en-IN
 ```
 
 ## Specifications
