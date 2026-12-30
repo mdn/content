@@ -133,8 +133,7 @@ browser.runtime.onMessage.addListener(function (request, sender) {
     // WARNING: SECURITY PROBLEM - a malicious web page may abuse
     // the message handler to get access to arbitrary cross-origin
     // resources.
-    return fetch(request.url)
-      .then((response) => response.text());
+    return fetch(request.url).then((response) => response.text());
   }
 });
 ```
@@ -155,7 +154,7 @@ In this code, the content script can ask the extension to fetch any URL the exte
 Instead, design message handlers that limit the resources fetched. In this more secure example, only the `itemId` is provided by the content script, not the full URL:
 
 ```js example-good
-browser.runtime.onMessage.addListener(function (request, sender, sendResponse) {
+browser.runtime.onMessage.addListener(function (request, sender) {
   if (request.contentScriptQuery == "queryPrice") {
     // Validate the itemId's type
     if (typeof request.itemId !== "number") {
@@ -164,12 +163,9 @@ browser.runtime.onMessage.addListener(function (request, sender, sendResponse) {
       );
     }
     const url = `https://another-site.com/price-query?itemId=${encodeURIComponent(request.itemId)}`;
-    fetch(url)
+    return fetch(url)
       .then((response) => response.text())
-      .then((text) => parsePrice(text))
-      .then((price) => sendResponse(price))
-      .catch((error) => console.error(error));
-    return true; // Responds asynchronously.
+      .then((text) => parsePrice(text));
   }
 });
 ```
