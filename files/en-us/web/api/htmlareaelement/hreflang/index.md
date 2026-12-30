@@ -20,10 +20,14 @@ A string containing a {{glossary("BCP 47 language tag")}}, or the empty string (
 
 ## Examples
 
+### Accessing the hreflang value via JavaScript
+
+This examples shows how to retrieve the `hreflang` value from an `<area>` element using JavaScript.
+
 ```html
 <map name="example-map">
   <area
-    id="exampleArea"
+    id="example-area"
     shape="rect"
     coords="0,0,100,100"
     href="https://example.com"
@@ -33,7 +37,7 @@ A string containing a {{glossary("BCP 47 language tag")}}, or the empty string (
 ```
 
 ```js
-const areaElement = document.getElementById("exampleArea");
+const areaElement = document.getElementById("example-area");
 console.log(areaElement.hreflang); // en-IN
 ```
 
