@@ -12,7 +12,7 @@ browser-compat: api.HTMLAreaElement.hreflang
 
 The **`hreflang`** property of the {{domxref("HTMLAreaElement")}} interface gets and sets the language of the linked resource. It reflects the `hreflang` attribute of the {{htmlelement("area")}} element.
 
-Web browsers and search engines may use this information to understand the language of the linked content better, but they are not required to follow it. The value provided for the `hreflang` attribute adheres to the {{glossary("BCP 47 language tag")}} format. If not, it is ignored.
+Web browsers and search engines may use this information to understand the language of the linked content better, but they are not required to follow it. The value of the `hreflang` attribute follows the {{glossary("BCP 47 language tag")}} format. If not, it is ignored.
 
 ## Value
 
@@ -43,7 +43,7 @@ console.log(areaElement.hreflang); // en-IN
 
 ### Setting the hreflang value via JavaScript
 
-You can also set the hreflang attribute to a new value:
+You can also set the `hreflang` attribute to a new value:
 
 ```js
 areaElement.hreflang = "fr";
