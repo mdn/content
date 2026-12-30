@@ -10,9 +10,7 @@ browser-compat: api.HTMLAreaElement.hreflang
 
 {{APIRef("HTML DOM")}}{{SeeCompatTable}}
 
-The **`hreflang`** property of the {{domxref("HTMLAreaElement")}} interface is a string that is the language of the linked resource.
-
-It reflects the `hreflang` attribute of the {{htmlelement("area")}} element and is the empty string (`""`) if there is no `hreflang` attribute.
+The **`hreflang`** property of the {{domxref("HTMLAreaElement")}} interface gets and sets the language of the linked resource. It reflects the `hreflang` attribute of the {{htmlelement("area")}} element.
 
 Web browsers and search engines may use this information to understand the language of the linked content better, but they are not required to follow it. The value provided for the `hreflang` attribute adheres to the {{glossary("BCP 47 language tag")}} format. If not, it is ignored.
 
