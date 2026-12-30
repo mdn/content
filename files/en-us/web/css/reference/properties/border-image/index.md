@@ -100,6 +100,9 @@ The `border-image` property may be specified with anywhere from one to five of t
 > [!NOTE]
 > If the [computed value](/en-US/docs/Web/CSS/Guides/Cascade/Property_value_processing#computed_value) of {{cssxref("border-image-source")}} is `none`, or if the image cannot be displayed, the {{cssxref("border-style")}} will be displayed instead.
 
+Images specified by URL in `border-image` are fetched in `no-cors` mode, so cross-origin images can be displayed without the server granting [CORS](/en-US/docs/Web/HTTP/Guides/CORS) access.
+See {{cssxref("border-image-source")}} for other restrictions that can prevent an image from loading.
+
 ### Values
 
 - `<'border-image-source'>`
