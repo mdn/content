@@ -63,4 +63,3 @@ console.log(areaElement.hreflang); // fr
 - {{domxref("HTMLAnchorElement.hreflang")}} property
 - {{domxref("HTMLLinkElement.hreflang")}} property
 - {{HTMLElement("area")}}
-
