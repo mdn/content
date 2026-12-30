@@ -104,6 +104,10 @@ This property is specified as a single value from the following list:
 - `none`
   - : Specifies that no image is used as the marker. If this value is set, the marker defined in {{ Cssxref("list-style-type") }} will be used instead. This is the default value for {{cssxref("list-style")}}.
 
+A marker image specified using a URL is fetched in `no-cors` mode.
+An image from a different origin can be displayed as a marker without the server granting [CORS](/en-US/docs/Web/HTTP/Guides/CORS) access.
+Other restrictions, such as [Content Security Policy](/en-US/docs/Web/HTTP/Guides/CSP) and [mixed content](/en-US/docs/Web/Security/Mixed_content), can still prevent the image from loading.
+
 ## Formal definition
 
 {{cssinfo}}
