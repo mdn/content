@@ -101,6 +101,10 @@ The browser will try to load the first image specified, falling back to the next
 
 Each `<url>` may be optionally followed by a pair of space-separated numbers, which set the `<x>` and `<y>` coordinates of the cursor's hotspot relative to the top-left corner of the image.
 
+Cursor images specified using a URL are fetched in `no-cors` mode.
+A cross-origin image can be used as a cursor without the server granting [CORS](/en-US/docs/Web/HTTP/Guides/CORS) access.
+Other restrictions, such as [Content Security Policy](/en-US/docs/Web/HTTP/Guides/CSP) and [mixed content](/en-US/docs/Web/Security/Mixed_content), can still prevent an image from loading.
+
 ### Values
 
 - `<url>` {{optional_inline}}
