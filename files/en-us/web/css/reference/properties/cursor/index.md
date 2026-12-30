@@ -103,7 +103,7 @@ Each `<url>` may be optionally followed by a pair of space-separated numbers, wh
 
 Cursor images specified using a URL are fetched in `no-cors` mode.
 A cross-origin image can be used as a cursor without the server granting [CORS](/en-US/docs/Web/HTTP/Guides/CORS) access.
-Other restrictions, such as [Content Security Policy](/en-US/docs/Web/HTTP/Guides/CSP) and [mixed content](/en-US/docs/Web/Security/Mixed_content), can still prevent an image from loading.
+Other restrictions, such as [Content Security Policy](/en-US/docs/Web/HTTP/Guides/CSP) and [mixed content](/en-US/docs/Web/Security/Defenses/Mixed_content), can still prevent an image from loading.
 
 ### Values
 
