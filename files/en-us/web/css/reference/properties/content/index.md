@@ -109,6 +109,9 @@ The keywords and data types mentioned above are described in more detail below:
 
 - {{cssxref("image")}}
   - : An {{cssxref("image")}}, representing an image to display. This can be equal to a {{cssxref("url_value", "&lt;url&gt;")}}, {{cssxref("image/image-set", "image-set()")}}, or {{cssxref("gradient")}} data type, or a part of the webpage itself, defined by the {{cssxref("element()")}} function.
+    An image specified by URL in `content` is fetched in `no-cors` mode.
+    A cross-origin image can be displayed without the server granting [CORS](/en-US/docs/Web/HTTP/Guides/CORS) access.
+    Other restrictions, such as [Content Security Policy](/en-US/docs/Web/HTTP/Guides/CSP) and [mixed content](/en-US/docs/Web/Security/Mixed_content), can still prevent it from loading.
 
 - `<counter>`
   - : The `<counter>` value is a [CSS counter](/en-US/docs/Web/CSS/Guides/Counter_styles/Using_counters), generally a number produced by computations defined by {{cssxref("counter-reset")}} and {{cssxref("counter-increment")}} properties. It can be displayed using either the {{cssxref("counter()")}} or {{cssxref("counters()")}} function.
