@@ -18,7 +18,7 @@ Web browsers and search engines may use this information to understand the langu
 
 ## Value
 
-A string that contains a language tag, or the empty string (`""`) if there is no `hreflang` attribute.
+A string containing a {{glossary("BCP 47 language tag")}}, or the empty string (`""`) if there is no `hreflang` attribute.
 
 ## Examples
 
