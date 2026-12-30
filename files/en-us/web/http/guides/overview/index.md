@@ -100,17 +100,18 @@ Using header extensibility, HTTP Cookies are added to the workflow, allowing ses
 A connection is controlled at the transport layer, and therefore fundamentally out of scope for HTTP.
 HTTP doesn't require the underlying transport protocol to be connection-based; it only requires it to be _reliable_, or not lose messages (at minimum, presenting an error in such cases).
 Among the two most common transport protocols on the Internet, TCP is reliable and UDP isn't.
-HTTP therefore relies on the TCP standard, which is connection-based.
+HTTP/2 and earlier therefore rely on TCP, which is connection-based, while HTTP/3 relies on QUIC, which adds reliability on top of UDP.
 
-Before a client and server can exchange an HTTP request/response pair, they must establish a TCP connection, a process which requires several round-trips.
+Before a client and server can exchange an HTTP request/response pair, they must establish a connection.
+With TCP, this process requires several round-trips.
 The default behavior of HTTP/1.0 is to open a separate TCP connection for each HTTP request/response pair.
 This is less efficient than sharing a single TCP connection when multiple requests are sent in close succession.
 
 In order to mitigate this flaw, HTTP/1.1 introduced _pipelining_ (which proved difficult to implement) and _persistent connections_: the underlying TCP connection can be partially controlled using the {{HTTPHeader("Connection")}} header.
 HTTP/2 went a step further by multiplexing messages over a single connection, helping keep the connection warm and more efficient.
 
-HTTP/3 goes a step further by using QUIC as its transport protocol.
-QUIC is built on UDP and provides reliable, multiplexed streams with integrated TLS encryption, reducing connection setup latency and avoiding head-of-line blocking between streams.
+HTTP/3 instead uses QUIC as its transport protocol.
+QUIC is built on UDP and provides reliable, multiplexed streams with integrated TLS encryption, reducing connection setup latency and avoiding {{glossary("head of line blocking", "head-of-line blocking")}} between streams.
 
 ## What can be controlled by HTTP
 
@@ -147,7 +148,7 @@ Here is a list of common features controllable with HTTP:
 When a client wants to communicate with a server, either the final server or an intermediate proxy, it performs the following steps:
 
 1. Open a connection: The connection is used to send a request, or several, and receive an answer.
-   For HTTP/1.1 and HTTP/2, this is a TCP connection; for HTTP/3, it is a QUIC connection.
+   For HTTP/2 and earlier, this is a TCP connection; for HTTP/3, it is a QUIC connection.
    The client may open a new connection, reuse an existing connection, or open several connections to the servers.
 
 2. Send an HTTP message: HTTP messages (before HTTP/2) are human-readable.
