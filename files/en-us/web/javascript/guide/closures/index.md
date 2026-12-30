@@ -15,7 +15,7 @@ Consider the following example code:
 function init() {
   var name = "Mozilla"; // name is a local variable created by init
   function displayName() {
-    // displayName() is the inner function, that forms a closure
+    // displayName() is the inner function that forms a closure
     console.log(name); // use variable declared in the parent function
   }
   displayName();
@@ -29,7 +29,7 @@ If you run this code in your console, you can see that the `console.log()` state
 
 ### Scoping with let and const
 
-Traditionally (before ES6), JavaScript variables only had two kinds of scopes: _function scope_ and _global scope_. Variables declared with `var` are either function-scoped or global-scoped, depending on whether they are declared within a function or outside a function. This can be tricky, because blocks with curly braces do not create scopes:
+Variables declared with `var` have either _function scope_ or _global/module scope_, depending on whether they are declared inside or outside a function. This can be tricky because the blocks in an `if...else` statement don't create scopes for `var`.
 
 ```js
 if (Math.random() > 0.5) {
@@ -40,9 +40,9 @@ if (Math.random() > 0.5) {
 console.log(x);
 ```
 
-For people from other languages (e.g., C, Java) where blocks create scopes, the above code should throw an error on the `console.log` line, because we are outside the scope of `x` in either block. However, because blocks don't create scopes for `var`, the `var` statements here actually create a global variable. There is also [a practical example](#creating_closures_in_loops_a_common_mistake) introduced below that illustrates how this can cause actual bugs when combined with closures.
+If you're familiar with languages where blocks create scopes (e.g., C, Java), you might expect the above code to throw an error on the `console.log` line because it's outside both blocks. However, in a classic script, both `var` declarations here refer to the same global variable, so `console.log(x)` prints either `1` or `2`. There is also [a practical example](#creating_closures_in_loops_a_common_mistake) introduced below that illustrates how this can cause actual bugs when combined with closures.
 
-In ES6, JavaScript introduced the `let` and `const` declarations, which, among other things like [temporal dead zones](/en-US/docs/Web/JavaScript/Reference/Statements/let#temporal_dead_zone_tdz), allow you to create block-scoped variables.
+The `let` and `const` declarations, among other things like [temporal dead zones](/en-US/docs/Web/JavaScript/Reference/Statements/let#temporal_dead_zone_tdz), allow you to create block-scoped variables.
 
 ```js
 if (Math.random() > 0.5) {
@@ -53,7 +53,7 @@ if (Math.random() > 0.5) {
 console.log(x); // ReferenceError: x is not defined
 ```
 
-In essence, blocks are finally treated as scopes in ES6, but only if you declare variables with `let` or `const`. In addition, ES6 introduced [modules](/en-US/docs/Web/JavaScript/Guide/Modules), which introduced another kind of scope. Closures are able to capture variables in all these scopes, which we will introduce later.
+The two `const` declarations create separate variables named `x`. Neither is in scope at the `console.log()` call. Along with `let` and `const`, ES6 also introduced [modules](/en-US/docs/Web/JavaScript/Guide/Modules), where even top-level `var` declarations have _module scope_. Closures are able to capture variables in all these scopes, as we'll see later.
 
 ## Closure
 
@@ -76,7 +76,7 @@ Running this code has exactly the same effect as the previous example of the `in
 
 At first glance, it might seem unintuitive that this code still works. In some programming languages, the local variables within a function exist for just the duration of that function's execution. Once `makeFunc()` finishes executing, you might expect that the `name` variable would no longer be accessible. However, because the code still works, this is obviously not the case in JavaScript.
 
-The reason is that functions in JavaScript form closures. A _closure_ is the combination of a function and the lexical environment within which that function was declared. This environment consists of any variables that were in-scope at the time the closure was created. In this case, `myFunc` is a reference to the instance of the function `displayName` that is created when `makeFunc` is run. The instance of `displayName` maintains a reference to its lexical environment, within which the variable `name` exists. For this reason, when `myFunc` is invoked, the variable `name` remains available for use, and "Mozilla" is passed to `console.log`.
+The reason is that functions in JavaScript form closures. A _closure_ is the combination of a function and the lexical environment within which that function was declared. This environment consists of any variables that were in scope at the time the closure was created. In this case, `myFunc` is a reference to the instance of the function `displayName` that is created when `makeFunc` is run. The instance of `displayName` maintains a reference to its lexical environment, within which the variable `name` exists. For this reason, when `myFunc` is invoked, the variable `name` remains available for use, and "Mozilla" is passed to `console.log`.
 
 Here's a slightly more interesting example—a `makeAdder` function:
 
@@ -94,7 +94,7 @@ console.log(add5(2)); // 7
 console.log(add10(2)); // 12
 ```
 
-In this example, we have defined a function `makeAdder(x)`, that takes a single argument `x`, and returns a new function. The function it returns takes a single argument `y`, and returns the sum of `x` and `y`.
+In this example, we have defined a function `makeAdder(x)` that takes a single argument `x` and returns a new function. The function it returns takes a single argument `y` and returns the sum of `x` and `y`.
 
 In essence, `makeAdder` is a function factory. It creates functions that can add a specific value to their argument. In the above example, the function factory creates two new functions—one that adds five to its argument, and one that adds 10.
 
@@ -160,7 +160,7 @@ document.getElementById("size-16").onclick = size16;
 
 ## Emulating private methods with closures
 
-Languages such as Java allow you to declare methods as private, meaning that they can be called only by other methods in the same class.
+Languages such as Java allow you to declare methods as private, meaning that they can be called from within the class.
 
 JavaScript, prior to [classes](/en-US/docs/Web/JavaScript/Reference/Classes), didn't have a native way of declaring [private methods](/en-US/docs/Web/JavaScript/Reference/Classes/Private_elements#private_methods), but it was possible to emulate private methods using closures. Private methods aren't just useful for restricting access to code. They also provide a powerful way of managing your global namespace.
 
@@ -239,10 +239,10 @@ console.log(counter1.value()); // 1.
 console.log(counter2.value()); // 0.
 ```
 
-Notice how the two counters maintain their independence from one another. Each closure references a different version of the `privateCounter` variable through its own closure. Each time one of the counters is called, its lexical environment changes by changing the value of this variable. Changes to the variable value in one closure don't affect the value in the other closure.
+Notice how the two counters maintain their independence from one another. Each call to `makeCounter()` creates a separate `privateCounter` variable, which is shared by the three counter methods defined within the same closure. Changes to the variable value in one closure don't affect the value in the other closure.
 
 > [!NOTE]
-> Using closures in this way provides benefits that are normally associated with object-oriented programming. In particular, _data hiding_ and _encapsulation_.
+> Using closures in this way provides benefits that are normally associated with object-oriented programming, particularly _data hiding_ and _encapsulation_.
 
 ## Closure scope chain
 
@@ -254,7 +254,7 @@ const e = 10;
 function sum(a) {
   return function (b) {
     return function (c) {
-      // outer functions scope
+      // outer functions' scopes
       return function (d) {
         // local scope
         return a + b + c + d + e;
@@ -266,7 +266,7 @@ function sum(a) {
 console.log(sum(1)(2)(3)(4)); // 20
 ```
 
-You can also write without anonymous functions:
+You can also write this example without anonymous functions.
 
 ```js
 // global scope
@@ -274,7 +274,7 @@ const e = 10;
 function sum(a) {
   return function sum2(b) {
     return function sum3(c) {
-      // outer functions scope
+      // outer functions' scopes
       return function sum4(d) {
         // local scope
         return a + b + c + d + e;
@@ -290,7 +290,7 @@ const result = sum4(4);
 console.log(result); // 20
 ```
 
-In the example above, there's a series of nested functions, all of which have access to the outer functions' scope. In this context, we can say that closures have access to _all_ outer scopes.
+In the example above, there's a series of nested functions, all of which have access to the outer functions' scopes. In this context, we can say that closures have access to _all_ outer scopes.
 
 Closures can capture variables in block scopes and module scopes as well. For example, the following creates a closure over the block-scoped variable `y`:
 
@@ -396,7 +396,7 @@ The `helpText` array defines three helpful hints, each associated with the ID of
 
 If you try this code out, you'll see that it doesn't work as expected. No matter what field you focus on, the message about your age will be displayed.
 
-The reason for this is that the functions assigned to `onfocus` form closures; they consist of the function definition and the captured environment from the `setupHelp` function's scope. Three closures have been created by the loop, but each one shares the same single lexical environment, which has a variable with changing values (`item`). This is because the variable `item` is declared with `var` and thus has function scope due to hoisting. The value of `item.help` is determined when the `onfocus` callbacks are executed. Because the loop has already run its course by that time, the `item` variable object (shared by all three closures) has been left pointing to the last entry in the `helpText` list.
+The functions assigned to `onfocus` form closures. Because `item` is declared with `var`, it's scoped to the `setupHelp` function. All three closures share the same `item` variable, which is reassigned on each iteration. The value of `item.help` is determined when the `onfocus` callbacks are executed. By that time, the loop has finished and `item` refers to the last entry in the `helpText` array.
 
 One solution in this case is to use more closures: in particular, to use a function factory as described earlier:
 
@@ -458,7 +458,7 @@ function setupHelp() {
       document.getElementById(item.id).onfocus = function () {
         showHelp(item.help);
       };
-    })(); // Immediate event listener attachment with the current value of item (preserved until iteration).
+    })(); // Each callback retains access to its own item after the loop finishes
   }
 }
 
@@ -490,14 +490,14 @@ function setupHelp() {
 setupHelp();
 ```
 
-This example uses `const` instead of `var`, so every closure binds the block-scoped variable, meaning that no additional closures are required.
+In this example, the `const` declaration creates a new block-scoped `item` variable on each iteration. Each callback closes over its own `item`, so no additional closures are required.
 
 If you are writing modern JavaScript anyway, you can consider more alternatives to the plain `for` loop, such as using {{jsxref("Statements/for...of", "for...of")}} loop and declaring `item` as `let` or `const`, or using the {{jsxref("Array/forEach", "forEach()")}} method, which both avoid the closure problem.
 
 ```js
 for (const item of helpText) {
   document.getElementById(item.id).onfocus = () => {
-    document.getElementById("help").textContent = item.help;
+    showHelp(item.help);
   };
 }
 
@@ -512,7 +512,7 @@ helpText.forEach((item) => {
 
 As mentioned previously, each function instance manages its own scope and closure. Therefore, it is unwise to unnecessarily create functions within other functions if closures are not needed for a particular task, as it will negatively affect script performance both in terms of processing speed and memory consumption.
 
-For instance, when creating a new object/class, methods should normally be associated to the object's prototype rather than defined into the object constructor. The reason is that whenever the constructor is called, the methods would get reassigned (that is, for every object creation).
+For instance, when creating a new object/class, methods should normally be associated with the object's prototype rather than defined in the object constructor on the object itself. The reason is that whenever the constructor is called (that is, for every object creation), a new set of method objects would get created.
 
 Consider the following case:
 
