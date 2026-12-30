@@ -145,5 +145,6 @@ If your browser doesn't support the `type` property, the link isn't labeled, and
 
 ## See also
 
-- {{domxref("HTMLAnchorElement.type")}}
+- {{domxref("HTMLAnchorElement.type")}} property
+- {{domxref("HTMLLinkElement.type")}} property
 - {{HTMLElement("area")}}

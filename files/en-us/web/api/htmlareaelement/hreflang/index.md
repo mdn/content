@@ -3,43 +3,51 @@ title: "HTMLAreaElement: hreflang property"
 short-title: hreflang
 slug: Web/API/HTMLAreaElement/hreflang
 page-type: web-api-instance-property
+status:
+  - experimental
 browser-compat: api.HTMLAreaElement.hreflang
 ---
 
-{{ApiRef("HTML DOM")}}
+{{APIRef("HTML DOM")}}{{SeeCompatTable}}
 
-The **`hreflang`** property of the {{domxref("HTMLAreaElement")}} interface is a string that indicates the language of the linked resource, expressed as a {{glossary("BCP 47 language tag")}}.
+The **`hreflang`** property of the {{domxref("HTMLAreaElement")}} interface gets and sets the language of the linked resource. It reflects the `hreflang` attribute of the {{htmlelement("area")}} element.
 
-It reflects the [`hreflang`](/en-US/docs/Web/HTML/Reference/Elements/area#hreflang) attribute of the {{HTMLElement("area")}} element.
-
-The value is only a hint, and browsers don't act on it. Scripts and other tools can read it to tell readers what language the linked resource is in.
-
-Only set the `hreflang` attribute if the `<area>` element also has an [`href`](/en-US/docs/Web/HTML/Reference/Elements/area#href) attribute.
+Web browsers and search engines may use this information to understand the language of the linked content better, but they are not required to follow it. The value of the `hreflang` attribute follows the {{glossary("BCP 47 language tag")}} format. If not, it is ignored.
 
 ## Value
 
-A string containing a language tag, or the empty string (`""`) if the attribute is not specified.
+A string containing a {{glossary("BCP 47 language tag")}}, or the empty string (`""`) if there is no `hreflang` attribute.
 
 ## Examples
 
-### Reading the language of an area's link
+### Accessing the hreflang value via JavaScript
 
-This example reads the `hreflang` property of an `<area>` element that links to a page in Indian English.
+This examples shows how to retrieve the `hreflang` value from an `<area>` element using JavaScript.
 
 ```html
 <map name="example-map">
   <area
     id="example-area"
+    shape="rect"
+    coords="0,0,100,100"
     href="https://example.com"
     hreflang="en-IN"
-    alt="Example link" />
+    alt="Example area" />
 </map>
 ```
 
 ```js
-const area = document.getElementById("example-area");
+const areaElement = document.getElementById("example-area");
+console.log(areaElement.hreflang); // en-IN
+```
 
-console.log(area.hreflang); // "en-IN"
+### Setting the hreflang value via JavaScript
+
+You can also set the `hreflang` attribute to a new value:
+
+```js
+areaElement.hreflang = "fr";
+console.log(areaElement.hreflang); // fr
 ```
 
 ## Specifications
@@ -52,5 +60,6 @@ console.log(area.hreflang); // "en-IN"
 
 ## See also
 
-- {{domxref("HTMLAnchorElement.hreflang")}}
+- {{domxref("HTMLAnchorElement.hreflang")}} property
+- {{domxref("HTMLLinkElement.hreflang")}} property
 - {{HTMLElement("area")}}
