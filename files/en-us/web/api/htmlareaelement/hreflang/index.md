@@ -41,6 +41,15 @@ const areaElement = document.getElementById("example-area");
 console.log(areaElement.hreflang); // en-IN
 ```
 
+### Setting the hreflang value via JavaScript
+
+You can also set the hreflang attribute to a new value:
+
+```js
+areaElement.hreflang = "fr";
+console.log(areaElement.hreflang); // fr
+```
+
 ## Specifications
 
 {{Specifications}}
