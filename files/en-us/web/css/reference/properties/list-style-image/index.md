@@ -106,7 +106,7 @@ This property is specified as a single value from the following list:
 
 A marker image specified using a URL is fetched in `no-cors` mode.
 An image from a different origin can be displayed as a marker without the server granting [CORS](/en-US/docs/Web/HTTP/Guides/CORS) access.
-Other restrictions, such as [Content Security Policy](/en-US/docs/Web/HTTP/Guides/CSP) and [mixed content](/en-US/docs/Web/Security/Mixed_content), can still prevent the image from loading.
+Other restrictions, such as [Content Security Policy](/en-US/docs/Web/HTTP/Guides/CSP) and [mixed content](/en-US/docs/Web/Security/Defenses/Mixed_content), can still prevent the image from loading.
 
 ## Formal definition
 
