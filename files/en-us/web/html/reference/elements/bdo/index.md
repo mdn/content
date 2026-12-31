@@ -50,7 +50,7 @@ This element's attributes include the [global attributes](/en-US/docs/Web/HTML/R
 
 The text's characters are drawn from the starting point in the given direction; the individual characters' orientation is not affected (so characters don't get drawn backward, for example).
 
-In addition to the `<bdo>` and `{{HTMLElement("bdi")}}` elements, Unicode provides invisible directional formatting characters such as the **Left-to-Right Mark (`U+200E` / `&lrm;`)** and **Right-to-Left Mark (`U+200F` / `&rlm;`)**:
+In addition to the `<bdo>` and `{{HTMLElement("bdi")}}` elements, Unicode provides invisible directional formatting characters such as the **Left-to-Right Mark (`U+200E` / `&lrm;`)** and **Right-to-Left Mark (`U+200F` / `&rlm;`)**. Unlike `<bdo>`, these marks do not override the order of surrounding text:
 
 - **When to use:** Use Unicode directional marks only in contexts where HTML markup cannot be used, such as inside plain text, `<title>` elements, or HTML attribute values (like `alt` or `title`).
 - **Pros and cons vs. `<bdo>` and `<bdi>`:** While Unicode marks work in plain-text environments without adding extra DOM nodes, they are invisible characters that make source code harder to read, debug, and maintain. In HTML content, prefer `<bdo>` or `<bdi>` (or the `dir` attribute) because they clearly define directional boundaries in the markup.
