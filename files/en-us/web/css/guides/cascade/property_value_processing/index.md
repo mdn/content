@@ -196,7 +196,7 @@ A declaration can become invalid at computed-value time when:
 - {{cssxref("random-item")}} chooses an item that is not a valid value for the property.
 - A custom function declared with {{cssxref("@function")}} is called with an argument of the wrong type.
 
-Providing a valid fallback avoids the problem: for example, `var(--not-a-color, red)` uses `red` when the custom property cannot be used. The [CSS Custom Properties for Cascading Variables Module Level 1](https://drafts.csswg.org/css-variables/#invalid-at-computed-value-time) specification defines when a declaration is invalid at computed-value time.
+A fallback does not avoid this case: in `var(--not-a-color, red)`, `red` is not used, because `--not-a-color` holds a valid value (`20px`) even though that value is not valid for `background-color`. The fallback is used when the custom property's value is the {{Glossary("guaranteed_invalid_value", "guaranteed-invalid value")}}. The [CSS Custom Properties for Cascading Variables Module Level 1](https://drafts.csswg.org/css-variables/#invalid-at-computed-value-time) specification defines when a declaration is invalid at computed-value time.
 
 ### Used value
 
