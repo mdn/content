@@ -26,6 +26,8 @@ The Clipboard API allows users to asynchronously read and write text and other k
 
 The system clipboard is accessed through the {{domxref("Navigator.clipboard")}} global.
 
+For a practical walkthrough of writing cross-browser clipboard code, including permission handling and fallbacks, see [Using the Clipboard API](/en-US/docs/Web/API/Clipboard_API/Using_the_Clipboard_API).
+
 ### Text vs. multiple representations
 
 The {{domxref("Clipboard")}} interface offers two ways to work with clipboard data:
