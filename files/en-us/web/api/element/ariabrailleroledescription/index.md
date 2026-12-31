@@ -27,7 +27,7 @@ This example shows how you can get and set the `ariaBrailleRoleDescription` prop
 
 #### HTML
 
-First we define an `<article>` element that would be use as a slide in a slideshow.
+First we define an `<article>` element that would be used as a slide in a slideshow.
 We set the `aria-roledescription` attribute to "slide", and its braille contraction in `aria-brailleroledescription` to "sld".
 
 ```html

@@ -35,7 +35,7 @@ A new {{domxref("ContentIndexEvent")}} object configured using the given options
 
 ## Examples
 
-This examples constructs a new {{domxref('ContentIndexEvent')}} with the relevant id.
+This example constructs a new {{domxref('ContentIndexEvent')}} with the relevant id.
 
 ```js
 const removeData = {
