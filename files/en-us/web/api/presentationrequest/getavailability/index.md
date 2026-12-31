@@ -1,4 +1,3 @@
-
 ---
 title: "PresentationRequest: getAvailability() method"
 short-title: getAvailability()
