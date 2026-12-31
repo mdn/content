@@ -87,8 +87,7 @@ After either loop, check that all 200 tiles have the expected widths. Run this c
 console.assert(
   tiles.length === 200 &&
     tiles.every(
-      (tile, index) =>
-        tile.getBoundingClientRect().width === 81 + (index % 20),
+      (tile, index) => tile.getBoundingClientRect().width === 81 + (index % 20),
     ),
   "Unexpected tile widths",
 );
