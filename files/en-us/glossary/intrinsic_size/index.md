@@ -15,6 +15,8 @@ Intrinsic size has the same meaning for images as for text — the size at which
 
 Pixel density and resolution affect intrinsic size. By default, images are assumed to have a "1x" pixel density (1 device pixel = 1 CSS pixel), in which case the intrinsic size is simply the pixel height and width. An image's intrinsic size and resolution can be explicitly specified in its {{Glossary("EXIF")}} data. Image pixel density may also be set for images using the [`srcset`](/en-US/docs/Web/HTML/Reference/Elements/img#srcset) attribute. Note that if both mechanisms are used, the `srcset` value is applied "over" the EXIF value.
 
+For an HTML {{HTMLElement("img")}}, EXIF-based density correction requires `PixelXDimension` and `PixelYDimension` to be positive integers, `XResolution` and `YResolution` to be positive, and `ResolutionUnit` to be 2 (inches). Each EXIF pixel dimension must equal the corresponding encoded image dimension multiplied by 72 and divided by the corresponding resolution. See the [HTML Standard's image preparation algorithm](https://html.spec.whatwg.org/multipage/images.html#prepare-an-image-for-presentation) for the complete conditions.
+
 Intrinsic sizes and how they are calculated are defined in the [CSS box sizing](/en-US/docs/Web/CSS/Guides/Box_sizing) module.
 
 ## Minimum intrinsic size
