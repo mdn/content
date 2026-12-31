@@ -59,7 +59,7 @@ getContext(contextType, contextAttributes)
         - `"srgb"` selects the [sRGB color space](https://en.wikipedia.org/wiki/SRGB). This is the default value.
         - `"display-p3"` selects the [display-p3 color space](https://en.wikipedia.org/wiki/DCI-P3).
         - `"srgb-linear"` selects the linear-light sRGB color space.
-      - `"display-p3-linear"` selects the linear-light display-p3 color space.
+        - `"display-p3-linear"` selects the linear-light display-p3 color space.
     - `colorType` {{optional_inline}}
       - : Specifies the color type of the rendering context. Possible values are:
         - `"unorm8"` sets the color channels to 8 bit unsigned values. This is the default value.
