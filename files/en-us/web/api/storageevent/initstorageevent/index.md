@@ -8,7 +8,7 @@ status:
 browser-compat: api.StorageEvent.initStorageEvent
 ---
 
-{{ApiRef("Web Storage API")}}{{deprecated_header}}
+{{ApiRef("Web Storage API")}}
 
 The **`StorageEvent.initStorageEvent()`** method is used to initialize the value of a {{ domxref("StorageEvent") }}.
 
@@ -27,7 +27,7 @@ initStorageEvent(type, canBubble, cancelable, key, oldValue, newValue, url, stor
 
 ### Parameters
 
-- `typeArg`
+- `type`
   - : The name of the event.
 - `canBubble` {{optional_inline}}
   - : A boolean indicating whether the event bubbles up through the DOM or not.

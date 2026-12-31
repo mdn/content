@@ -11,7 +11,7 @@ The **`baseName`** accessor property of {{jsxref("Intl.Locale")}} instances retu
 
 ## Description
 
-`baseName` returns the `language ["-" script] ["-" region] *("-" variant)` subsequence of the [unicode_language_id grammar](https://www.unicode.org/reports/tr35/#Identifiers). It only includes information explicitly specified in the constructor, either through the locale identifier string or the options object.
+`baseName` returns the `language ["-" script] ["-" region] *("-" variant)` subsequence of the [unicode_language_id grammar](https://www.unicode.org/reports/tr35/#Identifiers). It only includes information explicitly specified in the constructor (except for certain canonicalizations), either through the locale identifier string or the options object.
 
 The set accessor of `baseName` is `undefined`. You cannot change this property directly.
 
@@ -21,7 +21,7 @@ The set accessor of `baseName` is `undefined`. You cannot change this property d
 
 ```js
 const myLoc = new Intl.Locale("fr-Latn-CA"); // Sets locale to Canadian French
-console.log(myLoc.toString()); // "fr-Latn-CA-u-ca-gregory"
+console.log(myLoc.toString()); // "fr-Latn-CA"
 console.log(myLoc.baseName); // "fr-Latn-CA"
 ```
 
@@ -30,7 +30,7 @@ console.log(myLoc.baseName); // "fr-Latn-CA"
 ```js
 // Sets language to Japanese, region to Japan,
 // calendar to Gregorian, hour cycle to 24 hours
-const japan = new Intl.Locale("ja-JP-u-ca-gregory-hc-24");
+const japan = new Intl.Locale("ja-JP-u-ca-gregory-hc-h24");
 console.log(japan.toString()); // "ja-JP-u-ca-gregory-hc-h24"
 console.log(japan.baseName); // "ja-JP"
 ```
@@ -44,6 +44,17 @@ const dutch = new Intl.Locale("nl-Latn-BE", { region: "NL" });
 
 console.log(dutch.baseName); // "nl-Latn-NL"
 ```
+
+### Canonicalization modifying the base name
+
+The Congo Swahili language tag, `swc`, is canonicalized to `sw-CD`.
+
+```js
+const locale = new Intl.Locale("swc");
+console.log(locale.baseName); // "sw-CD"
+```
+
+For more examples, see properties such as {{jsxref("Intl/Locale/script", "script")}} and {{jsxref("Intl/Locale/variants", "variants")}}.
 
 ## Specifications
 

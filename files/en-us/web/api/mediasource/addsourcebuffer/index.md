@@ -8,11 +8,8 @@ browser-compat: api.MediaSource.addSourceBuffer
 
 {{APIRef("Media Source Extensions")}}{{AvailableInWorkers("window_and_dedicated")}}
 
-The **`addSourceBuffer()`** method of the
-{{domxref("MediaSource")}} interface creates a new {{domxref("SourceBuffer")}} of the
-given {{Glossary("MIME type")}} and adds it to the `MediaSource`'s
-{{domxref("MediaSource.sourceBuffers", "sourceBuffers")}} list. The new
-`SourceBuffer` is also returned.
+The **`addSourceBuffer()`** method of the {{domxref("MediaSource")}} interface creates a new {{domxref("SourceBuffer")}} of the given {{Glossary("MIME type")}} and adds it to the `MediaSource`'s {{domxref("MediaSource.sourceBuffers", "sourceBuffers")}} list.
+The new `SourceBuffer` is also returned.
 
 ## Syntax
 
@@ -23,13 +20,13 @@ addSourceBuffer(mimeType)
 ### Parameters
 
 - `mimeType`
-  - : A string specifying the MIME type of the
-    {{domxref("SourceBuffer")}} to create and add to the {{domxref("MediaSource")}}.
+  - : A string specifying the {{Glossary("MIME type")}} of the data that will be appended to the new {{domxref("SourceBuffer")}}.
+    This must be the type of a supported [byte stream format](/en-US/docs/Web/API/Media_Source_Extensions_API#byte_stream_formats), optionally with a [`codecs` parameter](/en-US/docs/Web/Media/Guides/Formats/codecs_parameter).
+    For example, `video/mp4; codecs="avc1.42E01E, mp4a.40.2"` specifies MP4 with H.264 video and AAC audio, which is widely supported.
 
 ### Return value
 
-A {{domxref("SourceBuffer")}} object representing the new source buffer that has been
-created and added to the media source.
+A {{domxref("SourceBuffer")}} object representing the new source buffer that has been created and added to the media source.
 
 ### Exceptions
 
@@ -42,9 +39,7 @@ created and added to the media source.
 - `NotSupportedError` {{domxref("DOMException")}}
   - : Thrown if the specified `mimeType` isn't supported by the {{Glossary("user agent")}}, or is not compatible with the MIME types of other {{domxref("SourceBuffer")}} objects that are already included in the media source's {{domxref("MediaSource.sourceBuffers", "sourceBuffers")}} list.
 - {{domxref("QuotaExceededError")}}
-  - : Thrown if the user agent can't handle any more `SourceBuffer` objects, or creating
-    a new `SourceBuffer` using the given `mimeType` would result in
-    an [unsupported configuration of `SourceBuffer`s](https://w3c.github.io/media-source/#sourcebuffer-configuration).
+  - : Thrown if the user agent can't handle any more `SourceBuffer` objects, or creating a new `SourceBuffer` using the given `mimeType` would result in an [unsupported configuration of `SourceBuffer`s](https://w3c.github.io/media-source/#sourcebuffer-configuration).
 
 ## Examples
 

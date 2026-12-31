@@ -2,6 +2,8 @@
 title: math:highest()
 slug: Web/XML/EXSLT/Reference/math/highest
 page-type: exslt-function
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

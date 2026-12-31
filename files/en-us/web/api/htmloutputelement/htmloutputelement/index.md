@@ -3,12 +3,10 @@ title: "HTMLOutputElement: HTMLOutputElement() constructor"
 short-title: HTMLOutputElement()
 slug: Web/API/HTMLOutputElement/HTMLOutputElement
 page-type: web-api-constructor
-status:
-  - experimental
 browser-compat: api.HTMLOutputElement.HTMLOutputElement
 ---
 
-{{APIRef("HTML DOM")}}{{SeeCompatTable}}
+{{APIRef("HTML DOM")}}
 
 The **`HTMLOutputElement()`** constructor creates a new {{domxref("HTMLOutputElement")}} object.
 

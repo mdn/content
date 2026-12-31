@@ -3,13 +3,9 @@ title: "`superellipse()` CSS function"
 short-title: superellipse()
 slug: Web/CSS/Reference/Values/superellipse
 page-type: css-function
-status:
-  - experimental
 browser-compat: css.types.superellipse
 sidebar: cssref
 ---
-
-{{SeeCompatTable}}
 
 The **`superellipse()`** [CSS](/en-US/docs/Web/CSS) [function](/en-US/docs/Web/CSS/Reference/Values/Functions) defines the curvature of an ellipse, and is used to specify [corner shapes](/en-US/docs/Web/CSS/Reference/Properties/corner-shape) either directly, or via {{cssxref("&lt;corner-shape-value>")}} keywords.
 
@@ -119,7 +115,7 @@ The following diagram illustrates different `superellipse()` values for the top 
 
 ![Line diagram illustrating the ellipses created using different K values, as described subsequently](superellipse-param.svg)
 
-- A `K` value of `0` creates a straight line. This value can be used to create bevelled corners and corresponds to the {{cssxref("&lt;corner-shape-value>")}} `bevel` keyword.
+- A `K` value of `0` creates a straight line. This value can be used to create beveled corners and corresponds to the {{cssxref("&lt;corner-shape-value>")}} `bevel` keyword.
 - A `K` value of `1` creates an ordinary ellipse, corresponding to the `round` keyword.
 - A `K` value of `>1` makes the ellipse shape more square; `2` corresponds to the `squircle` keyword.
 - A `K` value of `infinity` creates a perfect square (corresponding to the `square` keyword), although `K` values of `10` or more are virtually indistinguishable from a square.

@@ -40,7 +40,7 @@ wrapKey(format, key, wrappingKey, wrapAlgo)
       - : [JSON Web Key](/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key) format.
 - `key`
   - : The {{domxref("CryptoKey")}} to wrap.
-- `wrappingkey`
+- `wrappingKey`
   - : The {{domxref("CryptoKey")}} used to encrypt the exported key. The key must have the `wrapKey` usage set.
 - `wrapAlgo`
   - : An object specifying the [algorithm](/en-US/docs/Web/API/SubtleCrypto/encrypt#supported_algorithms)
@@ -68,7 +68,7 @@ The promise is rejected when one of the following exceptions is encountered:
 
 - `InvalidAccessError` {{domxref("DOMException")}}
   - : Raised when the wrapping key is not a key for the requested wrap algorithm.
-- `NotSupported` {{domxref("DOMException")}}
+- `NotSupportedError` {{domxref("DOMException")}}
   - : Raised when trying to use an algorithm that is either unknown or isn't suitable for
     encryption or wrapping.
 - {{jsxref("TypeError")}}

@@ -2,6 +2,8 @@
 title: regexp:replace()
 slug: Web/XML/EXSLT/Reference/regexp/replace
 page-type: exslt-function
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 
@@ -28,8 +30,8 @@ The character flags are:
 
 - `g` - Global replace
   - : If this flag is specified, all occurrences of the regular expression within the `originalString` are replaced. Otherwise only the first occurrence is replaced.
-- `i` - Case insensitive match
-  - : If this flag is specified, the match is performed in a case insensitive fashion.
+- `i` - Case-insensitive match
+  - : If this flag is specified, the match is performed in a case-insensitive fashion.
 
 ### Return value
 

@@ -28,7 +28,7 @@ This article looks at how to work together with others.
           <li>Practice collaboration with teammates, including sharing useful information.</li>
           <li>Learn to ask useful questions and help one another.</li>
           <li>Publish your work</li>
-          <li>Widen the net to meetup groups or open source projects to find people to help and collaborate with.</li>
+          <li>Widen the net to meetup groups or open-source projects to find people to help and collaborate with.</li>
           <li>Learn to not fear failure, and instead embrace it as an effective learning tool.</li>
         </ul>
       </td>
@@ -63,7 +63,7 @@ Here are some initial ideas for how to get involved in some community networks:
 - Check out the [Frontend Developers](https://discord.me/frontenddevelopers) Discord server.
 - Hang out on [MDN's Discord server](/discord).
 - Join a friendly developer-oriented {{glossary("IRC")}} channel such as [Libera.Chat](https://web.libera.chat/).
-- Our learning partner, Scrimba, provides a [strong community and collaboration experience](https://scrimba.com/the-frontend-developer-career-path-c0j/~0xyi?via=mdn) via their Discord server, intending to help their students gain experience in working with others.
+- Our learning partner, Scrimba, provides a [strong community and collaboration experience](https://scrimba.com/frontend-path-c0j/~0xyi?via=mdn) via their Discord server, intending to help their students gain experience in working with others.
 - Find web developers on the social networks, see what they are saying, and join in conversations.
 
 If you are not sure how to participate, you could start off by reading existing threads and observing how experienced folks engage in discussions.
@@ -97,7 +97,7 @@ Even if you think your achievements are trivial, you probably know more than you
 
 ## Participate in open source
 
-Another way to make friends and influence people is to find open source projects and offer updates to fix issues in other people's work. Provided you are polite and respectful, and explain your changes and the reasoning behind them, the project owners will be very grateful for your contributions. Your updates will also give you valuable experience and practice.
+Another way to make friends and influence people is to find open-source projects and offer updates to fix issues in other people's work. Provided you are polite and respectful, and explain your changes and the reasoning behind them, the project owners will be very grateful for your contributions. Your updates will also give you valuable experience and practice.
 
 For example, [MDN's source code](https://github.com/mdn/content) is available on GitHub, and we have many [issues](https://github.com/mdn/content/issues) that you could work on.
 There are plenty of [Community resources](/en-US/docs/MDN/Community) on MDN that describe the project and what contributing to it looks like.

@@ -215,6 +215,16 @@ You must be careful which level of characters you are iterating on. For example,
 // All flag emojis are formed by joining two region indicator letters
 ```
 
+### The String.prototype object
+
+For legacy reasons, `String.prototype` is a `String` object that wraps the value `""`. It has a {{jsxref("String/length", "length")}} property of value `0`.
+
+```js
+console.log(String.prototype.valueOf()); // "" (expected to throw error)
+console.log(String(String.prototype)); // "" (expected [object Object] for plain objects)
+console.log(String.prototype.length); // 0
+```
+
 ## Constructor
 
 - {{jsxref("String/String", "String()")}}
@@ -270,9 +280,7 @@ These properties are own properties of each `String` instance.
   - : Returns the index within this string of the last
     occurrence of `searchValue`, or `-1` if not found.
 - {{jsxref("String.prototype.localeCompare()")}}
-  - : Returns a number indicating whether the reference string
-    `compareString` comes before, after, or is equivalent to the
-    given string in sort order.
+  - : Returns a number indicating whether this string comes before, after, or is equivalent to the given string in sort order.
 - {{jsxref("String.prototype.match()")}}
   - : Used to match regular expression `regexp` against a string.
 - {{jsxref("String.prototype.matchAll()")}}

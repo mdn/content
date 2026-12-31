@@ -134,13 +134,21 @@ btn.addEventListener("click", () => {
 });
 ```
 
-{{EmbedLiveSample("Use as the value of offset-path", "100%", 350)}}
+{{EmbedLiveSample("using_a_path_function_as_an_offset-path_value", "100%", 350)}}
 
 ### Modify the value of the SVG path d attribute
 
 The `path()` can be used to modify the value of the SVG [`d` attribute](/en-US/docs/Web/SVG/Reference/Attribute/d), which can also be set to `none` in your CSS.
 
 The "V" symbol will flip vertically when you hover over it, if `d` is supported as a CSS property.
+
+#### HTML
+
+```html
+<svg id="svg_css_ex1" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <path fill="none" stroke="red" d="M20,20 L50,80 L80,20" />
+</svg>
+```
 
 #### CSS
 
@@ -157,14 +165,6 @@ svg {
 }
 ```
 
-#### HTML
-
-```html
-<svg id="svg_css_ex1" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <path fill="none" stroke="red" d="M20,20 L50,80 L80,20" />
-</svg>
-```
-
 #### Result
 
 {{EmbedLiveSample('Modify the value of the SVG path d attribute', '100%', 200)}}
@@ -179,7 +179,7 @@ svg {
 
 ## See also
 
-- {{cssxref("shape-outside")}}
+- {{cssxref("border-shape")}}, {{cssxref("shape-outside")}}
 - [CSS shapes](/en-US/docs/Web/CSS/Guides/Shapes) module
 - [Overview of CSS shapes](/en-US/docs/Web/CSS/Guides/Shapes/Overview)
 - [The SVG `path` syntax: an illustrated guide](https://css-tricks.com/svg-path-syntax-illustrated-guide/) via CSS-tricks (2021)

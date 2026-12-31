@@ -202,7 +202,7 @@ Foo.name; // "Foo"
 
 ### Symbol as function name
 
-If a {{jsxref("Symbol")}} is used a function name and the symbol has a description, the method's name is the description in square brackets.
+If a {{jsxref("Symbol")}} is used as a function name and the symbol has a description, the method's name is the description in square brackets. If the symbol has no description, the name is an empty string.
 
 ```js
 const sym1 = Symbol("foo");
@@ -214,7 +214,7 @@ const o = {
 };
 
 o[sym1].name; // "[foo]"
-o[sym2].name; // "[]"
+o[sym2].name; // ""
 ```
 
 ### Private fields and methods
@@ -325,6 +325,6 @@ In the uncompressed version, the program runs into the truthy branch and logs "'
 
 ## See also
 
-- [Polyfill for `Function: name` in `core-js`](https://github.com/zloirock/core-js#ecmascript-function)
+- [Polyfill for `Function: name` in `core-js`](https://core-js.io/docs/features/ecmascript/function)
 - [es-shims polyfill of `Function.prototype.name`](https://www.npmjs.com/package/function.prototype.name)
 - {{jsxref("Function")}}

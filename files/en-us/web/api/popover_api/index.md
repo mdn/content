@@ -36,6 +36,8 @@ You can create popovers in multiple ways:
 
 The Popover API also provides events to react to a popover being toggled and CSS features to aid in styling popovers. See [Using the popover API](/en-US/docs/Web/API/Popover_API/Using) for a detailed guide to the API.
 
+From an accessibility perspective, connecting a button to a popover with `popovertarget` automatically handles keyboard focus order, exposes expanded/collapsed state, and (when needed) links the invoker to the open popover. However, `popover` itself does not confer a widget role — authors are still responsible for choosing an appropriate semantic HTML element or ARIA role for the popover's content. See [Popover accessibility features](/en-US/docs/Web/API/Popover_API/Using#popover_accessibility_features) for details.
+
 A related feature — **interest invokers** — can be used to show popovers on hover/focus, without requiring JavaScript. Check out [Using interest invokers](/en-US/docs/Web/API/Popover_API/Using_interest_invokers) to learn more.
 
 ## HTML attributes
@@ -69,6 +71,15 @@ A related feature — **interest invokers** — can be used to show popovers on 
 
 ## Extensions to other interfaces
 
+### Instance methods
+
+- {{domxref("HTMLElement.hidePopover()")}}
+  - : Hides a popover element by removing it from the top layer and styling it with `display: none`.
+- {{domxref("HTMLElement.showPopover()")}}
+  - : Shows a popover element by adding it to the top layer.
+- {{domxref("HTMLElement.togglePopover()")}}
+  - : Toggles a popover element between the showing and hidden states.
+
 ### Instance properties
 
 - {{domxref("HTMLButtonElement.interestForElement", "interestForElement")}} {{experimental_inline}}
@@ -79,15 +90,6 @@ A related feature — **interest invokers** — can be used to show popovers on 
   - : Gets and sets the popover element being controlled by the control button. The JavaScript equivalent of the [`popovertarget`](/en-US/docs/Web/HTML/Reference/Elements/button#popovertarget) HTML attribute.
 - {{domxref("HTMLButtonElement.popoverTargetAction")}} and {{domxref("HTMLInputElement.popoverTargetAction")}}
   - : Gets and sets the action to be performed (`"hide"`, `"show"`, or `"toggle"`) on the popover element being controlled by the control button. Reflects the value of the [`popovertargetaction`](/en-US/docs/Web/HTML/Reference/Elements/button#popovertargetaction) HTML attribute.
-
-### Instance methods
-
-- {{domxref("HTMLElement.hidePopover()")}}
-  - : Hides a popover element by removing it from the top layer and styling it with `display: none`.
-- {{domxref("HTMLElement.showPopover()")}}
-  - : Shows a popover element by adding it to the top layer.
-- {{domxref("HTMLElement.togglePopover()")}}
-  - : Toggles a popover element between the showing and hidden states.
 
 ### Events
 

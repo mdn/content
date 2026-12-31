@@ -47,7 +47,9 @@ A {{jsxref("Promise")}} that resolves to a {{domxref("Response")}} object.
 - `AbortError` {{domxref("DOMException")}}
   - : The request was aborted due to a call to the {{domxref("AbortController")}} {{domxref("AbortController.abort", "abort()")}} method.
 - `NotAllowedError` {{domxref("DOMException")}}
-  - : Thrown if use of the [Topics API](/en-US/docs/Web/API/Topics_API) is specifically disallowed by a {{httpheader('Permissions-Policy/browsing-topics','browsing-topics')}} [Permissions Policy](/en-US/docs/Web/HTTP/Guides/Permissions_Policy), and a `fetch()` request was made with `browsingTopics: true`.
+  - : Use of the [Private State Token API](/en-US/docs/Web/API/Private_State_Token_API) operations is specifically disallowed by a {{httpheader('Permissions-Policy/private-state-token-issuance','private-state-token-issuance')}} or {{httpheader('Permissions-Policy/private-state-token-redemption','private-state-token-redemption')}} [Permissions Policy](/en-US/docs/Web/HTTP/Guides/Permissions_Policy), and the `privateToken` option is specified, including a disallowed `privateToken.operation` type.
+- `TimeoutError` {{domxref("DOMException")}}
+  - : The request was aborted because the timeout of a signal created using {{domxref("AbortSignal.timeout_static", "AbortSignal.timeout()")}} elapsed.
 - {{jsxref("TypeError")}}
   - : An error when the fetch operation could not be performed.
     See {{domxref("Window.fetch()")}} exceptions for a list of reasons why this error can occur.

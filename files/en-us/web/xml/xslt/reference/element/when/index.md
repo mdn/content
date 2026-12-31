@@ -2,6 +2,8 @@
 title: <xsl:when>
 slug: Web/XML/XSLT/Reference/Element/when
 page-type: xslt-element
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

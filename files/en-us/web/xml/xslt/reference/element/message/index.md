@@ -2,6 +2,8 @@
 title: <xsl:message>
 slug: Web/XML/XSLT/Reference/Element/message
 page-type: xslt-element
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

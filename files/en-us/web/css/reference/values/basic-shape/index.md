@@ -7,7 +7,7 @@ browser-compat: css.types.basic-shape
 sidebar: cssref
 ---
 
-The **`<basic-shape>`** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) represents a shape used in the {{cssxref("clip-path")}}, {{cssxref("shape-outside")}}, and {{cssxref("offset-path")}} properties.
+The **`<basic-shape>`** [CSS](/en-US/docs/Web/CSS) [data type](/en-US/docs/Web/CSS/Reference/Values/Data_types) represents a shape.
 
 {{InteractiveExample("CSS Demo: &lt;basic-shape&gt;")}}
 
@@ -60,9 +60,49 @@ clip-path: path("M 50,245 A 160,160 0,0,1 360,120 z");
 }
 ```
 
+## Associated properties
+
+This data type is accepted in the value of the following CSS properties:
+
+- {{cssxref("border-shape")}}
+- {{cssxref("clip-path")}}
+- {{cssxref("offset")}}
+- {{cssxref("offset-path")}}
+- {{cssxref("shape-outside")}}
+
 ## Syntax
 
-The `<basic-shape>` data type is used to create basic shapes including rectangles by [container inset](#syntax_for_rectangles_by_container_insets), by [coordinate distance](#syntax_for_rectangles_by_distance), or by [set dimensions](#syntax_for_rectangles_with_dimensions), [circles](#syntax_for_circles), [ellipses](#syntax_for_ellipses), [polygons](#syntax_for_polygons), [paths](#syntax_for_paths), and [author created shapes](#syntax_for_shapes). These basic shapes are defined using one `<basic_shape>` CSS functions, with each value requiring a parameter that follows the shape's function-specific syntax.
+```plain
+<basic-shape> = <basic-shape-rect> | <circle()> | <ellipse()> |  <polygon()> | <path()> | <shape()>
+```
+
+### Values
+
+The `<basic-shape>` data type is defined using a data type or function chosen from the following list:
+
+- `<basic-shape-rect>`
+  - : One of three rectangle functions: {{cssxref("basic-shape/inset","inset()")}}, {{cssxref("basic-shape/rect","rect()")}}, or {{cssxref("basic-shape/xywh","xywh()")}}.
+
+- {{cssxref("basic-shape/circle","circle()")}}
+  - : A circle specified as a `<radial-size>` defining the circle's radius and an optional `<position>` defining the center of the circle.
+
+- {{cssxref("basic-shape/ellipse","ellipse()")}}
+  - : An ellipse specified by two `<radial-size>` values defining the horizontal and vertical radii and an optional `<position>` defining the center of the ellipse.
+
+- {{cssxref("basic-shape/polygon","polygon()")}}
+  - : A polygon specified by a set of comma-separated coordinate pairs, optionally preceded by a {{SVGAttr("fill-rule")}}, a corner-rounding parameter, or both.
+
+- {{cssxref("basic-shape/path","path()")}}
+  - : A custom shape specified by a quoted SVG path definition, optionally preceded by a {{SVGAttr("fill-rule")}}.
+
+- {{cssxref("basic-shape/shape","shape()")}}
+  - : A custom shape starting `from` a coordinate pair, followed by a series of shape commands, optionally preceded by a {{SVGAttr("fill-rule")}}.
+
+## Description
+
+The `<basic-shape>` data type is used to create basic shapes including rectangles (by [container inset](#syntax_for_rectangles_by_container_insets), [coordinate distance](#syntax_for_rectangles_by_distance), or [set dimensions](#syntax_for_rectangles_with_dimensions)), [circles](#syntax_for_circles), [ellipses](#syntax_for_ellipses), [polygons](#syntax_for_polygons), [paths](#syntax_for_paths), and [author created shapes](#syntax_for_shapes). The basic shapes are defined using `<basic-shape>` CSS functions, with each function requiring a parameter that follows the shape's function-specific syntax.
+
+When using this data type to define shapes, the reference box is defined by each property that uses `<basic-shape>` values. The coordinate system for the shape has its origin at the top-left corner of the reference box with the x-axis running to the right and the y-axis running downwards. All the lengths expressed in percentages are resolved from the used dimensions of the reference box.
 
 ### Common parameters
 
@@ -72,9 +112,10 @@ The parameters common across the syntax of some basic shape functions include:
   - : Defines rounded corners for [rectangles by container insets](#syntax_for_rectangles_by_container_insets), [rectangles by distance](#syntax_for_rectangles_by_distance), and [rectangles with dimensions](#syntax_for_rectangles_with_dimensions) using the same syntax as the CSS {{cssxref("border-radius")}} shorthand property.
 
 - `<shape-radius>`
-  - : Defines the radius for a [circle](#syntax_for_circles) or an [ellipse](#syntax_for_ellipses). Valid values include {{cssxref("length")}}, {{cssxref("percentage")}}, `closest-side` (the default), and `farthest-side`. Negative values are invalid.
+  - : Defines the radius for a [circle](#syntax_for_circles) or an [ellipse](#syntax_for_ellipses). Valid values include {{cssxref("length")}}, {{cssxref("percentage")}}, `closest-side` (the default), `farthest-side`, `closest-corner`, and `farthest-corner`. Negative values are invalid.
 
     The `closest-side` keyword value uses the length from the center of the shape to the closest side of the reference box to create the radius length. The `farthest-side` keyword value uses the length from the center of the shape to the farthest side of the reference box.
+    Similarly, the `closest-corner` and `farthest-corner` use the length from the center of the shape to the closest and farthest corners, respectively.
 
 - `<position>`
   - : Defines the center {{cssxref("&lt;position&gt;")}} of a [circle](#syntax_for_circles) or an [ellipse](#syntax_for_ellipses). It defaults to `center` if omitted.
@@ -143,13 +184,18 @@ The `<shape-radius>` arguments represent _rx_ and _ry_, the x-axis and y-axis ra
 
 ### Syntax for polygons
 
-The {{cssxref("basic-shape/polygon","polygon()")}} function defines a polygon using an SVG {{SVGAttr("fill-rule")}} and a set of coordinates.
+The {{cssxref("basic-shape/polygon","polygon()")}} function defines a polygon using a set of comma-separated coordinate pairs, optionally preceded by an SVG {{SVGAttr("fill-rule")}}, a corner-rounding parameter, or both.
 
 ```plain
-polygon( <'fill-rule'>? , [ <length-percentage> <length-percentage> ]# )
+polygon( <'fill-rule'>? [ round <length> ]? , [ <length-percentage> <length-percentage> ]# )
 ```
 
-The function takes a list of comma-separated coordinate pairs, each consisting of two space-separated `<length-percentage>` values as the _xi_ and _yi_ pair. These values represent the x and y axis coordinates of the polygon at position _i_ (the vertex point where two lines meet).
+The optional first parameter can contain one or both of the following, separated by a space:
+
+- An SVG {{SVGAttr("fill-rule")}} value, either `nonzero` or `evenodd`, specifying the algorithm used to fill the polygon shape.
+- The keyword [`round`](/en-US/docs/Web/CSS/Reference/Values/basic-shape/polygon#round_length) followed by a {{cssxref("length")}} value, separated by a space. This specifies that the polygon should have rounded corners, with the `<length>` specifying the corner radius.
+
+Each coordinate pair consists of two space-separated `<length-percentage>` values. These values represent the x- and y-axis coordinates of a polygon vertex.
 
 ### Syntax for paths
 
@@ -171,7 +217,7 @@ shape( <'fill-rule'>? from <coordinate-pair> , <shape-command># )
 
 The `from <coordinate-pair>` parameter represents the starting point for the first shape command, and `<shape-command>` defines one or more shape commands, which are similar to the [SVG path commands](/en-US/docs/Web/SVG/Reference/Attribute/d#path_commands). The `shape()` function is not a valid {{cssxref("shape-outside")}} property value.
 
-## Description
+### Reference box
 
 When creating a shape, the reference box is defined by the property that uses `<basic-shape>` values. The coordinate system for the shape has its origin at the top-left corner of the element's margin box by default, with the x-axis running to the right and the y-axis running downwards. All the lengths expressed in percentages are resolved from the dimensions of the reference box.
 
@@ -287,7 +333,7 @@ div {
 
 ## See also
 
-- Properties that use this data type: {{cssxref("clip-path")}}, {{cssxref("offset-path")}}, {{cssxref("shape-outside")}}
+- Properties that use this data type: {{cssxref("border-shape")}}, {{cssxref("clip-path")}}, {{cssxref("offset-path")}}, {{cssxref("shape-outside")}}
 - SVG shape elements: {{SVGElement("circle")}}, {{SVGElement("ellipse")}}, {{SVGElement("line")}}, {{SVGElement("polygon")}}, {{SVGElement("polyline")}}, {{SVGElement("rect")}}
 - [Overview of CSS shapes](/en-US/docs/Web/CSS/Guides/Shapes/Overview)
 - [CSS shapes](/en-US/docs/Web/CSS/Guides/Shapes) module

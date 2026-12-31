@@ -3,12 +3,10 @@ title: "AudioWorklet: port"
 short-title: port
 slug: Web/API/AudioWorklet/port
 page-type: web-api-instance-property
-status:
-  - experimental
 browser-compat: api.AudioWorklet.port
 ---
 
-{{APIRef("Web Audio API")}}{{SeeCompatTable}}
+{{APIRef("Web Audio API")}}
 
 The **`port`** read-only property of the {{domxref("AudioWorklet")}} interface returns a {{domxref("MessagePort")}} object that can be used to send and receive messages between the main thread and the associated {{domxref("AudioWorkletGlobalScope")}}.
 
@@ -55,4 +53,4 @@ context.audioWorklet.port.postMessage({
 - {{domxref("AudioWorkletGlobalScope")}} — the global execution context of an `AudioWorklet`
 - [Web Audio API](/en-US/docs/Web/API/Web_Audio_API)
 - [Using the Web Audio API](/en-US/docs/Web/API/Web_Audio_API/Using_Web_Audio_API)
-- [Using AudioWorklet](/en-US/docs/Web/API/Web_Audio_API/Using_AudioWorklet)
+- [Background audio processing using AudioWorklet](/en-US/docs/Web/API/Web_Audio_API/Using_AudioWorklet)

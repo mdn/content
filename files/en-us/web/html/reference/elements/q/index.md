@@ -39,15 +39,15 @@ This element includes the [global attributes](/en-US/docs/Web/HTML/Reference/Glo
 ```html
 <p>
   According to Mozilla's website,
-  <q cite="https://www.mozilla.org/en-US/about/history/details/">
-    Firefox 1.0 was released in 2004 and became a big success.
-  </q>
+  <q cite="https://www.mozilla.org/en-US/about/history/details/"
+    >Firefox 1.0 was released in 2004 and became a big success.</q
+  >
 </p>
 ```
 
 ### Result
 
-{{EmbedLiveSample('Example')}}
+{{EmbedLiveSample('examples')}}
 
 ## Technical summary
 
@@ -122,3 +122,4 @@ This element includes the [global attributes](/en-US/docs/Web/HTML/Reference/Glo
 
 - The {{HTMLElement("blockquote")}} element for long quotations.
 - The {{HTMLElement("cite")}} element for source citations.
+- The CSS {{cssxref("quotes")}} property to specify quotation marks.

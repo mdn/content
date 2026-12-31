@@ -9,7 +9,7 @@ browser-compat: api.Performance
 
 The **`Performance`** interface provides access to performance-related information for the current page.
 
-Performance entries are specific to each execution context. You can access performance information for code running in a window via {{domxref("Window.performance")}}, and for code running in a worker via {{domxref("WorkerGlobalScope.performance")}}.
+Performance entries are specific to each execution context. You can access performance information for code running in a window via {{domxref("Window.performance")}}, and for code running in a worker via {{domxref("WorkerGlobalScope.performance")}}. Code running in an audio worklet uses {{domxref("AudioWorkletGlobalScope.performance")}} instead. This returns a {{domxref("WorkletPerformance")}} object, which provides only the {{domxref("WorkletPerformance.now()", "now()")}} method.
 
 {{InheritanceDiagram}}
 
@@ -57,7 +57,7 @@ _The `Performance` interface doesn't inherit any methods._
 - {{domxref("Performance.setResourceTimingBufferSize()")}}
   - : Sets the browser's resource timing buffer size to the specified number of `"resource"` {{domxref("PerformanceEntry.entryType","type")}} {{domxref("PerformanceEntry")}} objects.
 - {{domxref("Performance.toJSON()")}}
-  - : Returns a JSON representation of the `Performance` object.
+  - : Returns a JSON-serializable plain object representing the `Performance` object. Automatically called by {{jsxref("JSON.stringify()")}}.
 
 ## Events
 

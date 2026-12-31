@@ -39,6 +39,15 @@ const locale = new Intl.Locale("en-Latn-US", { language: "es" });
 console.log(locale.language); // "es"
 ```
 
+### Canonicalization modifying the language
+
+The Congo Swahili language tag, `swc`, is canonicalized to `sw-CD`.
+
+```js
+const locale = new Intl.Locale("swc");
+console.log(locale.language); // "sw"
+```
+
 ## Specifications
 
 {{Specifications}}

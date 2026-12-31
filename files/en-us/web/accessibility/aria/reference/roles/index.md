@@ -50,6 +50,8 @@ For most document structure roles, semantic HTML equivalent elements are availab
 - [`row`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/row_role) (use the {{HTMLElement('tr')}} with {{HTMLElement('table')}})
 - [`rowgroup`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/rowgroup_role) (use {{HTMLElement('thead')}}, {{HTMLElement('tfoot')}} and {{HTMLElement('tbody')}})
 - [`rowheader`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/rowheader_role) (use `{{HTMLElement('th','&lt;th scope="row">')}}`)
+- [`sectionfooter`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/sectionfooter_role) (use {{HTMLElement('footer')}} inside a section)
+- [`sectionheader`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/sectionheader_role) (use {{HTMLElement('header')}} inside a section)
 - [`separator`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/separator_role) (use {{HTMLElement('hr')}} if it doesn't have focus)
 - [`table`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/table_role) (use {{HTMLElement('table')}})
 - [`term`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/term_role) (use {{HTMLElement('dfn')}})
@@ -70,6 +72,12 @@ These are included for completeness, but in most cases are rarely, if ever, usef
 - [`subscript`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
 - [`superscript`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
 - [`time`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
+
+Graphics roles are defined in the [WAI-ARIA Graphics Module](https://w3c.github.io/graphics-aria/) and are used to define the structure and semantic meaning of graphical content. They are subclasses of the `document`, `group`, and `img` roles.
+
+- [`graphics-document`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/graphics-document_role)
+- [`graphics-object`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/graphics-object_role)
+- [`graphics-symbol`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/graphics-symbol_role)
 
 ### 2. Widget roles
 

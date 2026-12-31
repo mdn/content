@@ -76,7 +76,7 @@ if ("currentCSSZoom" in Element.prototype) {
   const child1 = document.querySelector("#child1");
   log(`child1 (zoom: 2). currentCSSZoom: ${child1.currentCSSZoom}`);
   const child2 = document.querySelector("#child2");
-  log(`child2 (zoom: 2). currentCSSZoom: ${child2.currentCSSZoom}`);
+  log(`child2 (zoom: 3). currentCSSZoom: ${child2.currentCSSZoom}`);
   const child3Rendered = document.querySelector("#child3-rendered");
   log(
     `child3-rendered (unzoomed). currentCSSZoom: ${child3Rendered.currentCSSZoom}`,

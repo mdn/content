@@ -2,6 +2,8 @@
 title: <xsl:include>
 slug: Web/XML/XSLT/Reference/Element/include
 page-type: xslt-element
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

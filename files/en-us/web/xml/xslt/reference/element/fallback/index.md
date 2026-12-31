@@ -2,6 +2,8 @@
 title: <xsl:fallback>
 slug: Web/XML/XSLT/Reference/Element/fallback
 page-type: xslt-element
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

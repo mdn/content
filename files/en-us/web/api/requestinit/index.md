@@ -25,7 +25,7 @@ You can also construct a `Request` with a `RequestInit`, and pass the `Request` 
     See the [Attribution Reporting API](/en-US/docs/Web/API/Attribution_Reporting_API) for more details.
 
 - `body` {{optional_inline}}
-  - : The request body contains content to send to the server, for example in a {{httpmethod("POST")}} or {{httpmethod("PUT")}} request. It is specified as an instance of any of the following types:
+  - : The request body contains content to send to the server, for example in a {{httpmethod("POST")}} or {{httpmethod("PUT")}} request (requests that use the `GET` or `HEAD` method can't have a body). It is specified as an instance of any of the following types:
     - a string
     - {{jsxref("ArrayBuffer")}}
     - {{domxref("Blob")}}
@@ -36,12 +36,14 @@ You can also construct a `Request` with a `RequestInit`, and pass the `Request` 
     - {{domxref("URLSearchParams")}}
     - {{domxref("ReadableStream")}}
 
+    Other objects are converted to strings using their `toString()` method. To send a JavaScript object as JSON, convert it with {{jsxref("JSON.stringify()")}} first, and set the {{httpheader("Content-Type")}} header to `application/json`.
+
+    If the body is a {{domxref("ReadableStream")}}, you must also set the [`duplex`](#duplex) option to `"half"`. See [Streaming the request body](/en-US/docs/Web/API/Fetch_API/Using_Fetch#streaming_the_request_body) for other restrictions.
+
     See [Setting a body](/en-US/docs/Web/API/Fetch_API/Using_Fetch#setting_a_body) for more details.
 
 - `browsingTopics` {{optional_inline}} {{deprecated_inline}}
   - : A boolean specifying that the selected topics for the current user should be sent in a {{httpheader("Sec-Browsing-Topics")}} header with the associated request.
-
-    See [Using the Topics API](/en-US/docs/Web/API/Topics_API/Using) for more details.
 
 - `cache` {{optional_inline}}
   - : The [cache mode](/en-US/docs/Web/API/Request/cache) you want to use for the request. This may be any one of the following values:
@@ -214,6 +216,17 @@ You can also construct a `Request` with a `RequestInit`, and pass the `Request` 
   - : A string that sets a policy for the {{httpheader("Referer")}} header. The syntax and semantics of this option are exactly the same as for the {{httpheader("Referrer-Policy")}} header.
 - `signal` {{optional_inline}}
   - : An {{domxref("AbortSignal")}}. If this option is set, the request can be canceled by calling {{domxref("AbortController.abort()", "abort()")}} on the corresponding `AbortController`.
+- `targetAddressSpace` {{optional_inline}}
+  - : An enumerated value that specifies whether the request is intended to be a loopback, local, or public request. This controls how the user agent will handle mixed-content.
+    Valid values are:
+    - `local`
+      - : The request is to a local address, which is only accessible on the local network; its target will differ on different networks. For example, `192.168.0.1`.
+    - `loopback`
+      - : The request is to a loopback address, which is only accessible on the local device; its target will differ on every device. For example, `127.0.0.1`, which is generally known as `localhost`.
+    - `public`
+      - : The request is to an address available from anywhere on the internet; its target is the same for all devices globally.
+
+    See [Local Network Access](/en-US/docs/Web/Security/Defenses/Local_network_access) for more information.
 
 ## Examples
 

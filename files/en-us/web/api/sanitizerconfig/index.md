@@ -9,7 +9,7 @@ browser-compat:
 
 {{APIRef("HTML Sanitizer API")}}
 
-The **`SanitizerConfig`** dictionary of the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API) specifies what elements, attributes and comments are allowed or should be removed when inserting strings of HTML into an {{domxref("Element")}} or {{domxref("ShadowRoot")}}, or when parsing an HTML string into a {{domxref("Document")}}.
+The **`SanitizerConfig`** dictionary of the [HTML Sanitizer API](/en-US/docs/Web/API/HTML_Sanitizer_API) specifies what elements, attributes, comments, and processing instructions are allowed or should be removed when inserting strings of HTML into an {{domxref("Element")}} or {{domxref("ShadowRoot")}}, or when parsing an HTML string into a {{domxref("Document")}}.
 
 Note that normally {{domxref("Sanitizer")}} instances are used instead of `SanitizerConfig` objects, as they are more efficient to share and modify.
 
@@ -81,6 +81,9 @@ Note that normally {{domxref("Sanitizer")}} instances are used instead of `Sanit
     - `namespace` {{optional_inline}}
       - : A string containing the namespace of the attribute, which defaults to `null`.
 
+- `processingInstructions`
+  - : An array indicating the {{glossary("processing instruction")}} to allow when sanitizing HTML.
+
 - `comments`
   - : `true` if comments are allowed, and `false` if they are to be removed.
 - `dataAttributes`
@@ -89,7 +92,7 @@ Note that normally {{domxref("Sanitizer")}} instances are used instead of `Sanit
 
 ## Description
 
-A **`SanitizerConfig`** specifies what elements, attributes and comments are allowed or should be removed when inserting strings of HTML into an {{domxref("Element")}} or {{domxref("ShadowRoot")}}, or when parsing an HTML string into a {{domxref("Document")}}.
+A **`SanitizerConfig`** specifies what elements, attributes, comments, and processing instructions are allowed or should be removed when inserting strings of HTML into an {{domxref("Element")}} or {{domxref("ShadowRoot")}}, or when parsing an HTML string into a {{domxref("Document")}}.
 
 An instance of this type can be passed to the {{domxref("Sanitizer.Sanitizer", "Sanitizer()")}} constructor to configure a {{domxref("Sanitizer")}}, and is returned by {{domxref('Sanitizer.get()')}}.
 It can also be passed as the `option.sanitizer` parameter when calling the [sanitization methods](/en-US/docs/Web/API/HTML_Sanitizer_API#sanitization_methods):
@@ -127,7 +130,7 @@ The empty object `{}` is a valid configuration.
 
 > [!NOTE]
 > The conditions above are from the perspective of a web developer.
-> The [validity check defined in the specification](https://wicg.github.io/sanitizer-api/#sanitizerconfig-valid) is slightly different because it is executed after canonicalization of the configuration, such as adding `removeElements` when both are missing, and adding default namespaces.
+> The [validity check defined in the specification](https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#dom-sanitizerconfig-valid) is slightly different because it is executed after canonicalization of the configuration, such as adding `removeElements` when both are missing, and adding default namespaces.
 
 ### Allow and remove configurations
 
@@ -148,6 +151,7 @@ const sanitizer = new Sanitizer({
   elements: ["div", "p", "script"],
   attributes: ["id"],
   replaceWithChildrenElements: ["b"],
+  processingInstructions: ["start", "end", "marker"],
   comments: true,
   dataAttributes: false,
 });

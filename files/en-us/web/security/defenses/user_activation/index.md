@@ -9,14 +9,14 @@ To ensure applications are unable to abuse APIs that can create a bad user exper
 Browsers limit access to sensitive APIs like popups, fullscreen, or vibration APIs to active user interactions to prevent malicious scripts from abusing these features.
 This page lists web platform features available only after user activation.
 
-A user activation either implies that the user is currently interacting with the page, or has completed an interaction since page load.
+A user activation implies either that the user is currently interacting with the page or that they have interacted with it at some point (or, in the case of sticky activation, with a previous page on the same origin).
 Typically, this is a click on a button or some other interaction with the UI.
 
 More precisely, an _activation triggering input event_ is an event which:
 
 - has the [`isTrusted`](/en-US/docs/Web/API/Event/isTrusted) attribute set to `true`, and
 - is one of the following types:
-  - [`keydown`](/en-US/docs/Web/API/Element/keydown_event) (except for the <kbd>Esc</kbd> key, browser-reserved shortcuts, and certain keys that do not produce user activation, which vary by keyboard, such as <kbd>Caps Lock</kbd>, <kbd>Num Lock</kbd>, and <kbd>Print Screen</kbd>. The behavior may vary by browser.
+  - [`keydown`](/en-US/docs/Web/API/Element/keydown_event) (except for the <kbd>Esc</kbd> key, browser-reserved shortcuts, and certain keys that do not produce user activation, which vary by keyboard, such as <kbd>Caps Lock</kbd>, <kbd>Num Lock</kbd>, and <kbd>Print Screen</kbd>. The behavior may vary by browser.)
 
   - [`mousedown`](/en-US/docs/Web/API/Element/mousedown_event)
   - [`pointerdown`](/en-US/docs/Web/API/Element/pointerdown_event) (if `pointerType` is "mouse")
@@ -56,6 +56,7 @@ APIs that require transient activation (list is not exhaustive):
 - {{domxref("HTMLVideoElement.requestPictureInPicture()")}}
 - {{domxref("IdleDetector/requestPermission_static", "IdleDetector.requestPermission()")}}
 - {{domxref("Keyboard.lock()")}}
+- {{domxref("LanguageModel.create_static", "LanguageModel.create()")}}
 - {{domxref("MediaDevices.getDisplayMedia()")}}
 - `MediaDevices.getViewportMedia()`
 - {{domxref("MediaDevices.selectAudioOutput()")}}
@@ -79,6 +80,7 @@ APIs that require transient activation (list is not exhaustive):
 
 {{Glossary("Sticky activation")}} is a window state that indicates a user has at some time in the session pressed a button, used a menu, or performed some other user interaction.
 It is not reset after it has been set initially (unlike transient activation).
+The activation can also be carried over from the previous page in the same tab or frame, if that page was on the same {{Glossary("Origin", "origin")}} and had sticky activation.
 
 APIs that require sticky activation (not exhaustive):
 

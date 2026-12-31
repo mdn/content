@@ -52,6 +52,10 @@ header > time {
 }
 ```
 
+## Attributes
+
+This element only includes the [global attributes](/en-US/docs/Web/HTML/Reference/Global_attributes).
+
 ## Usage notes
 
 When not nested within [sectioning content](/en-US/docs/Web/HTML/Guides/Content_categories#sectioning_content), {{htmlelement("main")}}, or an element with the same ARIA role as these elements' implicit ARIA role, then the `<header>` element has an identical meaning to the site-wide [`banner`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/banner_role) landmark role. It defines a global site header, which usually includes a logo, company name, search feature, and possibly the global navigation or a slogan. It is generally located at the top of the page.
@@ -62,15 +66,13 @@ Otherwise, when nested within said elements, it loses its landmark status and re
 
 The `<header>` element originally existed at the very beginning of HTML for headings. It is seen in [the very first website](https://info.cern.ch/). At some point, headings became [`<h1>` through `<h6>`](/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements), allowing `<header>` to be free to fill a different role.
 
-## Attributes
-
-This element only includes the [global attributes](/en-US/docs/Web/HTML/Reference/Global_attributes).
-
 ## Accessibility
 
 The `<header>` element defines a [`banner`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/banner_role) landmark when its context is the {{HTMLElement('body')}} element.
 
-When placed inside an {{HTMLElement('article')}}, {{HTMLElement('main')}}, {{HTMLElement('section')}}, {{HTMLElement('nav')}}, {{HTMLElement('aside')}}, or an element with the same ARIA role as these elements' implicit ARIA role, the `<header>` element has the [`generic`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/generic_role) role instead, and is no longer considered a landmark. In this case, it cannot be labeled with [`aria-label`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) or [`aria-labelledby`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby).
+When placed inside the {{HTMLElement('main')}} element, a sectioning element such as {{HTMLElement('article')}}, {{HTMLElement('section')}}, {{HTMLElement('nav')}}, or {{HTMLElement('aside')}}, or an element with the same ARIA role as these elements' implicit ARIA role, the `<header>` element has the [`sectionheader`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/sectionheader_role) role instead, and is no longer considered a landmark. In this case, it can be labeled with [`aria-label`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) or [`aria-labelledby`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby).
+
+Browsers and assistive technologies may not expose the `sectionheader` role of a `<header>` that has no accessible name, isn't focusable, and has no other global ARIA attributes.
 
 ## Examples
 
@@ -158,8 +160,8 @@ When placed inside an {{HTMLElement('article')}}, {{HTMLElement('main')}}, {{HTM
       <td>
         <a href="/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/banner_role">banner</a
         >, or
-        <a href="/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/generic_role"
-          >generic</a
+        <a href="/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/sectionheader_role"
+          >sectionheader</a
         >
         if a descendant of an
         <code><a href="/en-US/docs/Web/HTML/Reference/Elements/article">article</a></code

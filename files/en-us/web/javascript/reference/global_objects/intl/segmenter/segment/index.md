@@ -21,7 +21,7 @@ const graphemeSegments = segmenterFrGrapheme.segment(string1);
 
 console.log(Array.from(graphemeSegments)[0]);
 // Expected output:
-// Object {segment: 'Q', index: 0, input: 'Que ma joie demeure'}
+// Object { segment: "Q", index: 0, input: "Que ma joie demeure" }
 ```
 
 ## Syntax

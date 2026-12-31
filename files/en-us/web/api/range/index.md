@@ -7,11 +7,7 @@ browser-compat: api.Range
 
 {{APIRef("DOM")}}
 
-The **`Range`** interface represents a fragment of a document that can contain nodes and parts of text nodes.
-
-A range can be created by using the {{ domxref("Document.createRange()") }} method. Range objects can also be retrieved by using the {{ domxref("Selection/getRangeAt", "getRangeAt()") }} method of the {{ domxref("Selection") }} object or the {{domxref("Document/caretRangeFromPoint", "caretRangeFromPoint()")}} method of the {{domxref("Document")}} object.
-
-There also is the {{domxref("Range.Range()", "Range()")}} constructor available.
+The **`Range`** interface of the [DOM](/en-US/docs/Web/API/Document_Object_Model) represents a range of content in a document. The browser adjusts a range's start and end as the DOM changes, so that it stays matched to the content.
 
 {{InheritanceDiagram}}
 
@@ -82,6 +78,16 @@ _There are no inherited methods._
 - {{ domxref("Range.toString()")}}
   - : Returns the text of the `Range`.
 
+## Description
+
+A range can start and end inside text nodes, so it can contain parts of text nodes as well as whole nodes.
+
+You can create a range with the {{domxref("Range.Range()", "Range()")}} constructor or the {{domxref("Document.createRange()")}} method. You can also get ranges from the {{domxref("Selection/getRangeAt", "getRangeAt()")}} method of the {{domxref("Selection")}} object or the {{domxref("Document/caretRangeFromPoint", "caretRangeFromPoint()")}} method of the {{domxref("Document")}} object.
+
+Updating ranges as the DOM changes has a performance cost. If you only need to mark where some content starts and ends (for example, for a highlight) and don't need it to stay matched to the content, use a {{domxref("StaticRange")}} instead. A `StaticRange` has none of the `Range` methods, and can't be passed to methods that expect a `Range`, such as {{domxref("Selection.addRange()")}}.
+
+Ranges can be styled with the [CSS Custom Highlight API](/en-US/docs/Web/API/CSS_Custom_Highlight_API).
+
 ## Specifications
 
 {{Specifications}}
@@ -92,4 +98,6 @@ _There are no inherited methods._
 
 ## See also
 
-- [The DOM interfaces index](/en-US/docs/Web/API/Document_Object_Model)
+- {{domxref("AbstractRange")}}
+- {{domxref("StaticRange")}}
+- [CSS Custom Highlight API](/en-US/docs/Web/API/CSS_Custom_Highlight_API)

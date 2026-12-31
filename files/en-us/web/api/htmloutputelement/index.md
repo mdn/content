@@ -13,7 +13,7 @@ The **`HTMLOutputElement`** interface provides properties and methods (beyond th
 
 ## Constructor
 
-- {{domxref("HTMLOutputElement.HTMLOutputElement", "HTMLOutputElement()")}} {{experimental_inline}}
+- {{domxref("HTMLOutputElement.HTMLOutputElement", "HTMLOutputElement()")}}
   - : Creates a new `HTMLOutputElement` object.
 
 ## Instance properties

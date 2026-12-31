@@ -2,6 +2,8 @@
 title: <xsl:strip-space>
 slug: Web/XML/XSLT/Reference/Element/strip-space
 page-type: xslt-element
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 

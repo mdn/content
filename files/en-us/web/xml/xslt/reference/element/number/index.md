@@ -2,6 +2,8 @@
 title: <xsl:number>
 slug: Web/XML/XSLT/Reference/Element/number
 page-type: xslt-element
+status:
+  - deprecated
 sidebar: xmlsidebar
 ---
 
