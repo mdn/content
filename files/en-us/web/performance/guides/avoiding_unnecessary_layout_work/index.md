@@ -81,13 +81,15 @@ tiles.forEach((tile, index) => {
 });
 ```
 
-After either loop, check that all 200 tiles have the expected widths. Run this check after recording, because reading geometry can itself trigger layout:
+After either loop, check that all 200 tiles have the expected widths. The comparison allows a small tolerance for layout rounding. Run this check after recording, because reading geometry can itself trigger layout:
 
 ```js
 console.assert(
   tiles.length === 200 &&
     tiles.every(
-      (tile, index) => tile.getBoundingClientRect().width === 81 + (index % 20),
+      (tile, index) =>
+        Math.abs(tile.getBoundingClientRect().width - (81 + (index % 20))) <
+        0.1,
     ),
   "Unexpected tile widths",
 );
