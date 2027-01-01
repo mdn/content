@@ -7,7 +7,7 @@ sidebar: addonsidebar
 
 Making network requests from extension scripts is a common task. However, the behavior of these requests may not match your expectations if you've made network requests in your other web development. Differences in how browsers handle origins, permissions, cross-origin restrictions, and content security policies (CSP) across extension contexts can lead to unexpected failures or security vulnerabilities. This guide explains how network requests work in different extension contexts and how to make them safely.
 
-Extensions can use the [`fetch()`](/en-US/docs/Web/API/Fetch_API) API to send and receive data from remote servers. How a request behaves depends on where it originates: an extension page, a background script, a service worker, or a content script.
+Extensions can use the [`fetch()`](/en-US/docs/Web/API/Fetch_API) API to send and receive data from remote servers. How a request behaves depends on where it originates: an [extension content or privileged extension content](#requests_from_extension_contexts) (an extension page, a background script, or a service worker), or a [content script](#requests_from_content_scripts).
 
 ## Requests from extension contexts
 
@@ -44,7 +44,7 @@ Because an extension with host permissions can make requests to many origins (po
 
 ### MAIN world content scripts
 
-Requests initiated by MAIN world content scripts behave exactly as if the web page itself made them. This behavior includes resource path resolution, cookies, cross-origin restrictions (CORS, CORB, COOP, COEP, etc.), and the page's content security policy. The extension's host permissions do not affect these requests.
+Requests initiated by MAIN world content scripts behave exactly as if the web page itself made them. This behavior includes resource path resolution, cookies, cross-origin restrictions ([CORS](/en-US/docs/Web/HTTP/Guides/CORS), [COOP](/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Opener-Policy), [COEP](/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy), etc.), and the page's content security policy. The extension's host permissions do not affect these requests.
 
 ### ISOLATED world content scripts
 
@@ -52,10 +52,7 @@ The behavior of `fetch()` in ISOLATED world content scripts varies between brows
 
 - **Firefox (Manifest V2):** `fetch()` operates independently of the web page's CSP. It can also perform cross-origin requests when the extension has host permissions. However, CORS doesn't work in MV2 content scripts when the extension doesn't have host permissions ([Firefox bug 1605197](https://bugzil.la/1605197)).
 - **Firefox (Manifest V3):** `fetch()` behaves identically to the web page's `fetch()` and follows the page's constraints, including CSP and CORS rules, independently of the extension's host permissions.
-- **Chrome (Manifest V3):** Requests must be allowed by the browser's content security policy for isolated world scripts. Many DOM APIs are covered by the extension's CSP rather than the web page's CSP ([crbug 896041](https://crbug.com/896041)).
-
-> [!NOTE]
-> ISOLATED world content scripts don't inherit modifications made by the page to the global `fetch()` or `XMLHttpRequest` functions or their prototype chains. The browser provides a clean copy of these APIs.
+- **Chrome (Manifest V3):** Requests must be allowed by the browser's content security policy for isolated world scripts. Many DOM APIs are covered by the extension's CSP rather than the web page's CSP.
 
 See [CSP for content scripts in the Content Security Policy article](/en-US/docs/Mozilla/Add-ons/WebExtensions/Content_Security_Policy#csp_for_content_scripts) for more details.
 
@@ -82,7 +79,7 @@ Only the host portion of the [match pattern](/en-US/docs/Mozilla/Add-ons/WebExte
 Access is granted by host and scheme. If an extension wants both secure (`https:`) and non-secure (`http:`) access to a host, it must declare separate permissions for each scheme, or use a wildcard scheme (`*://www.mozilla.org/`), or the broader `<all_urls>` match pattern.
 
 > [!NOTE]
-> When using Manifest V3 in Firefox, HTTP requests from extension contexts (but not content scripts) are automatically upgraded to HTTPS. This is because the default CSP contains `upgrade-insecure-requests`. See [Default content security policy in the Content Security Policy article](/en-US/docs/Mozilla/Add-ons/WebExtensions/Content_Security_Policy#default_content_security_policy) for details.
+> When using Manifest V3 in Firefox, the default CSP contains `upgrade-insecure-requests`, meaning that HTTP requests from extension contexts (but not content scripts) are automatically upgraded to HTTPS. See [Default content security policy in the Content Security Policy article](/en-US/docs/Mozilla/Add-ons/WebExtensions/Content_Security_Policy#default_content_security_policy) for details. If you create a custom CSP, include `upgrade-insecure-requests` if you want to retain the upgrade to HTTPS behavior.
 
 ## Security considerations
 
