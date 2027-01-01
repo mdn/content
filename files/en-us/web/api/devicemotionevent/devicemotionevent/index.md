@@ -23,7 +23,7 @@ new DeviceMotionEvent(type, options)
   - : A string with the name of the event.
     It is case-sensitive and browsers always set it to `devicemotion`.
 - `options` {{Optional_Inline}}
-  - : An object that, _in addition of the properties defined in {{domxref("Event/Event", "Event()")}}_, can have the following properties:
+  - : An object that, _in addition to the properties defined in {{domxref("Event/Event", "Event()")}}_, can have the following properties:
     - `acceleration` {{Optional_Inline}}
       - : A {{domxref("DeviceMotionEventAcceleration")}} object giving the acceleration of the device on the three axes X, Y and Z. Acceleration is expressed in [m/s²](https://en.wikipedia.org/wiki/Meter_per_second_squared). If not specified, every property in the object will be `null`.
     - `accelerationIncludingGravity` {{Optional_Inline}}
