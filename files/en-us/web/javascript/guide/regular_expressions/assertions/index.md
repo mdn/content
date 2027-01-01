@@ -129,7 +129,7 @@ console.log(text.match(regexpFoxQuality));
           <a
             href="/en-US/docs/Web/JavaScript/Guide/Regular_expressions/Character_classes"
             >Character Classes</a
-          >.
+          >.<br> **Note:** Word characters are only ASCII letters, digits, and underscore (`[A-Za-z0-9_]`). Letters outside ASCII, such as `é` or Hebrew letters, are treated as non-word characters, so `/\buni/i` matches in "Réunion" and `\b` does not find word boundaries in Hebrew text. For text in other languages, use Unicode property escapes such as `\p{L}` with the `u` flag instead.
         </p>
       </td>
     </tr>
