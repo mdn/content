@@ -66,7 +66,7 @@ The `srcset` and `sizes` attributes look complicated, but they're not too hard t
 
 1. An **image filename** (`elva-fairy-480w.jpg`)
 2. A space
-3. The image's **intrinsic width in pixels** (`480w`) — note that this uses the `w` unit, not `px` as you might expect. An image's [intrinsic size](/en-US/docs/Glossary/Intrinsic_Size) is its real size, which can be found by inspecting the image file on your computer (for example, on a Mac you can select the image in Finder and press <kbd>Cmd</kbd> + <kbd>I</kbd> to bring up the info screen).
+3. A **width descriptor** (`480w`) giving the width of the source image in image pixels. The `w` suffix distinguishes it from a CSS length such as `480px`.
 
 **`sizes`** defines a set of media conditions (e.g., screen widths) and indicates what image size would be best to choose, when certain media conditions are true — these are the hints we talked about earlier. In this case, before each comma we write:
 
@@ -76,6 +76,8 @@ The `srcset` and `sizes` attributes look complicated, but they're not too hard t
 
 > [!NOTE]
 > In `sizes`, you can use any [length value](/en-US/docs/Web/CSS/Reference/Values/length). For example, rather than providing an absolute width (for example, `480px`), you can alternatively provide a width relative to the viewport (for example, `50vw`). However, you cannot use a percentage as the slot width. You may have noticed that the last slot width has no media condition (this is the default that is chosen when none of the media conditions are true). The browser ignores everything after the first matching condition, so be careful how you order the media conditions.
+
+The width descriptor describes the source file; `sizes` describes the slot in {{glossary("CSS pixel", "CSS pixels")}}. For example, if an `800w` source is selected for a `400px` slot, its effective pixel density is `2x` (800 ÷ 400), so {{domxref("HTMLImageElement.naturalWidth", "naturalWidth")}} is 400 CSS pixels, not 800 image pixels.
 
 So, with these attributes in place, the browser will:
 
