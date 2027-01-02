@@ -21,7 +21,7 @@ An {{domxref("SVGAnimatedNumber")}}.
 ```js
 const feSpotLight = document.querySelector("feSpotLight");
 const leftPosition = feSpotLight.x;
-console.log(leftPosition.baseVal.value); // the `x` value
+console.log(leftPosition.baseVal); // the `x` value
 ```
 
 ## Specifications
