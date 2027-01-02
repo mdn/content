@@ -141,7 +141,7 @@ This property is specified as one to four values from the following list:
 - `overlap-join`
   - : Specifies that the junction segment should extend across the column-rule, resolving to half the {{cssxref("column-gap")}} value plus half the used {{cssxref("column-rule-width")}} value. Resolves to `0` for cap endpoints.
 - {{cssxref("length-percentage")}}
-  - : Specifies the size of the inset. [Percentage values](#understanding_percentage_values) are relative to the crossing gap width, which is the width of the `column-gap` for segment endpoints at gap junctions and `0` for endpoints at the container's edge.
+  - : Specifies the size of the inset. [Percentage values](#percentage_values) are relative to the crossing gap width, which is the width of the `column-gap` for segment endpoints at gap junctions and `0` for endpoints at the container's edge.
 
 ## Description
 
