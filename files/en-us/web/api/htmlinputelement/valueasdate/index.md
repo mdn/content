@@ -33,7 +33,7 @@ This example demonstrates accessing the `valueAsDate` property on an `<input>` o
 We include an `<input>` of type `week`:
 
 ```html
-<label for="date">Pick a date and time:</label>
+<label for="date">Pick a week:</label>
 
 <input name="date" id="date" type="week" />
 
@@ -42,7 +42,7 @@ We include an `<input>` of type `week`:
 
 #### JavaScript
 
-When no date or time is selected, the empty input resolves to `null`. Each time a selection is made, a {{domxref("HTMLElement/change_event", "change")}} event is fired, updating the `<pre>` content showing the {{DOMXref("HTMLInputElement.value")}} of the form control compared to that value as a date.
+When no week is selected, `valueAsDate` is `null`. When the selection changes, a {{domxref("HTMLElement/change_event", "change")}} event updates the `<pre>` with the input's value and its ISO date string in UTC.
 
 ```js
 const logElement = document.getElementById("log");
@@ -51,7 +51,10 @@ const inputElement = document.getElementById("date");
 logElement.innerText = `Initial value: ${inputElement.valueAsDate}`;
 
 inputElement.addEventListener("change", () => {
-  logElement.innerText = `${inputElement.value} resolves to ${inputElement.valueAsDate}`;
+  const date = inputElement.valueAsDate;
+  logElement.innerText = date
+    ? `${inputElement.value} resolves to ${date.toISOString()}`
+    : "No week selected.";
 });
 ```
 
@@ -85,12 +88,13 @@ We include an `<input>` of type `date`:
 
 #### JavaScript
 
-When no date is selected, the empty string resolves to `null`. Each time a selection is made, a {{domxref("HTMLElement/change_event", "change")}} event is fired. We then populate the log with the date selected, formatted using the `Date` object's {{jsxref("Date.prototype.toLocaleDateString()", "toLocaleDateString()")}} method.
+When the selection changes, a {{domxref("HTMLElement/change_event", "change")}} event updates the `<pre>` with the selected date. The {{jsxref("Date.prototype.toLocaleDateString()", "toLocaleDateString()")}} formatter uses UTC so the displayed date matches the input even in time zones behind UTC.
 
 ```js
 const logElement = document.getElementById("log");
 const inputElement = document.getElementById("date2");
 const options = {
+  timeZone: "UTC",
   weekday: "long",
   year: "numeric",
   month: "long",
@@ -100,10 +104,11 @@ const options = {
 logElement.innerText = `Initial value: ${inputElement.valueAsDate}`;
 
 inputElement.addEventListener("change", () => {
-  if (inputElement.valueAsDate !== null) {
-    logElement.innerText = `You selected ${inputElement.valueAsDate.toLocaleDateString("en-US", options)}`;
+  const date = inputElement.valueAsDate;
+  if (date) {
+    logElement.innerText = `You selected ${date.toLocaleDateString("en-US", options)}`;
   } else {
-    logElement.innerText = `${inputElement.value} resolves to ${inputElement.valueAsDate}`;
+    logElement.innerText = "No date selected.";
   }
 });
 ```
@@ -119,8 +124,6 @@ inputElement.addEventListener("change", () => {
 #### Results
 
 {{EmbedLiveSample("Using Date methods", "", 100)}}
-
-The date may be a day off due to your local timezone.
 
 ## Specifications
 
