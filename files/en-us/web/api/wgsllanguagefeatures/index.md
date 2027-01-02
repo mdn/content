@@ -20,6 +20,11 @@ The `WGSLLanguageFeatures` object is accessed via the {{domxref("GPU.wgslLanguag
 
 The following WGSL language extensions are defined at [WGSL language extensions](https://gpuweb.github.io/gpuweb/wgsl/#language-extension) in the WGSL specification. Bear in mind that the exact set of features available will vary across implementations and physical devices, and may change over time.
 
+- `buffer_view`
+  - : Allows WGSL code to read the contents of a uniform, storage, or workgroup variable as more than one type, making it possible to pack different kinds of data into a single variable or reinterpret the same bytes as another type.
+
+    See [WGSL buffer_view extension](https://developer.chrome.com/blog/new-in-webgpu-153-154#wgsl-buffer_view) for further details and an example.
+
 - `linear_indexing`
   - : Provides the following built-in values to facilitate manual index calculation from 3D coordinates, improving WGSL code readability and eliminating common repetitive calculations in the process.
     - `global_invocation_index`: The current invocation's linear position within the total compute shader grid. A `u32` input value calculated based on the `global_invocation_id`, `workgroup_size`, and `num_workgroups`.
