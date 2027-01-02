@@ -62,6 +62,8 @@ Use-As-Dictionary: match="/product/*", match-dest=("document")
 
 This uses `match-dest` to ensure the dictionary is only used for `document` requests so `<script src="/product/js/app.js">` resource requests for example would not match.
 
+With the scope set to `document`, the browser ignores the older version of a dictionary loaded with [`<link rel="compression-dictionary">`](/en-US/docs/Web/HTML/Reference/Attributes/rel/compression-dictionary) when downloading the new one, even though the old dictionary might have some shared information to speed up that load. To have the old version compress the new one, leave out `match-dest`.
+
 ```http
 Use-As-Dictionary: match="/product/*", match-dest=("document" "frame")
 ```
