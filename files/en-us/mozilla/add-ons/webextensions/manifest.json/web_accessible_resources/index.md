@@ -60,6 +60,9 @@ In Manifest V2, web accessible resources are added as an array under the key, li
 
 ### Manifest V3 syntax
 
+> [!CALLOUT]
+> If you are migrating an extension from Manifest V2, see the [Manifest V3 migration guide](https://extensionworkshop.com/documentation/develop/manifest-v3-migration-guide) on Extension Workshop.
+
 In Manifest V3, the `web_accessible_resources` key is an array of objects like this:
 
 ```json
