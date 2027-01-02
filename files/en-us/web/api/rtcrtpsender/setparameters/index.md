@@ -27,7 +27,7 @@ setParameters(parameters, setParameterOptions)
 
 - `parameters`
   - : A parameters object previously obtained by calling the same sender's {{domxref("RTCRtpSender.getParameters", "getParameters()")}} method, with the desired changes to the sender's configuration parameters.
-    These parameters include potential codecs that could be use for encoding the sender's {{domxref("RTCRtpSender.track", "track")}}.
+    These parameters include potential codecs that could be used for encoding the sender's {{domxref("RTCRtpSender.track", "track")}}.
     The available parameters are:
     - `encodings`
       - : An array of objects, each specifying the parameters for a single codec that could be used to encode the track's media.

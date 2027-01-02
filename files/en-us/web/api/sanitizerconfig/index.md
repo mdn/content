@@ -181,11 +181,11 @@ const sanitizer = new Sanitizer({
 });
 ```
 
-Note that you having both allow and remove arrays for elements, or both allow and remove arrays for attributes is not a [valid configuration](#valid_configuration), and would result in a `TypeError`.
+Note that having both allow and remove arrays for elements, or both allow and remove arrays for attributes is not a [valid configuration](#valid_configuration), and would result in a `TypeError`.
 
 ### Invalid configurations
 
-This sections shows a number of invalid configurations.
+This section shows a number of invalid configurations.
 These will throw a `TypeError`.
 
 Invalid because both `elements` and `removeElements` are defined:

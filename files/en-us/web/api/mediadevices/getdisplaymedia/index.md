@@ -98,7 +98,7 @@ A {{jsxref("Promise")}} that resolves to a {{domxref("MediaStream")}} containing
   - : Thrown if an error or failure does not match any of the other exceptions listed here.
 - `InvalidStateError` {{domxref("DOMException")}}
   - : Thrown if the call to `getDisplayMedia()` was not made from code running due to a {{glossary("transient activation")}}, such as an event handler.
-    Or if the browser context is not fully active or does not focused.
+    Or if the browser context is not fully active or is not focused.
     Or if the `controller` options has been already used in creating another {{domxref("MediaStream")}}.
 - `NotAllowedError` {{domxref("DOMException")}}
   - : Thrown if the permission to access a screen area was denied by the user, or the current browsing instance is not permitted access to screen sharing (for example by a [Permissions Policy](/en-US/docs/Web/HTTP/Guides/Permissions_Policy)).

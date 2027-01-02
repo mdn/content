@@ -1062,7 +1062,7 @@ In the cells,
 - "(❌ Missing)" means that this code value cannot be detected on this browser;
 - "(⚠️ Not the same on xyz)" means that this string represents a different code value on the browser xyz and that special care has to be done
   when using it;
-- "(⚠️ Same string for `0xab`)" means that you cannot distinguished this key with the one matching `0xab`;
+- "(⚠️ Same string for `0xab`)" means that you cannot distinguish this key from the one matching `0xab`;
 - "(⚠️ No events fired actually)" means that even if technically you have a specific string for this code, no event will be dispatched;
 
 <table class="standard-table">

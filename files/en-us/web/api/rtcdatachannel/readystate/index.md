@@ -28,7 +28,7 @@ A string indicating the current state of the underlying data transport, which is
 - `closing`
   - : The process of closing the underlying data transport has begun.
     It is no longer possible to queue new messages to be sent,
-    but previously queued messages may still be send or received
+    but previously queued messages may still be sent or received
     before entering the `closed` state.
 - `closed`
   - : The underlying data transport has closed,

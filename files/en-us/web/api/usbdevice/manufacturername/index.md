@@ -11,7 +11,7 @@ browser-compat: api.USBDevice.manufacturerName
 {{APIRef("WebUSB API")}}{{SeeCompatTable}}{{SecureContext_Header}}{{AvailableInWorkers}}
 
 The **`manufacturerName`** read-only property of the
-{{domxref("USBDevice")}} interface the of the organization that manufactured the USB
+{{domxref("USBDevice")}} interface is the name of the organization that manufactured the USB
 device.
 
 ## Value

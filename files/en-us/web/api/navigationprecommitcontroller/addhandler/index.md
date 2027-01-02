@@ -10,8 +10,8 @@ browser-compat: api.NavigationPrecommitController.addHandler
 
 The **`addHandler()`** method of the {{domxref("NavigationPrecommitController")}} interface allows you to dynamically add a handler callback function in precommit code, which will then be run after the navigation has committed.
 
-This is useful when the navigation workflow depends on information that is not know until precommit code has started running.
-If the precommit and (post-commit) handler are independent, the handler can be specified in the in the [`options.handler`](/en-US/docs/Web/API/NavigateEvent/intercept#handler) argument passed to {{domxref("NavigateEvent.intercept()")}}.
+This is useful when the navigation workflow depends on information that is not known until precommit code has started running.
+If the precommit and (post-commit) handlers are independent, the handler can be specified in the [`options.handler`](/en-US/docs/Web/API/NavigateEvent/intercept#handler) argument passed to {{domxref("NavigateEvent.intercept()")}}.
 
 ## Syntax
 
