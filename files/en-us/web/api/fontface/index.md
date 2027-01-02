@@ -38,7 +38,7 @@ For URL font sources it allows authors to trigger when the remote font is fetche
 - {{domxref("FontFace.status")}} {{ReadOnlyInline}}
   - : Returns an enumerated value indicating the status of the font, one of `"unloaded"`, `"loading"`, `"loaded"`, or `"error"`.
 - {{domxref("FontFace.stretch")}}
-  - : A string that retrieves or sets how the font _stretches_. It is equivalent to the {{cssxref("@font-face/font-stretch", "font-stretch")}} descriptor.
+  - : A string that retrieves or sets a width value, which specifies whether the font is using a normal, condensed, or expanded face. It is equivalent to the {{cssxref("@font-face/font-stretch", "font-stretch")}} descriptor, which is a legacy alias for the `font-width` descriptor.
 - {{domxref("FontFace.style")}}
   - : A string that retrieves or sets the _style_ of the font. It is equivalent to the {{cssxref("@font-face/font-style", "font-style")}} descriptor.
 - {{domxref("FontFace.unicodeRange")}}
@@ -49,6 +49,11 @@ For URL font sources it allows authors to trigger when the remote font is fetche
   - : A string that retrieves or sets the _variation settings_ of the font. It is equivalent to the {{cssxref("@font-face/font-variation-settings", "font-variation-settings")}} descriptor.
 - {{domxref("FontFace.weight")}}
   - : A string that contains the _weight_ of the font. It is equivalent to the {{cssxref("@font-face/font-weight", "font-weight")}} descriptor.
+- {{domxref("FontFace.width")}}
+  - : A string that retrieves or sets a width value, which specifies whether the font is using a normal, condensed, or expanded face. It is equivalent to the {{cssxref("@font-face/font-width", "font-width")}} descriptor, which is the modern replacement for the `font-stretch` descriptor.
+
+## Instance methods
+
 - {{domxref("FontFace.load()")}}
   - : Loads a font based on current object's constructor-passed requirements, including a location or source buffer, and returns a {{jsxref('Promise')}} that resolves with the current FontFace object.
 
