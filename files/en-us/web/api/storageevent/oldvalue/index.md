@@ -12,7 +12,7 @@ The **`oldValue`** property of the {{domxref("StorageEvent")}} interface returns
 
 ## Value
 
-A string containing the original value of the storage item.
+A string containing the original value of the storage item, or `null` if the item was newly added or the storage area was cleared using {{domxref("Storage.clear()")}}.
 
 ## Specifications
 
