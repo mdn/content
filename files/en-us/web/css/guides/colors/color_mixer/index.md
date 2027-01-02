@@ -226,7 +226,9 @@ The two input colors, `color-one` and `color-two`, are shown on the outside, and
   top: 30%;
   z-index: 100;
   padding: 1rem;
-  width: 70vw;
+  width: min(90vw, 420px);
+  max-width: calc(100vw - 1rem);
+  box-sizing: border-box;
   background: #dddddd;
   display: flex;
   flex-flow: column;
@@ -234,7 +236,8 @@ The two input colors, `color-one` and `color-two`, are shown on the outside, and
 }
 
 #picker-dialog #color-opacity {
-  width: 200px;
+  width: min(200px, 100%);
+  box-sizing: border-box;
 }
 
 #picker-dialog > div:first-child {
@@ -249,7 +252,8 @@ The two input colors, `color-one` and `color-two`, are shown on the outside, and
 }
 
 #picker-dialog #color-text {
-  width: 200px;
+  width: min(200px, 100%);
+  box-sizing: border-box;
 }
 
 #picker-dialog label {
@@ -431,6 +435,83 @@ td {
 
 #output-colors td button {
   margin-right: 0.4rem;
+}
+
+@media (width <= 600px) {
+  #color-mixer {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas:
+      "color-one-label     mix-label           mix-label       color-two-label"
+      "color-background    color-background    color-background color-background"
+      "percent-one         percent-one         percent-two     percent-two"
+      "color-space-label   color-space-label   color-space     color-space"
+      "interpolation-label interpolation-label interpolation   interpolation"
+      "mix-output-text     mix-output-text     mix-output-text mix-output-text";
+    gap: 0.25rem;
+  }
+
+  #color-mixer > :nth-child(1),
+  #color-mixer > :nth-child(2),
+  #color-mixer > :nth-child(3) {
+    text-align: center;
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+  }
+
+  #color-mixer > :nth-child(7),
+  #color-mixer > :nth-child(9) {
+    margin: 0.5rem 0 0;
+    align-self: center;
+  }
+
+  #color-mixer > :nth-child(8),
+  #color-mixer > :nth-child(10) {
+    margin: 0.5rem 0 0;
+    width: 100%;
+    max-width: 100%;
+    align-self: center;
+  }
+
+  #color-mixer > :nth-child(11) {
+    padding: 0.75rem 0.5rem;
+    overflow-wrap: anywhere;
+  }
+
+  #percentage-one-label,
+  #percentage-two-label {
+    width: auto;
+    min-width: 2.25rem;
+    margin: 0.5rem 0.25rem 0.5rem 0;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    min-width: 0;
+  }
+
+  dialog#picker-dialog table {
+    width: 100%;
+  }
+
+  #picker-dialog tr {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0.5rem;
+  }
+
+  #picker-dialog td {
+    display: block;
+    box-sizing: border-box;
+  }
+
+  #picker-dialog label {
+    margin: 0;
+  }
+
+  #picker-dialog #color-text,
+  #picker-dialog #color-opacity {
+    width: 100%;
+  }
 }
 ```
 
