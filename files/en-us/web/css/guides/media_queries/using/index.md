@@ -128,6 +128,10 @@ For example, this CSS will apply styles only if your browser's {{glossary("viewp
 }
 ```
 
+> [!NOTE]
+> Mobile browsers may lay out a page in a virtual viewport that is wider than the screen (for example, 980px) and then shrink it to fit, so width-based media queries may not match as expected.
+> To make the viewport match the device width, use the [`<meta name="viewport">`](/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport) element.
+
 The following media queries are equivalent to the above example:
 
 ```css
@@ -320,6 +324,8 @@ For example, the following queries are both valid:
 - [@media](/en-US/docs/Web/CSS/Reference/At-rules/@media)
 - [Container queries](/en-US/docs/Web/CSS/Guides/Containment/Container_queries)
 - [Testing media queries programmatically](/en-US/docs/Web/CSS/Guides/Media_queries/Testing)
+- [`<meta name="viewport">`](/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport)
+- [Media query fundamentals](/en-US/docs/Learn_web_development/Core/CSS_layout/Media_queries)
 - [CSS Animations Between Media Queries](https://davidwalsh.name/animate-media-queries)
 - [Extended Mozilla media features](/en-US/docs/Web/CSS/Reference/Mozilla_extensions#media_features)
 - [Extended WebKit media features](/en-US/docs/Web/CSS/Reference/Webkit_extensions#media_features)
