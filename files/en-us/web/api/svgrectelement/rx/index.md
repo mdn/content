@@ -31,8 +31,8 @@ We can access the computed values of the `rx` attributes:
 
 ```js
 const rectangles = document.querySelectorAll("rect");
-const rxSize0 = rectangle[0].rx;
-const rxSize1 = rectangle[1].rx;
+const rxSize0 = rectangles[0].rx;
+const rxSize1 = rectangles[1].rx;
 console.log(rxSize0.baseVal.value); // output: 15 (the value of `rx`)
 console.log(rxSize1.baseVal.value); // output: 45 (15% of 300)
 ```

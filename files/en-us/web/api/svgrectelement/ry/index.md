@@ -31,8 +31,8 @@ We can access the computed values of the `ry` attributes:
 
 ```js
 const rectangles = document.querySelectorAll("rect");
-const rySize0 = rectangle[0].ry;
-const rySize1 = rectangle[1].ry;
+const rySize0 = rectangles[0].ry;
+const rySize1 = rectangles[1].ry;
 console.log(rySize0.baseVal.value); // output: 15 (the value of `ry`)
 console.log(rySize1.baseVal.value); // output: 30 (15% of 200)
 ```
