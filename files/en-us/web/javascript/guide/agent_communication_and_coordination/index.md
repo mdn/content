@@ -433,7 +433,7 @@ Theoretically, no matter how these operations are ordered, as long as each agent
 
 Note how the expressions that read `a[1]` and `a[0]`, which come towards the end of the source code, are reordered to be executed before the `a[0] = 63` and `a[1] = 15` statements. This kind of instruction reordering can happen in both the JavaScript compiler and the CPU in order to optimize consecutive memory operations. Within each single agent, this ordering perfectly preserves the sequential-execution guarantees you would expect. For example, for `main.js`, the `a[0] = 63` write is never read back, so it's perfectly fine to reorder it after the `a[1]` read. However, this causes problems with multiple agents.
 
-With `Atomics.load()` and `Atomics.store()`, you explicitly tell the compiler and the CPU that such reordering is not permitted, and the order of memory read/write must be consistent with the order of JavaScript code execution.
+With `Atomics.load()` and `Atomics.store()`, you explicitly tell the compiler and the CPU that such reordering is not permitted, and the order of these atomic reads and writes must be consistent with the order of JavaScript code execution.
 
 ```js
 // -- main.js --
@@ -483,6 +483,9 @@ The only possible order is the following:
 4. `worker.js` reads `a[0]` as `63`.
 
 We have successfully established an ordering from 1 to 4 with the help of the store/load pair, so `worker.js` can observe the new value of `a[0]` written by `main.js`, despite not using atomic operations.
+
+> [!NOTE]
+> This ordering works in one direction only: from what comes before the store to what comes after the load. Non-atomic reads _before_ the load and non-atomic writes _after_ the store are not covered, and may still be reordered across it. If your code depends on their order, use `Atomics` for those accesses too, or a [lock](#locks_and_mutexes).
 
 ### Atomic updates
 
