@@ -90,7 +90,7 @@ section {
 }
 ```
 
-then the value will become invalid at computed-value time (because the specified `--alpha` argument is a `<percentage>` and not a `<number>` as expected) and the `background-color` will end up being set to `transparent`.
+then the value will become [invalid at computed-value time](/en-US/docs/Web/CSS/Guides/Cascade/Property_value_processing#invalid_at_computed-value_time) (because the specified `--alpha` argument is a `<percentage>` and not a `<number>` as expected) and the `background-color` will end up being set to `transparent`.
 
 You can specify multiple accepted data types using a {{cssxref("type()")}} function with the `|` symbol as a separator, for example:
 

@@ -65,7 +65,7 @@ The first argument to the function is the name of the custom property to be subs
 
 - The custom property hasn't been declared on a rule that applies to the element, and it isn't registered (with {{cssxref("@property")}}) with an `initial-value` descriptor.
 - The custom property is set to the [`initial`](/en-US/docs/Web/CSS/Reference/Values/initial) keyword and isn't a registered custom property with an `initial-value`. Setting a non-registered custom property to `initial` resets it to the {{Glossary("guaranteed_invalid_value", "guaranteed-invalid value")}}.
-- The custom property's declared value is [invalid at computed-value time](/en-US/docs/Web/CSS/Guides/Syntax/Error_handling#invalid_custom_properties) — for example, because of a cyclic dependency between custom properties — and the property is non-registered or is registered with the universal `*` syntax.
+- The custom property's declared value is [invalid at computed-value time](/en-US/docs/Web/CSS/Guides/Cascade/Property_value_processing#invalid_at_computed-value_time) — for example, because of a cyclic dependency between custom properties — and the property is non-registered or is registered with the universal `*` syntax.
 
 If the custom property is registered with {{cssxref("@property")}} using a non-universal `syntax` and an `initial-value`, that initial value is substituted when no other declaration applies. The fallback is _not_ used in that case.
 
