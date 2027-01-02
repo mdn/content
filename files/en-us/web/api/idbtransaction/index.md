@@ -37,11 +37,11 @@ Transactions can fail for a fixed number of reasons, all of which (except the us
 - Quota exceeded.
 - A user agent crash.
 
-## Firefox durability guarantees
+## Durability
 
-Note that as of Firefox 40, IndexedDB transactions have relaxed durability guarantees to increase performance (see [Firefox bug 1112702](https://bugzil.la/1112702).) Previously in a `readwrite` transaction, a {{domxref("IDBTransaction.complete_event","complete")}} event was fired only when all data was guaranteed to have been flushed to disk. In Firefox 40+ the `complete` event is fired after the OS has been told to write the data but potentially before that data has actually been flushed to disk. The `complete` event may thus be delivered quicker than before, however, there exists a small chance that the entire transaction will be lost if the OS crashes or there is a loss of system power before the data is flushed to disk. Since such catastrophic events are rare, most consumers should not need to concern themselves further.
+Each transaction has a durability hint, set with the `durability` option of {{domxref("IDBDatabase.transaction()")}} and returned by {{domxref("IDBTransaction.durability")}}. It tells the browser whether to favor durability or performance when committing the transaction.
 
-If you must ensure durability for some reason (e.g., you're storing critical data that cannot be recomputed later) you can force a transaction to flush to disk before delivering the `complete` event by creating a transaction using the experimental (non-standard) `readwriteflush` mode (see {{domxref("IDBDatabase.transaction")}}).
+Use `"strict"` for critical data that can't be recomputed: it asks the browser to fire the {{domxref("IDBTransaction.complete_event","complete")}} event only after the changes have been written to persistent storage, so that they survive an operating system crash or power loss. Use `"relaxed"` for ephemeral data such as caches: the browser can fire `complete` as soon as the changes have been handed to the operating system, which is faster but can lose the transaction if the operating system crashes or the power fails before the data reaches the disk.
 
 ## Instance properties
 

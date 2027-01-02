@@ -79,12 +79,9 @@ An operation created by opening a _[database](#database)_. A given database can 
 
 #### durable
 
-In Firefox, IndexedDB used to be **durable**, meaning that in a readwrite transaction a {{domxref("IDBTransaction.complete_event", "complete")}} event was fired only when all data was guaranteed to have been flushed to disk.
+A transaction is **durable** if its changes are written to persistent storage before its {{domxref("IDBTransaction.complete_event", "complete")}} event fires, so that they survive an operating system crash or power loss.
 
-As of Firefox 40, IndexedDB transactions have relaxed durability guarantees to increase performance (see [Firefox bug 1112702](https://bugzil.la/1112702)), which is the same behavior as other IndexedDB-supporting browsers. In this case the {{domxref("IDBTransaction.complete_event", "complete")}} event is fired after the OS has been told to write the data but potentially before that data has actually been flushed to disk. The event may thus be delivered quicker than before, however, there exists a small chance that the entire transaction will be lost if the OS crashes or there is a loss of system power before the data is flushed to disk. Since such catastrophic events are rare, most consumers should not need to concern themselves further.
-
-> [!NOTE]
-> In Firefox, if you wish to ensure durability for some reason (e.g., you're storing critical data that cannot be recomputed later) you can force a transaction to flush to disk before delivering the `complete` event by creating a transaction using the experimental (non-standard) `readwriteflush` mode (see {{domxref("IDBDatabase.transaction")}}.) This is currently experimental, and can only be used if the `dom.indexedDB.experimental` pref is set to `true` in `about:config`.
+You control this with the `durability` option of {{domxref("IDBDatabase.transaction()")}}. `"strict"` asks the browser to wait until the changes are on persistent storage before firing `complete`, and suits critical data that can't be recomputed. `"relaxed"` lets the browser fire `complete` as soon as the changes have been handed to the operating system, which is faster and suits ephemeral data such as caches. `"default"` uses the browser's default behavior.
 
 #### index
 

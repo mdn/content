@@ -40,15 +40,12 @@ transaction(storeNames, mode, options)
 
 - `mode` {{optional_inline}}
   - : The types of access that can be performed in the transaction.
-    Transactions are opened in one of three modes:
+    Transactions are opened in one of two modes:
     - `readonly`
       - : Open a transaction for reading from an object store. This is the default mode.
     - `readwrite`
       - : Open a transaction for both reading and writing from an object store.
         This should only be used if need to write into the database.
-    - `readwriteflush` {{non-standard_inline}} {{experimental_inline}}
-      - : Force a transaction to flush to disk before delivering the `complete` event.
-        This might be used for storing critical data that cannot be recomputed later.
 
 - `options` {{optional_inline}}
   - : Object defining additional options, including:
@@ -71,7 +68,7 @@ An {{domxref("IDBTransaction")}} object.
 ### Exceptions
 
 - `InvalidStateError` {{domxref("DOMException")}}
-  - : Thrown if the {{domxref("IDBDatabase.close", "close()")}} method has previously been called on this {{domxref("IDBDatabase")}} instance.
+  - : Thrown if the {{domxref("IDBDatabase.close", "close()")}} method has previously been called on this {{domxref("IDBDatabase")}} instance, or if the method is called while an upgrade transaction is running, for example in an {{domxref("IDBOpenDBRequest.upgradeneeded_event", "upgradeneeded")}} event handler.
 - `NotFoundError` {{domxref("DOMException")}}
   - : Thrown if an object store specified in the 'storeNames' parameter has been deleted or removed.
 - {{jsxref("TypeError")}}
