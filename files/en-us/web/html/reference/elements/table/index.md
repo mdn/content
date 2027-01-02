@@ -710,14 +710,14 @@ th {
 }
 ```
 
-The next CSS rule sets the {{cssxref("background-color")}} of all {{HTMLElement("tr")}} elements in the table's head (as specified using {{HTMLElement("thead")}}). Then the bottom border of the head is set to be a two-pixel wide line. Notice, however, that we're using the {{CSSxRef(":nth-of-type")}} selector to apply the {{CSSxRef("border-bottom")}} property to the _second_ row in the head. Why? Because the head is made of two rows that are spanned by some of the cells. That means there are actually two rows there; applying the style to the first row would not give us the expected result:
+The next CSS rule sets the {{cssxref("background-color")}} of all {{HTMLElement("tr")}} elements in the table's head (as specified using {{HTMLElement("thead")}}). Then the bottom border of the head is set to be a two-pixel wide line. Notice, however, that we're using the {{CSSxRef(":last-of-type")}} selector to apply the {{CSSxRef("border-bottom")}} property to the _last_ row in the head. Why? Because the head is made of two rows that are spanned by some of the cells. That means there are actually two rows there; applying the style to the first row would not give us the expected result:
 
 ```css
 thead > tr {
   background-color: rgb(228 240 245);
 }
 
-thead > tr:nth-of-type(2) {
+thead > tr:last-of-type {
   border-bottom: 2px solid rgb(140 140 140);
 }
 ```
