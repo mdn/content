@@ -182,8 +182,8 @@ const segmenter = new Intl.Segmenter("en-US", { granularity: "grapheme" });
 const str1 = "🤷‍♂️🤷‍♀️🤷";
 const str2 = "123";
 const it = Iterator.zip([
-  segmenter.segment(str1).map(({ segment }) => segment),
-  segmenter.segment(str2).map(({ segment }) => segment),
+  Iterator.from(segmenter.segment(str1)).map(({ segment }) => segment),
+  Iterator.from(segmenter.segment(str2)).map(({ segment }) => segment),
 ]);
 for (const [char1, char2] of it) {
   console.log(`${char1} - ${char2}`);
