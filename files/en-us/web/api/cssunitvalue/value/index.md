@@ -8,27 +8,40 @@ browser-compat: api.CSSUnitValue.value
 
 {{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
-The **`value`** property of the {{domxref("CSSUnitValue")}} interface represents the number of units.
+The **`value`** property of the {{domxref("CSSUnitValue")}} interface represents the number part of the CSS value.
+For example, this is `42` for `42px`.
 
 ## Value
 
 A number.
 
+### Exceptions
+
+- {{jsxref("TypeError")}}
+  - : The property is set to a value that isn't a finite number.
+
 ## Examples
 
-### Basic usage
+### Changing the number
 
-The following code creates a {{domxref('CSSPositionValue')}} from individual `CSSUnitValue` constructors, then queries the `CSSUnitValue.value`.
+This example uses a `CSSUnitValue` to set the {{cssxref("width")}} of an element and then changes the object's `value`.
 
 ```js
-const pos = new CSSPositionValue(
-  new CSSUnitValue(5, "px"),
-  new CSSUnitValue(10, "px"),
-);
+const box = document.createElement("div");
+const width = CSS.px(100);
+box.attributeStyleMap.set("width", width);
+console.log(width.value); // 100
 
-console.log(pos.x.value); // 5
-console.log(pos.y.value); // 10
+width.value = 150;
+console.log(width.toString()); // "150px"
+console.log(box.style.width); // "100px"
+
+box.attributeStyleMap.set("width", width);
+console.log(box.style.width); // "150px"
 ```
+
+Changing `value` updates the object but not the element.
+To change the element's width, the code has to call {{domxref("StylePropertyMap.set()", "set()")}} again.
 
 ## Specifications
 
@@ -40,6 +53,5 @@ console.log(pos.y.value); // 10
 
 ## See also
 
-- {{domxref('CSSUnitValue.unit')}}
-- [Using the CSS Typed OM](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
-- [CSS Typed Object Model API](/en-US/docs/Web/API/CSS_Typed_OM_API)
+- [Numeric data types](/en-US/docs/Web/CSS/Guides/Values_and_units/Numeric_data_types)
+- [Using the CSS Typed Object Model](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
