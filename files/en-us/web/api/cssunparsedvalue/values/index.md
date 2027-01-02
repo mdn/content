@@ -23,20 +23,25 @@ None.
 ### Return value
 
 A new [iterable iterator object](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator).
+Each value is either a string or a {{domxref("CSSVariableReferenceValue")}}.
 
 ## Examples
 
 ### Iterating over values
 
-```js
-const value = new CSSUnparsedValue(["1em", "#445566", "-45px"]);
+This example creates a `CSSUnparsedValue` for `10px var(--gap)`, then logs each item.
 
-for (const fragment of value.values()) {
-  console.log(fragment);
+```js
+const value = new CSSUnparsedValue([
+  "10px ",
+  new CSSVariableReferenceValue("--gap"),
+]);
+
+for (const item of value.values()) {
+  console.log(item);
 }
-// "1em"
-// "#445566"
-// "-45px"
+// "10px "
+// CSSVariableReferenceValue {variable: "--gap", fallback: null}
 ```
 
 ## Specifications
@@ -49,10 +54,5 @@ for (const fragment of value.values()) {
 
 ## See also
 
-- {{domxref("CSSUnparsedValue.CSSUnparsedValue", "CSSUnparsedValue()")}}
-- {{domxref("CSSUnparsedValue.entries()")}}
-- {{domxref("CSSUnparsedValue.forEach()")}}
-- {{domxref("CSSUnparsedValue.keys()")}}
-- {{domxref("CSSUnparsedValue.length")}}
-- [Using the CSS Typed OM](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
-- [CSS Typed Object Model API](/en-US/docs/Web/API/CSS_Typed_OM_API)
+- [Using CSS custom properties (variables)](/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties)
+- [Using the CSS Typed Object Model](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)

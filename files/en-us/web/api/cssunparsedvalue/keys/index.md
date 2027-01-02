@@ -28,15 +28,19 @@ A new [iterable iterator object](/en-US/docs/Web/JavaScript/Reference/Global_Obj
 
 ### Iterating over indexes
 
+This example creates a `CSSUnparsedValue` for `10px var(--gap)`, then logs the index of each item.
+
 ```js
-const value = new CSSUnparsedValue(["1em", "#445566", "-45px"]);
+const value = new CSSUnparsedValue([
+  "10px ",
+  new CSSVariableReferenceValue("--gap"),
+]);
 
 for (const index of value.keys()) {
   console.log(index);
 }
 // 0
 // 1
-// 2
 ```
 
 ## Specifications
@@ -49,10 +53,5 @@ for (const index of value.keys()) {
 
 ## See also
 
-- {{domxref("CSSUnparsedValue.CSSUnparsedValue", "CSSUnparsedValue()")}}
-- {{domxref("CSSUnparsedValue.entries()")}}
-- {{domxref("CSSUnparsedValue.forEach()")}}
-- {{domxref("CSSUnparsedValue.length")}}
-- {{domxref("CSSUnparsedValue.values()")}}
-- [Using the CSS Typed OM](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
-- [CSS Typed Object Model API](/en-US/docs/Web/API/CSS_Typed_OM_API)
+- [Using CSS custom properties (variables)](/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties)
+- [Using the CSS Typed Object Model](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
