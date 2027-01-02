@@ -7,9 +7,8 @@ browser-compat: api.CSSKeywordValue
 
 {{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
-The **`CSSKeywordValue`** interface of the [CSS Typed Object Model API](/en-US/docs/Web/API/CSS_Typed_OM_API) represents the value of a CSS keyword or other identifier.
-
-The interface instance name is a {{Glossary("stringifier")}}, so when used anywhere a string is expected it will return the value of `CSSKeyword.value`.
+The **`CSSKeywordValue`** interface of the [CSS Typed Object Model API](/en-US/docs/Web/API/CSS_Typed_OM_API) represents a CSS keyword, such as `auto`.
+It can also represent other identifiers, such as the name of an animation.
 
 {{InheritanceDiagram}}
 
@@ -20,81 +19,69 @@ The interface instance name is a {{Glossary("stringifier")}}, so when used anywh
 
 ## Instance properties
 
-- {{domxref('CSSKeywordValue.value')}}
-  - : A string that represents the value of the `CSSKeywordValue`.
+- {{domxref("CSSKeywordValue.value")}}
+  - : Represents the keyword or other identifier as a string.
+
+## Static methods
+
+_Inherits methods from its parent interface, {{DOMxRef("CSSStyleValue")}}._
 
 ## Instance methods
 
-_Also inherits methods from its parent interface, {{DOMxRef("CSSStyleValue")}}._
+_Inherits methods from its parent interface, {{DOMxRef("CSSStyleValue")}}._
+
+## Description
+
+A `CSSKeywordValue` can represent any of the following:
+
+- A keyword that is defined for a property, such as `none` for the {{cssxref("display")}} property.
+- A [CSS-wide keyword](/en-US/docs/Web/CSS/Reference/Values/Data_types#css-wide_keywords), such as `inherit`.
+- An identifier that you choose, such as the name of an animation in the {{cssxref("animation-name")}} property.
+
+Color names, such as `red`, are treated as colors instead of keywords.
+Colors don't have a more specific type, so if you parse or read one, you get a plain {{domxref("CSSStyleValue")}}.
+
+You can get a `CSSKeywordValue` in the following ways:
+
+- Use the {{domxref("CSSKeywordValue.CSSKeywordValue", "CSSKeywordValue()")}} constructor.
+- Parse a string, such as `"auto"`, with {{domxref("CSSStyleValue/parse_static", "CSSStyleValue.parse()")}}.
+- Read a property that has a value such as `auto` from an element's {{domxref("HTMLElement.attributeStyleMap", "attributeStyleMap")}} or {{domxref("Element.computedStyleMap", "computedStyleMap()")}}.
+
+To set a CSS property using a `CSSKeywordValue`, pass it to {{domxref("StylePropertyMap.set()")}}.
+This throws a {{jsxref("TypeError")}} if the keyword isn't valid for the property.
+You can also pass the keyword to `set()` as a string.
 
 ## Examples
 
-### Basic usage
+### Setting a property to a keyword
 
-This example sets the CSS {{cssxref('display')}} property to `initial`, using `CSSKeywordValue` to define the value.
-
-#### HTML
-
-The HTML defines an element on which we'll set the value of the `display` keyword, an {{htmlelement("hr")}} element, a button that will be used to set the value of the `display` keyword, and a "Reset" button to reset the example.
-
-```html
-<div id="myElement">
-  Check the developer tools to see the log in the console and to inspect this
-  div's style attributes.
-</div>
-<hr />
-<button id="set-initial" type="button">Set initial</button>
-<button id="reset" type="button">Reset</button>
-```
-
-#### CSS
-
-The CSS initially sets the element to `flex`, which forces it to display full-width, and gives it a solid border with padding and margins.
-
-```css
-#myElement {
-  display: flex;
-  border: solid;
-  padding: 10px;
-  margin: 5px;
-}
-```
-
-#### JavaScript
-
-The code first gets a handle to the "Set initial" button and adds a listener to handle the click event when it is pressed.
-
-The listener then gets the element's inline styles using {{domxref("HTMLElement.attributeStyleMap")}}, and sets the `display` attribute with a newly constructed `CSSKeywordValue`.
-It then logs the value of that keyword to the console.
+This example sets the {{cssxref("display")}} property of an element to `none` with a `CSSKeywordValue`, then sets it to `flex` with a string.
 
 ```js
-const setInitialButton = document.querySelector("#set-initial");
+const box = document.createElement("div");
 
-setInitialButton.addEventListener("click", () => {
-  const myElementInlineStyles =
-    document.getElementById("myElement").attributeStyleMap;
-  myElementInlineStyles.set("display", new CSSKeywordValue("initial"));
-  console.log(`display: ${myElementInlineStyles.get("display").value}`);
-});
+box.attributeStyleMap.set("display", new CSSKeywordValue("none"));
+console.log(box.style.display); // "none"
+
+box.attributeStyleMap.set("display", "flex");
+console.log(box.style.display); // "flex"
 ```
 
-Note that we can't log the value of the inline styles before pressing the button, because there aren't any.
+### Reading a keyword from an element
 
-```js hidden
-const resetButton = document.querySelector("#reset");
-resetButton.addEventListener("click", () => {
-  window.location.reload(true);
-});
+This example sets the {{cssxref("width")}} of an element to `auto`, then reads the value back.
+
+```js
+const box = document.createElement("div");
+box.style.width = "auto";
+
+const width = box.attributeStyleMap.get("width");
+console.log(width.constructor.name); // "CSSKeywordValue"
+console.log(width.value); // "auto"
 ```
 
-#### Result
-
-Right click on the element and open the [developer tools inspector](https://firefox-source-docs.mozilla.org/devtools-user/page_inspector/how_to/select_an_element/index.html) to inspect its styles.
-You should see that `display: flex` is set on `#myElement`.
-Press "Set initial" to make set the inline style of `display` to `"initial"`.
-You should see the styles change in the inspector, and the element will also shrink slightly as the `flex` is disabled.
-
-{{EmbedLiveSample("Basic usage", 120, 150)}}
+The `get()` method returns a `CSSKeywordValue` because `auto` is a keyword.
+If the width were a length, such as `10px`, it would return a {{domxref("CSSUnitValue")}}.
 
 ## Specifications
 
@@ -106,8 +93,4 @@ You should see the styles change in the inspector, and the element will also shr
 
 ## See also
 
-- {{domxref('CSSImageValue')}}
-- {{domxref('CSSNumericValue')}}
-- {{domxref('CSSPositionValue')}}
-- {{domxref('CSSTransformValue')}}
-- {{domxref('CSSUnparsedValue')}}
+- [Using the CSS Typed Object Model](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
