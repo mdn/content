@@ -39,7 +39,7 @@ function onXRFrame(time, xrFrame) {
   const viewport = xrGlBinding.getSubImage(layer, xrFrame).viewport;
   gl.viewport(viewport.x, viewport.y, viewport.width, viewport.height);
 
-  for (const view in xrViewerPose.views) {
+  for (const view of xrViewerPose.views) {
     const subImage = xrGlBinding.getViewSubImage(layer, view);
     gl.framebufferTextureLayer(
       gl.FRAMEBUFFER,
