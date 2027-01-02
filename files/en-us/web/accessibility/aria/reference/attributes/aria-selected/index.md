@@ -27,7 +27,7 @@ Setting `aria-selected="false"` on a focusable gridcell indicates the cell is se
 
 Both `aria-selected` and `aria-checked` are valid for [`option`](/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/option_role). Some user interfaces indicate selection with `aria-selected` in single-select list boxes and with `aria-checked` in multi-select list boxes.
 
-Don't specify both `aria-selected` and `aria-checked` on `option` elements contained by the same `listbox` unless the meaning and purpose of `aria-selected` is different from the meaning and purpose of aria-checked in the user interface, the meaning and purpose of each state apparent, and the UI provides separate methods for controlling each state.
+Don't specify both `aria-selected` and `aria-checked` on `option` elements contained by the same `listbox` unless the meaning and purpose of `aria-selected` are different from the meaning and purpose of `aria-checked` in the user interface, the meaning and purpose of each state are apparent, and the UI provides separate methods for controlling each state.
 
 ### Row
 
