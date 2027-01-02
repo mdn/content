@@ -29,10 +29,10 @@ This data type is accepted in values for the following CSS properties:
 The `<absolute-size>` data type is defined using a keyword value chosen from the list below.
 
 - `xx-small`
-  - : An absolute size 60% the size of `medium`. Mapped to the deprecated `size="1"`.
+  - : An absolute size 60% the size of `medium`.
 
 - `x-small`
-  - : An absolute size 75% the size of `medium`.
+  - : An absolute size 75% the size of `medium`. Mapped to the deprecated `size="1"`.
 
 - `small`
   - : An absolute size 89% the size of `medium`. Mapped to the deprecated `size="2"`.
@@ -64,7 +64,7 @@ For each `<absolute-size>` keyword value, the following table lists the scaling 
 | --------------------- | -------- | ------- | ----- | ------ | ----- | ------- | -------- | --------- |
 | scaling factor        | 3/5      | 3/4     | 8/9   | 1      | 6/5   | 3/2     | 2/1      | 3/1       |
 | HTML headings         | h6       |         | h5    | h4     | h3    | h2      | h1       |           |
-| HTML `size` attribute | 1        |         | 2     | 3      | 4     | 5       | 6        | 7         |
+| HTML `size` attribute |          | 1       | 2     | 3      | 4     | 5       | 6        | 7         |
 
 ### HTML size attribute
 
