@@ -15,6 +15,8 @@ The **`WebSocket()`** constructor returns a new {{domxref("WebSocket")}} object 
 ```js-nolint
 new WebSocket(url)
 new WebSocket(url, protocols)
+new WebSocket(url, options)
+new WebSocket(url, protocols, options)
 ```
 
 ### Parameters
@@ -37,6 +39,22 @@ new WebSocket(url, protocols)
     > [!NOTE]
     > The connection is not established until the sub-protocol is negotiated with the server.
     > The selected protocol can then be read from {{domxref("WebSocket.protocol")}}: it will be the empty string if a connection cannot be established.
+
+- `options` {{optional_inline}} {{experimental_inline}}
+  - : An object containing options. Properties can include:
+    - `protocols` {{optional_inline}} {{experimental_inline}}
+      - : An array representing the sub-protocol(s) that the client would like to use, in order of preference. This works in exactly the same way as the separate `protocols` parameter, except that the option has to be an array — setting it as a string won't work. If both the `protocols` parameter and option are set, the separate parameter takes precedence.
+    - `targetAddressSpace` {{optional_inline}} {{experimental_inline}}
+      - : An enumerated value that specifies whether the websocket server will use a loopback, local, or public address. This controls how the user agent will handle mixed-content.
+        Valid values are:
+        - `local`
+          - : The server is at a local address, which is only accessible on the local network; its target will differ on different networks. For example, `192.168.0.1`.
+        - `loopback`
+          - : The server is at a loopback address, which is only accessible on the local device; its target will differ on every device. For example, `127.0.0.1`, which is generally known as `localhost`.
+        - `public`
+          - : The server is at an address available from anywhere on the internet; its target is the same for all devices globally.
+
+        See [Local Network Access](/en-US/docs/Web/Security/Defenses/Local_network_access) for more information.
 
 ### Exceptions
 
