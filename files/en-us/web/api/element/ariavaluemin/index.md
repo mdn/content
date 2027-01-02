@@ -20,6 +20,7 @@ In this example the `aria-valuemin` attribute on the element with an ID of `slid
 
 ```html
 <div
+  id="slider"
   role="slider"
   aria-valuenow="1"
   aria-valuemin="1"
