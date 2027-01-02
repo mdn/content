@@ -28,6 +28,9 @@ Along with the message itself, the listener is passed:
 - a `sender` object with details about the message sender.
 - a `sendResponse()` function that can be used to send a response back to the sender.
 
+> [!WARNING]
+> Treat messages received from content scripts as untrusted. An attacker may find a browser, operating system, or hardware vulnerability that lets them compromise the process a content script runs in and send messages that appear to come from your content script. See [Content script security](/en-US/docs/Mozilla/Add-ons/WebExtensions/Content_scripts#content_script_security).
+
 You can send a synchronous response to the message by calling the `sendResponse()` function inside your listener. See the [sending a synchronous response example](#sending_a_synchronous_response).
 
 To send an asynchronous response, there are two options:
