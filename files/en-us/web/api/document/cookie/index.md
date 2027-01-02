@@ -209,7 +209,6 @@ resetBtn.addEventListener("click", () => {
   document.cookie =
     "doSomethingOnlyOnce=; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=None; Secure";
 
-  const output = document.getElementById("reset-once");
   output.textContent = "> Reset!";
 });
 clearBtn.addEventListener("click", () => {
