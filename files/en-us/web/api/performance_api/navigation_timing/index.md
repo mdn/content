@@ -41,6 +41,12 @@ This confidence measure is useful for developers when trying to determine whethe
 
 The {{domxref("PerformanceNavigationTiming")}} interface provides additional properties such as {{domxref("PerformanceNavigationTiming.redirectCount","redirectCount")}} returning the number of redirects and {{domxref("PerformanceNavigationTiming.type","type")}} indicating the type of navigation.
 
+## Cross-origin redirects
+
+By default, cross-origin redirects in a navigation chain are hidden from Navigation Timing ({{domxref("PerformanceNavigationTiming.redirectCount", "redirectCount")}} returns `0`) to prevent leaking cross-origin navigation details.
+
+The redirect information is exposed only if every server that redirects the navigation includes the {{HTTPHeader("Timing-Allow-Origin")}} HTTP response header in its redirect response. For the affected properties and the conditions for exposing them, see [Cross-origin redirects](/en-US/docs/Web/API/PerformanceNavigationTiming#cross-origin_redirects) in {{domxref("PerformanceNavigationTiming")}}.
+
 ## Example
 
 The `domContentLoadedEventEnd` and `domContentLoadedEventStart` timestamps can be used to measure how long it takes to process the [`DOMContentLoaded`](/en-US/docs/Web/API/Document/DOMContentLoaded_event) event handler.
@@ -67,3 +73,4 @@ For more examples, see the property pages in the {{domxref("PerformanceNavigatio
 
 - {{domxref("PerformanceNavigationTiming")}}
 - {{domxref("PerformanceResourceTiming")}}
+- {{HTTPHeader("Timing-Allow-Origin")}} header

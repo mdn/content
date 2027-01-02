@@ -8,19 +8,23 @@ browser-compat: api.PerformanceResourceTiming.redirectStart
 
 {{APIRef("Performance API")}}{{AvailableInWorkers}}
 
-The **`redirectStart`** read-only property returns a {{domxref("DOMHighResTimeStamp","timestamp")}} representing the start time of the fetch which that initiates the redirect.
-
-If there are HTTP redirects when fetching the resource and if any of the redirects are not from the same origin as the current document, but the timing allow check algorithm passes for each redirected resource, this property returns the starting time of the fetch that initiates the redirect; otherwise, zero is returned.
-
-To get the amount of redirects, see also {{domxref("PerformanceNavigationTiming.redirectCount")}}.
+The **`redirectStart`** read-only property returns a {{domxref("DOMHighResTimeStamp","timestamp")}} representing the start time of the fetch that initiates the redirect.
 
 ## Value
 
 The `redirectStart` property can have the following values:
 
-- A {{domxref("DOMHighResTimeStamp","timestamp")}} representing the start time of the fetch which initiates the redirect.
+- A {{domxref("DOMHighResTimeStamp","timestamp")}} representing the start time of the fetch that initiates the redirect.
 - `0` if there is no redirect.
-- `0` if the resource is a cross-origin request and no {{HTTPHeader("Timing-Allow-Origin")}} HTTP response header is used.
+- `0` if there is a redirect, but its time is not exposed because of cross-origin restrictions.
+
+## Description
+
+For resources, the time is always exposed if all of the redirects and the final response are same-origin. Otherwise, the time is exposed only if the cross-origin responses, and any responses after them, use the {{HTTPHeader("Timing-Allow-Origin")}} header to allow the origin that requested the resource. See [Cross-origin restrictions](/en-US/docs/Web/API/PerformanceResourceTiming#cross-origin_restrictions) for more information.
+
+For {{domxref("PerformanceNavigationTiming")}} entries, the time of a cross-origin redirect is exposed only if every redirect response allows the origin of the document that is finally loaded. See [Cross-origin redirects](/en-US/docs/Web/API/PerformanceNavigationTiming#cross-origin_redirects) for more information.
+
+To get the number of redirects, use {{domxref("PerformanceNavigationTiming.redirectCount")}}.
 
 ## Examples
 
@@ -61,9 +65,9 @@ resources.forEach((entry) => {
 
 ### Cross-origin timing information
 
-If the value of the `redirectStart` property is `0`, the resource might be a cross-origin request. To allow seeing cross-origin timing information, the {{HTTPHeader("Timing-Allow-Origin")}} HTTP response header needs to be set.
+If the value of the `redirectStart` property is `0`, there might not have been a redirect, or its time might not be exposed because of cross-origin restrictions.
 
-For example, to allow `https://developer.mozilla.org` to see timing resources, the cross-origin resource should send:
+For example, suppose a page on `https://developer.mozilla.org` loads an image from `https://example.com`, which redirects to another URL on `https://example.com`. To expose the time of the redirect to the page, both the redirect response and the final response must allow the page's origin:
 
 ```http
 Timing-Allow-Origin: https://developer.mozilla.org

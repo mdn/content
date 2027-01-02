@@ -72,6 +72,28 @@ The interface also supports the following properties:
 - {{domxref("PerformanceNavigationTiming.toJSON()")}}
   - : Returns a JSON-serializable plain object representing the `PerformanceNavigationTiming` object. Automatically called by {{jsxref("JSON.stringify()")}}.
 
+## Description
+
+A navigation entry describes how the current document was loaded. The timestamps inherited from {{domxref("PerformanceResourceTiming")}} cover fetching the document, including any redirects. The properties defined on this interface add information that is specific to navigations, such as the type of navigation, the number of redirects, and when the document was processed.
+
+### Cross-origin redirects
+
+A navigation's `PerformanceNavigationTiming` entry is read by the document that is finally loaded after any redirects. By default, if the navigation chain includes a cross-origin redirect, the {{domxref("PerformanceNavigationTiming.redirectCount", "redirectCount")}}, {{domxref("PerformanceResourceTiming.redirectStart", "redirectStart")}}, and {{domxref("PerformanceResourceTiming.redirectEnd", "redirectEnd")}} properties all return `0`. This prevents the document from learning how many redirects happened on other origins, and how long they took.
+
+The actual values are exposed only if every server that redirects the navigation opts in, by including a {{HTTPHeader("Timing-Allow-Origin")}} header in its redirect response. The header must contain either `*` or the origin of the final document (the _destination origin_). If any redirect response in the chain doesn't allow the destination origin, all three properties remain `0`.
+
+For chains that include a cross-origin redirect, the properties also remain `0` if the navigation was started by a document that doesn't send a referrer, even if every server opts in. This might happen if the user follows a link with [`rel="noreferrer"`](/en-US/docs/Web/HTML/Reference/Attributes/rel/noreferrer), or if the document that contains the link or any redirect response has a {{HTTPHeader("Referrer-Policy")}} of `no-referrer`. Navigations that aren't started by a document, such as when the user enters a URL in the address bar, are not affected.
+
+For example, suppose a link on `https://example.com/` points to `https://go.example.net/docs`, which redirects to `https://example.org/docs`. To expose the redirect to the final document, the response from `go.example.net` must allow the `https://example.org` origin:
+
+```http
+HTTP/1.1 302 Found
+Location: https://example.org/docs
+Timing-Allow-Origin: https://example.org
+```
+
+In the final document, `redirectCount` then returns `1`, and `redirectStart` and `redirectEnd` return the redirect's timestamps.
+
 ## Specifications
 
 {{Specifications}}
@@ -84,3 +106,5 @@ The interface also supports the following properties:
 
 - {{domxref("Performance.navigation")}}
 - {{domxref("PerformanceNavigation")}}
+- {{HTTPHeader("Timing-Allow-Origin")}} header
+- [Navigation timing](/en-US/docs/Web/API/Performance_API/Navigation_timing)
