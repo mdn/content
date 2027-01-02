@@ -1,5 +1,5 @@
 ---
-title: "Element: ariaActiveDescendantElement property"
+title: "ElementInternals: ariaActiveDescendantElement property"
 short-title: ariaActiveDescendantElement
 slug: Web/API/ElementInternals/ariaActiveDescendantElement
 page-type: web-api-instance-property
@@ -21,9 +21,8 @@ A subclass of {{domxref("HTMLElement")}} that represents the active descendant, 
 The property is a flexible alternative to using the [`aria-activedescendant`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-activedescendant) attribute.
 Unlike `aria-activedescendant`, the element assigned to this property does not have to have an [`id`](/en-US/docs/Web/HTML/Reference/Global_attributes/id) attribute.
 
-The property reflects the element's [`aria-activedescendant`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-errormessage) attribute when it is defined, but only for reference `id` values that match valid in-scope elements.
-If the property is set, then the corresponding attribute is cleared.
-For more information about reflected element references and scope see [Reflected element references](/en-US/docs/Web/API/Document_Object_Model/Reflected_attributes#reflected_element_references) in the _Reflected attributes_ guide.
+Unlike {{domxref("Element.ariaActiveDescendantElement")}}, this property does not reflect the element's [`aria-activedescendant`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-activedescendant) attribute, and setting it does not change or clear that attribute.
+It sets the custom element's default value, which is used unless the page author sets the `aria-activedescendant` attribute on the element.
 
 ## Specifications
 
