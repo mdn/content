@@ -270,5 +270,6 @@ For another example of using the `calc()` function to derive relative colors, se
 
 - {{CSSxRef("&lt;calc-sum&gt;")}}
 - {{CSSxRef("&lt;calc-keyword&gt;")}}
+- {{CSSxRef("calc-mix()")}}
 - [CSS functions](/en-US/docs/Web/CSS/Reference/Values/Functions)
 - [A Complete Guide to calc() in CSS](https://css-tricks.com/a-complete-guide-to-calc-in-css/) (CSS-Tricks)
