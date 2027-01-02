@@ -34,7 +34,9 @@ A {{jsxref("Promise")}} that is resolved once the clipboard's contents have been
 
 Writing to the clipboard can only be done in a [secure context](/en-US/docs/Web/Security/Defenses/Secure_Contexts).
 
-Additional security requirements are covered in the [Security consideration](/en-US/docs/Web/API/Clipboard_API#security_considerations) section of the API overview topic.
+[Transient user activation](/en-US/docs/Web/Security/Defenses/User_activation) is also generally required: the method must be called within a few seconds of the user interacting with the page or a UI element, such as from a `click` event handler.
+
+Additional security requirements are covered in the [Security considerations](/en-US/docs/Web/API/Clipboard_API#security_considerations) section of the API overview topic.
 
 ## Examples
 
