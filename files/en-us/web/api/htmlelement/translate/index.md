@@ -26,12 +26,13 @@ The following example shows how to enable or disable translation via script:
   <span translate="yes">El contenido será traducido</span>
 </div>
 <div>
-  <span id="translate-label">The content may be translated:</span>
+  <span id="translate-label">The content may not be translated:</span>
   <span id="translate-element" translate="no">
-    El contenido puede ser traducido.
+    Este texto está en español.
   </span>
 </div>
-<input id="translate-controller" type="checkbox" /> Enable translation
+<input id="translate-controller" type="checkbox" />
+<label for="translate-controller">Enable translation</label>
 ```
 
 ```js
