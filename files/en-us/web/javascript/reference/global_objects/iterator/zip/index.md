@@ -39,7 +39,7 @@ A new {{jsxref("Iterator")}} object. Each of its elements is an array with lengt
 
 ## Description
 
-The `Iterator.zip()` function behaves like a [transpose](https://en.wikipedia.org/wiki/Transpose) operation, yielding arrays containing the elements at matching positions in each of the inputs. If we represent iterables as arrays, the input may looks like this:
+The `Iterator.zip()` function behaves like a [transpose](https://en.wikipedia.org/wiki/Transpose) operation, yielding arrays containing the elements at matching positions in each of the inputs. If we represent iterables as arrays, the input may look like this:
 
 ```js
 [
