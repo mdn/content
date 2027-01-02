@@ -10,6 +10,8 @@ When specifying the location of a pixel in a graphics context (just like when sp
 
 This guide describes the standard coordinate systems used by the CSS object model. These are generally only different in terms of where their origin is located.
 
+For touch input, the coordinate systems can also differ in scale when the page is pinch-zoomed, as described in the [Screen](#screen) section.
+
 ## Dimensions
 
 In the coordinate systems used by web technologies, the horizontal offset is called the _x-coordinate_, where a negative value indicates a position to the left of the origin and a positive value is to the right of the origin. The _y-coordinate_ specifies the vertical offset, with a negative value being above the origin and a positive value being below the origin.
@@ -61,6 +63,12 @@ The position of a given point within a document will change if the containing wi
 
 The {{domxref("MouseEvent.screenX")}} and {{domxref("MouseEvent.screenY")}} properties give the coordinates of a mouse event's position relative to the screen's origin.
 {{domxref("Touch.screenX")}} and {{domxref("Touch.screenY")}} coordinates in a [touch event](/en-US/docs/Web/API/TouchEvent) are relative to the same origin.
+
+For {{domxref("Touch")}} objects, the screen coordinates can also differ in scale from the client and page coordinates.
+In Chrome on Android, {{domxref("Touch.clientX")}}, {{domxref("Touch.clientY")}}, {{domxref("Touch.pageX")}}, and {{domxref("Touch.pageY")}} stay in CSS pixels when the user zooms in with a pinch gesture, so dragging a finger across an element that is 1 CSS pixel wide changes them by 1.
+{{domxref("Touch.screenX")}} and {{domxref("Touch.screenY")}} use screen-space pixels instead, which match CSS pixels only while the page is not zoomed.
+After a pinch zoom, those screen pixels are smaller, so the same drag changes the screen coordinates by more than 1.
+The [Touch Events specification](https://w3c.github.io/touch-events/) does not define this behavior, and other mobile browsers have not been confirmed to behave the same way.
 
 ## Example
 

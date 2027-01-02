@@ -17,6 +17,11 @@ scroll offset.
 A `double` floating point value representing the Y coordinate of the touch point
 relative to the viewport, not including any scroll offset.
 
+The value is in CSS pixels, the same units that CSS layout uses.
+In Chrome on Android, dragging a finger across an element that is 1 CSS pixel wide changes this value by 1, even after the user has zoomed in with a pinch gesture.
+{{domxref("Touch.screenX", "screenX")}} and {{domxref("Touch.screenY", "screenY")}} behave differently: after a pinch zoom, they change by more than 1 over the same distance.
+The [Touch Events specification](https://w3c.github.io/touch-events/) does not define how these coordinates respond to pinch zoom, and other mobile browsers have not been confirmed to behave the same way.
+
 ## Examples
 
 This example illustrates using the {{domxref("Touch")}} object's
