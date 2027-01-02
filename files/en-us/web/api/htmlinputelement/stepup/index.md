@@ -116,6 +116,7 @@ stepUp(stepIncrement)
 
 - `stepIncrement` {{optional_inline}}
   - : A numeric value. If no parameter is passed, `stepIncrement` defaults to `1`.
+    Fractional arguments are truncated toward zero.
 
 ### Return value
 

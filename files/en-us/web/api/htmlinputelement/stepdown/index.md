@@ -78,10 +78,8 @@ constraints set by the
 negative value for `n` will increment the value, but will not increment
 beyond the [`max`](/en-US/docs/Web/HTML/Reference/Attributes/max) value.
 
-If the value before invoking the `stepDown()` method is invalid, for
-example, if it doesn't match the constraints set by the `step` attribute,
-invoking the `stepDown()` method will return a value that does match the form
-controls constraints.
+If the current value does not align with the step, the method can adjust it
+to a step-aligned value.
 
 If the form control is non time, date, or numeric in nature, and therefore does not
 support the `step` attribute (see the list of supported input types above), or if the `step` value is set to `any`, an
@@ -99,10 +97,7 @@ stepDown(stepDecrement)
 - `stepDecrement` {{optional_inline}}
   - : A numeric value. If no parameter is passed, _stepDecrement_ defaults to 1.
 
-    If the value is a float, the value will decrement as if
-    [`Math.floor(stepDecrement)`](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/floor)
-    was passed. If the value is negative, the value will be incremented instead of
-    decremented.
+    Fractional arguments are truncated toward zero.
 
 ### Return value
 
@@ -112,12 +107,8 @@ None ({{jsxref("undefined")}}).
 
 - `InvalidStateError` {{domxref("DOMException")}}
   - : Thrown in one of the following cases:
-    - if the method is not applicable to for the current
-      [`type`](/en-US/docs/Web/HTML/Reference/Elements/input#type) value,
-    - if the element has no [`step`](/en-US/docs/Web/HTML/Reference/Elements/input#step) value,
-    - if the [`value`](/en-US/docs/Web/HTML/Reference/Elements/input#value) cannot be converted to a number,
-    - if the resulting value is above the [`max`](/en-US/docs/Web/HTML/Reference/Elements/input#max) or below the
-      [`min`](/en-US/docs/Web/HTML/Reference/Elements/input#min).
+    - The current [`type`](/en-US/docs/Web/HTML/Reference/Elements/input#type) does not support stepping.
+    - The [`step`](/en-US/docs/Web/HTML/Reference/Elements/input#step) attribute is set to `any`.
 
 ## Examples
 
