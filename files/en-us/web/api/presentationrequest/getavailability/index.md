@@ -8,45 +8,133 @@ status:
 browser-compat: api.PresentationRequest.getAvailability
 ---
 
+
 {{APIRef("Presentation API")}}{{SeeCompatTable}}{{SecureContext_Header}}
 
-When the `getAvailability()` method is called, the user agent _MUST_ run the following steps:
+The `getAvailability()` method of the {{domxref("PresentationRequest")}} interface returns a {{jsxref("Promise")}} that resolves to a {{domxref("PresentationAvailability")}} object. The object's `value` property indicates whether a compatible presentation display is currently available for one or more of the request's presentation URLs.
 
-- Input
-  - : _presentationUrls_, a list of [presentation request URLs](https://www.w3.org/TR/presentation-api/#dfn-presentation-request-urls)
-- Output
-  - : _P_, a [Promise](https://www.w3.org/TR/presentation-api/#dfn-promise)
+## Syntax
 
-1. If one of the following conditions is true:
-   - The result of running the [prohibits mixed security contexts algorithm](https://www.w3.org/TR/presentation-api/#dfn-prohibits-mixed-security-contexts-algorithm) on the document's [settings object](https://www.w3.org/TR/presentation-api/#dfn-settings-object) is `"Prohibits Mixed Security Contexts"` and _presentationUrl_ is an [a priori unauthenticated URL](https://www.w3.org/TR/presentation-api/#dfn-a-priori-unauthenticated-url).
-   - The document object's [active sandboxing flag set](https://www.w3.org/TR/presentation-api/#dfn-active-sandboxing-flag-set) has the [sandboxed presentation browsing context flag](https://www.w3.org/TR/presentation-api/#sandboxed-presentation-browsing-context-flag) set.
+```js-nolint
+getAvailability()
+```
 
-   Run the following substeps:
-   1. Return a [Promise](https://www.w3.org/TR/presentation-api/#dfn-promise) rejected with a `SecurityError` {{domxref("DOMException")}}.
-   2. Abort these steps.
+## Parameters
 
-2. Let _P_ be a new [Promise](https://www.w3.org/TR/presentation-api/#dfn-promise).
-3. Return _P_, but continue running these steps [in parallel](https://www.w3.org/TR/presentation-api/#dfn-in-parallel).
-4. If the user agent is unable to [monitor the list of available presentation displays](https://www.w3.org/TR/presentation-api/#dfn-monitor-the-list-of-available-presentation-displays) for the entire duration of the [controlling browsing context](https://www.w3.org/TR/presentation-api/#dfn-controlling-browsing-context) (e.g., because the user has disabled this feature), then:
-   1. [Resolve](https://www.w3.org/TR/presentation-api/#dfn-resolving-a-promise) _P_ with a new `PresentationAvailability` object with its `value` property set to `false`.
-   2. Abort all the remaining steps.
+None.
 
-5. If the user agent is unable to continuously [monitor the list of available presentation displays](https://www.w3.org/TR/presentation-api/#dfn-monitor-the-list-of-available-presentation-displays) but can find presentation displays in order to start a connection, then:
-   1. [Reject](https://www.w3.org/TR/presentation-api/#dfn-rejecting-a-promise) _P_ with a `NotSupportedError` {{domxref("DOMException")}}.
-   2. Abort all the remaining steps.
+## Return value
 
-6. If there exists a tuple (_A_, _presentationUrls_) in the [set of availability objects](https://www.w3.org/TR/presentation-api/#dfn-set-of-availability-objects), then:
-   1. [Resolve](https://www.w3.org/TR/presentation-api/#dfn-resolving-a-promise) _P_ with _A_.
-   2. Abort all the remaining steps.
+A `Promise` that resolves to a {{domxref("PresentationAvailability")}} object. The object's read-only {{domxref("PresentationAvailability/value", "value")}} property is a Boolean indicating whether a compatible presentation display is currently available for at least one of the presentation URLs in the associated `PresentationRequest`.
 
-7. Let _A_ be a new `PresentationAvailability` object with its `value` property set as follows:
-   1. `false` if the [list of available presentation displays](https://www.w3.org/TR/presentation-api/#dfn-list-of-available-presentation-displays) is empty.
-   2. `true` if there is at least one [compatible presentation display](https://www.w3.org/TR/presentation-api/#dfn-compatible-presentation-display) for some member of _presentationUrls_. Meaning there is an entry _(presentationUrl, display)_ in the [list of available presentation displays](https://www.w3.org/TR/presentation-api/#dfn-list-of-available-presentation-displays) for some _presentationUrl_ in _presentationUrls_.
-   3. `false` otherwise.
+## Exceptions
 
-8. Create a tuple (_A_, _presentationUrls_) and add it to the [set of availability objects](https://www.w3.org/TR/presentation-api/#dfn-set-of-availability-objects).
-9. Run the algorithm to [monitor the list of available presentation displays](https://www.w3.org/TR/presentation-api/#dfn-monitor-the-list-of-available-presentation-displays).
-10. [Resolve](https://www.w3.org/TR/presentation-api/#dfn-resolving-a-promise) _P_ with _A_.
+- `NotSupportedError` {{domxref("DOMException")}}
+  - : The user agent cannot continuously monitor the availability of presentation displays in the background, but it can discover displays when a presentation connection is started.
+
+## Description
+
+A `PresentationRequest` identifies one or more URLs that can be loaded on a presentation display. Calling `getAvailability()` asks the user agent to determine whether a compatible display is currently available for any of those URLs.
+
+The method does not start a presentation. To start one, call {{domxref("PresentationRequest.start()", "start()")}} in response to a user action that provides [transient activation](/en-US/docs/Glossary/Transient_activation).
+
+The resolved `PresentationAvailability` object exposes the current availability through its `value` property. A value of `true` means that at least one compatible display is currently available for one of the request's URLs. A value of `false` means that none is currently reported as available. It does not explain why a display is unavailable, guarantee that a connection can be established, or prevent a display from becoming available later.
+
+### Availability monitoring and the change event
+
+When background monitoring is supported, the user agent can update the `PresentationAvailability` object's `value` as the availability of compatible displays changes. Listen for its `change` event to respond to updates. The initial value is available when the promise resolves; setting the initial value does not itself fire a `change` event.
+
+The user agent may stop monitoring when the availability object is no longer observable by script. Keep a reference to the object while you need updates, and release it when monitoring is no longer needed.
+
+### Repeated calls
+
+For a given `PresentationRequest`, repeated calls to `getAvailability()` can resolve with the same `PresentationAvailability` object for the same presentation URLs. Each call returns a promise; the promise itself is not the object being reused.
+
+### When continuous monitoring is unavailable
+
+The method's result depends on why the user agent cannot monitor availability:
+
+- If the user agent cannot monitor display availability for the entire lifetime of the controlling browsing context (for example, because the user has disabled the feature), the promise can resolve with a `PresentationAvailability` object whose `value` is `false`.
+- If the user agent cannot continuously monitor displays in the background but can discover displays when a connection is started, the promise is rejected with `NotSupportedError`.
+
+A rejected availability query does not necessarily mean that `PresentationRequest.start()` cannot discover a display. The application can still offer a user-initiated way to start a presentation.
+
+## Examples
+
+### Checking display availability and starting a presentation
+
+This example checks whether a compatible display is available for a presentation page. It updates the status when availability changes and lets the user start a presentation from a button. Replace the example URL with the URL of a page that can receive the presentation.
+
+```html
+<button id="startButton" disabled>Start presentation</button>
+<p id="status" role="status">Checking for presentation displays...</p>
+
+<script>
+  const startButton = document.querySelector("#startButton");
+  const status = document.querySelector("#status");
+  const presentationUrl = "https://example.com/presentation.html";
+
+  if (!("PresentationRequest" in window)) {
+    status.textContent = "The Presentation API is not supported in this browser.";
+  } else {
+    const request = new PresentationRequest(presentationUrl);
+
+    const updateAvailability = (availability) => {
+      status.textContent = availability.value
+        ? "A compatible presentation display is available."
+        : "No compatible presentation display is currently available.";
+    };
+
+    request
+      .getAvailability()
+      .then((availability) => {
+        updateAvailability(availability);
+        availability.addEventListener("change", () => {
+          updateAvailability(availability);
+        });
+      })
+      .catch(() => {
+        status.textContent =
+          "Display availability cannot be monitored. You can still try to start a presentation.";
+      });
+
+    startButton.disabled = false;
+
+    startButton.addEventListener("click", async () => {
+      startButton.disabled = true;
+      status.textContent = "Choose a presentation display...";
+
+      try {
+        const connection = await request.start();
+        status.textContent = "Connecting to the presentation display...";
+
+        connection.addEventListener("connect", () => {
+          status.textContent = "The presentation is connected.";
+        });
+
+        const finish = () => {
+          status.textContent = "The presentation connection has ended.";
+          startButton.disabled = false;
+        };
+
+        connection.addEventListener("close", finish);
+        connection.addEventListener("terminate", finish);
+      } catch (error) {
+        status.textContent = `Unable to start the presentation: ${error.name}.`;
+        startButton.disabled = false;
+      }
+    });
+  }
+</script>
+```
+
+The call to `start()` is made inside the button's click handler because it requires transient activation. The availability query is separate and does not grant that activation.
+
+## Security and privacy considerations
+
+The Presentation API is available only in secure contexts. The `change` event reveals one bit of information about whether a presentation display is present. A user agent may discover displays through the local area network, so this information could contribute to fingerprinting when combined with other information. The specification notes that the risk is minimized by the dependence on the user's local network context. If a user agent uses DIAL to check whether a presentation URL is available, availability monitoring could also reveal which DIAL applications are installed on a display.
+
+For further discussion, see [Personally identifiable information](https://www.w3.org/TR/2025/CRD-presentation-api-20250212/#personally-identifiable-information) in the Presentation API specification.
 
 ## Specifications
 
@@ -55,3 +143,10 @@ When the `getAvailability()` method is called, the user agent _MUST_ run the fol
 ## Browser compatibility
 
 {{Compat}}
+
+## See also
+
+- {{domxref("PresentationRequest")}}
+- {{domxref("PresentationAvailability")}}
+- {{domxref("PresentationRequest.start()", "PresentationRequest.start()")}}
+- [Presentation API](https://www.w3.org/TR/2025/CRD-presentation-api-20250212/) (2025)
