@@ -66,7 +66,9 @@ Firefox 163 is the current [Beta version of Firefox](https://www.firefox.com/en-
 
 - The {{domxref("AudioWorkletGlobalScope.performance", "performance")}} property of {{domxref("AudioWorkletGlobalScope")}} is now supported. It returns a {{domxref("WorkletPerformance")}} object whose {{domxref("WorkletPerformance.now()", "now()")}} method gives audio worklet code a high-resolution timestamp, on the same timeline as {{domxref("Performance.now()", "performance.now()")}} in the window that created the audio context. ([Firefox bug 2001624](https://bugzil.la/2001624)).
 
-<!-- #### Removals -->
+#### Removals
+
+- WebRTC identity, which lets an {{Glossary("Identity provider", "identity provider")}} verify the identity of a remote peer, is now disabled by default. This affects the {{domxref("RTCPeerConnection.setIdentityProvider()", "setIdentityProvider()")}} and {{domxref("RTCPeerConnection.getIdentityAssertion()", "getIdentityAssertion()")}} methods and the {{domxref("RTCPeerConnection.peerIdentity", "peerIdentity")}} and {{domxref("RTCPeerConnection.idpLoginUrl", "idpLoginUrl")}} properties of {{domxref("RTCPeerConnection")}}, and the {{domxref("RTCIdentityAssertion")}} interface. The [`peerIdentity`](/en-US/docs/Web/API/RTCPeerConnection/RTCPeerConnection#peeridentity) option of the {{domxref("RTCPeerConnection.RTCPeerConnection", "RTCPeerConnection()")}} constructor is now ignored, so connections that set it no longer check the identity of the remote peer. You can re-enable the feature by setting the `media.peerconnection.identity` preference to `true`. ([Firefox bug 2101067](https://bugzil.la/2101067)).
 
 <!-- ### WebAssembly -->
 
