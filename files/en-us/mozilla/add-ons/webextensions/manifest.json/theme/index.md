@@ -561,11 +561,6 @@ All these properties can be specified as either a string containing any valid [C
             that used in <code>ntp_background</code> and <code>ntp_card_background</code>.
           </p>
         </div>
-        <div class="notecard note">
-          <p>
-            <strong>Note:</strong> In Nova, the text in the search box is not styled. It takes the default text color.
-          </p>
-        </div>
         <details open>
           <summary>See example</summary>
           <pre class="brush: json">
@@ -577,12 +572,17 @@ All these properties can be specified as either a string containing any valid [C
           >
         </details>
         <p>
-          Firefox 157 and later (Nova):
+          Firefox 164 and later (Nova):
           <img
-            alt="Firefox showing a new tab page. On the page, the text is in red."
+            alt="Firefox showing a new tab page. On the page, the text, including the text typed in the search box, is in red."
             src="ntp-text-nova.png"
           />
         </p>
+        <div class="notecard note">
+          <p>
+            <strong>Note:</strong> In Firefox 157 to 163 (Nova), the text in the new tab page search box isn't styled. It takes the default text color.
+          </p>
+        </div>
         <p>
           Firefox 156 and earlier:
           <img alt="Firefox showing a new tab page. On the page, the text is in red." src="ntp-text.png" />
@@ -593,15 +593,16 @@ All these properties can be specified as either a string containing any valid [C
       <td><code>popup</code></td>
       <td>
         <p>
-          The background color of popups (such as the URL bar dropdown and the
-          arrow panels).
+          The background color of popups, such as arrow panels like the bookmark
+          panel.
         </p>
         <p>
         <div class="notecard note">
           <p>
-            <strong>Note:</strong> In Firefox 157 and later (Nova), the URL bar dropdown doesn't use
-          <code>popup</code> or <code>popup_text</code>: it keeps the browser's
-          default colors.
+            <strong>Note:</strong> The URL bar results dropdown doesn't use
+          <code>popup</code> or <code>popup_text</code>. From Firefox 75, it
+          uses the colors set by <code>toolbar_field_focus</code> and
+          <code>toolbar_field_text_focus</code>.
           </p>
         </div>
         </p>
@@ -750,9 +751,10 @@ All these properties can be specified as either a string containing any valid [C
         <p>
         <div class="notecard note">
           <p>
-            <strong>Note:</strong> In Firefox 157 and later (Nova), the URL bar dropdown doesn't use
-          <code>popup</code> or <code>popup_text</code>: it keeps the browser's
-          default colors.
+            <strong>Note:</strong> The URL bar results dropdown doesn't use
+          <code>popup</code> or <code>popup_text</code>. From Firefox 75, it
+          uses the colors set by <code>toolbar_field_focus</code> and
+          <code>toolbar_field_text_focus</code>.
           </p>
         </div>
         </p>
@@ -778,7 +780,10 @@ All these properties can be specified as either a string containing any valid [C
         </p>
         <p>
           Firefox 156 and earlier:
-          <img alt="Browser firefox is black. Browser's tabs and URL bar are lighter gray with icons and text in white. A search results popup is displayed with items texts in red. The text color contrasts well with the black background color of the popup." src="popup_text.png" />
+          <img
+            alt="Firefox with a black frame and white tab text. The Add bookmark panel is open, with a black background and its labels, fields, and buttons in red."
+            src="popup_text.png"
+          />
         </p>
       </td>
     </tr>
@@ -848,13 +853,6 @@ All these properties can be specified as either a string containing any valid [C
       <td><code>sidebar_highlight</code></td>
       <td>
         <p>The background color of highlighted rows in built-in sidebars</p>
-        <p>
-        <div class="notecard note">
-          <p>
-            <strong>Note:</strong> In Firefox 157 and later (Nova), a highlighted row in the redesigned sidebar keeps the browser's default highlight color, so this property has no visible effect.
-          </p>
-        </div>
-        </p>
         <details open>
           <summary>See example</summary>
           <pre class="brush: json">
@@ -867,12 +865,17 @@ All these properties can be specified as either a string containing any valid [C
           >
         </details>
         <p>
-          Firefox 157 and later (Nova):
+          Firefox 164 and later (Nova):
           <img
-            alt="The bookmarks sidebar with a row highlighted. The highlighted row keeps the browser's default lavender background rather than the red set by the theme."
+            alt="The History sidebar panel with a row selected. The selected row has a red background and white text."
             src="sidebar-highlight-nova.png"
           />
         </p>
+        <div class="notecard note">
+          <p>
+            <strong>Note:</strong> In Firefox 157 to 163 (Nova), a highlighted row in the redesigned sidebar keeps the browser's default highlight color, so this property has no visible effect. From Firefox 164, this color is the background of the selected row in panels that list pages or tabs, such as History. In these panels and the Bookmarks panel, a translucent version of this color is the background of hovered and pressed rows.
+          </p>
+        </div>
         <p>
           Firefox 156 and earlier:
           <img alt="A closeup of the firefox browser bookmarks sidebar with a highlighted item. The background color of a highlighted row in the sidebar is red with white text." src="sidebar-highlight.png" />
@@ -892,7 +895,7 @@ All these properties can be specified as either a string containing any valid [C
         <p>
         <div class="notecard note">
           <p>
-            <strong>Note:</strong> In Firefox 157 and later (Nova), a highlighted row in the redesigned sidebar keeps the browser's default text color, so this property has no visible effect.
+            <strong>Note:</strong> In Firefox 157 to 163 (Nova), a highlighted row in the redesigned sidebar keeps the browser's default text color, so this property has no visible effect. From Firefox 164, this color is the text color of the selected row in panels that list pages or tabs, such as History. Hovered and pressed rows use the color set by <code>sidebar_text</code>.
           </p>
         </div>
         </p>
@@ -908,9 +911,9 @@ All these properties can be specified as either a string containing any valid [C
           >
         </details>
         <p>
-          Firefox 157 and later (Nova):
+          Firefox 164 and later (Nova):
           <img
-            alt="The bookmarks sidebar with a row highlighted. The highlighted row's label keeps the browser's default color rather than the red set by the theme."
+            alt="The History sidebar panel with a row selected. The selected row has a pink background and red text."
             src="sidebar-highlight-text-nova.png"
           />
         </p>
@@ -1031,7 +1034,7 @@ All these properties can be specified as either a string containing any valid [C
         <p>The color of the tab loading indicator and the tab loading burst.</p>
         <div class="notecard note">
           <p>
-            <strong>Note:</strong> In Firefox 157 and later (Nova), the tab loading indicator keeps its default color, so this property has no visible effect.
+            <strong>Note:</strong> In Firefox 157 and later (Nova), the theme color is only applied to the tab loading indicator after the website report progress, so this property may have no visible effect. See <a href="https://bugzil.la/2092925">Bug 2092925</a>.
           </p>
         </div>
         <details open>
@@ -1315,7 +1318,7 @@ All these properties can be specified as either a string containing any valid [C
       <td>
         <p>
           The focused background color for fields in the toolbar, such as the
-          URL bar.
+          URL bar. From Firefox 75, this is also the background color of the URL bar results dropdown.
         </p>
         <details open>
           <summary>See example</summary>
@@ -1477,7 +1480,8 @@ All these properties can be specified as either a string containing any valid [C
       <td>
         <p>
           The color of text in focused fields in the toolbar, such as the URL
-          bar.
+          bar. From Firefox 75, this is also the text color of the URL bar
+          results dropdown.
         </p>
         <div class="notecard note">
           <p>
@@ -1592,6 +1596,11 @@ All these properties can be specified as either a string containing any valid [C
           The color of the separator in the bookmarks toolbar. In Firefox 58, it
           corresponds to the color of separators inside the URL bar.
         </p>
+        <div class="notecard note">
+          <p>
+            <strong>Note:</strong> In Firefox 157 and later (Nova), the bookmarks toolbar separator keeps its default color, so this property has no visible effect. See <a href="https://bugzil.la/2092936">Bug 2092936</a>.
+          </p>
+        </div>
         <details open>
           <summary>See example</summary>
           <pre class="brush: json">
@@ -1608,7 +1617,7 @@ All these properties can be specified as either a string containing any valid [C
         <p>
           Firefox 157 and later (Nova):
           <img
-            alt="A screenshot of a browser window with one open tab. Browser is black. Browser's tab and URL bar are black with text and icons in white. The color of the vertical line separating the bookmarks toolbar from the content to the right is red."
+            alt="A browser window with one open tab. The browser is black, with white text and icons. The bookmarks toolbar shows no red separator."
             src="theme-toolbar_vertical_separator-nova.png"
           />
         </p>
