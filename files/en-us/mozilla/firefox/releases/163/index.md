@@ -94,7 +94,7 @@ You can find more such features on the [Experimental features](/en-US/docs/Mozil
 
 - **AAC audio in Media Source Extensions** (Nightly): `media.mediasource.aac.enabled`
 
-  [Media Source Extensions](/en-US/docs/Web/API/Media_Source_Extensions_API) now support ADTS AAC audio (the `audio/aac` MIME type), so raw AAC streams can be passed to {{domxref("MediaSource.isTypeSupported_static", "MediaSource.isTypeSupported()")}} and {{domxref("MediaSource.addSourceBuffer()")}} and appended to a {{domxref("SourceBuffer")}} without first being repackaged as fragmented MP4. {{domxref("MediaCapabilities.decodingInfo()")}} also accepts `audio/aac` for `media-source` configurations.
+  [Media Source Extensions](/en-US/docs/Web/API/Media_Source_Extensions_API) now support ADTS AAC audio (the `audio/aac` MIME type), so you can pass `audio/aac` without a `codecs` parameter to {{domxref("MediaSource.isTypeSupported_static", "MediaSource.isTypeSupported()")}} and {{domxref("MediaSource.addSourceBuffer()")}} and append raw AAC data to a {{domxref("SourceBuffer")}}. Previously, raw AAC had to be repackaged as fragmented MP4 before it could be appended. {{domxref("MediaCapabilities.decodingInfo()")}} also accepts `audio/aac` for `media-source` configurations.
   ([Firefox bug 1698881](https://bugzil.la/1698881)).
 
 - **`line-clamp` CSS property** (Nightly): `layout.css.line-clamp.enabled`
