@@ -69,7 +69,7 @@ The heuristic operates on {{glossary("site", "sites")}}. As a result, both `foo.
 
 ### Stateful versus stateless bounces
 
-Earlier implementations flagged only sites that are part of a "stateful bounce", meaning a "bounce" where the redirect site sets state information (such as a cookie). This was changed because other forms of state — such as network state — are set automatically but can still be manipulated to track users. When you consider these types of state, every bounce becomes effectively stateful, so it is not useful to consider "stateful bounces" as a distinct group.
+Earlier implementations flagged only sites that are part of a "stateful bounce", meaning a "bounce" where the redirect site sets state information (such as a cookie). This was changed because other forms of state — such as network state or the [HTTP cache](/en-US/docs/Web/HTTP/Guides/Caching) — are set automatically but can still be manipulated to track users. When you consider these types of state, every bounce becomes effectively stateful, so it is not useful to consider "stateful bounces" as a distinct group.
 
 Implementations were therefore updated to work in "stateless mode".
 
@@ -80,6 +80,7 @@ Implementations were therefore updated to work in "stateless mode".
 ## Browser support
 
 - Chromium's implementation of bounce tracking mitigations was shipped in version 116, and works when user settings block third-party cookies. Chromium has third-party cookies disabled by default only when in Chrome Incognito mode (or the equivalent in other browsers, such as Microsoft Edge's InPrivate mode). Browsers based on non-Chromium rendering engines always block third-party cookies by default.
+  - Chromium updated its implementation to run in stateless mode in [version 134](https://developer.chrome.com/release-notes/134#bounce_tracking_mitigations_on_http_cache), covering sites that use the HTTP cache without accessing browser storage during a redirect (supported across Chrome platforms except Android WebView).
 - Firefox [supports bounce tracking protection](https://firefox-source-docs.mozilla.org/toolkit/components/antitracking/anti-tracking/bounce-tracking-protection/) when [Enhanced Tracking Protection](https://support.mozilla.org/en-US/kb/enhanced-tracking-protection-firefox-desktop) is set to strict mode.
   - Firefox has kept its existing [redirect tracking protection](/en-US/docs/Web/Privacy/Guides/Redirect_tracking_protection) features alongside bounce tracking protection as it provides a cross-browser approach that doesn't rely on a known tracker list.
   - Firefox updated its implementation to run in stateless mode in [version 145](/en-US/docs/Mozilla/Firefox/Releases/145).
