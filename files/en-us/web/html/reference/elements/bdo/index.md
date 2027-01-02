@@ -143,3 +143,4 @@ The text's characters are drawn from the starting point in the given direction; 
 ## See also
 
 - Related HTML element: {{HTMLElement("bdi")}}
+- Global [`dir`](/en-US/docs/Web/HTML/Reference/Global_attributes/dir) attribute, including [Unicode directional marks](/en-US/docs/Web/HTML/Reference/Global_attributes/dir#unicode_directional_marks)
