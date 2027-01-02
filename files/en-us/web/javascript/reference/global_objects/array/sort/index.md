@@ -51,7 +51,7 @@ sort(compareFn)
 
     To memorize this, remember that `(a, b) => a - b` sorts numbers in ascending order.
 
-    If omitted, the array elements are converted to strings, then sorted according to each character's Unicode code point value.
+    If omitted, the array elements are converted to strings, then sorted by lexicographically comparing their sequences of UTF-16 code unit values.
 
 ### Return value
 
