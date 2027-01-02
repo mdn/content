@@ -18,7 +18,7 @@ To export a key, it must have {{DOMxRef("CryptoKey.extractable")}} set to `true`
 But because `wrapKey()` also encrypts the key to be exported, you also need to pass in the key that must be used to encrypt it.
 This is sometimes called the "wrapping key".
 
-The inverse of `wrapKey()` is {{domxref("SubtleCrypto.unwrapKey()")}}: while `wrapKey` is composed of export + encrypt, `unwrapKey` is composed of import + decrypt.
+The inverse of `wrapKey()` is {{domxref("SubtleCrypto.unwrapKey()")}}: while `wrapKey()` exports the key and then encrypts it, `unwrapKey()` decrypts the key and then imports it.
 
 ## Syntax
 
@@ -32,6 +32,10 @@ wrapKey(format, key, wrappingKey, wrapAlgo)
   - : A string describing the data format in which the key will be exported before it is encrypted. It can be one of the following:
     - `raw`
       - : [Raw](/en-US/docs/Web/API/SubtleCrypto/importKey#raw) format.
+    - `raw-secret`
+      - : [Raw secret](/en-US/docs/Web/API/SubtleCrypto/importKey#raw_secret) format.
+    - `raw-public`
+      - : [Raw public](/en-US/docs/Web/API/SubtleCrypto/importKey#raw_public) format.
     - `pkcs8`
       - : [PKCS #8](/en-US/docs/Web/API/SubtleCrypto/importKey#pkcs_8) format.
     - `spki`
@@ -67,12 +71,12 @@ containing the encrypted exported key.
 The promise is rejected when one of the following exceptions is encountered:
 
 - `InvalidAccessError` {{domxref("DOMException")}}
-  - : Raised when the wrapping key is not a key for the requested wrap algorithm.
+  - : The `wrappingKey` doesn't have the `wrapKey` usage set, or is not valid for the algorithm specified in `wrapAlgo`.
+    Alternatively, the `key` to wrap is non-extractable.
 - `NotSupportedError` {{domxref("DOMException")}}
-  - : Raised when trying to use an algorithm that is either unknown or isn't suitable for
-    encryption or wrapping.
+  - : The specified algorithm is either unknown or isn't suitable for encryption or wrapping, or the algorithm of the `key` to wrap doesn't support the given `format`: for example, `raw-secret` with an ECDSA key.
 - {{jsxref("TypeError")}}
-  - : Raised when trying to use an invalid format.
+  - : The specified `format` is invalid.
 
 ## Supported algorithms
 
