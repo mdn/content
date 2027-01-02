@@ -97,8 +97,6 @@ These tutorials are created by forward-thinking companies and web developers who
   - : When writing client-side JavaScript for websites or applications, you won't go very far before you start to use APIs — interfaces for manipulating different aspects of the browser and operating system the site is running on, or even data from other websites or services. In this module, we will explore what APIs are, and how to use some of the most common APIs you'll come across often in your development work.
 - [Eloquent JavaScript](https://eloquentjavascript.net/)
   - : A comprehensive guide to intermediate and advanced JavaScript methodologies.
-- [Speaking JavaScript](https://exploringjs.com/es5/)
-  - : For programmers who want to learn JavaScript quickly and properly, and for JavaScript programmers who want to deepen their skills and/or look up specific topics.
 - [Essential JavaScript Design Patterns](https://patterns.addy.ie/)
   - : An introduction to essential JavaScript design patterns.
 - [JavaScript.info - The Modern JavaScript Tutorial](https://javascript.info/)
@@ -112,8 +110,6 @@ These tutorials are created by forward-thinking companies and web developers who
   - : A series of books diving deep into the core mechanisms of the JavaScript language.
 - [JavaScript Garden](https://github.com/BonsaiDen/JavaScript-Garden)
   - : Documentation of the most quirky parts of JavaScript.
-- [Exploring ES6](https://exploringjs.com/es6/)
-  - : Reliable and in-depth information on ECMAScript 2015.
 - [JavaScript Patterns](https://github.com/chuanxshi/javascript-patterns)
   - : A JavaScript pattern and anti-pattern collection that covers function patterns, jQuery patterns, jQuery plugin patterns, design patterns, general patterns, literals and constructor patterns, object creation patterns, code reuse patterns, DOM.
 - [How browsers work](https://web.dev/articles/howbrowserswork)

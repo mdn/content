@@ -13,5 +13,4 @@ In modern JavaScript applications, we use module bundlers (e.g., [webpack](https
 
 ## See also
 
-- ["Benefits of dead code elimination during bundling"](https://exploringjs.com/es6/ch_modules.html#_benefit-dead-code-elimination-during-bundling) in Axel Rauschmayer's book: "Exploring JS: Modules"
 - [Tree shaking implementation with webpack](https://webpack.js.org/guides/tree-shaking/)
