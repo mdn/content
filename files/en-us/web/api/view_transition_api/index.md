@@ -80,6 +80,8 @@ For more information, see:
   - : Provides an additional method of styling selected elements that have a `view-transition-name`.
 - {{cssxref("view-transition-scope")}}
   - : Enables the discoverability of elements with `view-transition-name` values set on them (and therefore the creation of view transition [snapshots](/en-US/docs/Web/API/View_Transition_API/Using#an_aside_on_snapshots)) to be isolated to a specific element subtree.
+- {{cssxref("view-transition-group")}}
+  - : Specifies the parent group of an element's view transition snapshot group, which allows {{cssxref("::view-transition-group()")}} pseudo-elements to be nested inside one another during a [view transition](/en-US/docs/Web/API/View_Transition_API), creating [nested view transition groups](/en-US/docs/Web/API/View_Transition_API/Using#nested_view_transition_groups).
 
 ### Pseudo-classes
 
@@ -100,6 +102,8 @@ For more information, see:
   - : A static snapshot of the old view, before the transition.
 - {{cssxref("::view-transition-new()")}}
   - : A live representation of the new view, after the transition.
+- {{cssxref("::view-transition-group-children()")}}
+  - : A container for the nested {{cssxref("::view-transition-group()")}} pseudo-elements of a single view transition snapshot group.
 
 ## Examples
 
