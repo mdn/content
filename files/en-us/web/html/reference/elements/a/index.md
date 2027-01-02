@@ -11,6 +11,8 @@ The **`<a>`** [HTML](/en-US/docs/Web/HTML) element (or _anchor_ element), with [
 
 Content within each `<a>` _should_ indicate the link's destination. If the `href` attribute is present, pressing the enter key while focused on the `<a>` element will activate it.
 
+When an `<a>` element has an `href`, opening its context menu (for example, by right-clicking) typically offers link actions such as opening the destination in a new tab or copying its address. The available actions depend on the browser and platform. Without `href`, the element does not provide a native link context menu.
+
 {{InteractiveExample("HTML Demo: &lt;a&gt;", "tabbed-shorter")}}
 
 ```html interactive-example
