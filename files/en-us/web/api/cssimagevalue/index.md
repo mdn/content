@@ -7,8 +7,7 @@ browser-compat: api.CSSImageValue
 
 {{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
-The **`CSSImageValue`** interface of the [CSS Typed Object Model API](/en-US/docs/Web/API/CSS_Typed_OM_API) represents values for CSS properties that take an {{cssxref("image")}} value, such as
-{{cssxref("background-image")}}, {{cssxref("list-style-image")}}, or {{cssxref("border-image-source")}}.
+The **`CSSImageValue`** interface of the [CSS Typed Object Model API](/en-US/docs/Web/API/CSS_Typed_OM_API) represents values for CSS properties that take an {{cssxref("image")}} value, such as {{cssxref("background-image")}}, {{cssxref("list-style-image")}}, or {{cssxref("border-image-source")}}.
 
 {{InheritanceDiagram}}
 
@@ -16,119 +15,73 @@ The **`CSSImageValue`** interface of the [CSS Typed Object Model API](/en-US/doc
 
 None.
 
+## Static methods
+
+_Inherits methods from its parent interface, {{DOMxRef("CSSStyleValue")}}._
+
 ## Instance methods
 
-_Also inherits methods from its parent interface, {{DOMxRef("CSSStyleValue")}}._
+_Inherits methods from its parent interface, {{DOMxRef("CSSStyleValue")}}._
 
 ## Description
 
 A `CSSImageValue` represents an {{cssxref("image")}} value, such as `url("cat.png")`.
 Images that aren't specified with the {{cssxref("url_function", "url()")}} function, such as gradients, are represented by a plain {{domxref("CSSStyleValue")}} instead.
 
-For image values that involve a URL, such as `url()`, relative and fragment URLs are resolved the same way as in CSS.
-That is, relative to the style sheet's URL, or the document's URL for inline styles.
+`CSSImageValue` doesn't have a constructor.
+You can get a `CSSImageValue` in the following ways:
 
-This resolution happens during value computation rather than at parse time, which means that the value of a `CSSImageValue` depends on whether you're working with the specified value or the computed value:
+- Parse a string, such as `'url("cat.png")'`, with {{domxref("CSSStyleValue/parse_static", "CSSStyleValue.parse()")}}.
+- Read a property that has a value such as `url("cat.png")` from an element's {{domxref("HTMLElement.attributeStyleMap", "attributeStyleMap")}} or {{domxref("Element.computedStyleMap", "computedStyleMap()")}}, or from a style rule's {{domxref("CSSStyleRule.styleMap", "styleMap")}}.
 
-- A **specified** value carries an unresolved relative URL.
-  If the unresolved value is copied to an element in a different document, it resolves against the destination document's own base URL and can point to a different resource.
-- A **computed** value has already been resolved to an absolute URL, so it behaves consistently no matter which document it's later applied to.
-- A **fragment-only** URL value is always resolved against the current document.
+If a `CSSImageValue` represents an image with a relative URL, it usually contains the URL as it was written.
+If you read the value from `computedStyleMap()`, it contains the absolute URL instead.
+In a style sheet file, relative URLs are resolved using the location of the file.
+In `<style>` elements and inline styles, they are resolved using the document's base URL.
+A URL that is only a fragment, such as `url("#icon")`, always stays as it was written.
 
-Note that `CSSImageValue` objects are intentionally opaque: they don't expose any information about the image they represent.
+If you set a value with a relative URL somewhere else, such as in an inline style or in another document, the URL is resolved again and can point to a different image.
+A value read from `computedStyleMap()` has an absolute URL, so it points to the same image wherever you set it.
+
+A `CSSImageValue` doesn't have any properties that describe the image, such as its size or URL.
+To get the CSS text of the value, including the URL, call {{domxref("CSSStyleValue.toString()", "toString()")}}.
+
+To set a CSS property using a `CSSImageValue`, pass it to {{domxref("StylePropertyMap.set()")}}.
 
 ## Examples
 
-### Basic usage
+### Reading the URL of an image
 
-This example sets the `background-image` of a {{htmlelement("button")}} using `url()`, specifying a relative URL for the file.
-We then demonstrate getting the stringified computed and specified values.
-
-Note that there is hidden logging code that is not shown, as it is not relevant to the example.
-
-#### HTML
-
-First we define the button element:
-
-```html
-<button>Magic Wand</button>
-```
-
-```html hidden
-<pre id="log"></pre>
-```
-
-#### CSS
-
-We add some CSS, including a background image requesting a binary file:
-
-```css
-button {
-  display: inline-block;
-  min-height: 100px;
-  min-width: 100px;
-  background: no-repeat 5% center url("magic-wand.png") aqua;
-}
-```
-
-```css hidden
-#log {
-  height: 100px;
-  overflow: scroll;
-  padding: 0.5rem;
-  border: 1px solid black;
-}
-```
-
-#### JavaScript
-
-```js hidden
-const logElement = document.querySelector("#log");
-function log(text) {
-  logElement.innerText = `${logElement.innerText}${text}\n`;
-  logElement.scrollTop = logElement.scrollHeight;
-}
-```
-
-Next we get the `<button>` element so that we can query its specified and computed styles.
+This example sets the {{cssxref("background-image")}} of an element to an image with a relative URL, then reads the value from `attributeStyleMap` and `computedStyleMap()`.
+It logs the type and CSS text of each value.
+The CSS text includes the URL.
+The output assumes that the document is at `https://example.com/`.
 
 ```js
-// get the element
-const button = document.querySelector("button");
+const box = document.createElement("div");
+box.style.backgroundImage = 'url("cat.png")';
+document.body.append(box);
+
+const inlineImage = box.attributeStyleMap.get("background-image");
+console.log(inlineImage.constructor.name); // "CSSImageValue"
+console.log(inlineImage.toString()); // 'url("cat.png")'
+
+const computedImage = box.computedStyleMap().get("background-image");
+console.log(computedImage.constructor.name); // "CSSImageValue"
+console.log(computedImage.toString()); // 'url("https://example.com/cat.png")'
 ```
 
-To get the computed value of the `background-image` we first get the element's style map.
-Then we `get()` the `background-image` from the style map and stringify it.
-We also print the name of the constructor to demonstrate the returned object is a `CSSImageValue`.
+### Setting an image
+
+This example parses an image value and then uses it to set the {{cssxref("list-style-image")}} of a list.
 
 ```js
-// Get all computed styles with computedStyleMap()
-const allComputedStyles = button.computedStyleMap();
-const computedImageCSS = allComputedStyles.get("background-image");
-log(computedImageCSS.toString());
-log(computedImageCSS.constructor.name); // CSSImageValue
+const list = document.createElement("ul");
+const image = CSSStyleValue.parse("list-style-image", 'url("star.png")');
+
+list.attributeStyleMap.set("list-style-image", image);
+console.log(list.style.listStyleImage); // 'url("star.png")'
 ```
-
-Next we get the specified value of the `background-image`.
-To do this we first get the set of CSS rules associated with the `css-output` element — this is where MDN writes CSS for the playground.
-We then filter the rule to find the CSS rule matched purely on its name "button" (note, this is fragile code in a real application).
-Once we have the associated rule we can get the image from its style map, and log the value.
-
-```js
-// Get the specified value
-const sheet = document.getElementById("css-output").sheet;
-const rule = [...sheet.cssRules].find((r) => r.selectorText === "button");
-const specifiedImageCSS = rule.styleMap.get("background-image");
-log(specifiedImageCSS.toString());
-log(specifiedImageCSS.constructor.name); // CSSImageValue
-```
-
-#### Result
-
-The results are shown below.
-Note that the computed value displayed first has a fully resolved URL, while the specified value is a relative URL.
-
-{{EmbedLiveSample("Examples", 120, 300)}}
 
 ## Specifications
 
@@ -140,8 +93,4 @@ Note that the computed value displayed first has a fully resolved URL, while the
 
 ## See also
 
-- {{domxref("CSSKeywordValue")}}
-- {{domxref("CSSNumericValue")}}
-- {{domxref("CSSPositionValue")}}
-- {{domxref("CSSTransformValue")}}
-- {{domxref("CSSUnparsedValue")}}
+- [Using the CSS Typed Object Model](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
