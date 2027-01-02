@@ -31,7 +31,7 @@ createImageData(imagedata)
 - `settings` {{optional_inline}}
   - : An object with the following properties:
     - `colorSpace`
-      - : Specifies the color space of the image data. Can be set to `"srgb"` for the [sRGB color space](https://en.wikipedia.org/wiki/SRGB) or `"display-p3"` for the [display-p3 color space](https://en.wikipedia.org/wiki/DCI-P3).
+      - : Specifies the color space of the image data. Can be set to `"srgb"` for the [sRGB color space](https://en.wikipedia.org/wiki/SRGB) or `"display-p3"` for the [display-p3 color space](https://en.wikipedia.org/wiki/DCI-P3); `"srgb-linear"` and `"display-p3-linear"` select the corresponding linear-light color spaces.
     - `pixelFormat`
       - : Specifies the pixel format. Possible values:
         - `"rgba-unorm8"`, for RGBA with 8 bit per component unsigned normalized format, using a {{jsxref("Uint8ClampedArray")}}.

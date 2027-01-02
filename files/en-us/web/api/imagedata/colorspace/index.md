@@ -18,6 +18,8 @@ This property can have the following values:
 
 - `"srgb"` representing the [sRGB color space](https://en.wikipedia.org/wiki/SRGB).
 - `"display-p3"` representing the [display-p3 color space](https://en.wikipedia.org/wiki/DCI-P3).
+- `"srgb-linear"` representing the linear-light sRGB color space.
+- `"display-p3-linear"` representing the linear-light display-p3 color space.
 
 ## Examples
 
