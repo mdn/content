@@ -88,7 +88,7 @@ const p1 = new Promise((resolve, reject) => {
 });
 
 p1.then((value) => {
-  console.log(value); // "Success!"
+  console.log(value); // "Success"
   throw new Error("oh, no!");
 })
   .catch((e) => {
@@ -101,7 +101,7 @@ p1.then((value) => {
 
 // The following behaves the same as above
 p1.then((value) => {
-  console.log(value); // "Success!"
+  console.log(value); // "Success"
   return Promise.reject(new Error("oh, no!"));
 })
   .catch((e) => {
