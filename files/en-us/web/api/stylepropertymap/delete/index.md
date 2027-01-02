@@ -8,7 +8,8 @@ browser-compat: api.StylePropertyMap.delete
 
 {{APIRef("CSS Typed Object Model API")}}
 
-The **`delete()`** method of the {{domxref("StylePropertyMap")}} interface removes the CSS declaration using the given property.
+The **`delete()`** method of the {{domxref("StylePropertyMap")}} interface removes a CSS property from the map.
+If the property isn't in the map, the method does nothing.
 
 ## Syntax
 
@@ -19,24 +20,31 @@ delete(property)
 ### Parameters
 
 - `property`
-  - : An identifier indicating the stylistic feature (e.g., font, width, background color) to remove.
+  - : A string containing the name of a CSS property, such as `"width"`.
+    This can also be the name of a [custom property](/en-US/docs/Web/CSS/Reference/Properties/--*), such as `"--main-color"`.
+    Names are not case-sensitive, except for the names of custom properties.
 
 ### Return value
 
 None ({{jsxref("undefined")}}).
 
+### Exceptions
+
+- {{jsxref("TypeError")}}
+  - : The `property` isn't the name of a CSS property.
+
 ## Examples
 
-### Basic usage
+### Removing an inline style
 
-The following example removes the {{cssxref('background-image')}} property from the element's [style attribute](/en-US/docs/Web/HTML/Reference/Global_attributes/style).
+This example uses `delete()` to remove the {{cssxref("width")}} property from an element's [`style`](/en-US/docs/Web/HTML/Reference/Global_attributes/style) attribute.
 
 ```js
-// get the button element
-const buttonEl = document.querySelector("button");
+const box = document.createElement("div");
+box.style.cssText = "width: 100px; color: red";
 
-// remove background-image from style attribute
-buttonEl.attributeStyleMap.delete("background-image");
+box.attributeStyleMap.delete("width");
+console.log(box.style.cssText); // "color: red;"
 ```
 
 ## Specifications
@@ -46,3 +54,7 @@ buttonEl.attributeStyleMap.delete("background-image");
 ## Browser compatibility
 
 {{Compat}}
+
+## See also
+
+- [Using the CSS Typed Object Model](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)

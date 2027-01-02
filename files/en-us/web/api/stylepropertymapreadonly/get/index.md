@@ -8,9 +8,9 @@ browser-compat: api.StylePropertyMapReadOnly.get
 
 {{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
-The **`get()`** method of the {{domxref("StylePropertyMapReadOnly")}} interface returns a {{domxref("CSSStyleValue")}}-derived object for the first value of the specified property.
+The **`get()`** method of the {{domxref("StylePropertyMapReadOnly")}} interface returns a {{domxref("CSSStyleValue")}} (or derived) object that represents the first value of a CSS property.
 
-Use {{domxref("StylePropertyMapReadOnly.getAll", "getAll()")}} to get all the values of a CSS property that can have multiple values, such as {{cssxref("background-image")}} or {{cssxref("transition")}}.
+Use {{domxref("StylePropertyMapReadOnly.getAll", "getAll()")}} to get all the values of a property that accepts a list, such as {{cssxref("background-image")}} or {{cssxref("transition-duration")}}.
 
 ## Syntax
 
@@ -21,24 +21,26 @@ get(property)
 ### Parameters
 
 - `property`
-  - : The name of the property.
-    Custom property names (starting with `--`) are matched case-sensitively; standard property names are not.
+  - : A string containing the name of a CSS property, such as `"width"`.
+    This can also be the name of a [custom property](/en-US/docs/Web/CSS/Reference/Properties/--*), such as `"--main-color"`.
+    Names are not case-sensitive, except for the names of custom properties.
 
 ### Return value
 
-A {{domxref("CSSStyleValue")}}-derived object, or {{jsxref("undefined")}} if `property` has no value in the map.
+A {{domxref("CSSStyleValue")}} (or derived) object, or {{jsxref("undefined")}} if the property isn't in the map.
 
-The concrete type of the returned object depends on the property and its value.
-For example, a property assigned a keyword might return a {{domxref("CSSKeywordValue")}}, while a property assigned the result of a mathematical operation might return a {{domxref("CSSMathSum")}}.
+The type of the object depends on the property and its value.
+For example, if the value of the {{cssxref("width")}} property is `auto`, `get("width")` returns a {{domxref("CSSKeywordValue")}}.
+If the value is `calc(50% - 10px)`, it returns a {{domxref("CSSMathSum")}}.
 
 ### Exceptions
 
 - {{jsxref("TypeError")}}
-  - : Thrown if `property` is not a valid CSS property name.
+  - : The `property` isn't the name of a CSS property.
 
 ## Examples
 
-### Basic usage
+### Getting the values of specific properties
 
 This example shows how to get a few properties and their values.
 
@@ -107,7 +109,7 @@ for (const property of properties) {
 
 #### Result
 
-{{EmbedLiveSample("Basic usage", 120, 200)}}
+{{EmbedLiveSample("Getting the values of specific properties", 120, 200)}}
 
 ### Getting different value types
 
@@ -193,7 +195,4 @@ for (const property of properties) {
 
 ## See also
 
-- {{domxref("StylePropertyMapReadOnly.getAll", "getAll()")}}
-- {{domxref("StylePropertyMapReadOnly.has", "has()")}}
-- [CSS Typed Object Model API](/en-US/docs/Web/API/CSS_Typed_OM_API)
-- [Learning Houdini: the CSS Typed Object Model](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
+- [Using the CSS Typed Object Model](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)

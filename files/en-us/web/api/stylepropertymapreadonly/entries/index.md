@@ -8,7 +8,7 @@ browser-compat: api.StylePropertyMapReadOnly.entries
 
 {{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
-The **`StylePropertyMapReadOnly.entries()`** method returns an array of a given object's own enumerable property `[key, value]` pairs, in the same order as that provided by a {{jsxref("Statements/for...in", "for...in")}} loop (the difference being that a for-in loop enumerates properties in the prototype chain as well).
+The **`entries()`** method of the {{domxref("StylePropertyMapReadOnly")}} interface returns a new iterator that yields a `[property, values]` pair for each CSS property in the map.
 
 ## Syntax
 
@@ -22,26 +22,24 @@ None.
 
 ### Return value
 
-An array of the given `StylePropertyMapReadOnly` object's own enumerable property `[key, value]` pairs.
+A new [iterable iterator object](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator).
+In each pair, `property` is the name of the property, and `values` is an array of {{domxref("CSSStyleValue")}} objects.
 
 ## Examples
 
-### Basic usage
+### Iterating over properties and their values
 
-The following code shows an example of using `StylePropertyMapReadOnly.entries()` method on an elements computed styles.
+This example sets two inline styles on an element, then logs the name and values of each property.
 
 ```js
-// grab a DOM element
-const buttonEl = document.querySelector("button");
+const box = document.createElement("div");
+box.style.cssText = "width: 100px; transition-duration: 1s, 2s";
 
-// we can retrieve all computed styles with `computedStyleMap`
-const allComputedStyles = buttonEl.computedStyleMap();
-
-// entries returns an iterable of the items
-const iterableStyles = allComputedStyles.entries();
-
-// returns a two item array with align-content as the first item and CSSStyleValue as the second
-console.log(iterableStyles.next().value);
+for (const [property, values] of box.attributeStyleMap.entries()) {
+  console.log(`${property}: ${values.join(", ")}`);
+}
+// "width: 100px"
+// "transition-duration: 1s, 2s"
 ```
 
 ## Specifications
@@ -51,3 +49,7 @@ console.log(iterableStyles.next().value);
 ## Browser compatibility
 
 {{Compat}}
+
+## See also
+
+- [Using the CSS Typed Object Model](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)

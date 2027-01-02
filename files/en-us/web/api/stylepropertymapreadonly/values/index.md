@@ -8,7 +8,7 @@ browser-compat: api.StylePropertyMapReadOnly.values
 
 {{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
-The **`StylePropertyMapReadOnly.values()`** method returns a new _array iterator_ containing the values for each index in the `StylePropertyMapReadOnly` object.
+The **`values()`** method of the {{domxref("StylePropertyMapReadOnly")}} interface returns a new iterator that yields an array of values for each CSS property in the map.
 
 ## Syntax
 
@@ -22,24 +22,24 @@ None.
 
 ### Return value
 
-A new {{jsxref("Array")}}.
+A new [iterable iterator object](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator).
+Each array contains {{domxref("CSSStyleValue")}} objects.
 
 ## Examples
 
-### Basic usage
+### Iterating over values
 
-In this example, we use the `values()` method to access the values within the [`Element.computedStyleMap()`](/en-US/docs/Web/API/Element/computedStyleMap).
+This example sets two inline styles on an element, then logs the values of each property.
 
 ```js
-// get a button element
-const buttonEl = document.querySelector("button");
+const box = document.createElement("div");
+box.style.cssText = "width: 100px; transition-duration: 1s, 2s";
 
-// we can retrieve all computed styles with `computedStyleMap`
-const allComputedStyles = buttonEl.computedStyleMap();
-
-// values returns an iterable list of the CSS values
-const vals = allComputedStyles.values();
-console.log(vals.next().value); // returns a CSSStyleValue
+for (const values of box.attributeStyleMap.values()) {
+  console.log(values.join(", "));
+}
+// "100px"
+// "1s, 2s"
 ```
 
 ## Specifications
@@ -49,3 +49,7 @@ console.log(vals.next().value); // returns a CSSStyleValue
 ## Browser compatibility
 
 {{Compat}}
+
+## See also
+
+- [Using the CSS Typed Object Model](/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
