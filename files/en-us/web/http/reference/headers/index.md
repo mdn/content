@@ -38,6 +38,10 @@ Headers can also be grouped according to how {{Glossary("Proxy_server", "proxies
   - : Defines the authentication method that should be used to access a resource.
 - {{HTTPHeader("Authorization")}}
   - : Contains the credentials to authenticate a user-agent with a server.
+- {{HTTPHeader("DPoP")}}
+  - : A proof JWT that demonstrates the client holds the private key an OAuth 2.0 access token is bound to.
+- {{HTTPHeader("DPoP-Nonce")}}
+  - : A server-provided nonce that the client must include in its next DPoP proof.
 - {{HTTPHeader("Proxy-Authenticate")}}
   - : Defines the authentication method that should be used to access a resource behind a proxy server.
 - {{HTTPHeader("Proxy-Authorization")}}

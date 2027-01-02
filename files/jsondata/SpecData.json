@@ -1464,6 +1464,11 @@
     "url": "https://www.rfc-editor.org/info/rfc8297/",
     "status": "RFC"
   },
+  "RFC 9449": {
+    "name": "OAuth 2.0 Demonstrating Proof of Possession (DPoP)",
+    "url": "https://www.rfc-editor.org/rfc/rfc9449.html",
+    "status": "RFC"
+  },
   "Screen Capture": {
     "name": "Screen Capture",
     "url": "https://w3c.github.io/mediacapture-screen-share/",
