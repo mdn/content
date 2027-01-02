@@ -29,8 +29,8 @@ A {{jsxref("Float64Array")}}; an array of the matrix's 16 element values.
 ```js
 const matrix = new DOMMatrixReadOnly();
 let float64 = matrix.translate(20, 30, 50).toFloat64Array();
-console.log(float64); // Float64Array(16) [ 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 20, 30, 0, 1 ] ]
-console.log(`m41: ${float64[12]}, m42: ${float64[13]}, m43: ${float64[14]}`); // m41: 20, m42: 30, M44: 40
+console.log(float64); // Float64Array(16) [ 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 20, 30, 50, 1 ]
+console.log(`m41: ${float64[12]}, m42: ${float64[13]}, m43: ${float64[14]}`); // m41: 20, m42: 30, m43: 50
 
 float64 = matrix.rotate(30).toFloat64Array();
 console.log(float64);
