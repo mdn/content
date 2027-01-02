@@ -80,6 +80,10 @@ This property is specified as the keyword `none` or as a comma-separated list of
 
 The `background-image` property sets background images on an element.
 
+When a background image is specified using a URL, the browser fetches it in `no-cors` mode.
+An image from a different origin can be displayed as a background without the server granting [CORS](/en-US/docs/Web/HTTP/Guides/CORS) access.
+Other restrictions, such as [Content Security Policy](/en-US/docs/Web/HTTP/Guides/CSP) and [mixed content](/en-US/docs/Web/Security/Defenses/Mixed_content), can still prevent it from loading.
+
 You can define [multiple backgrounds](/en-US/docs/Web/CSS/Guides/Backgrounds_and_borders/Using_multiple_backgrounds) on an element by specifying a list of comma-separated image. The background images are drawn on stacking context layers on top of each other. The first layer specified is drawn as if it is closest to the user.
 
 The [borders](/en-US/docs/Web/CSS/Reference/Properties/border) of the element are then drawn on top of them, and the {{cssxref("background-color")}} is drawn beneath them. How the images are drawn relative to the box and its borders is defined by the {{cssxref("background-clip")}} and {{cssxref("background-origin")}} CSS properties.

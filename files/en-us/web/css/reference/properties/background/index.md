@@ -112,6 +112,9 @@ background: unset;
 
 The `background` shorthand property enables you to declare all CSS background properties in a single declaration. The background lies underneath the content of an element. When you have multiple, comma-separated background values, each is a background layer that is painted on top of the previous layers.
 
+Images specified by URL in `background` are fetched in `no-cors` mode, so cross-origin images can be displayed without the server granting [CORS](/en-US/docs/Web/HTTP/Guides/CORS) access.
+See {{cssxref("background-image")}} for other restrictions that can prevent an image from loading.
+
 The `background` property is specified as one or more background layers, separated by commas. Each layer may include zero, one, or two `<visual-box>` components and zero or one `<attachment>`, `<bg-image>`, `<bg-position>`, `<bg-size>`, and `<repeat-style>` components. If two `<bg-position>`, `<bg-size>`, or `<repeat-style>` components are specified, the first value is the horizontal value and the second value is the vertical value. If only a single value is set, that value is applied to both dimensions.
 
 The `<'background-color'>` component may only be included in the last background layer specified.

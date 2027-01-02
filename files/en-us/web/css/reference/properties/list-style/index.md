@@ -126,6 +126,9 @@ list-style: unset;
 
 The `list-style` property is specified as one, two, or three values in any order. If {{cssxref("list-style-type")}} and {{cssxref("list-style-image")}} are both set, the `list-style-type` is used as a fallback if the image is unavailable.
 
+Images specified by URL in `list-style` are fetched in `no-cors` mode, so cross-origin images can be displayed without the server granting [CORS](/en-US/docs/Web/HTTP/Guides/CORS) access.
+See {{cssxref("list-style-image")}} for other restrictions that can prevent an image from loading.
+
 ### Values
 
 - {{cssxref("list-style-type")}}

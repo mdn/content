@@ -81,6 +81,10 @@ border-image-source: unset;
 - {{cssxref("image")}}
   - : Image reference to use for the border.
 
+A border image specified using a URL is fetched in `no-cors` mode.
+An image from a different origin can be used without the server granting [CORS](/en-US/docs/Web/HTTP/Guides/CORS) access.
+Other restrictions, such as [Content Security Policy](/en-US/docs/Web/HTTP/Guides/CSP) and [mixed content](/en-US/docs/Web/Security/Defenses/Mixed_content), can still prevent it from loading.
+
 ## Formal definition
 
 {{CSSInfo}}
