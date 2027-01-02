@@ -35,7 +35,13 @@ A mouse configured for left-handed use may have the button actions reversed.
 Some pointing devices only have one button and use keyboard or other input mechanisms to indicate main, secondary, auxiliary, etc.
 Others may have many buttons mapped to different functions and button values.
 
+The back (`3`) and forward (`4`) buttons typically navigate browsers back to the previous page or forward to the next page on release.
+You can call {{domxref("Event.preventDefault()", "preventDefault()")}} in a {{domxref("Element/mouseup_event", "mouseup")}} event handler to stop the navigation (calling it in a {{domxref("Element/mousedown_event", "mousedown")}} or {{domxref("Element/auxclick_event", "auxclick")}} event handler doesn't stop the navigation).
+
 ## Examples
+
+This example shows which mouse button was released over a button element.
+For the back and forward buttons, it calls `preventDefault()` on the `mouseup` event, so that clicking them doesn't navigate away from the page.
 
 ### HTML
 
@@ -59,6 +65,16 @@ button.addEventListener("mouseup", (e) => {
       break;
     case 2:
       log.textContent = "Right button clicked.";
+      break;
+    case 3:
+      // Stop the browser from going back to the previous page
+      e.preventDefault();
+      log.textContent = "Back button clicked.";
+      break;
+    case 4:
+      // Stop the browser from going forward to the next page
+      e.preventDefault();
+      log.textContent = "Forward button clicked.";
       break;
     default:
       log.textContent = `Unknown button code: ${e.button}`;
