@@ -129,7 +129,7 @@ console.log(date.toLocaleDateString("ar-EG"));
 // for Japanese, applications may want to use the Japanese calendar,
 // where 2012 was the year 24 of the Heisei era
 console.log(date.toLocaleDateString("ja-JP-u-ca-japanese"));
-// "24/12/20"
+// "H24/12/20"
 
 // when requesting a language that may not be supported, such as
 // Balinese, include a fallback language, in this case Indonesian
@@ -158,7 +158,7 @@ console.log(date.toLocaleDateString("de-DE", options));
 options.timeZone = "UTC";
 options.timeZoneName = "short";
 console.log(date.toLocaleDateString("en-US", options));
-// "Thursday, December 20, 2012, UTC"
+// "Thursday, December 20, 2012 at UTC"
 ```
 
 ## Specifications

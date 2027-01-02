@@ -108,7 +108,7 @@ console.log(new Intl.DateTimeFormat("ar-EG").format(date));
 // for Japanese, applications may want to use the Japanese calendar,
 // where 2012 was the year 24 of the Heisei era
 console.log(new Intl.DateTimeFormat("ja-JP-u-ca-japanese").format(date));
-// "24/12/19"
+// "H24/12/19"
 
 // when requesting a language that may not be supported, such as
 // Balinese, include a fallback language, in this case Indonesian
@@ -137,7 +137,7 @@ console.log(new Intl.DateTimeFormat("de-DE", options).format(date));
 options.timeZone = "UTC";
 options.timeZoneName = "short";
 console.log(new Intl.DateTimeFormat("en-US", options).format(date));
-// "Thursday, December 20, 2012, GMT"
+// "Thursday, December 20, 2012 at UTC"
 
 // sometimes you want to be more precise
 options = {

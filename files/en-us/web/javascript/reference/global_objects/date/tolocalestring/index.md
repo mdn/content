@@ -111,7 +111,7 @@ console.log(date.toLocaleString("ko-KR"));
 
 // Arabic in most Arabic-speaking countries uses Eastern Arabic numerals
 console.log(date.toLocaleString("ar-EG"));
-// "٢‏/٢‏/٢٠١٢ ٥:٠٠:٠٠ ص"
+// "٢‏/٢‏/٢٠١٢، ٥:٠٠:٠٠ ص"
 
 // For Japanese, applications may want to use the Japanese calendar,
 // where 2012 was the year 24 of the Heisei era
@@ -121,7 +121,7 @@ console.log(date.toLocaleString("ja-JP-u-ca-japanese"));
 // When requesting a language that may not be supported, such as
 // Balinese, include a fallback language (in this case, Indonesian)
 console.log(date.toLocaleString(["ban", "id"]));
-// "2/2/2012 11.00.00"
+// "2/2/2012, 11.00.00"
 ```
 
 ### Using options
