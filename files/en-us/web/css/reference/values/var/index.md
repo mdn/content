@@ -281,6 +281,7 @@ Note how the paragraphs using `var()` are reset to the default black, but the pa
 ## See also
 
 - {{cssxref("env","env(…)")}} – read‑only environment variables controlled by the user‑agent.
+- {{cssxref("inherit_function", "inherit()")}} – the value of a custom property on the parent element.
 - [Using CSS custom properties (variables)](/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties)
 - {{cssxref("@property")}} at-rule
 - [Registering CSS custom properties](/en-US/docs/Web/CSS/Guides/Properties_and_values_API/Registering_properties)
