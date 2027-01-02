@@ -36,7 +36,7 @@ Google's **privacy sandbox** project is a series of proposals to satisfy cross-s
 - [Fenced Frame API](/en-US/docs/Web/API/Fenced_frame_API) {{deprecated_inline}}
   - : Provides functionality for controlling content embedded in {{htmlelement("fencedframe")}} elements, which enable content to be embedded while solving the privacy issues of {{htmlelement("iframe")}}s.
 - [Related website sets](https://privacysandbox.google.com/cookies/related-website-sets-integration) {{deprecated_inline}}
-  - : A mechanism for a company to declare relationships between different sites. Supporting browsers will then allow limited third-party cookie access across those sites for specific purposes, via the [Storage Access API](/en-US/docs/Web/API/Storage_Access_API).
+  - : Removed in Chrome 153 alongside {{domxref("Document.requestStorageAccessFor()")}}. Previously allowed related sites to declare relationships for limited cross-site cookie access via the [Storage Access API](/en-US/docs/Web/API/Storage_Access_API).
 - [Topics API](/en-US/docs/Web/API/Topics_API) {{deprecated_inline}}
   - : Provides a mechanism for developers to implement use cases such as **interest-based advertising (IBA)** based on topics collected by the browser as the user navigates different pages, rather than collected by the developer by tracking the user's journey around different sites with third-party cookies.
 

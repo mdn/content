@@ -120,7 +120,6 @@ const permissions = [
   "push",
   "screen-wake-lock",
   "storage-access",
-  "top-level-storage-access",
   "window-management",
 ];
 
@@ -137,15 +136,7 @@ async function processPermissions() {
 // Query a single permission in a try...catch block and return result
 async function getPermission(permission) {
   try {
-    let result;
-    if (permission === "top-level-storage-access") {
-      result = await navigator.permissions.query({
-        name: permission,
-        requestedOrigin: window.location.origin,
-      });
-    } else {
-      result = await navigator.permissions.query({ name: permission });
-    }
+    const result = await navigator.permissions.query({ name: permission });
     return `${permission}: ${result.state}`;
   } catch (error) {
     return `${permission} (not supported)`;
