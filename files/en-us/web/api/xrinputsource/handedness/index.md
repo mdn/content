@@ -42,7 +42,7 @@ function updateInputSources(session, frame, refSpace) {
       const gripPose = frame.getPose(source.gripSpace, refSpace);
 
       if (gripPose) {
-        myRenderHandObject(gripPose, inputSource.handedness);
+        myRenderHandObject(gripPose, source.handedness);
       }
     }
   }
