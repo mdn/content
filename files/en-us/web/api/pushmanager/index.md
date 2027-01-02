@@ -9,7 +9,7 @@ browser-compat: api.PushManager
 
 The **`PushManager`** interface of the [Push API](/en-US/docs/Web/API/Push_API) provides a way to receive notifications from third-party servers as well as request URLs for push notifications.
 
-This interface is accessed via the {{domxref("ServiceWorkerRegistration.pushManager")}} property.
+This interface is accessed via the {{domxref("ServiceWorkerRegistration.pushManager")}} property, or via the {{domxref("Window.pushManager")}} property to manage push subscriptions without a service worker.
 
 ## Static properties
 
@@ -23,7 +23,7 @@ This interface is accessed via the {{domxref("ServiceWorkerRegistration.pushMana
 - {{domxref("PushManager.permissionState()")}}
   - : Returns a {{jsxref("Promise")}} that resolves to the permission state of the current `PushManager`, which will be one of `'granted'`, `'denied'`, or `'prompt'`.
 - {{domxref("PushManager.subscribe()")}}
-  - : Subscribes to a push service. It returns a {{jsxref("Promise")}} that resolves to a {{domxref("PushSubscription")}} object containing details of a push subscription. A new push subscription is created if the current service worker does not have an existing subscription.
+  - : Subscribes to a push service. It returns a {{jsxref("Promise")}} that resolves to a {{domxref("PushSubscription")}} object containing details of a push subscription. A new push subscription is created if the current service worker registration, or the page's origin when used through {{domxref("Window.pushManager")}}, does not have an existing subscription.
 
 ## Example
 
