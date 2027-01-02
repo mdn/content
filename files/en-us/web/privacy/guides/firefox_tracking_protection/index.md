@@ -10,7 +10,9 @@ Understanding how tracking protection works will help ensure your site functions
 
 ## What is tracking protection?
 
-Firefox Desktop and Firefox for Android include built-in tracking protection. In Private Browsing windows (tabs, in Firefox for Android), Firefox will block content loaded from domains that track users across sites (i.e., via [third-party cookies](/en-US/docs/Web/Privacy/Guides/Third-party_cookies)).
+Firefox Desktop and Firefox for Android include built-in tracking protection, called Enhanced Tracking Protection. It is enabled by default in all windows, using the Standard setting. In Standard mode, some categories of tracking are blocked in all windows, while tracking content embedded in pages, such as ads and videos served by known trackers, is blocked only in Private Browsing windows.
+
+In Standard mode, Firefox blocks social media trackers, cross-site tracking cookies, cryptomining scripts, and fingerprinting scripts on all sites. Switching to Strict mode blocks tracking content in all windows, as well as all [third-party cookies](/en-US/docs/Web/Privacy/Guides/Third-party_cookies).
 
 If blocked content is part of the page layout, users may notice layout issues where Firefox blocked these loads. Sometimes users won't notice at all, if the page grid works such that other page elements slide in to fill holes left by blocked elements.
 
@@ -32,7 +34,7 @@ If tracking cookies were present, you would be able to view the list by clicking
 
 You can click "Manage Content Blocking" to change the blocking settings:
 
-![There are 3 levels of content blocking, standard, strict, or custom, which can be set to always on or only on when firefox is set to block known trackers.](content_blocking.png)
+![Firefox privacy settings showing the three levels of Enhanced Tracking Protection: Standard, Strict, and Custom.](content_blocking.png)
 
 ## How does Firefox choose what to block?
 
