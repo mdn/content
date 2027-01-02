@@ -596,6 +596,7 @@ Standard properties defined by CSS specifications include the following:
 - {{CSSxRef("view-transition-name")}}
 - {{CSSxRef("visibility")}}
 - {{CSSxRef("white-space-collapse")}}
+- {{CSSxRef("white-space-trim")}}
 - {{CSSxRef("white-space")}}
 - {{CSSxRef("widows")}}
 - {{CSSxRef("width")}}
