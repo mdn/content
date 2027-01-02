@@ -10,7 +10,7 @@ browser-compat: api.EventSource.close
 
 The **`close()`** method of the {{domxref("EventSource")}}
 interface closes the connection, if one is made, and sets the
-{{domxref("EventSource.readyState")}} attribute to `2` (closed).
+{{domxref("EventSource.readyState")}} attribute to `2` (closed), canceling any pending connection or reconnection attempts.
 
 > [!NOTE]
 > If the connection is already closed, the method does nothing.
