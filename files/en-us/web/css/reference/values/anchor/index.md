@@ -84,7 +84,13 @@ The `anchor()` function enables positioning an element relative to the edges of 
 
 It returns a `<length>` value specifying the distance from the edge of the containing block corresponding to the inset property to the edge of the anchor element specified by the `<anchor-side>` value. As it returns a `<length>`, it can be used within [other CSS functions](/en-US/docs/Web/CSS/Reference/Values/Functions) that accept length values, including {{cssxref("calc()")}}, {{cssxref("clamp()")}}, etc.
 
-If no anchor with the name specified by the `<anchor-name>` exists, or if the positioned element does not have an anchor associated with it (i.e., via the {{cssxref("position-anchor")}} property), the first parameter is considered invalid, and the fallback `<length-percentage>` value is used if one is available. For example, if `top: anchor(bottom, 50px)` were specified on the positioned element but no anchor was associated with it, the fallback value would be used, so `top` would get a computed value of `50px`.
+The first parameter is considered invalid, and the fallback `<length-percentage>` value is used if one is available, in the following circumstances:
+
+- No anchor with the name specified by the `<anchor-name>` exists.
+- An anchor with that name exists, but the anchor isn't valid (for example, it is hidden, or is not [inside the positioned element's containing block](/en-US/docs/Web/CSS/Guides/Anchor_positioning/Using#anchors_and_containing_blocks)).
+- The positioned element does not have an anchor associated with it (i.e., via the {{cssxref("position-anchor")}} property).
+
+For example, if `top: anchor(bottom, 50px)` were specified on the positioned element but no anchor was associated with it, the fallback value would be used, so `top` would get a computed value of `50px`.
 
 For detailed information on anchor features and usage, see the [CSS anchor positioning](/en-US/docs/Web/CSS/Guides/Anchor_positioning) module and the [Using CSS anchor positioning](/en-US/docs/Web/CSS/Guides/Anchor_positioning/Using) guide.
 

@@ -79,7 +79,7 @@ The parameters are:
     > If this parameter is omitted, the dimension defaults to the `<anchor-size>` keyterm that matches the axis of the property in which the function is included. For example, `width: anchor-size();` is equivalent to `width: anchor-size(width);`.
 
 - {{cssxref("length-percentage")}} {{optional_inline}}
-  - : Specifies the size to use as a fallback value if the element is not absolutely or fixed positioned, or the anchor element doesn't exist. If this parameter is omitted in a case when the fallback would otherwise be used, the declaration is invalid.
+  - : Specifies the size to use as a fallback value if the element is not absolutely or fixed positioned, if the anchor element doesn't exist, or if it isn't valid. If this parameter is omitted in a case when the fallback would otherwise be used, the declaration is invalid.
 
 > [!NOTE]
 > The anchor dimension you set the positioned element's property values relative to does not have to be along the same axis as the sizing value being set. For example, `width: anchor-size(height)` is valid.
@@ -102,7 +102,12 @@ The anchor element used as the basis for the dimension length is the element wit
 
 If no `<anchor-name>` parameter is included in the function call, the element's **default anchor**, referenced in its {{cssxref("position-anchor")}} property, or associated with the element via the [`anchor`](/en-US/docs/Web/HTML/Reference/Global_attributes/anchor) HTML attribute, is used.
 
-If an `<anchor-name>` parameter is included and there are no elements matching that anchor name, the fallback value is used. If no fallback was included, the declaration is ignored. For example, if `width: anchor-size(--foo width, 50px); height: anchor-size(--foo width);` were specified on the positioned element but no anchor named `--foo` exists in the DOM, the `width` would be `50px` and the `height` declaration would have no effect.
+If an `<anchor-name>` parameter is included, the fallback value is used if:
+
+- There are no elements matching that anchor name.
+- There are elements matching that anchor name, but the anchor isn't valid (for example, it is hidden, or is not [inside the positioned element's containing block](/en-US/docs/Web/CSS/Guides/Anchor_positioning/Using#anchors_and_containing_blocks)).
+
+In such cases, if no fallback was included, the declaration is ignored. For example, if `width: anchor-size(--foo width, 50px); height: anchor-size(--foo width);` were specified on the positioned element but no anchor named `--foo` exists in the DOM, the `width` would be `50px` and the `height` declaration would have no effect.
 
 If an element has sizing, position, or margin properties with `anchor-size()` values set on them, but it is not an anchor-positioned element (it does not have its {{cssxref("position")}} property set to `absolute` or `fixed` or does not have an anchor associated with it via its `position-anchor` property), the fallback value will be used if one is available. If no fallback is available, the declaration is ignored.
 

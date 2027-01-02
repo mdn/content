@@ -24,6 +24,8 @@ Before learning what determines the containing block of an element, it's useful 
 
 The size and position of an element are often impacted by its containing block. Percentage values that are applied to the {{cssxref("width")}}, {{cssxref("height")}}, {{cssxref("padding")}}, {{cssxref("margin")}}, and offset properties of an absolutely positioned element (i.e., which has its {{cssxref("position")}} set to `absolute` or `fixed`) are computed from the element's containing block.
 
+In addition, for [anchor positioning](/en-US/docs/Web/CSS/Guides/Anchor_positioning) to work, the anchor element must be [inside the positioned element's containing block](/en-US/docs/Web/CSS/Guides/Anchor_positioning/Using#anchors_and_containing_blocks). If it isn't, the positioned element behaves as if the anchor doesn't exist.
+
 ## Identifying the containing block
 
 The process for identifying the containing block depends entirely on the value of the element's {{cssxref("position")}} property:
